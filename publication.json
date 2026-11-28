@@ -17624,6 +17624,40 @@
         "alt": "Input preview: Hura crepitans dry-state CT reconstruction (ZFDM l3, 116 nm voxels) with the Intermodes air mask overlay used for the paper's Sec. 2.3 pre-processing.",
         "caption": "Input preview: Hura crepitans dry-state CT reconstruction (ZFDM l3, 116 nm voxels) with the Intermodes air mask overlay used for the paper's Sec. 2.3 pre-processing."
       }
+    },
+    {
+      "public_id": "p-5f5dbc1a78d3c3ba2605b39f65378cd0",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "TinyGrapeNet-IoT balances accuracy and efficiency for TinyML based grape leaf disease detection in precision viticulture",
+      "journal": "Discover Artificial Intelligence",
+      "authors": [
+        "G. Abinaya",
+        "P. Sundaravadivel"
+      ],
+      "doi": "10.1007/s44163-026-02828-2",
+      "compute": "CPU",
+      "validated_on": "2026-11-28",
+      "demonstration": "Pretrained TinyGrapeNet inference on the reconstructed seed-42 80/10/10 grape test split (float32 accuracy 0.9656, exactly matching the authors' metrics.json) plus the authors' INT8 TFLite quantization recipe (0.9533, matching the paper's 95.33%); training, CV, baselines, ablation and MQTT are out of scope.",
+      "semantic_tags": [
+        "crop:grapevine",
+        "environment:laboratory",
+        "organ:leaf",
+        "task:classification",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "PlantVillage grape test images with dataset ground-truth labels vs pretrained TinyGrapeNet predictions",
+        "caption": "PlantVillage grape test images with dataset ground-truth labels vs pretrained TinyGrapeNet predictions"
+      }
     }
   ]
 }
