@@ -17592,6 +17592,38 @@
         "alt": "Independent test-set frame: raw input, the authors' blank-canvas ground-truth annotation, and the published 512x512 U-Net prediction from this run",
         "caption": "Independent test-set frame: raw input, the authors' blank-canvas ground-truth annotation, and the published 512x512 U-Net prediction from this run"
       }
+    },
+    {
+      "public_id": "p-0088eaaef3e6c224537cd74e56b13f8c",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Quantifying hygroscopic deformation in lignocellulosic tissues: a digital volume correlation tool comparison.",
+      "journal": "Frontiers in plant science",
+      "authors": [
+        "Ulrich K, Scheckenbach F, Wong TM, Masselter T, Flenner S, Visconti A, Nopens M, Krause A, Kaschuro S, Mietner JB, Speck T, Greving I, Zeller-Plumhoff B, Hesse L."
+      ],
+      "doi": "10.3389/fpls.2025.1572745",
+      "compute": "CPU + T4 GPU",
+      "validated_on": "2026-11-28",
+      "demonstration": "Single-sample (Hura crepitans) reproduction of the paper's manufactured-control DVC accuracy evaluation: elastix affine+B-spline with the authors' supplement parameter files reaches sub-voxel accuracy on the linear control (0.06 vs paper 0.17 voxel); MBS-3D-OptFlow with the paper's parameters is included on T4 but its accuracy could not be reproduced at subvolume scale.",
+      "semantic_tags": [
+        "modality:xray_ct",
+        "organ:cell",
+        "organ:tissue",
+        "task:morphology"
+      ],
+      "preview": {
+        "alt": "Input preview: Hura crepitans dry-state CT reconstruction (ZFDM l3, 116 nm voxels) with the Intermodes air mask overlay used for the paper's Sec. 2.3 pre-processing.",
+        "caption": "Input preview: Hura crepitans dry-state CT reconstruction (ZFDM l3, 116 nm voxels) with the Intermodes air mask overlay used for the paper's Sec. 2.3 pre-processing."
+      }
     }
   ]
 }
