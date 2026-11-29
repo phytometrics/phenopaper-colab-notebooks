@@ -388,6 +388,22 @@
       "notebook_sha256": "1364e6df365a38fa038b9c355c665571e171b20224ff6de198d7c1ee8e0457ff",
       "source_sha256": "70405629f15845b02f9e4ec2bcafba3c01c309213365a38600c9e7a426accb78",
       "code_cells": 10
+    },
+    {
+      "public_id": "p-67be5a67806d7d0a4362ecaad0136391",
+      "title": "Polyploid - diploid coexistence in the greater duckweed Spirodela polyrhiza",
+      "journal": null,
+      "authors": [
+        "Mortier F, Van de Peer Y, Bonte D."
+      ],
+      "investigation_run_id": "p-67be5a67806d7d0a4362ecaad0136391-20261129T184347Z-3829683",
+      "status": "failed",
+      "reason": "No fresh top-to-bottom Colab validation completed: the 3-session budget was exhausted after the second final-validation attempt failed at the R package install (2025-04-16 P3M snapshot has no R 4.6 binaries). Root cause of earlier scientific failures was diagnosed and repaired: brms 2.23.0 breaks the author's factor:mi() calibration imputation; brms 2.22.0 (pinned, CRAN source archive; install recipe verified, 1.1 min) restores correct identification (calibration slopes 0.70-0.80, imputed proportions decline 0.072->0.027 as in the paper). The repaired, statically validated notebook is preserved in deliverables/ as an UNVERIFIED reference; a requeued invocation should resume this run dir and run it once on a fresh CPU VM (~35-45 min).",
+      "created_on": "2026-11-30",
+      "notebook_path": "notebooks/unverified/p-67be5a67806d7d0a4362ecaad0136391.ipynb",
+      "notebook_sha256": "454845fc434812771704d542f64ed67a5278f2f414b8b4cd4da0023126dd2846",
+      "source_sha256": "f8278d0fc366b860aa2a4f83239d5bade36144bfd22aee872e87eb211288b6a8",
+      "code_cells": 14
     }
   ]
 }
