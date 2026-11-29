@@ -18089,6 +18089,39 @@
         "alt": "Noise-free study volume (gray MIP input) with the ground-truth reference tracing (blue) and participant 1's VRoot VR tracing (orange), overlaid via the data-verified millimetre coordinate mapping.",
         "caption": "Noise-free study volume (gray MIP input) with the ground-truth reference tracing (blue) and participant 1's VRoot VR tracing (orange), overlaid via the data-verified millimetre coordinate mapping."
       }
+    },
+    {
+      "public_id": "p-31d9bff6823cb53989b7087d968724b7",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Enhancing tree seed germination prediction with image-driven machine learning models.",
+      "journal": null,
+      "authors": [
+        "Barreiro PG, Richard-Bollans A, Mattana E, Seal CE, Chapman T, Dayrell R."
+      ],
+      "doi": "10.1101/2025.01.21.634084",
+      "compute": "CPU",
+      "validated_on": "2026-11-29",
+      "demonstration": "Evaluates the authors' 18 released pretrained XGBoost germination classifiers on their fixed hold-out splits and reproduces their metric table and seed-sorting simulation; CNN subsection and from-scratch tuning are out of scope (no released CNN weights).",
+      "semantic_tags": [
+        "modality:rgb",
+        "modality:xray_ct",
+        "organ:seed",
+        "task:classification",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "Germination-condition composition of the accepted seed batch per sorting model (recreated from the authors' Figure 4 aggregation)",
+        "caption": "Germination-condition composition of the accepted seed batch per sorting model (recreated from the authors' Figure 4 aggregation)"
+      }
     }
   ]
 }
