@@ -17785,6 +17785,33 @@
         "alt": "TPDNet prediction (red 2D box, blue 3D wireframe) versus the authors' ground-truth annotation (green 2D box, orange 3D wireframe) on validation image neuvsnap_0906_103321",
         "caption": "TPDNet prediction (red 2D box, blue 3D wireframe) versus the authors' ground-truth annotation (green 2D box, orange 3D wireframe) on validation image neuvsnap_0906_103321"
       }
+    },
+    {
+      "public_id": "p-76fffb6187b1fe5617e51ee9cd999232",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Cytogenetic constraints on hybridization: a meta-analysis investigating the role of chromosome number in monocot hybrid evolution using a newly developed tool, the ploidy deviation index (PDI).",
+      "journal": "Annals of botany",
+      "authors": [
+        "Scholten J, Sprenger A, Perez A, Hullihen O, Specht CD."
+      ],
+      "doi": "10.1093/aob/mcag247",
+      "compute": "CPU",
+      "validated_on": "2026-11-29",
+      "demonstration": "Runs the authors' pinned pdi_calc.R (base R) on 6 equation-verified cases and on all 191 hybrid cases from the bioRxiv v1 supplement, reproducing PDI scores and categories (CPU); the published version of record remained inaccessible, so category counts are not compared to the paper.",
+      "semantic_tags": [],
+      "preview": {
+        "alt": "PDI distribution by category and category counts for 191 monocot hybrid cases, computed with the authors' pdi_calc.R on the bioRxiv v1 supplement dataset (additional visualization, not an author figure)",
+        "caption": "PDI distribution by category and category counts for 191 monocot hybrid cases, computed with the authors' pdi_calc.R on the bioRxiv v1 supplement dataset (additional visualization, not an author figure)"
+      }
     }
   ]
 }
