@@ -2,6 +2,64 @@
   "schema_version": 1,
   "failures": [
     {
+      "public_id": "p-48477a584fcd81de6bc57c234d042eb3",
+      "title": "A Deblurring Detection Method for Citrus Flowers and Young Fruits Based on ICP-DeblurGANv2 and EMDS-YOLOv11",
+      "journal": "Agriculture",
+      "authors": [
+        "Hang Liu",
+        "Youqing Chen",
+        "Aiying Yin",
+        "Ziyi Yang",
+        "Fei Meng",
+        "Guangchuan Zhang",
+        "Yuchen Sun",
+        "Guoqi Shao",
+        "Jihui Qiao",
+        "Yulin Li",
+        "Rong Ye",
+        "Tong Li"
+      ],
+      "investigation_run_id": "p-48477a584fcd81de6bc57c234d042eb3-20261128T041236Z-1685890",
+      "run_id": "p-48477a584fcd81de6bc57c234d042eb3-20261129T080954Z-3179391",
+      "status": "failed",
+      "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-11-29T09:10:49.525Z] 7. results table + CSV; 8. blocker documentation (Quark weights). | [2026-11-29T09:10:49.525Z] Required runtime: CPU only. GPU supported implicitly but not required or validated. | [2026-11-29T09:10:49.525Z] EOF</arg_value><arg_key>timeout</arg_key><arg_value>30000</arg_value><arg_key>workdir</arg_key><arg_value>/home/phyto/phenotyping-colab/runs/p-48477a584fcd81de6bc57c234d042eb3-20261129T080954Z-3179391</arg_value>< | Required queue-result.json is unavailable or invalid: FileNotFoundError",
+      "created_on": "2026-11-29"
+    },
+    {
+      "public_id": "p-920ac198d9ff0fb3b83c5af1baed4f1a",
+      "title": "From smartphone to gene: Automated image-based phenotyping captures flowering diversity of common buckwheat",
+      "journal": "bioRxiv",
+      "authors": [
+        "Carles Quesada‐Traver",
+        "Fabian Hess",
+        "Flavian Tschurr",
+        "Lukas Kronenberg",
+        "Gabriele Rimat",
+        "Steven Andrew Yates",
+        "Bruno Studer"
+      ],
+      "investigation_run_id": "p-920ac198d9ff0fb3b83c5af1baed4f1a-20261125T183632Z-2181608",
+      "run_id": "p-920ac198d9ff0fb3b83c5af1baed4f1a-20261125T191640Z",
+      "status": "failed",
+      "reason": "Notebook authored and executed 3x on fresh CPU Colab runtimes; no single fresh run completed all 10 cells. Best attempt (logs/attempt1_output.ipynb) executed 9/10 cells including the complete Table S7 verification analysis (171 unique genes matched the paper's 171; 95 vs 93 CDS genes), the per-trait association graph, and the live DSpace re-check. It failed only on an R-install output-capture bug (fixed and verified in attempts 2-3, which installed all 6 R packages); attempts 2-3 then hit persistent transient bioRxiv 429 on the supplement download (bounded retry executed). Two evidence-led repairs spent and the 3-session budget exhausted, so execution stopped per the bounded-repair rule. Material core blocker, verified in every run and from DGX metadata: the ETH Research Collection dataset (handle 20.500.11850/809138) publicly enumerates only LICENSE and TEXT bundles, so the archived tables required by the authors' Pipeline B/C are not publicly retrievable; the guarded core raises Runt",
+      "created_on": "2026-11-26",
+      "notebook_path": "notebooks/unverified/p-920ac198d9ff0fb3b83c5af1baed4f1a.ipynb"
+    },
+    {
+      "public_id": "p-893c402cd8617ba29fb0cbcc969410fb",
+      "title": "MycorrhizaFinder: a user-friendly machine learning tool to quantify endomycorrhizal colonisation of real-world roots",
+      "journal": null,
+      "authors": [
+        "Kowal J, Upham R, Buckley S, Kiani A, Rickards M, Serpell E, Bidartondo MI, Evangelisti E, Schornack S, Sibbit J, Treder KP, Weidinger S, Suz LM."
+      ],
+      "investigation_run_id": "p-893c402cd8617ba29fb0cbcc969410fb-20261119T061304Z-127549",
+      "run_id": "p-893c402cd8617ba29fb0cbcc969410fb-20261119T065132Z",
+      "status": "failed",
+      "reason": "T4 execution reached 14/15 code cells: full 29,630-tile AM test evaluation recomputed Macro F1 65.50% (published ~66%), but one display-only metrics-table cell errored (Styler.format on a str column). The repaired notebook is preserved in deliverables/, but a fresh full validation is required and the hard 3-session budget was exhausted (4th session refused). No publication.",
+      "created_on": "2026-11-19",
+      "notebook_path": "notebooks/unverified/p-893c402cd8617ba29fb0cbcc969410fb.ipynb"
+    },
+    {
       "public_id": "p-4c443930b9a6c1cd7cc4e3252c96a71b",
       "title": "LeafContourEFD: a reproducible workflow for elliptic Fourier analysis with orientation normalization and lateral asymmetry",
       "journal": null,
@@ -1945,40 +2003,6 @@
         "Kalhari Manawasinghe",
         "Karen Tanino"
       ]
-    },
-    {
-      "public_id": "p-893c402cd8617ba29fb0cbcc969410fb",
-      "title": "MycorrhizaFinder: a user-friendly machine learning tool to quantify endomycorrhizal colonisation of real-world roots",
-      "journal": null,
-      "authors": [
-        "Kowal J, Upham R, Buckley S, Kiani A, Rickards M, Serpell E, Bidartondo MI, Evangelisti E, Schornack S, Sibbit J, Treder KP, Weidinger S, Suz LM."
-      ],
-      "investigation_run_id": "p-893c402cd8617ba29fb0cbcc969410fb-20261119T061304Z-127549",
-      "run_id": "p-893c402cd8617ba29fb0cbcc969410fb-20261119T065132Z",
-      "status": "failed",
-      "reason": "T4 execution reached 14/15 code cells: full 29,630-tile AM test evaluation recomputed Macro F1 65.50% (published ~66%), but one display-only metrics-table cell errored (Styler.format on a str column). The repaired notebook is preserved in deliverables/, but a fresh full validation is required and the hard 3-session budget was exhausted (4th session refused). No publication.",
-      "created_on": "2026-11-19",
-      "notebook_path": "notebooks/unverified/p-893c402cd8617ba29fb0cbcc969410fb.ipynb"
-    },
-    {
-      "public_id": "p-920ac198d9ff0fb3b83c5af1baed4f1a",
-      "title": "From smartphone to gene: Automated image-based phenotyping captures flowering diversity of common buckwheat",
-      "journal": "bioRxiv",
-      "authors": [
-        "Carles Quesada‐Traver",
-        "Fabian Hess",
-        "Flavian Tschurr",
-        "Lukas Kronenberg",
-        "Gabriele Rimat",
-        "Steven Andrew Yates",
-        "Bruno Studer"
-      ],
-      "investigation_run_id": "p-920ac198d9ff0fb3b83c5af1baed4f1a-20261125T183632Z-2181608",
-      "run_id": "p-920ac198d9ff0fb3b83c5af1baed4f1a-20261125T191640Z",
-      "status": "failed",
-      "reason": "Notebook authored and executed 3x on fresh CPU Colab runtimes; no single fresh run completed all 10 cells. Best attempt (logs/attempt1_output.ipynb) executed 9/10 cells including the complete Table S7 verification analysis (171 unique genes matched the paper's 171; 95 vs 93 CDS genes), the per-trait association graph, and the live DSpace re-check. It failed only on an R-install output-capture bug (fixed and verified in attempts 2-3, which installed all 6 R packages); attempts 2-3 then hit persistent transient bioRxiv 429 on the supplement download (bounded retry executed). Two evidence-led repairs spent and the 3-session budget exhausted, so execution stopped per the bounded-repair rule. Material core blocker, verified in every run and from DGX metadata: the ETH Research Collection dataset (handle 20.500.11850/809138) publicly enumerates only LICENSE and TEXT bundles, so the archived tables required by the authors' Pipeline B/C are not publicly retrievable; the guarded core raises Runt",
-      "created_on": "2026-11-26",
-      "notebook_path": "notebooks/unverified/p-920ac198d9ff0fb3b83c5af1baed4f1a.ipynb"
     }
   ]
 }
