@@ -17658,6 +17658,39 @@
         "alt": "PlantVillage grape test images with dataset ground-truth labels vs pretrained TinyGrapeNet predictions",
         "caption": "PlantVillage grape test images with dataset ground-truth labels vs pretrained TinyGrapeNet predictions"
       }
+    },
+    {
+      "public_id": "p-17404912adfc4d0c80bebdb8b681f6ff",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Metabolic modeling identifies determinants of thermal growth responses in Arabidopsis thaliana.",
+      "journal": "The New phytologist",
+      "authors": [
+        "Wendering P, Andreou GM, Laitinen RAE, Nikoloski Z."
+      ],
+      "doi": "10.1111/nph.20420",
+      "compute": "CPU",
+      "validated_on": "2026-11-29",
+      "demonstration": "Ported the authors' MATLAB simulateTempEffects pipeline (AraTModel commit 9e2c57b) to Python/HiGHS and reproduced the Fig. 2a-style predicted thermal growth response of A. thaliana Col-0 at 10-40 C; absolute RGR values are below the literature data range, an offset the paper's own regression-based comparison also implies.",
+      "semantic_tags": [
+        "crop:arabidopsis",
+        "organ:whole_plant",
+        "task:physiology",
+        "trait:growth_development",
+        "trait:stress_response"
+      ],
+      "preview": {
+        "alt": "Predicted relative growth rate and net CO2 assimilation (this notebook) compared with literature RGR measurements (paper Dataset S3)",
+        "caption": "Predicted relative growth rate and net CO2 assimilation (this notebook) compared with literature RGR measurements (paper Dataset S3)"
+      }
     }
   ]
 }
