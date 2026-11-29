@@ -17883,6 +17883,52 @@
         "alt": "Train vs test ANOVA heritability of the 10 H2-opt linear synthetic traits on the sorghum example data (notebook-created visualization)",
         "caption": "Train vs test ANOVA heritability of the 10 H2-opt linear synthetic traits on the sorghum example data (notebook-created visualization)"
       }
+    },
+    {
+      "public_id": "p-48477a584fcd81de6bc57c234d042eb3",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "A Deblurring Detection Method for Citrus Flowers and Young Fruits Based on ICP-DeblurGANv2 and EMDS-YOLOv11",
+      "journal": "Agriculture",
+      "authors": [
+        "Hang Liu",
+        "Youqing Chen",
+        "Aiying Yin",
+        "Ziyi Yang",
+        "Fei Meng",
+        "Guangchuan Zhang",
+        "Yuchen Sun",
+        "Guoqi Shao",
+        "Jihui Qiao",
+        "Yulin Li",
+        "Rong Ye",
+        "Tong Li"
+      ],
+      "doi": "10.3390/agriculture16232572",
+      "compute": "CPU",
+      "validated_on": "2026-11-29",
+      "demonstration": "Partial data-stage reproduction: selective ScienceDB sample access with GT-annotated input preview, the authors' blur-generation script, and an untrained EMDS-YOLOv11 forward pass; trained-weight inference is blocked by login-gated Quark shares.",
+      "semantic_tags": [
+        "crop:citrus",
+        "environment:field",
+        "organ:flower",
+        "organ:fruit",
+        "task:counting",
+        "task:object_detection",
+        "task:preprocessing"
+      ],
+      "preview": {
+        "alt": "Citrus test images (test/000003, test/000004) from the authors' ScienceDB dataset with their YOLO ground-truth boxes drawn (reference annotation, not model predictions).",
+        "caption": "Citrus test images (test/000003, test/000004) from the authors' ScienceDB dataset with their YOLO ground-truth boxes drawn (reference annotation, not model predictions)."
+      }
     }
   ]
 }
