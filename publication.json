@@ -17753,6 +17753,38 @@
         "alt": "Infected-sample IFC event (all stored channels): raw input with the reproduction-computed SCIP masks overlaid (green = Sobel/Li, magenta = median/Otsu); masks are computed by this notebook, not author annotations.",
         "caption": "Infected-sample IFC event (all stored channels): raw input with the reproduction-computed SCIP masks overlaid (green = Sobel/Li, magenta = median/Otsu); masks are computed by this notebook, not author annotations."
       }
+    },
+    {
+      "public_id": "p-e4c8bf8aaa207251b9a40a0b9b5d1e01",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "TPDNet: Triple phenotype deepen networks for monocular 3D object detection of melons and fruits in fields",
+      "journal": "Plant Phenomics",
+      "authors": [
+        "Wang Y, Zhang T, Wu X, Li Q, Li Y, Wang Q."
+      ],
+      "doi": null,
+      "compute": "T4 GPU",
+      "validated_on": "2026-11-29",
+      "demonstration": "Pretrained TPDNet inference on one held-out wax gourd field image with the authors' pinned code, released checkpoint and precompute pipeline (score 0.999, 2D IoU ~0.93 and 3D position within 3 mm of the annotation); single-image qualitative demo, not a verification of dataset-level metrics.",
+      "semantic_tags": [
+        "environment:field",
+        "modality:rgb",
+        "organ:fruit",
+        "task:object_detection"
+      ],
+      "preview": {
+        "alt": "TPDNet prediction (red 2D box, blue 3D wireframe) versus the authors' ground-truth annotation (green 2D box, orange 3D wireframe) on validation image neuvsnap_0906_103321",
+        "caption": "TPDNet prediction (red 2D box, blue 3D wireframe) versus the authors' ground-truth annotation (green 2D box, orange 3D wireframe) on validation image neuvsnap_0906_103321"
+      }
     }
   ]
 }
