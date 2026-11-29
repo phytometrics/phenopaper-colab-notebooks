@@ -17812,6 +17812,39 @@
         "alt": "PDI distribution by category and category counts for 191 monocot hybrid cases, computed with the authors' pdi_calc.R on the bioRxiv v1 supplement dataset (additional visualization, not an author figure)",
         "caption": "PDI distribution by category and category counts for 191 monocot hybrid cases, computed with the authors' pdi_calc.R on the bioRxiv v1 supplement dataset (additional visualization, not an author figure)"
       }
+    },
+    {
+      "public_id": "p-0c59689758a9bfdd6eaa76b8992a9feb",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Identifying moldy peanut using hyperspectral imaging by correction of noisy labelling",
+      "journal": "Food Research International.",
+      "authors": [
+        "Yuan D, Xie Y, Qi W, Song R."
+      ],
+      "doi": null,
+      "compute": "CPU",
+      "validated_on": "2026-11-29",
+      "demonstration": "Runs the authors' bundled CL-ST demo on their peanut hyperspectral demo data with a random forest: label-quality quantification, 100-threshold sweep, and kernel-scale evaluation at the authors' chosen threshold 0.95 / PMP 0.02; single-demo RF scope, not the paper's SPA-ELM benchmark.",
+      "semantic_tags": [
+        "crop:peanut",
+        "modality:spectral",
+        "organ:seed",
+        "task:classification",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "Test set: weak labels (reference annotation) vs kernel-scale moldy/healthy prediction at PMP=0.02",
+        "caption": "Test set: weak labels (reference annotation) vs kernel-scale moldy/healthy prediction at PMP=0.02"
+      }
     }
   ]
 }
