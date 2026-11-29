@@ -18057,6 +18057,38 @@
         "alt": "Predicted vs actual germination rate on the 68-record validation set (ANN, Adam optimizer, paper-text 3-input configuration)",
         "caption": "Predicted vs actual germination rate on the 68-record validation set (ANN, Adam optimizer, paper-text 3-input configuration)"
       }
+    },
+    {
+      "public_id": "p-02a628970a7c316662ce50acce50c289",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "VRoot: A VR-Based application for manual root system architecture reconstruction",
+      "journal": "Plant Phenomics",
+      "authors": [
+        "Baker DN, Selzner T, Göbbert JH, Scharr H, Riedel M, Hvannberg Eþ, Schnepf A, Zielasko D."
+      ],
+      "doi": null,
+      "compute": "CPU",
+      "validated_on": "2026-11-29",
+      "demonstration": "Headless CPU reproduction of VRoot's Python data-analysis server on one study example: author-pinned volume-isosurface extraction, RSML parsing/round-trip, and per-root measurements for one participant's VR and NMRooting tracings cross-checked against the study's objective.csv; VR interaction, UE rendering, and the user study itself are out of scope.",
+      "semantic_tags": [
+        "environment:laboratory",
+        "organ:root",
+        "task:reconstruction",
+        "trait:root_architecture"
+      ],
+      "preview": {
+        "alt": "Noise-free study volume (gray MIP input) with the ground-truth reference tracing (blue) and participant 1's VRoot VR tracing (orange), overlaid via the data-verified millimetre coordinate mapping.",
+        "caption": "Noise-free study volume (gray MIP input) with the ground-truth reference tracing (blue) and participant 1's VRoot VR tracing (orange), overlaid via the data-verified millimetre coordinate mapping."
+      }
     }
   ]
 }
