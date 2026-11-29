@@ -17691,6 +17691,33 @@
         "alt": "Predicted relative growth rate and net CO2 assimilation (this notebook) compared with literature RGR measurements (paper Dataset S3)",
         "caption": "Predicted relative growth rate and net CO2 assimilation (this notebook) compared with literature RGR measurements (paper Dataset S3)"
       }
+    },
+    {
+      "public_id": "p-1b3a00b863bc578daaa7e3817262d6d2",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Multi-view BLUP: a promising solution for post-omics data integrative prediction",
+      "journal": "Journal of Genetics and Genomics",
+      "authors": [
+        "Wu B, Xiong H, Zhuo L, Xiao Y, Yan J, Yang W."
+      ],
+      "doi": "10.1101/2024.11.14.623556",
+      "compute": "CPU",
+      "validated_on": "2026-11-29",
+      "demonstration": "Runs the authors' own R demo (commit 137b119a) on the bundled 100-individual, 8-view demo data: DE-learned view weights and BLUP test accuracy (Pearson 0.9459) match the authors' bundled reference outputs exactly; paper-dataset-level results are out of scope.",
+      "semantic_tags": [],
+      "preview": {
+        "alt": "DE-learned per-view weights across iterations for demo trait 1 (this run); convergence at iteration 46",
+        "caption": "DE-learned per-view weights across iterations for demo trait 1 (this run); convergence at iteration 46"
+      }
     }
   ]
 }
