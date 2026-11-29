@@ -18122,6 +18122,40 @@
         "alt": "Germination-condition composition of the accepted seed batch per sorting model (recreated from the authors' Figure 4 aggregation)",
         "caption": "Germination-condition composition of the accepted seed batch per sorting model (recreated from the authors' Figure 4 aggregation)"
       }
+    },
+    {
+      "public_id": "p-7d8135f9446236f588d28db100cacd54",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "When can we detect lianas from space? Toward a mechanistic understanding of liana-infested forest optics.",
+      "journal": "Ecology",
+      "authors": [
+        "Visser MD, Detto M, Meunier F, Wu J, Foster JR, Marvin DC, van Bodegom PM, Bongalov B, Nunes MH, Coomes D, Verbeeck H, Guzmán Q JA, Sanchez-Azofeifa A, Chandler CJ, van der Heijden GMF, Boyd DS, Foody GM, Cutler MEJ, Broadbent EN, Serbin SP, Schnitzer S, Rodríguez-Ronderos ME, Sterck F, Medina-Vega JA, Pacala SW."
+      ],
+      "doi": "10.1002/ecy.70082",
+      "compute": "CPU",
+      "validated_on": "2026-11-30",
+      "demonstration": "Forward-simulates a tree-only vs fully liana-infested canopy with the paper's PROSPECT-D + 4SAIL2 chain (ccrtm 0.1.6, R via Rscript); a single scenario demonstration of the mechanism, not the paper's dataset-level inversions.",
+      "semantic_tags": [
+        "environment:aerial",
+        "environment:field",
+        "modality:spectral",
+        "organ:leaf",
+        "organ:whole_plant",
+        "trait:architecture"
+      ],
+      "preview": {
+        "alt": "Simulated canopy reflectance: tree-only vs liana-infested (PROSPECT-D + 4SAIL2, ccrtm 0.1.6) and the liana-effect difference spectrum",
+        "caption": "Simulated canopy reflectance: tree-only vs liana-infested (PROSPECT-D + 4SAIL2, ccrtm 0.1.6) and the liana-effect difference spectrum"
+      }
     }
   ]
 }
