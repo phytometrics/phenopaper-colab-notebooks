@@ -17845,6 +17845,44 @@
         "alt": "Test set: weak labels (reference annotation) vs kernel-scale moldy/healthy prediction at PMP=0.02",
         "caption": "Test set: weak labels (reference annotation) vs kernel-scale moldy/healthy prediction at PMP=0.02"
       }
+    },
+    {
+      "public_id": "p-5aeedf6098e65b2f3d1a58919eeb639b",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "H2-opt: A novel self-supervised algorithm to mine high-throughput phenotyping data for genetically-driven traits",
+      "journal": "Computers and Electronics in Agriculture",
+      "authors": [
+        "Stefan S. Ivanovic",
+        "Erik J. Sacks",
+        "Samuel B. Fernandes",
+        "Alexander Edward Lipka",
+        "Andrew D. B. Leakey",
+        "Mohammed El-Kebir"
+      ],
+      "doi": "10.1016/j.compag.2026.112684",
+      "compute": "CPU + T4 GPU",
+      "validated_on": "2026-11-29",
+      "demonstration": "Runs the authors' H2-opt v1.0.0 quickstart on the committed sorghum hyperspectral example: cross-validated noise selection and training of 10 linear synthetic traits whose train/test heritability is evaluated on held-out clones; single-example demonstration, unseeded as in the author script.",
+      "semantic_tags": [
+        "crop:arabidopsis",
+        "crop:sorghum",
+        "modality:spectral",
+        "organ:whole_plant",
+        "task:morphology"
+      ],
+      "preview": {
+        "alt": "Train vs test ANOVA heritability of the 10 H2-opt linear synthetic traits on the sorghum example data (notebook-created visualization)",
+        "caption": "Train vs test ANOVA heritability of the 10 H2-opt linear synthetic traits on the sorghum example data (notebook-created visualization)"
+      }
     }
   ]
 }
