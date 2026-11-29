@@ -17929,6 +17929,41 @@
         "alt": "Citrus test images (test/000003, test/000004) from the authors' ScienceDB dataset with their YOLO ground-truth boxes drawn (reference annotation, not model predictions).",
         "caption": "Citrus test images (test/000003, test/000004) from the authors' ScienceDB dataset with their YOLO ground-truth boxes drawn (reference annotation, not model predictions)."
       }
+    },
+    {
+      "public_id": "p-a081bd58000c5c567e09bf712407dd52",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Linking micro-X-ray fluorescence spectroscopy and X-ray computed tomography with model simulation explains differences in nutrient gradients around roots of different types and ages.",
+      "journal": "The New phytologist",
+      "authors": [
+        "Lippold E, Landl M, Braatz E, Schlüter S, Kilian R, Mikutta R, Schnepf A, Vetterlein D."
+      ],
+      "doi": "10.1111/nph.70102",
+      "compute": "CPU",
+      "validated_on": "2026-11-29",
+      "demonstration": "Partial CPU reproduction of the rhizosphere gradient analysis: distance-dependent Ca/S/P profiles from 16 deposited micro-XRF samples and the authors' deposited COMSOL result matrices replotted via a Python port of their MATLAB plotting code; the COMSOL model itself was not re-run (commercial license).",
+      "semantic_tags": [
+        "crop:maize",
+        "environment:laboratory",
+        "modality:spectroscopy",
+        "modality:xray_ct",
+        "organ:root",
+        "task:physiology",
+        "trait:root_architecture"
+      ],
+      "preview": {
+        "alt": "Sample 630 (loam, WT): deposited 16-bit Ca Kα micro-XRF map, Cl Kα pore-indicator map, Ca signal with resin pores removed via the authors' chlorine mask, and the CT-guided thin-section image.",
+        "caption": "Sample 630 (loam, WT): deposited 16-bit Ca Kα micro-XRF map, Cl Kα pore-indicator map, Ca signal with resin pores removed via the authors' chlorine mask, and the CT-guided thin-section image."
+      }
     }
   ]
 }
