@@ -420,6 +420,22 @@
       "notebook_sha256": "586465bbfbd8e9d05c7453700d46ae64021dccdee90c8fc2b1e100c651ec702e",
       "source_sha256": "a19d99c95ca7677c14556676e9e93eb7c6fe4a3b51d67ad40b6fec81272520b6",
       "code_cells": 11
+    },
+    {
+      "public_id": "p-631b1e5a9f25d1e5e0143bf485b7b754",
+      "title": "Imaging spectroscopy reveals topographic variability effects on grassland functional traits and drought responses.",
+      "journal": "Ecology",
+      "authors": [
+        "Dao PD, He Y, Lu B, Axiotis A."
+      ],
+      "investigation_run_id": "p-631b1e5a9f25d1e5e0143bf485b7b754-20261130T111351Z-503699",
+      "status": "blocked",
+      "reason": "All code+data live only inside Dryad Data_and_Codes.zip (6.67 GB, doi:10.5061/dryad.2jm63xt0d, CC0, v337445). Every authorized route verified 2026-11-30 from Colab is blocked: API v2 downloads return 401 'must have current bearer token' platform-wide (incl. Dryad's documented example dataset), website file_stream serves an Anubis anti-bot challenge (not bypassed), version download is 405 (too large; members are 401-gated), OAuth needs an API account, and no mirror exists (GitHub/Zenodo/OSF/bioRxiv/Wayback). Not a single byte of author code could be read, so only a code-only/blocked notebook was authored (guarded retrieval plan + NotImplementedError; statically validated, never executed). Operator decision needed: provide a permitted public access path or requeue to re-check the Dryad gate.",
+      "created_on": "2026-11-30",
+      "notebook_path": "notebooks/unverified/p-631b1e5a9f25d1e5e0143bf485b7b754.ipynb",
+      "notebook_sha256": "be2bc2ed525b1247b0a4e11a6c6bf847448702a533127a0a45c5d13777700f84",
+      "source_sha256": "2f16ddc15502db8ae51db06344b18808c8bc5d19e3d093f524044ae9cd0bbc88",
+      "code_cells": 3
     }
   ]
 }
