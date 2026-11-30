@@ -404,6 +404,22 @@
       "notebook_sha256": "454845fc434812771704d542f64ed67a5278f2f414b8b4cd4da0023126dd2846",
       "source_sha256": "f8278d0fc366b860aa2a4f83239d5bade36144bfd22aee872e87eb211288b6a8",
       "code_cells": 14
+    },
+    {
+      "public_id": "p-1b174fe927ee9d9b9fffe1cdcc45268d",
+      "title": "Evaluating the Use of Fourier Transform Raman Spectroscopy for Pollen Chemical Characterization.",
+      "journal": "Applied spectroscopy",
+      "authors": [
+        "Muthreich F, Tafintseva V, Zimmermann B, Kohler A, Vila-Viçosa CM, Seddon AWR."
+      ],
+      "investigation_run_id": "p-1b174fe927ee9d9b9fffe1cdcc45268d-20261129T152021Z-3648692",
+      "status": "blocked",
+      "reason": "Source/material access blocker: the required CC0 data archive AppSpec_Muthreich_Data.zip (Dryad doi:10.5061/dryad.nvx0k6drv, file 4189599) is denied to automated clients from both DGX and Colab (file_stream HTTP 403; API file- and dataset-level download routes HTTP 401 'Unauthorized, must have current bearer token'); browser access requires an Anubis JavaScript proof-of-work challenge that must not be automated. No mirror exists (DataCite exposes no content URL; Software Heritage has no record; no other Zenodo versions). The author R pipeline was fully verified from the pinned Zenodo code archive (MIT, md5-verified) and embedded verbatim in the statically validated notebook, but no notebook cell could execute successfully. Operator decision needed: public mirror URL, authorized Dryad API token mechanism, or permitted interactive copy.",
+      "created_on": "2026-11-30",
+      "notebook_path": "notebooks/unverified/p-1b174fe927ee9d9b9fffe1cdcc45268d.ipynb",
+      "notebook_sha256": "586465bbfbd8e9d05c7453700d46ae64021dccdee90c8fc2b1e100c651ec702e",
+      "source_sha256": "a19d99c95ca7677c14556676e9e93eb7c6fe4a3b51d67ad40b6fec81272520b6",
+      "code_cells": 11
     }
   ]
 }
