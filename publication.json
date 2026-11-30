@@ -18254,6 +18254,37 @@
         "alt": "Cumulative body-angle traces of all 46 live and 56 demembranated uni1 cells, reproduced from the authors' published DeepLabCut CSVs",
         "caption": "Cumulative body-angle traces of all 46 live and 56 demembranated uni1 cells, reproduced from the authors' published DeepLabCut CSVs"
       }
+    },
+    {
+      "public_id": "p-10c7f2e0c70e087a0029288ab48c985d",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "AMEBaS: Automatic Midline Extraction and Background Subtraction of Ratiometric Fluorescence Time-Lapses of Polarized Single Cells.",
+      "journal": "Journal of visualized experiments : JoVE",
+      "authors": [
+        "Badain R, Damineli DSC, Portes MT, Feijó J, Buratti S, Tortora G, Neves de Oliveira H, Cesar RM."
+      ],
+      "doi": "10.3791/64857",
+      "compute": "CPU",
+      "validated_on": "2026-11-30",
+      "demonstration": "Runs the author's released AMEBaS pipeline verbatim (commit 2dbace1a) with default parameters on the bundled 20-frame two-channel calcium sample, producing segmentation mask, skeleton midline, and background-subtracted ratiometric kymographs; single-example CPU demonstration, not a benchmark verification.",
+      "semantic_tags": [
+        "organ:root",
+        "task:skeletonization",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "Last input frame (grayscale) with the pipeline's binary cell mask (red contour) and skeletonized midline (yellow) overlaid; generated from the author pipeline outputs.",
+        "caption": "Last input frame (grayscale) with the pipeline's binary cell mask (red contour) and skeletonized midline (yellow) overlaid; generated from the author pipeline outputs."
+      }
     }
   ]
 }
