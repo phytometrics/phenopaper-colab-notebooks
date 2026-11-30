@@ -18189,6 +18189,39 @@
         "alt": "Sample input microscopy images from the authors' dataset (two per class): Greenflag, Greenround, Others, Redflag, Redround - the segmented cells whose ImageJ measurements feed the XGBoost classifier.",
         "caption": "Sample input microscopy images from the authors' dataset (two per class): Greenflag, Greenround, Others, Redflag, Redround - the segmented cells whose ImageJ measurements feed the XGBoost classifier."
       }
+    },
+    {
+      "public_id": "p-4fb5a7f995e3aca961810f436c6c3469",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Linking leaf traits and litter flammability using a novel framework, tested with Brazilian Cerrado trees",
+      "journal": "Functional Ecology",
+      "authors": [
+        "Flake SW, Elliott PJ, Durigan G, Rossatto DR, Hoffmann WA."
+      ],
+      "doi": null,
+      "compute": "CPU",
+      "validated_on": "2026-11-30",
+      "demonstration": "Runs the authors' complete pinned R analysis script (analysis_2025-2-18.R, commit 5fa78f3) unmodified on their published clean-data tables to regenerate paper figures 3-8/S2 and the fire-measurement correlation table on Colab CPU; the 3D point-cloud pipeline (raw data on request only) is out of scope.",
+      "semantic_tags": [
+        "environment:field",
+        "environment:laboratory",
+        "organ:leaf",
+        "task:morphology",
+        "trait:leaf_traits"
+      ],
+      "preview": {
+        "alt": "Reproduced Figure 3: fireline intensity vs litter specific volume (left) and litter bulk density (right), regenerated from the authors' own script and data",
+        "caption": "Reproduced Figure 3: fireline intensity vs litter specific volume (left) and litter bulk density (right), regenerated from the authors' own script and data"
+      }
     }
   ]
 }
