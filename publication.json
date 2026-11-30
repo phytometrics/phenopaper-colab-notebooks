@@ -18156,6 +18156,39 @@
         "alt": "Simulated canopy reflectance: tree-only vs liana-infested (PROSPECT-D + 4SAIL2, ccrtm 0.1.6) and the liana-effect difference spectrum",
         "caption": "Simulated canopy reflectance: tree-only vs liana-infested (PROSPECT-D + 4SAIL2, ccrtm 0.1.6) and the liana-effect difference spectrum"
       }
+    },
+    {
+      "public_id": "p-086427d07040d726b646da8dea50f802",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Online monitoring of Haematococcus lacustris cell cycle using machine and deep learning techniques.",
+      "journal": "Bioresource technology",
+      "authors": [
+        "Stegemüller L, Caccavale F, Valverde-Pérez B, Angelidaki I."
+      ],
+      "doi": "10.1016/j.biortech.2024.131976",
+      "compute": "CPU",
+      "validated_on": "2026-11-30",
+      "demonstration": "Retrains the authors' XGBoost cell-cycle classifier on their public per-class ImageJ measurement CSVs (5 classes x 500 cells), with confusion matrix, feature importance and SHAP; CPU-only ML branch, CNN branch and photobioreactor application out of scope.",
+      "semantic_tags": [
+        "modality:microscopy",
+        "organ:cell",
+        "task:classification",
+        "trait:growth_development",
+        "trait:pigment_color"
+      ],
+      "preview": {
+        "alt": "Sample input microscopy images from the authors' dataset (two per class): Greenflag, Greenround, Others, Redflag, Redround - the segmented cells whose ImageJ measurements feed the XGBoost classifier.",
+        "caption": "Sample input microscopy images from the authors' dataset (two per class): Greenflag, Greenround, Others, Redflag, Redround - the segmented cells whose ImageJ measurements feed the XGBoost classifier."
+      }
     }
   ]
 }
