@@ -18222,6 +18222,38 @@
         "alt": "Reproduced Figure 3: fireline intensity vs litter specific volume (left) and litter bulk density (right), regenerated from the authors' own script and data",
         "caption": "Reproduced Figure 3: fireline intensity vs litter specific volume (left) and litter bulk density (right), regenerated from the authors' own script and data"
       }
+    },
+    {
+      "public_id": "p-5b7a9660a04d9b46b660e981209c2da9",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Revealing Rotational Characteristics of the Uniflagellate Mutant of Chlamydomonas reinhardtii through DeepLabCut-Based Autotracking.",
+      "journal": "microPublication biology",
+      "authors": [
+        "Kage A, Nagai KH, Nishizaka T, Ishimoto K."
+      ],
+      "doi": "10.17912/micropub.biology.001535",
+      "compute": "CPU",
+      "validated_on": "2026-11-30",
+      "demonstration": "Reproduces the paper's coordinate-analysis method (body/flagellar angles, cumulative rotation, 10 s least-squares slope) on all 46 live and 56 demembranated published DeepLabCut CSVs; live direction matches 44/46 CCW exactly, while DeepLabCut tracking and the FFT frequency analysis of Fig. 1E/F are out of scope.",
+      "semantic_tags": [
+        "environment:laboratory",
+        "modality:microscopy",
+        "organ:cell",
+        "task:tracking"
+      ],
+      "preview": {
+        "alt": "Cumulative body-angle traces of all 46 live and 56 demembranated uni1 cells, reproduced from the authors' published DeepLabCut CSVs",
+        "caption": "Cumulative body-angle traces of all 46 live and 56 demembranated uni1 cells, reproduced from the authors' published DeepLabCut CSVs"
+      }
     }
   ]
 }
