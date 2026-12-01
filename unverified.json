@@ -452,6 +452,22 @@
       "notebook_sha256": "570d6a9d730694b3c3adca895dcfd418c4f3b5b7cba5a228733b4d79bea0719c",
       "source_sha256": "16abff94975466b2615435252679c6f72b138e707f8c2548347efd911ea91a62",
       "code_cells": 23
+    },
+    {
+      "public_id": "p-f03e39ae9d572907a020df2d8f497356",
+      "title": "Single-kernel near-infrared spectroscopy enables haploid kernel sorting in field and sweet corn using high-oil haploid inducers across diverse donor-inducer combinations.",
+      "journal": "TAG. Theoretical and applied genetics. Theoretische und angewandte Genetik",
+      "authors": [
+        "Sharma S, Gustin JL, Frei UK, Settles AM, Lübberstedt T, Resende MFR, Hershberger J."
+      ],
+      "investigation_run_id": "p-f03e39ae9d572907a020df2d8f497356-20261201T062151Z-1441090",
+      "status": "failed",
+      "reason": "Authored CPU notebook (author-pinned R code via Rscript, oil analysis full parameterization; HOPO-CV and population-specific reduced replications; two-stage SVM->PLS-DA pipeline) could not be fresh-validated: on both fresh Colab CPU VMs the pinned dataset endpoints refused the notebook client - raw.githubusercontent.com returned HTTP 404 on all attempts for a byte-verified blob (sha256 7eda29f3..., git blob c9c8f971...) and the paper-linked Dryad mirror (version 466860, file 4989217) returned HTTP 401 to the default Python user-agent. Same URLs and client worked from the earlier diagnostic VM, so this is edge/User-Agent blocking, not missing material. Repaired notebook now sends an identifying User-Agent with GitHub retry + Dryad fallback, but the 3-session budget was exhausted before a third validation. Evidence: logs/failed_attempt1/, logs/failed_attempt2/. Notebook preserved unexecuted in deliverables/ for the unverified-reference path.",
+      "created_on": "2026-12-01",
+      "notebook_path": "notebooks/unverified/p-f03e39ae9d572907a020df2d8f497356.ipynb",
+      "notebook_sha256": "01854a5b839ca7122544aeaabb52cd7be902cfee83d0b2050926a44910d621aa",
+      "source_sha256": "84773312859c378fdf53a0d8736c8957c7174553c47fc1fba02f5532efceb7b2",
+      "code_cells": 14
     }
   ]
 }
