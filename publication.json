@@ -18527,6 +18527,43 @@
         "alt": "Confusion matrices of the three leaf-wetness model variants against observed weekly blight labels at the 250 risk-unit criterion (A: SENSOR, B: ESTIM-LW, C: SENSOR-ADJ)",
         "caption": "Confusion matrices of the three leaf-wetness model variants against observed weekly blight labels at the 250 risk-unit criterion (A: SENSOR, B: ESTIM-LW, C: SENSOR-ADJ)"
       }
+    },
+    {
+      "public_id": "p-5a1c70c555b80c86b1dc518aac2584c5",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "A Two-Tier Grid Search Optimization Framework for Hyperspectral-Based SPAD Estimation and Spatial Mapping in Maize Leaves.",
+      "journal": "Biology",
+      "authors": [
+        "Zhu L, Qi M, Zhang S, Tian X."
+      ],
+      "doi": "10.3390/biology15222092",
+      "compute": "CPU",
+      "validated_on": "2026-12-01",
+      "demonstration": "Executed the authors' two-tier grid-search pipeline on the real Zenodo pot-level spectra (208 pots x 300 bands): a 64-of-576 Tier-1 reduced grid and a reduced-resolution Tier-2 tuning of the best KS+D2+LARS+LGBM pipeline with the diagonal plot; full 576x10 grid, pixel mapping and GLCM texture analysis are out of scope (no public image cubes).",
+      "semantic_tags": [
+        "crop:maize",
+        "modality:spectral",
+        "organ:leaf",
+        "task:morphology",
+        "task:physiology",
+        "task:preprocessing",
+        "trait:architecture",
+        "trait:pigment_color",
+        "trait:stress_response"
+      ],
+      "preview": {
+        "alt": "Measured vs predicted SPAD (train/test) for the best reduced-grid KS+D2+LARS+LGBM configuration on the published maize-leaf spectra.",
+        "caption": "Measured vs predicted SPAD (train/test) for the best reduced-grid KS+D2+LARS+LGBM configuration on the published maize-leaf spectra."
+      }
     }
   ]
 }
