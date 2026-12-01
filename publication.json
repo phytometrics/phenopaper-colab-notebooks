@@ -18401,6 +18401,37 @@
         "alt": "NemaQuant YOLO11 predictions on author-bundled sample images: red boxes are detected eggs (class egg, confidence ≥ 0.6); counts 22/37/13.",
         "caption": "NemaQuant YOLO11 predictions on author-bundled sample images: red boxes are detected eggs (class egg, confidence ≥ 0.6); counts 22/37/13."
       }
+    },
+    {
+      "public_id": "p-c505800b9279049db39a58534a6cd075",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "TreeJ: an ImageJ plugin for interactive cell lineage reconstruction from static images.",
+      "journal": "Plant methods",
+      "authors": [
+        "Laruelle E, Palauqui JC, Andrey P, Trubuil A."
+      ],
+      "doi": "10.1186/s13007-023-01106-x",
+      "compute": "CPU",
+      "validated_on": "2026-12-01",
+      "demonstration": "Headless execution of the authors' prebuilt TreeJ v1.0.0 plugin jar on two author-provided label images: scripted sister-cell pairing/tagging with treeV/Newick export and sub-tree/tag extraction on a shoot-apical-meristem image, plus the paper's embryo example backtracked with the authors' committed treeV annotation; interactive GUI use and the 36-embryo analyses are out of scope.",
+      "semantic_tags": [
+        "task:reconstruction",
+        "task:visualization",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "Arabidopsis embryo label image (left, author segmentation) vs the same slice backtracked with the authors' committed lineage annotation through TreeJ (center) and the largest author tag domain (right)",
+        "caption": "Arabidopsis embryo label image (left, author segmentation) vs the same slice backtracked with the authors' committed lineage annotation through TreeJ (center) and the largest author tag domain (right)"
+      }
     }
   ]
 }
