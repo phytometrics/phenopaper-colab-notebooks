@@ -18464,6 +18464,36 @@
         "alt": "Eight bean-rust leaf images as released in the Zenodo archive (sparse class+number filenames)",
         "caption": "Eight bean-rust leaf images as released in the Zenodo archive (sparse class+number filenames)"
       }
+    },
+    {
+      "public_id": "p-e19f3a7ecb2445765853534f7023c5be",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Rapid, high-throughput phenotypic profiling of endosymbiotic dinoflagellates (Symbiodiniaceae) using benchtop flow cytometry.",
+      "journal": "PloS one",
+      "authors": [
+        "Anthony CJ, Lock C, Bentlage B."
+      ],
+      "doi": "10.1371/journal.pone.0290649",
+      "compute": "CPU",
+      "validated_on": "2026-12-01",
+      "demonstration": "Reproduces the authors' Cassiopea flow-cytometry gating, treatment mapping, cell/host-level Kruskal-Wallis and Dunn tests, and host-level PCA on the 14 archived listmode CSVs (Variable 5 + Light 2 individuals; the Dark-treatment wells are absent from the public archive, so the three-treatment comparison cannot be reproduced).",
+      "semantic_tags": [
+        "environment:laboratory",
+        "task:morphology"
+      ],
+      "preview": {
+        "alt": "PCA biplot of host-mean flow-cytometry phenotypes (RED/GRN/FSC/SSC) grouped by light treatment, reproduced with the authors' ggbiplot pipeline",
+        "caption": "PCA biplot of host-mean flow-cytometry phenotypes (RED/GRN/FSC/SSC) grouped by light treatment, reproduced with the authors' ggbiplot pipeline"
+      }
     }
   ]
 }
