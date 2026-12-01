@@ -18631,6 +18631,40 @@
         "alt": "EWD input image (20210403170602-Grassland) with the dataset's real Pascal-VOC reference annotations drawn in green — the annotated overview input consumed by the paper's pipeline.",
         "caption": "EWD input image (20210403170602-Grassland) with the dataset's real Pascal-VOC reference annotations drawn in green — the annotated overview input consumed by the paper's pipeline."
       }
+    },
+    {
+      "public_id": "p-19f37e64cd24e2e4f0f58e31a70324b6",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Individual canopy tree species maps for the National Ecological Observatory Network.",
+      "journal": "PLoS biology",
+      "authors": [
+        "Weinstein BG, Marconi S, Zare A, Bohlman SA, Singh A, Graves SJ, Magee L, Johnson DJ, Record S, Rubio VE, Swenson NG, Townsend P, Veblen TT, Andrus RA, White EP."
+      ],
+      "doi": "10.1371/journal.pbio.3002700",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-02",
+      "demonstration": "Trains and evaluates the paper's hierarchical multi-temporal spectral-attention species model for the OSBS NEON site on released hyperspectral crown crops with reduced demo epochs, so accuracy is not comparable with the published results.",
+      "semantic_tags": [
+        "environment:field",
+        "organ:whole_plant",
+        "task:classification",
+        "task:object_detection",
+        "trait:architecture",
+        "trait:plant_height"
+      ],
+      "preview": {
+        "alt": "OSBS test-set inputs: RGB crown crops and hyperspectral mid-band previews with field-collected species labels (Zenodo 10926344 crops.zip)",
+        "caption": "OSBS test-set inputs: RGB crown crops and hyperspectral mid-band previews with field-collected species labels (Zenodo 10926344 crops.zip)"
+      }
     }
   ]
 }
