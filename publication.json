@@ -18598,6 +18598,39 @@
         "alt": "Bootstrap distributions of paired accuracy differences between released LITE seeds with 95% CIs (figure created for this notebook)",
         "caption": "Bootstrap distributions of paired accuracy differences between released LITE seeds with 95% CIs (figure created for this notebook)"
       }
+    },
+    {
+      "public_id": "p-a3d03a2b10e8e7a2b89a917a5e6ffa97",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Data-centric AI approach for automated wildflower monitoring.",
+      "journal": "PloS one",
+      "authors": [
+        "Schouten G, Michielsen BSHT, Gravendeel B."
+      ],
+      "doi": "10.1371/journal.pone.0302958",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-01",
+      "demonstration": "Retrains the paper's Faster R-CNN wildflower detector with the authors' own pipeline on an 8-image EWD subset (no public checkpoint exists) and runs their tile/stitch inference and counting on an unseen image; not comparable to the paper's 49-species mAP.",
+      "semantic_tags": [
+        "environment:field",
+        "organ:flower",
+        "task:classification",
+        "task:counting",
+        "task:object_detection"
+      ],
+      "preview": {
+        "alt": "EWD input image (20210403170602-Grassland) with the dataset's real Pascal-VOC reference annotations drawn in green — the annotated overview input consumed by the paper's pipeline.",
+        "caption": "EWD input image (20210403170602-Grassland) with the dataset's real Pascal-VOC reference annotations drawn in green — the annotated overview input consumed by the paper's pipeline."
+      }
     }
   ]
 }
