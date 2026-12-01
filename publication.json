@@ -18356,6 +18356,51 @@
         "alt": "Reproduced Fig. 4: NMDS ordination of sampling slots by root-growth period (stress 0.167) from the authors' released data and R code.",
         "caption": "Reproduced Fig. 4: NMDS ordination of sampling slots by root-growth period (stress 0.167) from the authors' released data and R code."
       }
+    },
+    {
+      "public_id": "p-6f9a8b620ab0a416e1940e9bd5f3ca85",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "NemaQuant: An automated pipeline for quantifying root-knot nematode eggs in complex backgrounds.",
+      "journal": "Plant Disease",
+      "authors": [
+        "Catherine Wram",
+        "Tyr Wiesner‐Hanks",
+        "Xuemei Tang",
+        "Meng Lin",
+        "Benjamin Waldo",
+        "Phil Wadl",
+        "Tyler Slonecki",
+        "Craig Beil",
+        "Moira Sheehan",
+        "William Rutter"
+      ],
+      "doi": "10.1094/pdis-01-26-0079-re",
+      "compute": "CPU",
+      "validated_on": "2026-12-01",
+      "demonstration": "Runs the authors' unmodified NemaQuant CLI with released YOLO11 v1 weights on three bundled sample microscopy images, detecting and counting eggs (22/37/13) with red-box overlays; single-example scope, released-weights-vs-final-model equivalence unestablished, CPU runtime.",
+      "semantic_tags": [
+        "crop:pepper",
+        "crop:watermelon",
+        "environment:laboratory",
+        "modality:microscopy",
+        "organ:root",
+        "task:counting",
+        "task:object_detection",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "NemaQuant YOLO11 predictions on author-bundled sample images: red boxes are detected eggs (class egg, confidence ≥ 0.6); counts 22/37/13.",
+        "caption": "NemaQuant YOLO11 predictions on author-bundled sample images: red boxes are detected eggs (class egg, confidence ≥ 0.6); counts 22/37/13."
+      }
     }
   ]
 }
