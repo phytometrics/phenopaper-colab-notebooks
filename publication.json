@@ -18564,6 +18564,40 @@
         "alt": "Measured vs predicted SPAD (train/test) for the best reduced-grid KS+D2+LARS+LGBM configuration on the published maize-leaf spectra.",
         "caption": "Measured vs predicted SPAD (train/test) for the best reduced-grid KS+D2+LARS+LGBM configuration on the published maize-leaf spectra."
       }
+    },
+    {
+      "public_id": "p-cf7c2c14703f3ea727bd46958b33172c",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Learning to Imagine Text Features: Text Simulation Distillation for Lightweight Crop Disease Recognition.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "authors": [
+        "Qiu J, Gao D, Liu W."
+      ],
+      "doi": "10.3390/s26227334",
+      "compute": "CPU",
+      "validated_on": "2026-12-01",
+      "demonstration": "Reimplements the release's documented paired significance analysis (100k-resample bootstrap CI + exact McNemar) on the six released per-seed prediction CSVs and verifies the seed-mean test accuracies (98.84%/67.52% vs paper 98.84%/67.51%); baseline-comparison p-values are out of scope because baseline predictions are not released.",
+      "semantic_tags": [
+        "crop:soybean",
+        "modality:multimodal",
+        "organ:stem",
+        "task:classification",
+        "task:stress_disease",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "Bootstrap distributions of paired accuracy differences between released LITE seeds with 95% CIs (figure created for this notebook)",
+        "caption": "Bootstrap distributions of paired accuracy differences between released LITE seeds with 95% CIs (figure created for this notebook)"
+      }
     }
   ]
 }
