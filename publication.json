@@ -18432,6 +18432,38 @@
         "alt": "Arabidopsis embryo label image (left, author segmentation) vs the same slice backtracked with the authors' committed lineage annotation through TreeJ (center) and the largest author tag domain (right)",
         "caption": "Arabidopsis embryo label image (left, author segmentation) vs the same slice backtracked with the authors' committed lineage annotation through TreeJ (center) and the largest author tag domain (right)"
       }
+    },
+    {
+      "public_id": "p-e3aa1ae0e04d8345a62cb9b261a3aa58",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Common beans imagery dataset for early detection of bean rust and bean anthracnose diseases.",
+      "journal": "Data in brief",
+      "authors": [
+        "Laizer H, Mduma N, Machuve D, Maganga R."
+      ],
+      "doi": "10.1016/j.dib.2024.110508",
+      "compute": "CPU",
+      "validated_on": "2026-12-01",
+      "demonstration": "Dataset verification and class renaming subsection on the bean-rust class: rust.zip MD5 and real-image count verified against the paper (20,568 = Table 1), authors' JPEG completeness check and class+number renaming with crosswalk CSV executed; single class only, no modeling.",
+      "semantic_tags": [
+        "crop:common_bean",
+        "organ:leaf",
+        "task:stress_disease",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "Eight bean-rust leaf images as released in the Zenodo archive (sparse class+number filenames)",
+        "caption": "Eight bean-rust leaf images as released in the Zenodo archive (sparse class+number filenames)"
+      }
     }
   ]
 }
