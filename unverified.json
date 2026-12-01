@@ -436,6 +436,22 @@
       "notebook_sha256": "be2bc2ed525b1247b0a4e11a6c6bf847448702a533127a0a45c5d13777700f84",
       "source_sha256": "2f16ddc15502db8ae51db06344b18808c8bc5d19e3d093f524044ae9cd0bbc88",
       "code_cells": 3
+    },
+    {
+      "public_id": "p-bdd439a3821c0350a688d77eb350d577",
+      "title": "Machine Learning as a Strategic Tool for Helping Cocoa Farmers in Côte D'Ivoire.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "authors": [
+        "Ferraris S, Meo R, Pinardi S, Salis M, Sartor G."
+      ],
+      "investigation_run_id": "p-bdd439a3821c0350a688d77eb350d577-20261130T232106Z-1088166",
+      "status": "blocked",
+      "reason": "Task-2 CIWA-net (delta=2) inference reproduction blocked: the authors' trained checkpoint (Google Drive id 10KqUDqdp6T3sJrXXN6wuFIDsylOVnEOO, README link at pinned commit 904e746b) returned a Google sign-in wall on every public anonymous route on 2026-12-01 (gdown id/fuzzy, drive.usercontent confirm=t, drive.google.com/uc, Drive landing page HTTP 401). No retraining fallback, credentials, or manual-login validation used. Code-only/not-executed notebook delivered at deliverables/p-bdd439a3821c0350a688d77eb350d577.ipynb with execution guard; repo data verified byte-level in a diagnostic Colab session (blob SHA-1 match, 179 months, 28x28, 10 ERA5 channels).",
+      "created_on": "2026-12-01",
+      "notebook_path": "notebooks/unverified/p-bdd439a3821c0350a688d77eb350d577.ipynb",
+      "notebook_sha256": "570d6a9d730694b3c3adca895dcfd418c4f3b5b7cba5a228733b4d79bea0719c",
+      "source_sha256": "16abff94975466b2615435252679c6f72b138e707f8c2548347efd911ea91a62",
+      "code_cells": 23
     }
   ]
 }
