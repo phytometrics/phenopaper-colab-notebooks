@@ -18494,6 +18494,39 @@
         "alt": "PCA biplot of host-mean flow-cytometry phenotypes (RED/GRN/FSC/SSC) grouped by light treatment, reproduced with the authors' ggbiplot pipeline",
         "caption": "PCA biplot of host-mean flow-cytometry phenotypes (RED/GRN/FSC/SSC) grouped by light treatment, reproduced with the authors' ggbiplot pipeline"
       }
+    },
+    {
+      "public_id": "p-8e847af6a82ada25b5e6009305985624",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Epidemiology of boxwood blight in western North Carolina and Virginia and evaluation of the boxwood blight infection risk model.",
+      "journal": "Scientific reports",
+      "authors": [
+        "Khaliq I, Avenot HF, Baudoin A, Coop L, Hong C."
+      ],
+      "doi": "10.1038/s41598-024-76443-5",
+      "compute": "CPU",
+      "validated_on": "2026-12-01",
+      "demonstration": "Reproduces the paper's boxwood blight infection risk model validation (SENSOR/SENSOR-ADJ/ESTIM-LW weekly predictions, 250-unit criterion: confusion matrices, F1, ROC/AUC, index-leaf-count GLMs) from the authors' pinned R compendium on bundled field data; dataset-level conclusions beyond these checks are not re-verified.",
+      "semantic_tags": [
+        "environment:field",
+        "organ:leaf",
+        "task:classification",
+        "task:stress_disease",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "Confusion matrices of the three leaf-wetness model variants against observed weekly blight labels at the 250 risk-unit criterion (A: SENSOR, B: ESTIM-LW, C: SENSOR-ADJ)",
+        "caption": "Confusion matrices of the three leaf-wetness model variants against observed weekly blight labels at the 250 risk-unit criterion (A: SENSOR, B: ESTIM-LW, C: SENSOR-ADJ)"
+      }
     }
   ]
 }
