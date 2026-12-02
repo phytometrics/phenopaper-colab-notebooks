@@ -18839,6 +18839,36 @@
         "alt": "Anatomical feature distributions (log10) by CAM phenotype from the authors' merged dataset, reproducing the paper's Figure 2 comparison.",
         "caption": "Anatomical feature distributions (log10) by CAM phenotype from the authors' merged dataset, reproducing the paper's Figure 2 comparison."
       }
+    },
+    {
+      "public_id": "p-4cfdc15d302e98f865ed40ef0d60c000",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Comparison of four light-response models using relative curvature measures of nonlinearity",
+      "journal": null,
+      "authors": [
+        "Wang L, He K, Ratkowsky DA, Shi P."
+      ],
+      "doi": "10.21203/rs.3.rs-4475926/v1",
+      "compute": "CPU",
+      "validated_on": "2026-12-02",
+      "demonstration": "Fits EM, RHM, NHM, MRHM and Repar-RHM to all 42 light-response datasets with the authors' IPEC 1.1.0 and reproduces RMSE, curvature-vs-Kc and skewness aggregates; starting values are a multi-start grid, so per-dataset values may differ slightly from the paper's tables.",
+      "semantic_tags": [
+        "task:physiology",
+        "trait:photosynthesis"
+      ],
+      "preview": {
+        "alt": "Observed net photosynthetic rate (dataset 1a, Chen et al. 2016 Table S4) with the five fitted light-response models (EM, RHM, NHM, MRHM, Repar-RHM)",
+        "caption": "Observed net photosynthetic rate (dataset 1a, Chen et al. 2016 Table S4) with the five fitted light-response models (EM, RHM, NHM, MRHM, Repar-RHM)"
+      }
     }
   ]
 }
