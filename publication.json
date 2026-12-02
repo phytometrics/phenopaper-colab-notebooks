@@ -18968,6 +18968,33 @@
         "alt": "PARSEG selection-phase learning curve: Accuracy vs sample size (mean ± SD, 50 reps) with the convergence-detected s*=1377, from the authors' R code on UCI Skin_NonSkin",
         "caption": "PARSEG selection-phase learning curve: Accuracy vs sample size (mean ± SD, 50 reps) with the convergence-detected s*=1377, from the authors' R code on UCI Skin_NonSkin"
       }
+    },
+    {
+      "public_id": "p-fdb8c6d7a9e226cbec386d6849bad56f",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "COVERater-A Free Application for Training Researchers to Accurately Estimate Species Cover in Terrestrial and Aquatic Ecosystems.",
+      "journal": "Ecology and evolution",
+      "authors": [
+        "Cruickshank MM, Moles AT, Debono SA, Xirocostas ZA."
+      ],
+      "doi": "10.1002/ece3.70447",
+      "compute": "CPU",
+      "validated_on": "2026-12-02",
+      "demonstration": "Re-executes the COVERater paper's R statistical analyses (paired t-test, retention LMM, Wilcoxon test, training-cost summaries) on the authors' MD5-verified FigShare v2 code and data, reproducing every reported statistic; the web app and 200-image database are not public and remain out of scope.",
+      "semantic_tags": [],
+      "preview": {
+        "alt": "Re-created Figure 1 analog: novice average cover-estimation inaccuracy before vs immediately after COVERater training (n=24), violin plots with mean +/- SE bars.",
+        "caption": "Re-created Figure 1 analog: novice average cover-estimation inaccuracy before vs immediately after COVERater training (n=24), violin plots with mean +/- SE bars."
+      }
     }
   ]
 }
