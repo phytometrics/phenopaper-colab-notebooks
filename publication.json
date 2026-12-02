@@ -18770,6 +18770,40 @@
         "alt": "Confusion matrices for the SENSOR, ESTIM-LW and SENSOR-ADJ model variants at the 250-degree-hour threshold, with accuracy/precision/recall/specificity, reproduced with the authors' metrica calls on their 2014-2017 detector-plant data.",
         "caption": "Confusion matrices for the SENSOR, ESTIM-LW and SENSOR-ADJ model variants at the 250-degree-hour threshold, with accuracy/precision/recall/specificity, reproduced with the authors' metrica calls on their 2014-2017 detector-plant data."
       }
+    },
+    {
+      "public_id": "p-0bf0233539fc893de37033066ab0742b",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "QTL for the Kinematic Traits That Define the Arabidopsis Root Elongation Zone and Their Relationship to Gravitropism.",
+      "journal": "Plants (Basel, Switzerland)",
+      "authors": [
+        "Henry AR, Miller ND, Spalding EP."
+      ],
+      "doi": "10.3390/plants13091189",
+      "compute": "CPU",
+      "validated_on": "2026-12-02",
+      "demonstration": "Recomputes the four root elongation-zone kinematic traits from the paper's published velocity profiles (Equation 1 fit) and reruns the single-QTL Haley-Knott scan in R/qtl2 with 25,000 permutations on the same Cvi x Ler RIL population; the AI-implemented fit does not reproduce the authors' unpublished per-trial pipeline.",
+      "semantic_tags": [
+        "crop:arabidopsis",
+        "modality:microscopy",
+        "organ:root",
+        "task:morphology",
+        "trait:growth_development",
+        "trait:root_architecture"
+      ],
+      "preview": {
+        "alt": "Single-QTL LOD curves for the four recomputed kinematic traits (Haley-Knott regression, 25,000 permutations; dashed lines are per-trait 5% thresholds)",
+        "caption": "Single-QTL LOD curves for the four recomputed kinematic traits (Haley-Knott regression, 25,000 permutations; dashed lines are per-trait 5% thresholds)"
+      }
     }
   ]
 }
