@@ -18737,6 +18737,39 @@
         "alt": "Released sample 2_MH_guangjingmeng_Q1: four multispectral bands (Green/NIR/Red/RedEdge, original released scale) and de-normalized leaf RGB scans (front/back) from the pinned author data release",
         "caption": "Released sample 2_MH_guangjingmeng_Q1: four multispectral bands (Green/NIR/Red/RedEdge, original released scale) and de-normalized leaf RGB scans (front/back) from the pinned author data release"
       }
+    },
+    {
+      "public_id": "p-41058e99098ae274c6a39440c7891527",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Epidemiology of boxwood blight in hotspots of western North Carolina and Virginia and validation of the boxwood blight infection risk model",
+      "journal": null,
+      "authors": [
+        "Khaliq I, Avenot HF, Baudoin A, Coop L, Hong C."
+      ],
+      "doi": "10.21203/rs.3.rs-4651076/v1",
+      "compute": "CPU",
+      "validated_on": "2026-12-03",
+      "demonstration": "Reproduces the paper's model-validation subsection by re-running the authors' R vignette a_03_BBIRM.Rmd (SENSOR/SENSOR-ADJ/ESTIM-LW 250-degree-hour index, confusion matrices, ROC, per-year quasipoisson GLMs) on the authors' 2014-2017 detector-plant data on a Colab CPU runtime; the paper's full Table 2 threshold grid and a_01/a_02 vignettes are out of scope.",
+      "semantic_tags": [
+        "environment:field",
+        "organ:leaf",
+        "task:classification",
+        "task:stress_disease",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "Confusion matrices for the SENSOR, ESTIM-LW and SENSOR-ADJ model variants at the 250-degree-hour threshold, with accuracy/precision/recall/specificity, reproduced with the authors' metrica calls on their 2014-2017 detector-plant data.",
+        "caption": "Confusion matrices for the SENSOR, ESTIM-LW and SENSOR-ADJ model variants at the 250-degree-hour threshold, with accuracy/precision/recall/specificity, reproduced with the authors' metrica calls on their 2014-2017 detector-plant data."
+      }
     }
   ]
 }
