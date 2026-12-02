@@ -18938,6 +18938,36 @@
         "alt": "Original Fo frame (t=0) with the 421 detected single-cell contours (blue) from the authors' PAMalysis segmentation",
         "caption": "Original Fo frame (t=0) with the 421 detected single-cell contours (blue) from the authors' PAMalysis segmentation"
       }
+    },
+    {
+      "public_id": "p-610c9fda470ea38e553a1cb08d7a0678",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "PARSEG: a computationally efficient approach for statistical validation of botanical seeds' images.",
+      "journal": "Scientific reports",
+      "authors": [
+        "Frigau L, Conversano C, Antoch J."
+      ],
+      "doi": "10.1038/s41598-024-56228-6",
+      "compute": "CPU",
+      "validated_on": "2026-12-03",
+      "demonstration": "Executes the authors' complete PARSEG walkthrough (commit f2ab0f1) on the UCI Skin_NonSkin dataset with the authors' demo configuration (M=20, random forest, Accuracy, B_rep=50), finding s*=1377 pixels and 84.3% data reduction; the paper's request-only seed-image experiments (Tables 1-5) are not reproduced.",
+      "semantic_tags": [
+        "organ:seed",
+        "task:annotation_qc"
+      ],
+      "preview": {
+        "alt": "PARSEG selection-phase learning curve: Accuracy vs sample size (mean ± SD, 50 reps) with the convergence-detected s*=1377, from the authors' R code on UCI Skin_NonSkin",
+        "caption": "PARSEG selection-phase learning curve: Accuracy vs sample size (mean ± SD, 50 reps) with the convergence-detected s*=1377, from the authors' R code on UCI Skin_NonSkin"
+      }
     }
   ]
 }
