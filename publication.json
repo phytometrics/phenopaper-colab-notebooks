@@ -18904,6 +18904,40 @@
         "alt": "Ash-gourd leaf samples (authors' released test images): original RGB input vs HSV, CIELAB, and the reproduced Nutrispace conversion",
         "caption": "Ash-gourd leaf samples (authors' released test images): original RGB input vs HSV, CIELAB, and the reproduced Nutrispace conversion"
       }
+    },
+    {
+      "public_id": "p-2a4a3a2582c1480b4b03d18a14691f17",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "PACMan: A software package for automated single-cell chlorophyll fluorometry.",
+      "journal": "Cytometry. Part A : the journal of the International Society for Analytical Cytology",
+      "authors": [
+        "Pontén O, Xiao L, Kutter J, Cui Y, Wählby C, Behrendt L."
+      ],
+      "doi": "10.1002/cyto.a.24808",
+      "compute": "CPU",
+      "validated_on": "2026-12-03",
+      "demonstration": "Runs the authors' unmodified PAMalysis script (pinned commit) on the bundled example Microscopy-IPAM stack with the bundled PAMset_Simple settings, producing per-cell Fv/Fm time series, cell masks and summary plots for 421 cells over 30 time points; PACMan hardware automation is out of scope.",
+      "semantic_tags": [
+        "environment:laboratory",
+        "modality:fluorescence",
+        "modality:microscopy",
+        "organ:cell",
+        "task:physiology",
+        "trait:photosynthesis"
+      ],
+      "preview": {
+        "alt": "Original Fo frame (t=0) with the 421 detected single-cell contours (blue) from the authors' PAMalysis segmentation",
+        "caption": "Original Fo frame (t=0) with the 421 detected single-cell contours (blue) from the authors' PAMalysis segmentation"
+      }
     }
   ]
 }
