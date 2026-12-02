@@ -2031,6 +2031,20 @@
       "reason": "Authored CPU notebook (author-pinned R code via Rscript, oil analysis full parameterization; HOPO-CV and population-specific reduced replications; two-stage SVM->PLS-DA pipeline) could not be fresh-validated: on both fresh Colab CPU VMs the pinned dataset endpoints refused the notebook client - raw.githubusercontent.com returned HTTP 404 on all attempts for a byte-verified blob (sha256 7eda29f3..., git blob c9c8f971...) and the paper-linked Dryad mirror (version 466860, file 4989217) returned HTTP 401 to the default Python user-agent. Same URLs and client worked from the earlier diagnostic VM, so this is edge/User-Agent blocking, not missing material. Repaired notebook now sends an identifying User-Agent with GitHub retry + Dryad fallback, but the 3-session budget was exhausted before a third validation. Evidence: logs/failed_attempt1/, logs/failed_attempt2/. Notebook preserved unexecuted in deliverables/ for the unverified-reference path.",
       "created_on": "2026-12-01",
       "notebook_path": "notebooks/unverified/p-f03e39ae9d572907a020df2d8f497356.ipynb"
+    },
+    {
+      "public_id": "p-ab37160d5985c0b689690c6acf99f3fa",
+      "title": "Novel mathematical approach to accurately quantify 3D endothelial cell morphology and vessel geometry based on fluorescently marked endothelial cell contours: Application to the dorsal aorta of wild-type and Endoglin-deficient zebrafish embryos.",
+      "journal": "PLoS computational biology",
+      "authors": [
+        "Seeler D, Grdseloff N, Rödel CJ, Kloft C, Abdelilah-Seyfried S, Huisinga W."
+      ],
+      "investigation_run_id": "p-ab37160d5985c0b689690c6acf99f3fa-20261201T203635Z-2304184",
+      "run_id": "p-ab37160d5985c0b689690c6acf99f3fa-20261202T082614Z",
+      "status": "failed",
+      "reason": "Faithful minimal reproduction (authors' validation_using_angiography.py, asymmetric-superellipse config, 2 WT 72hpf embryos) could not complete on free Colab CPU: setup/provenance/preview cells executed cleanly, but the superellipse surface-grid computation ran >3.2 h without finishing (circle: 148 s, ellipse: ~34 min for the same step) and the 4-hour session limit terminated the run. Session budget (3) exhausted; no emitted output notebook. Notebook kept as unverified/incomplete reference at deliverables/p-ab37160d5985c0b689690c6acf99f3fa.ipynb (code unchanged since attempt 2; markdown-only post-execution corrections).",
+      "created_on": "2026-12-03",
+      "notebook_path": "notebooks/unverified/p-ab37160d5985c0b689690c6acf99f3fa.ipynb"
     }
   ]
 }

@@ -468,6 +468,22 @@
       "notebook_sha256": "01854a5b839ca7122544aeaabb52cd7be902cfee83d0b2050926a44910d621aa",
       "source_sha256": "84773312859c378fdf53a0d8736c8957c7174553c47fc1fba02f5532efceb7b2",
       "code_cells": 14
+    },
+    {
+      "public_id": "p-ab37160d5985c0b689690c6acf99f3fa",
+      "title": "Novel mathematical approach to accurately quantify 3D endothelial cell morphology and vessel geometry based on fluorescently marked endothelial cell contours: Application to the dorsal aorta of wild-type and Endoglin-deficient zebrafish embryos.",
+      "journal": "PLoS computational biology",
+      "authors": [
+        "Seeler D, Grdseloff N, Rödel CJ, Kloft C, Abdelilah-Seyfried S, Huisinga W."
+      ],
+      "investigation_run_id": "p-ab37160d5985c0b689690c6acf99f3fa-20261201T203635Z-2304184",
+      "status": "failed",
+      "reason": "Faithful minimal reproduction (authors' validation_using_angiography.py, asymmetric-superellipse config, 2 WT 72hpf embryos) could not complete on free Colab CPU: setup/provenance/preview cells executed cleanly, but the superellipse surface-grid computation ran >3.2 h without finishing (circle: 148 s, ellipse: ~34 min for the same step) and the 4-hour session limit terminated the run. Session budget (3) exhausted; no emitted output notebook. Notebook kept as unverified/incomplete reference at deliverables/p-ab37160d5985c0b689690c6acf99f3fa.ipynb (code unchanged since attempt 2; markdown-only post-execution corrections).",
+      "created_on": "2026-12-03",
+      "notebook_path": "notebooks/unverified/p-ab37160d5985c0b689690c6acf99f3fa.ipynb",
+      "notebook_sha256": "22471c64a9f17e9d14a4075e08a706d5c5455675de5d9222bf1fefeffd60991a",
+      "source_sha256": "092a86069e8180ffec40ecd88b082acec3fc3a874988088c1bccdd6fe500bc16",
+      "code_cells": 18
     }
   ]
 }
