@@ -18869,6 +18869,41 @@
         "alt": "Observed net photosynthetic rate (dataset 1a, Chen et al. 2016 Table S4) with the five fitted light-response models (EM, RHM, NHM, MRHM, Repar-RHM)",
         "caption": "Observed net photosynthetic rate (dataset 1a, Chen et al. 2016 Table S4) with the five fitted light-response models (EM, RHM, NHM, MRHM, Repar-RHM)"
       }
+    },
+    {
+      "public_id": "p-83013aac61b0b528ba5acaf8a883cb9d",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Nutrispace: A novel color space to enhance deep learning based early detection of cucurbits nutritional deficiency",
+      "journal": "Computers and Electronics in Agriculture",
+      "authors": [
+        "Nabil Anan Orka",
+        "Ehtashamul Haque",
+        "Md. Nazim Uddin",
+        "Tofael Ahamed"
+      ],
+      "doi": "10.1016/j.compag.2024.109296",
+      "compute": "CPU",
+      "validated_on": "2026-12-02",
+      "demonstration": "Runs the authors' released converter.py (SHA-256-verified) on three real ash-gourd test-split leaf images (healthy/N-deficiency/K-deficiency) from Mendeley t2k7z4wsj4, showing RGB/HSV/CIELAB/Nutrispace comparisons and channel statistics; the paper's classifier benchmark is not reproduced (no released training code or weights).",
+      "semantic_tags": [
+        "modality:rgb",
+        "organ:leaf",
+        "task:classification",
+        "trait:stress_response"
+      ],
+      "preview": {
+        "alt": "Ash-gourd leaf samples (authors' released test images): original RGB input vs HSV, CIELAB, and the reproduced Nutrispace conversion",
+        "caption": "Ash-gourd leaf samples (authors' released test images): original RGB input vs HSV, CIELAB, and the reproduced Nutrispace conversion"
+      }
     }
   ]
 }
