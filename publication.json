@@ -19093,6 +19093,40 @@
         "alt": "Held-out test WAP/MAP/WR by model (LDA, RFC on LDA transform, PLSDA) and resampling scheme (raw, RAS, SMOTE) for N and K status classification, generated from the executed run",
         "caption": "Held-out test WAP/MAP/WR by model (LDA, RFC on LDA transform, PLSDA) and resampling scheme (raw, RAS, SMOTE) for N and K status classification, generated from the executed run"
       }
+    },
+    {
+      "public_id": "p-99aa85ebfdcd35176425fc259f95b6fa",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Comprehensive Evaluation of Multispectral Image Registration Strategies in Heterogenous Agriculture Environment.",
+      "journal": "Journal of imaging",
+      "authors": [
+        "Rana S, Gerbino S, Crimaldi M, Cirillo V, Carillo P, Sarghini F, Maggio A."
+      ],
+      "doi": "10.3390/jimaging10030061",
+      "compute": "CPU",
+      "validated_on": "2026-12-03",
+      "demonstration": "Ground-truth SIFT+RANSAC registration comparison (annotation realignment, binary masks, masked pixels) with IoU/NCC scoring on one RafanoSet scene vs the RedEdge reference; single scene only, not the paper's dataset-level statistics.",
+      "semantic_tags": [
+        "crop:wheat",
+        "environment:field",
+        "modality:spectral",
+        "organ:whole_plant",
+        "task:registration",
+        "task:segmentation"
+      ],
+      "preview": {
+        "alt": "RedEdge reference band of RafanoSet scene IMG_0081 with the manual wild-radish ground-truth mask overlay (green) and the VIA-rebuilt mask outline (magenta).",
+        "caption": "RedEdge reference band of RafanoSet scene IMG_0081 with the manual wild-radish ground-truth mask overlay (green) and the VIA-rebuilt mask outline (magenta)."
+      }
     }
   ]
 }
