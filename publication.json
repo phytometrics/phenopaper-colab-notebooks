@@ -19062,6 +19062,37 @@
         "alt": "Fitted light-response curves for dataset 1-1: data with EM, RHM, NHM, MRHM and Repar-RHM IPEC fits, annotated with parameters, RMSE and curvatures",
         "caption": "Fitted light-response curves for dataset 1-1: data with EM, RHM, NHM, MRHM and Repar-RHM IPEC fits, annotated with parameters, RMSE and curvatures"
       }
+    },
+    {
+      "public_id": "p-fab935ee321a2d668a5d689a8f28dd46",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Handling the Challenges of Small-Scale Labeled Data and Class Imbalances in Classifying the N and K Statuses of Rubber Leaves Using Hyperspectroscopy Techniques.",
+      "journal": "Plant phenomics (Washington, D.C.)",
+      "authors": [
+        "Hu W, Tang W, Li C, Wu J, Liu H, Wang C, Luo X, Tang R."
+      ],
+      "doi": "10.34133/plantphenomics.0154",
+      "compute": "CPU",
+      "validated_on": "2026-12-03",
+      "demonstration": "Reproduces the paper's supervised five-class N and K nutrient-status baseline (LDA/PLSDA/RFC with random-over/SMOTE resampling) on the authors' 1,400 mean spectra at pinned commit b287a540, scored by WAP/MAP/WR on the held-out split; the SSL self-training branch is omitted because the unlabeled pixel data is not available.",
+      "semantic_tags": [
+        "modality:spectral",
+        "organ:leaf",
+        "task:classification"
+      ],
+      "preview": {
+        "alt": "Held-out test WAP/MAP/WR by model (LDA, RFC on LDA transform, PLSDA) and resampling scheme (raw, RAS, SMOTE) for N and K status classification, generated from the executed run",
+        "caption": "Held-out test WAP/MAP/WR by model (LDA, RFC on LDA transform, PLSDA) and resampling scheme (raw, RAS, SMOTE) for N and K status classification, generated from the executed run"
+      }
     }
   ]
 }
