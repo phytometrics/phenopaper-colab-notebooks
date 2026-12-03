@@ -19224,6 +19224,46 @@
         "alt": "Prediction abilities of the reproduced one-sided IPK-to-ICARDA winter TGW prediction versus the authors' published reference outputs (error bars: author bootstrap SEs).",
         "caption": "Prediction abilities of the reproduced one-sided IPK-to-ICARDA winter TGW prediction versus the authors' published reference outputs (error bars: author bootstrap SEs)."
       }
+    },
+    {
+      "public_id": "p-ba7b4a7b798d192eac31efd430683659",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Cotton yield estimation Based on YOLO-OLSC segmentation method using UAV multispectral imagery",
+      "journal": "Smart Agricultural Technology",
+      "authors": [
+        "Hongwei Ma",
+        "Liquan Sun",
+        "Zhihong Chen",
+        "Changyou Li",
+        "Haowen Liu"
+      ],
+      "doi": "10.1016/j.atech.2026.102724",
+      "compute": "CPU",
+      "validated_on": "2026-12-03",
+      "demonstration": "Single-tile YOLOv12m five-band inference plus OLSC refinement with the authors' pinned demo on CPU (baseline F1 0.8002 to refined 0.8033, Fig. A1 regenerated); one test tile only, not dataset-level verification.",
+      "semantic_tags": [
+        "crop:cotton",
+        "environment:aerial",
+        "environment:field",
+        "modality:spectral",
+        "organ:fruit",
+        "task:segmentation",
+        "task:yield_biomass",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Authors' Fig. A1 regenerated on test tile ts_000000000014: NIR-R-G input, ground truth, YOLO baseline, +OLSC refined mask, and TP/FP/FN error map.",
+        "caption": "Authors' Fig. A1 regenerated on test tile ts_000000000014: NIR-R-G input, ground truth, YOLO baseline, +OLSC refined mask, and TP/FP/FN error map."
+      }
     }
   ]
 }
