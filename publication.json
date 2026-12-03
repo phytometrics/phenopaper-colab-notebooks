@@ -19189,6 +19189,41 @@
         "alt": "Manhattan plot (created for this notebook) of MTMC-SKAT per-window SKAT p-values across the authors' 200-genotype poplar chromosome-10 fixture",
         "caption": "Manhattan plot (created for this notebook) of MTMC-SKAT per-window SKAT p-values across the authors' 200-genotype poplar chromosome-10 fixture"
       }
+    },
+    {
+      "public_id": "p-d3395c0d7f496aed30afb199fc994c4c",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Genomic predictions to leverage phenotypic data across genebanks.",
+      "journal": "Frontiers in plant science",
+      "authors": [
+        "El Hanafi S, Jiang Y, Kehel Z, Schulthess AW, Zhao Y, Mascher M, Haupt M, Himmelbach A, Stein N, Amri A, Reif JC."
+      ],
+      "doi": "10.3389/fpls.2023.1227656",
+      "compute": "CPU",
+      "validated_on": "2026-12-03",
+      "demonstration": "Executed the authors' deposited winter-TGW sample scenario verbatim: one-sided 1,910 IPK to 234 ICARDA barley genomic prediction with GBLUP, EGBLUP and RKHS on a Colab CPU VM; reproduced prediction abilities matched the authors' published reference outputs within BGLR Monte-Carlo noise (max absolute difference 0.0088).",
+      "semantic_tags": [
+        "crop:barley",
+        "organ:seed",
+        "organ:whole_plant",
+        "task:physiology",
+        "trait:growth_development",
+        "trait:plant_height",
+        "trait:reproductive_traits"
+      ],
+      "preview": {
+        "alt": "Prediction abilities of the reproduced one-sided IPK-to-ICARDA winter TGW prediction versus the authors' published reference outputs (error bars: author bootstrap SEs).",
+        "caption": "Prediction abilities of the reproduced one-sided IPK-to-ICARDA winter TGW prediction versus the authors' published reference outputs (error bars: author bootstrap SEs)."
+      }
     }
   ]
 }
