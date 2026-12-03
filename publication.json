@@ -18995,6 +18995,43 @@
         "alt": "Re-created Figure 1 analog: novice average cover-estimation inaccuracy before vs immediately after COVERater training (n=24), violin plots with mean +/- SE bars.",
         "caption": "Re-created Figure 1 analog: novice average cover-estimation inaccuracy before vs immediately after COVERater training (n=24), violin plots with mean +/- SE bars."
       }
+    },
+    {
+      "public_id": "p-345f92cc65cfd4961920472e9b4c6563",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Robust characterization of forest structure from airborne laser scanning – a systematic assessment and sample workflow for ecologists",
+      "journal": null,
+      "authors": [
+        "Fischer FJ, Jackson T, Vincent G, Jucker T."
+      ],
+      "doi": "10.1101/2024.03.27.586702",
+      "compute": "CPU",
+      "validated_on": "2026-12-03",
+      "demonstration": "Re-runs the authors' US-replication aggregation/figure code verbatim on their released summary tables (9 NEON/3DEP sites) and verifies recomputed CHM-error tables exactly against the released CSVs; raster/LAStools stages are out of scope.",
+      "semantic_tags": [
+        "environment:aerial",
+        "environment:field",
+        "modality:point_cloud",
+        "organ:whole_plant",
+        "task:morphology",
+        "task:preprocessing",
+        "trait:architecture",
+        "trait:biomass",
+        "trait:plant_height"
+      ],
+      "preview": {
+        "alt": "CHM deviation between 2 and 16 pulses/m2 by algorithm across nine US sites (authors' section-5.3 boxplot code)",
+        "caption": "CHM deviation between 2 and 16 pulses/m2 by algorithm across nine US sites (authors' section-5.3 boxplot code)"
+      }
     }
   ]
 }
