@@ -2,6 +2,61 @@
   "schema_version": 1,
   "failures": [
     {
+      "public_id": "p-bf553950a7e70c3f0bd584871d43a040",
+      "title": "Comparison of four light-response models using relative curvature measures of nonlinearity.",
+      "journal": "Scientific reports",
+      "authors": [
+        "He K, Wang L, Ratkowsky DA, Shi P."
+      ],
+      "investigation_run_id": "p-bf553950a7e70c3f0bd584871d43a040-20261203T013931Z-44853",
+      "run_id": "p-bf553950a7e70c3f0bd584871d43a040-20261203T015148Z",
+      "status": "failed",
+      "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-12-03T01:52:46.894Z] print(flow['missing_or_unclear']) | [2026-12-03T01:52:46.894Z] EOF failed | [2026-12-03T01:52:46.894Z] Error: The user rejected permission to use this specific tool call. | Required queue-result.json is unavailable or invalid: FileNotFoundError",
+      "created_on": "2026-12-03"
+    },
+    {
+      "public_id": "p-ab37160d5985c0b689690c6acf99f3fa",
+      "title": "Novel mathematical approach to accurately quantify 3D endothelial cell morphology and vessel geometry based on fluorescently marked endothelial cell contours: Application to the dorsal aorta of wild-type and Endoglin-deficient zebrafish embryos.",
+      "journal": "PLoS computational biology",
+      "authors": [
+        "Seeler D, Grdseloff N, Rödel CJ, Kloft C, Abdelilah-Seyfried S, Huisinga W."
+      ],
+      "investigation_run_id": "p-ab37160d5985c0b689690c6acf99f3fa-20261201T203635Z-2304184",
+      "run_id": "p-ab37160d5985c0b689690c6acf99f3fa-20261202T082614Z",
+      "status": "failed",
+      "reason": "Faithful minimal reproduction (authors' validation_using_angiography.py, asymmetric-superellipse config, 2 WT 72hpf embryos) could not complete on free Colab CPU: setup/provenance/preview cells executed cleanly, but the superellipse surface-grid computation ran >3.2 h without finishing (circle: 148 s, ellipse: ~34 min for the same step) and the 4-hour session limit terminated the run. Session budget (3) exhausted; no emitted output notebook. Notebook kept as unverified/incomplete reference at deliverables/p-ab37160d5985c0b689690c6acf99f3fa.ipynb (code unchanged since attempt 2; markdown-only post-execution corrections).",
+      "created_on": "2026-12-03",
+      "notebook_path": "notebooks/unverified/p-ab37160d5985c0b689690c6acf99f3fa.ipynb"
+    },
+    {
+      "public_id": "p-f03e39ae9d572907a020df2d8f497356",
+      "title": "Single-kernel near-infrared spectroscopy enables haploid kernel sorting in field and sweet corn using high-oil haploid inducers across diverse donor-inducer combinations.",
+      "journal": "TAG. Theoretical and applied genetics. Theoretische und angewandte Genetik",
+      "authors": [
+        "Sharma S, Gustin JL, Frei UK, Settles AM, Lübberstedt T, Resende MFR, Hershberger J."
+      ],
+      "investigation_run_id": "p-f03e39ae9d572907a020df2d8f497356-20261201T062151Z-1441090",
+      "run_id": "p-f03e39ae9d572907a020df2d8f497356-20261201T064931Z-94032b0f",
+      "status": "failed",
+      "reason": "Authored CPU notebook (author-pinned R code via Rscript, oil analysis full parameterization; HOPO-CV and population-specific reduced replications; two-stage SVM->PLS-DA pipeline) could not be fresh-validated: on both fresh Colab CPU VMs the pinned dataset endpoints refused the notebook client - raw.githubusercontent.com returned HTTP 404 on all attempts for a byte-verified blob (sha256 7eda29f3..., git blob c9c8f971...) and the paper-linked Dryad mirror (version 466860, file 4989217) returned HTTP 401 to the default Python user-agent. Same URLs and client worked from the earlier diagnostic VM, so this is edge/User-Agent blocking, not missing material. Repaired notebook now sends an identifying User-Agent with GitHub retry + Dryad fallback, but the 3-session budget was exhausted before a third validation. Evidence: logs/failed_attempt1/, logs/failed_attempt2/. Notebook preserved unexecuted in deliverables/ for the unverified-reference path.",
+      "created_on": "2026-12-01",
+      "notebook_path": "notebooks/unverified/p-f03e39ae9d572907a020df2d8f497356.ipynb"
+    },
+    {
+      "public_id": "p-67be5a67806d7d0a4362ecaad0136391",
+      "title": "Polyploid - diploid coexistence in the greater duckweed Spirodela polyrhiza",
+      "journal": null,
+      "authors": [
+        "Mortier F, Van de Peer Y, Bonte D."
+      ],
+      "investigation_run_id": "p-67be5a67806d7d0a4362ecaad0136391-20261129T184347Z-3829683",
+      "run_id": "p-67be5a67806d7d0a4362ecaad0136391-20261129T202118Z",
+      "status": "failed",
+      "reason": "No fresh top-to-bottom Colab validation completed: the 3-session budget was exhausted after the second final-validation attempt failed at the R package install (2025-04-16 P3M snapshot has no R 4.6 binaries). Root cause of earlier scientific failures was diagnosed and repaired: brms 2.23.0 breaks the author's factor:mi() calibration imputation; brms 2.22.0 (pinned, CRAN source archive; install recipe verified, 1.1 min) restores correct identification (calibration slopes 0.70-0.80, imputed proportions decline 0.072->0.027 as in the paper). The repaired, statically validated notebook is preserved in deliverables/ as an UNVERIFIED reference; a requeued invocation should resume this run dir and run it once on a fresh CPU VM (~35-45 min).",
+      "created_on": "2026-11-30",
+      "notebook_path": "notebooks/unverified/p-67be5a67806d7d0a4362ecaad0136391.ipynb"
+    },
+    {
       "public_id": "p-48477a584fcd81de6bc57c234d042eb3",
       "title": "A Deblurring Detection Method for Citrus Flowers and Young Fruits Based on ICP-DeblurGANv2 and EMDS-YOLOv11",
       "journal": "Agriculture",
@@ -2003,48 +2058,6 @@
         "Kalhari Manawasinghe",
         "Karen Tanino"
       ]
-    },
-    {
-      "public_id": "p-67be5a67806d7d0a4362ecaad0136391",
-      "title": "Polyploid - diploid coexistence in the greater duckweed Spirodela polyrhiza",
-      "journal": null,
-      "authors": [
-        "Mortier F, Van de Peer Y, Bonte D."
-      ],
-      "investigation_run_id": "p-67be5a67806d7d0a4362ecaad0136391-20261129T184347Z-3829683",
-      "run_id": "p-67be5a67806d7d0a4362ecaad0136391-20261129T202118Z",
-      "status": "failed",
-      "reason": "No fresh top-to-bottom Colab validation completed: the 3-session budget was exhausted after the second final-validation attempt failed at the R package install (2025-04-16 P3M snapshot has no R 4.6 binaries). Root cause of earlier scientific failures was diagnosed and repaired: brms 2.23.0 breaks the author's factor:mi() calibration imputation; brms 2.22.0 (pinned, CRAN source archive; install recipe verified, 1.1 min) restores correct identification (calibration slopes 0.70-0.80, imputed proportions decline 0.072->0.027 as in the paper). The repaired, statically validated notebook is preserved in deliverables/ as an UNVERIFIED reference; a requeued invocation should resume this run dir and run it once on a fresh CPU VM (~35-45 min).",
-      "created_on": "2026-11-30",
-      "notebook_path": "notebooks/unverified/p-67be5a67806d7d0a4362ecaad0136391.ipynb"
-    },
-    {
-      "public_id": "p-f03e39ae9d572907a020df2d8f497356",
-      "title": "Single-kernel near-infrared spectroscopy enables haploid kernel sorting in field and sweet corn using high-oil haploid inducers across diverse donor-inducer combinations.",
-      "journal": "TAG. Theoretical and applied genetics. Theoretische und angewandte Genetik",
-      "authors": [
-        "Sharma S, Gustin JL, Frei UK, Settles AM, Lübberstedt T, Resende MFR, Hershberger J."
-      ],
-      "investigation_run_id": "p-f03e39ae9d572907a020df2d8f497356-20261201T062151Z-1441090",
-      "run_id": "p-f03e39ae9d572907a020df2d8f497356-20261201T064931Z-94032b0f",
-      "status": "failed",
-      "reason": "Authored CPU notebook (author-pinned R code via Rscript, oil analysis full parameterization; HOPO-CV and population-specific reduced replications; two-stage SVM->PLS-DA pipeline) could not be fresh-validated: on both fresh Colab CPU VMs the pinned dataset endpoints refused the notebook client - raw.githubusercontent.com returned HTTP 404 on all attempts for a byte-verified blob (sha256 7eda29f3..., git blob c9c8f971...) and the paper-linked Dryad mirror (version 466860, file 4989217) returned HTTP 401 to the default Python user-agent. Same URLs and client worked from the earlier diagnostic VM, so this is edge/User-Agent blocking, not missing material. Repaired notebook now sends an identifying User-Agent with GitHub retry + Dryad fallback, but the 3-session budget was exhausted before a third validation. Evidence: logs/failed_attempt1/, logs/failed_attempt2/. Notebook preserved unexecuted in deliverables/ for the unverified-reference path.",
-      "created_on": "2026-12-01",
-      "notebook_path": "notebooks/unverified/p-f03e39ae9d572907a020df2d8f497356.ipynb"
-    },
-    {
-      "public_id": "p-ab37160d5985c0b689690c6acf99f3fa",
-      "title": "Novel mathematical approach to accurately quantify 3D endothelial cell morphology and vessel geometry based on fluorescently marked endothelial cell contours: Application to the dorsal aorta of wild-type and Endoglin-deficient zebrafish embryos.",
-      "journal": "PLoS computational biology",
-      "authors": [
-        "Seeler D, Grdseloff N, Rödel CJ, Kloft C, Abdelilah-Seyfried S, Huisinga W."
-      ],
-      "investigation_run_id": "p-ab37160d5985c0b689690c6acf99f3fa-20261201T203635Z-2304184",
-      "run_id": "p-ab37160d5985c0b689690c6acf99f3fa-20261202T082614Z",
-      "status": "failed",
-      "reason": "Faithful minimal reproduction (authors' validation_using_angiography.py, asymmetric-superellipse config, 2 WT 72hpf embryos) could not complete on free Colab CPU: setup/provenance/preview cells executed cleanly, but the superellipse surface-grid computation ran >3.2 h without finishing (circle: 148 s, ellipse: ~34 min for the same step) and the 4-hour session limit terminated the run. Session budget (3) exhausted; no emitted output notebook. Notebook kept as unverified/incomplete reference at deliverables/p-ab37160d5985c0b689690c6acf99f3fa.ipynb (code unchanged since attempt 2; markdown-only post-execution corrections).",
-      "created_on": "2026-12-03",
-      "notebook_path": "notebooks/unverified/p-ab37160d5985c0b689690c6acf99f3fa.ipynb"
     }
   ]
 }
