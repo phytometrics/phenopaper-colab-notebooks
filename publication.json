@@ -19340,6 +19340,39 @@
         "alt": "Original 405 nm fluorescence input channel (left) with the U-Net^2 tissue-zone prediction overlay (EEZ yellow, LEZ orange, MZ red, root tissue green) for test image Image 100.",
         "caption": "Original 405 nm fluorescence input channel (left) with the U-Net^2 tissue-zone prediction overlay (EEZ yellow, LEZ orange, MZ red, root tissue green) for test image Image 100."
       }
+    },
+    {
+      "public_id": "p-918533d0f7ed411af366075038a27dce",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Temporal analysis reveals diverse root system architecture and development differences among pennycress accessions to nitrate nutrition (Thlaspi arvense L.)",
+      "journal": null,
+      "authors": [
+        "Griffiths M, Liu AE, Parker T, Gunn S, Mutan N, Morales E, Topp CN."
+      ],
+      "doi": "10.22541/au.166733723.35391433/v1",
+      "compute": "CPU",
+      "validated_on": "2026-12-03",
+      "demonstration": "Re-runs the authors' released Zenodo v1.02 R preprocessing/processing scripts and GNS figures script on the Spring32 nitrate-response experiment (96 plants x 87 traits), exactly re-deriving the authors' released trait tables, Figures 1-3, and the paper's 51.3%/65.6% trace-nitrate claims on one experiment; 3D reconstruction and experiments 2-3 are out of scope.",
+      "semantic_tags": [
+        "organ:root",
+        "task:morphology",
+        "task:time_series",
+        "trait:growth_development",
+        "trait:root_architecture"
+      ],
+      "preview": {
+        "alt": "Reproduced Figure 1: Spring32 total/primary/lateral root length trajectories (mean +/- SE) under high, low, trace, and zero nitrate over days 5-17",
+        "caption": "Reproduced Figure 1: Spring32 total/primary/lateral root length trajectories (mean +/- SE) under high, low, trace, and zero nitrate over days 5-17"
+      }
     }
   ]
 }
