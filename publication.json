@@ -19306,6 +19306,40 @@
         "alt": "rdCV-PLSR out-of-fold predictions vs measured MDA for 218 rice-seed samples (mean of 100 repeats, pooled model; R2 0.54, RMSE 4.48).",
         "caption": "rdCV-PLSR out-of-fold predictions vs measured MDA for 218 rice-seed samples (mean of 100 repeats, pooled model; R2 0.54, RMSE 4.48)."
       }
+    },
+    {
+      "public_id": "p-7b03975bc3df314efe0028f75329b1fa",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "nf-root: a best-practice pipeline for deep learning-based analysis of apoplastic pH in microscopy images of developmental zones in plant root tissue",
+      "journal": "openRxiv",
+      "authors": [
+        "Wanner J, Cuellar LK, Rausch L, Berendzen KW, Wanke F, Gabernet G, Harter K, Nahnsen S."
+      ],
+      "doi": "10.1101/2023.01.16.524272",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-04",
+      "demonstration": "Runs the authors' pinned Fiji ratiometric macro, U-Net^2 segmentation, Monte-Carlo-Dropout uncertainty (T=10), Guided Grad-CAM and rtastat Welch's t-tests on the complete 55-image public test dataset; Nextflow/Docker orchestration and the paper's full benchmark are out of scope.",
+      "semantic_tags": [
+        "crop:arabidopsis",
+        "modality:microscopy",
+        "organ:root",
+        "organ:tissue",
+        "task:physiology",
+        "task:segmentation"
+      ],
+      "preview": {
+        "alt": "Original 405 nm fluorescence input channel (left) with the U-Net^2 tissue-zone prediction overlay (EEZ yellow, LEZ orange, MZ red, root tissue green) for test image Image 100.",
+        "caption": "Original 405 nm fluorescence input channel (left) with the U-Net^2 tissue-zone prediction overlay (EEZ yellow, LEZ orange, MZ red, root tissue green) for test image Image 100."
+      }
     }
   ]
 }
