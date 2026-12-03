@@ -19127,6 +19127,35 @@
         "alt": "RedEdge reference band of RafanoSet scene IMG_0081 with the manual wild-radish ground-truth mask overlay (green) and the VIA-rebuilt mask outline (magenta).",
         "caption": "RedEdge reference band of RafanoSet scene IMG_0081 with the manual wild-radish ground-truth mask overlay (green) and the VIA-rebuilt mask outline (magenta)."
       }
+    },
+    {
+      "public_id": "p-7939dd81520fd0e355f37dc06e3bcdf0",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "A time-correlated single photon counting SPAD array camera with a bespoke data-processing algorithm for lightsheet fluorescence lifetime imaging (FLIM) and FLIM videos.",
+      "journal": "Scientific reports",
+      "authors": [
+        "Nedbal J, Mattioli Della Rocca F, Ivanova IT, Allan A, Graham J, Walker R, Henderson RK, Suhling K."
+      ],
+      "doi": "10.1038/s41598-024-56122-1",
+      "compute": "CPU",
+      "validated_on": "2026-12-03",
+      "demonstration": "Re-executes the authors' packaged MATLAB simulation (rebinningSIM.m, figshare 21324708) in Octave on CPU, regenerating the paper's Figure-3 Monte-Carlo TDC-linearization graphs for k=25/500/10000/100000; limited to the simulation (no camera data, calibration, or TRI2 fitting).",
+      "semantic_tags": [
+        "organ:cell"
+      ],
+      "preview": {
+        "alt": "Monte-Carlo rebinned photon histogram in virtual equidistant 50-ps TDC bins (k=100000), regenerated with the authors' script",
+        "caption": "Monte-Carlo rebinned photon histogram in virtual equidistant 50-ps TDC bins (k=100000), regenerated with the authors' script"
+      }
     }
   ]
 }
