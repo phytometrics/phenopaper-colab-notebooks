@@ -19264,6 +19264,48 @@
         "alt": "Authors' Fig. A1 regenerated on test tile ts_000000000014: NIR-R-G input, ground truth, YOLO baseline, +OLSC refined mask, and TP/FP/FN error map.",
         "caption": "Authors' Fig. A1 regenerated on test tile ts_000000000014: NIR-R-G input, ground truth, YOLO baseline, +OLSC refined mask, and TP/FP/FN error map."
       }
+    },
+    {
+      "public_id": "p-740b7651673adf7e91b552c243e869ea",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Early detection and genetic insights into salt tolerance in rice by linking physiology and spectral reflectance during seed germination",
+      "journal": "Plant Phenomics",
+      "authors": [
+        "Lei Zhou",
+        "Sheng Xiang",
+        "Hongzhi Xu",
+        "Xintong Zhang",
+        "Yu Wang",
+        "Kaihao Cheng",
+        "Chengqiang Ding",
+        "Yanfeng Ding",
+        "Shichao Jin"
+      ],
+      "doi": "10.1016/j.plaphe.2026.100271",
+      "compute": "CPU",
+      "validated_on": "2026-12-04",
+      "demonstration": "Executed the author's rdCV-PLSR (100 repeats x 10x10-fold CV, LV 1-20) predicting measured MDA from 629-band hyperspectral spectra of 218 rice-seed samples (pooled R2 0.54; 24 h model R2 0.34) and the author's K-means tolerance grouping of the 118-accession morphology panel (18-accession tolerant cluster); dynamic prediction, TSI, heritability and GWAS stages are out of scope.",
+      "semantic_tags": [
+        "crop:rice",
+        "modality:spectral",
+        "organ:seed",
+        "task:classification",
+        "task:physiology",
+        "trait:stress_response"
+      ],
+      "preview": {
+        "alt": "rdCV-PLSR out-of-fold predictions vs measured MDA for 218 rice-seed samples (mean of 100 repeats, pooled model; R2 0.54, RMSE 4.48).",
+        "caption": "rdCV-PLSR out-of-fold predictions vs measured MDA for 218 rice-seed samples (mean of 100 repeats, pooled model; R2 0.54, RMSE 4.48)."
+      }
     }
   ]
 }
