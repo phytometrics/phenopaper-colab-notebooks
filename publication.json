@@ -19156,6 +19156,39 @@
         "alt": "Monte-Carlo rebinned photon histogram in virtual equidistant 50-ps TDC bins (k=100000), regenerated with the authors' script",
         "caption": "Monte-Carlo rebinned photon histogram in virtual equidistant 50-ps TDC bins (k=100000), regenerated with the authors' script"
       }
+    },
+    {
+      "public_id": "p-337b67a1b28bc14ca024ff63b2dc5b6c",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "GWAS identifies candidate genes controlling adventitious rooting in Populus trichocarpa .",
+      "journal": "Horticulture research",
+      "authors": [
+        "Nagle MF, Yuan J, Kaur D, Ma C, Peremyslova E, Jiang Y, Zahl B, Niño de Rivera A, Muchero W, Fuxin L, Strauss SH."
+      ],
+      "doi": "10.1093/hr/uhad125",
+      "compute": "CPU",
+      "validated_on": "2026-12-03",
+      "demonstration": "Runs the authors' pinned MTMC-SKAT R workflow (3 kb windows, 1 kb stagger, adaptive Monte Carlo resampling to 2 significant figures) on their embedded 200-genotype poplar Chr10 fixture; a method-subsection demonstration only — the paper's root-image phenotyping and reported associations are not reproducible from public materials.",
+      "semantic_tags": [
+        "crop:poplar",
+        "organ:root",
+        "task:morphology",
+        "task:time_series",
+        "trait:root_architecture"
+      ],
+      "preview": {
+        "alt": "Manhattan plot (created for this notebook) of MTMC-SKAT per-window SKAT p-values across the authors' 200-genotype poplar chromosome-10 fixture",
+        "caption": "Manhattan plot (created for this notebook) of MTMC-SKAT per-window SKAT p-values across the authors' 200-genotype poplar chromosome-10 fixture"
+      }
     }
   ]
 }
