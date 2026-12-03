@@ -19032,6 +19032,36 @@
         "alt": "CHM deviation between 2 and 16 pulses/m2 by algorithm across nine US sites (authors' section-5.3 boxplot code)",
         "caption": "CHM deviation between 2 and 16 pulses/m2 by algorithm across nine US sites (authors' section-5.3 boxplot code)"
       }
+    },
+    {
+      "public_id": "p-bf553950a7e70c3f0bd584871d43a040",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Comparison of four light-response models using relative curvature measures of nonlinearity.",
+      "journal": "Scientific reports",
+      "authors": [
+        "He K, Wang L, Ratkowsky DA, Shi P."
+      ],
+      "doi": "10.1038/s41598-024-75325-0",
+      "compute": "CPU",
+      "validated_on": "2026-12-03",
+      "demonstration": "Fits the paper's four photosynthetic light-response models (plus reparameterized RHM) to one Chen-2016 dataset with the authors' IPEC 1.1.0 and reproduces the published parameters, RMSE, curvatures, Kc and skewness grades for that single dataset; the 42-dataset statistics are out of scope.",
+      "semantic_tags": [
+        "task:physiology",
+        "trait:photosynthesis"
+      ],
+      "preview": {
+        "alt": "Fitted light-response curves for dataset 1-1: data with EM, RHM, NHM, MRHM and Repar-RHM IPEC fits, annotated with parameters, RMSE and curvatures",
+        "caption": "Fitted light-response curves for dataset 1-1: data with EM, RHM, NHM, MRHM and Repar-RHM IPEC fits, annotated with parameters, RMSE and curvatures"
+      }
     }
   ]
 }
