@@ -19664,6 +19664,39 @@
         "alt": "Middle input frames of Movies S1 (+sucrose) and S2 (-sucrose) with the measured thallus mask outline (green) from the authors' threshold pipeline",
         "caption": "Middle input frames of Movies S1 (+sucrose) and S2 (-sucrose) with the measured thallus mask outline (green) from the authors' threshold pipeline"
       }
+    },
+    {
+      "public_id": "p-56c1474cf6a4a17df42be21fac1600ab",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "hemispheR: an R package for fisheye canopy image analysis",
+      "journal": "Agricultural and Forest Meteorology.",
+      "authors": [
+        "Chianucci F, Macek M."
+      ],
+      "doi": "10.1016/j.agrformet.2023.109470",
+      "compute": "CPU",
+      "validated_on": "2026-12-04",
+      "demonstration": "Runs the authors' hemispheR 1.2.0 pipeline (import, Otsu binarization, lens-corrected gap fraction, LAI/openness inversion) on the package-bundled chestnut fisheye example, matching the published README reference values; single-example demonstration only, not the paper's dataset-level validations.",
+      "semantic_tags": [
+        "environment:field",
+        "modality:rgb",
+        "organ:whole_plant",
+        "task:morphology",
+        "trait:leaf_traits"
+      ],
+      "preview": {
+        "alt": "Imported chestnut fisheye image (blue channel) with the applied Coolpix4500+FC-E8 circular mask (hemispheR display output)",
+        "caption": "Imported chestnut fisheye image (blue channel) with the applied Coolpix4500+FC-E8 circular mask (hemispheR display output)"
+      }
     }
   ]
 }
