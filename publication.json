@@ -19593,6 +19593,43 @@
         "alt": "Author-provided binary DCP samples (true LAI 0.78-3.11, FD_LAI commit 1443b87b) with verified gap-pixel value; the actual inputs processed by this reproduction.",
         "caption": "Author-provided binary DCP samples (true LAI 0.78-3.11, FD_LAI commit 1443b87b) with verified gap-pixel value; the actual inputs processed by this reproduction."
       }
+    },
+    {
+      "public_id": "p-10233519f38d43e832a4f8657edbc2cd",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "BluVision Root: automated image analysis software for high-throughput phenotyping of Fusarium root rot in cereal seedlings",
+      "journal": "SoftwareX",
+      "authors": [
+        "Stefanie Lück",
+        "Moozhan Serpoush",
+        "Dimitar Douchkov"
+      ],
+      "doi": "10.1016/j.softx.2026.103132",
+      "compute": "CPU + T4 GPU",
+      "validated_on": "2026-12-04",
+      "demonstration": "Runs the authors' unmodified BluVision Root YOLOv8s-seg inference pipeline on the bundled MB0361 test fixture (5 plates, 2 dai) with the bundled weights, producing per-object/per-lane severity CSVs and HTML QC reports; training, the 148-sample validation and the Zenodo supplement are out of scope.",
+      "semantic_tags": [
+        "environment:laboratory",
+        "modality:rgb",
+        "organ:root",
+        "task:annotation_qc",
+        "task:segmentation",
+        "task:stress_disease",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "Macrobot plate F34-1: preprocessed input (left) and YOLOv8s-seg prediction polygon overlay (right, red = Fusarium infection, green = root tissue)",
+        "caption": "Macrobot plate F34-1: preprocessed input (left) and YOLOv8s-seg prediction polygon overlay (right, red = Fusarium infection, green = root tissue)"
+      }
     }
   ]
 }
