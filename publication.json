@@ -19484,6 +19484,38 @@
         "alt": "RustNet tile-based inference on released stage-2 drone photos: red boxes mark tiles scored at or above 0.5 stripe rust (model prediction); titles show the reference folder label and field-level decision.",
         "caption": "RustNet tile-based inference on released stage-2 drone photos: red boxes mark tiles scored at or above 0.5 stripe rust (model prediction); titles show the reference folder label and field-level decision."
       }
+    },
+    {
+      "public_id": "p-b359a9e485ec64acfdb3f7a456a3206c",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Analyzing trait-climate relationships within and among taxa using machine learning and herbarium specimens.",
+      "journal": "American journal of botany",
+      "authors": [
+        "Wilde BC, Bragg JG, Cornwell W."
+      ],
+      "doi": "10.1002/ajb2.16167",
+      "compute": "CPU",
+      "validated_on": "2026-12-04",
+      "demonstration": "Reruns the authors' Validation.R on the released Syzygium measurement logs, reproducing the published RMSE 2.0356 and the Fig. S1 panels; the unreleased CNN measurement stage remains out of scope.",
+      "semantic_tags": [
+        "organ:leaf",
+        "task:morphology",
+        "task:object_detection",
+        "trait:leaf_traits"
+      ],
+      "preview": {
+        "alt": "Panel A from the authors' Validation.R: predicted vs hand-labeled validation leaf areas (log-log) for the select training set; reproduced RMSE 2.0356 cm^2.",
+        "caption": "Panel A from the authors' Validation.R: predicted vs hand-labeled validation leaf areas (log-log) for the select training set; reproduced RMSE 2.0356 cm^2."
+      }
     }
   ]
 }
