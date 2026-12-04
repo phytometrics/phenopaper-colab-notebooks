@@ -19373,6 +19373,38 @@
         "alt": "Reproduced Figure 1: Spring32 total/primary/lateral root length trajectories (mean +/- SE) under high, low, trace, and zero nitrate over days 5-17",
         "caption": "Reproduced Figure 1: Spring32 total/primary/lateral root length trajectories (mean +/- SE) under high, low, trace, and zero nitrate over days 5-17"
       }
+    },
+    {
+      "public_id": "p-eda9fc02d8009d4d148f9d991a6522a5",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Improving measurements of the falling trajectory and terminal velocity of wind-dispersed seeds.",
+      "journal": "Ecology and evolution",
+      "authors": [
+        "Zhu J, Buchmann CM, Schurr FM."
+      ],
+      "doi": "10.1002/ece3.9183",
+      "compute": "CPU",
+      "validated_on": "2026-12-04",
+      "demonstration": "Runs the authors' velocimeter R package worked example (pinned commit 768d350) in Colab on CPU: calibration refits, terminal velocity of one Agrimonia eupatoria recording via the physical free-fall model (vt.phys 6.4246 m/s), and fit diagnostics; raw-video ImageJ processing and dataset-level results are out of scope.",
+      "semantic_tags": [
+        "environment:laboratory",
+        "organ:seed",
+        "task:morphology",
+        "task:reconstruction"
+      ],
+      "preview": {
+        "alt": "Reconstructed vertical falling trajectory of one Agrimonia eupatoria seed (points) with the fitted physical free-fall model (red), plus x-z and y-z path projections; notebook-added visualization from the executed run.",
+        "caption": "Reconstructed vertical falling trajectory of one Agrimonia eupatoria seed (points) with the fitted physical free-fall model (red), plus x-z and y-z path projections; notebook-added visualization from the executed run."
+      }
     }
   ]
 }
