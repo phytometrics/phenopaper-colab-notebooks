@@ -19516,6 +19516,50 @@
         "alt": "Panel A from the authors' Validation.R: predicted vs hand-labeled validation leaf areas (log-log) for the select training set; reproduced RMSE 2.0356 cm^2.",
         "caption": "Panel A from the authors' Validation.R: predicted vs hand-labeled validation leaf areas (log-log) for the select training set; reproduced RMSE 2.0356 cm^2."
       }
+    },
+    {
+      "public_id": "p-134a2a17f364d3b553b26b4318f859de",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Quantifying Tree-Level Branch Turnover Rates Using Terrestrial LiDAR",
+      "journal": "bioRxiv",
+      "authors": [
+        "Dawson, J.",
+        "Chen, S.",
+        "Calders, K.",
+        "Malhi, Y.",
+        "Moorthy Parvath, S. K.",
+        "Salguero-Gomez, R."
+      ],
+      "doi": "10.64898/2026.11.27.769744",
+      "compute": "CPU",
+      "validated_on": "2026-12-04",
+      "demonstration": "Runs the authors' same-year noise check (trunk standardisation + three-phase branch matching) on repeat 2016 TreeQSM v2.0 QSMs of three Wytham trees, selectively extracted over HTTP ranges from Zenodo record 7307956; a partial validation-scope reproduction, not the bi-temporal 2016-2022 case study.",
+      "semantic_tags": [
+        "environment:field",
+        "modality:point_cloud",
+        "organ:leaf",
+        "organ:stem",
+        "organ:whole_plant",
+        "task:reconstruction",
+        "task:registration",
+        "task:time_series",
+        "task:tracking",
+        "trait:architecture",
+        "trait:biomass"
+      ],
+      "preview": {
+        "alt": "Input preview: side-view scatter of two TreeQSM v2.0 repeat reconstructions of Wytham tree 555 (2016 point cloud, Zenodo 7307956), cylinders coloured by branch order (0 = trunk). This is the actual input the branch matcher receives.",
+        "caption": "Input preview: side-view scatter of two TreeQSM v2.0 repeat reconstructions of Wytham tree 555 (2016 point cloud, Zenodo 7307956), cylinders coloured by branch order (0 = trunk). This is the actual input the branch matcher receives."
+      }
     }
   ]
 }
