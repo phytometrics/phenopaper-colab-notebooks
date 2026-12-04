@@ -19560,6 +19560,39 @@
         "alt": "Input preview: side-view scatter of two TreeQSM v2.0 repeat reconstructions of Wytham tree 555 (2016 point cloud, Zenodo 7307956), cylinders coloured by branch order (0 = trunk). This is the actual input the branch matcher receives.",
         "caption": "Input preview: side-view scatter of two TreeQSM v2.0 repeat reconstructions of Wytham tree 555 (2016 point cloud, Zenodo 7307956), cylinders coloured by branch order (0 = trunk). This is the actual input the branch matcher receives."
       }
+    },
+    {
+      "public_id": "p-4192133f886e8efd4d7565dd78c32925",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Correcting for the clumping effect in leaf area index calculations using one-dimensional fractal dimension",
+      "journal": "Remote Sensing of Environment",
+      "authors": [
+        "Lai Y, Mu X, Li W, Zou J, Bian Y, Zhou K, Hu R, Li L, Xie D, Yan G."
+      ],
+      "doi": "10.1016/j.rse.2022.113259",
+      "compute": "CPU",
+      "validated_on": "2026-12-04",
+      "demonstration": "Per-row 1DFD clumping-corrected LAI (Lai et al. 2022, Eqs. 1-19) executed on five author-provided binary DCP samples on CPU; the four homogeneous scenes reproduce within the paper's reported RD envelope while the strongly clumped scene is substantially overestimated, a documented limitation of the published equations.",
+      "semantic_tags": [
+        "environment:field",
+        "modality:rgb",
+        "organ:whole_plant",
+        "task:morphology",
+        "trait:leaf_traits"
+      ],
+      "preview": {
+        "alt": "Author-provided binary DCP samples (true LAI 0.78-3.11, FD_LAI commit 1443b87b) with verified gap-pixel value; the actual inputs processed by this reproduction.",
+        "caption": "Author-provided binary DCP samples (true LAI 0.78-3.11, FD_LAI commit 1443b87b) with verified gap-pixel value; the actual inputs processed by this reproduction."
+      }
     }
   ]
 }

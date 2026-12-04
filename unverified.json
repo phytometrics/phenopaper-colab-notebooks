@@ -500,22 +500,6 @@
       "notebook_sha256": "1c5ef268dbad04007c1f07178ebaac40dad1338aa7d681b9b60f86ffaabdf738",
       "source_sha256": "1fb17522d9b72171352bc8db66063617f4037dd7cde4cdb3d99c370624102d69",
       "code_cells": 20
-    },
-    {
-      "public_id": "p-4192133f886e8efd4d7565dd78c32925",
-      "title": "Correcting for the clumping effect in leaf area index calculations using one-dimensional fractal dimension",
-      "journal": "Remote Sensing of Environment",
-      "authors": [
-        "Lai Y, Mu X, Li W, Zou J, Bian Y, Zhou K, Hu R, Li L, Xie D, Yan G."
-      ],
-      "investigation_run_id": "p-4192133f886e8efd4d7565dd78c32925-20261204T081758Z-2099292",
-      "status": "failed",
-      "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-12-04T10:28:10.514Z] from simulated scenes show that the LAI estimated using the 1DFD                             Data will be made available on request. | [2026-12-04T10:28:10.514Z] method from digital cover photography (DCP) images achieves the best | [2026-12-04T10:28:10.514Z] agreement with a reference LAI (RMSE = 0.28 and R2 = 0.98 for circular                   Acknowledgements | Required queue-result.json is unavailable or invalid: FileNotFoundError",
-      "created_on": "2026-12-04",
-      "notebook_path": "notebooks/unverified/p-4192133f886e8efd4d7565dd78c32925.ipynb",
-      "notebook_sha256": "0d382a001801093ab99b765e5a55aa4dc1be5d66f82893654015f011632d7430",
-      "source_sha256": "1d899ef7366ea8ad8d3beb5b79032449ced6016adc1871531a65801ba9152df7",
-      "code_cells": 8
     }
   ]
 }
