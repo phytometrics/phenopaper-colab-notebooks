@@ -2058,6 +2058,20 @@
         "Kalhari Manawasinghe",
         "Karen Tanino"
       ]
+    },
+    {
+      "public_id": "p-4192133f886e8efd4d7565dd78c32925",
+      "title": "Correcting for the clumping effect in leaf area index calculations using one-dimensional fractal dimension",
+      "journal": "Remote Sensing of Environment",
+      "authors": [
+        "Lai Y, Mu X, Li W, Zou J, Bian Y, Zhou K, Hu R, Li L, Xie D, Yan G."
+      ],
+      "investigation_run_id": "p-4192133f886e8efd4d7565dd78c32925-20261204T081758Z-2099292",
+      "run_id": "p-4192133f886e8efd4d7565dd78c32925-20261204T091742Z",
+      "status": "failed",
+      "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-12-04T10:28:10.514Z] from simulated scenes show that the LAI estimated using the 1DFD                             Data will be made available on request. | [2026-12-04T10:28:10.514Z] method from digital cover photography (DCP) images achieves the best | [2026-12-04T10:28:10.514Z] agreement with a reference LAI (RMSE = 0.28 and R2 = 0.98 for circular                   Acknowledgements | Required queue-result.json is unavailable or invalid: FileNotFoundError",
+      "created_on": "2026-12-04",
+      "notebook_path": "notebooks/unverified/p-4192133f886e8efd4d7565dd78c32925.ipynb"
     }
   ]
 }
