@@ -19405,6 +19405,38 @@
         "alt": "Reconstructed vertical falling trajectory of one Agrimonia eupatoria seed (points) with the fitted physical free-fall model (red), plus x-z and y-z path projections; notebook-added visualization from the executed run.",
         "caption": "Reconstructed vertical falling trajectory of one Agrimonia eupatoria seed (points) with the fitted physical free-fall model (red), plus x-z and y-z path projections; notebook-added visualization from the executed run."
       }
+    },
+    {
+      "public_id": "p-4a9bbcfc3bb95febba45547774acf3e9",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Multi-view triangulation without correspondences",
+      "journal": "Computers and Electronics in Agriculture.",
+      "authors": [
+        "Gaillard M, Benes B, Tross MC, Schnable JC."
+      ],
+      "doi": null,
+      "compute": "CPU",
+      "validated_on": "2026-12-04",
+      "demonstration": "Runs the authors' unmodified C++ pipeline (pinned commit edae936) to count sorghum leaves from 8 calibrated views without correspondences on the bundled 2018 dataset, with R2=0.955/RMSE=0.49/agreement 90% vs human counts; paper-level multi-dataset results are not reproduced.",
+      "semantic_tags": [
+        "environment:growth_chamber",
+        "organ:leaf",
+        "task:counting",
+        "task:reconstruction"
+      ],
+      "preview": {
+        "alt": "Leaf counts predicted by multi-view triangulation vs human observations (sorghum 2018, authors' evaluation script): R2=0.955, RMSE=0.49, exact agreement 90%.",
+        "caption": "Leaf counts predicted by multi-view triangulation vs human observations (sorghum 2018, authors' evaluation script): R2=0.955, RMSE=0.49, exact agreement 90%."
+      }
     }
   ]
 }
