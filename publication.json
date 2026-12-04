@@ -19630,6 +19630,40 @@
         "alt": "Macrobot plate F34-1: preprocessed input (left) and YOLOv8s-seg prediction polygon overlay (right, red = Fusarium infection, green = root tissue)",
         "caption": "Macrobot plate F34-1: preprocessed input (left) and YOLOv8s-seg prediction polygon overlay (right, red = Fusarium infection, green = root tissue)"
       }
+    },
+    {
+      "public_id": "p-359bda356da144aff9c71453259d97d8",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Automated imaging of duckweed growth and development.",
+      "journal": "Plant direct",
+      "authors": [
+        "Cox KL, Manchego J, Meyers BC, Czymmek KJ, Harkess A."
+      ],
+      "doi": "10.1002/pld3.439",
+      "compute": "CPU",
+      "validated_on": "2026-12-04",
+      "demonstration": "Runs the authors' PlantCV threshold pipeline over the paper's own 68-frame hourly time-lapse movies (+/- sucrose) and reproduces the average hourly growth-rate comparison (0.61 vs 0.63, 0.16 vs 0.15 percent per hour); single-example plausibility check with a documented PlantCV 4.x port, no mm² calibration.",
+      "semantic_tags": [
+        "environment:laboratory",
+        "modality:microscopy",
+        "organ:whole_plant",
+        "task:morphology",
+        "task:time_series",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "Middle input frames of Movies S1 (+sucrose) and S2 (-sucrose) with the measured thallus mask outline (green) from the authors' threshold pipeline",
+        "caption": "Middle input frames of Movies S1 (+sucrose) and S2 (-sucrose) with the measured thallus mask outline (green) from the authors' threshold pipeline"
+      }
     }
   ]
 }
