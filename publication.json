@@ -19724,6 +19724,37 @@
         "alt": "Input MIP (e1) of the 3-dpf double-transgenic zebrafish retina with the authors' drawn line ROI from RoiSetLine.zip (Zenodo 5735442) overlaid",
         "caption": "Input MIP (e1) of the 3-dpf double-transgenic zebrafish retina with the authors' drawn line ROI from RoiSetLine.zip (Zenodo 5735442) overlaid"
       }
+    },
+    {
+      "public_id": "p-d50b5edbf726e46737bc3cd5746dddf9",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Phenotyping single-cell motility in microfluidic confinement.",
+      "journal": "eLife",
+      "authors": [
+        "Bentley SA, Laeverenz-Schlogelhofer H, Anagnostidis V, Cammann J, Mazza MG, Gielen F, Wan KY."
+      ],
+      "doi": "10.7554/elife.76519",
+      "compute": "CPU",
+      "validated_on": "2026-12-05",
+      "demonstration": "Reproduces the eLife 2022 macrostate analysis (state probabilities, transition-rate networks, survival) for CR and PO in 120 um red-light traps from the authors' released states, with an independent trajectory reclassification validated at 0.78 (CR) / 0.98 (PO) frame-level agreement; single-condition N=5-cell scope only.",
+      "semantic_tags": [
+        "organ:cell",
+        "task:physiology",
+        "task:tracking"
+      ],
+      "preview": {
+        "alt": "Raw 5-minute trajectories of CR and PO in a 120 um trap, coloured by the authors' per-frame motility states (stop/run/shock-tumble)",
+        "caption": "Raw 5-minute trajectories of CR and PO in a 120 um trap, coloured by the authors' per-frame motility states (stop/run/shock-tumble)"
+      }
     }
   ]
 }
