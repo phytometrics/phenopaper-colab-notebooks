@@ -19968,6 +19968,37 @@
         "alt": "PlantVillage tomato leaf inputs with folder-based reference labels, model prediction overlay, and top-5 class probabilities (MobileNetV2)",
         "caption": "PlantVillage tomato leaf inputs with folder-based reference labels, model prediction overlay, and top-5 class probabilities (MobileNetV2)"
       }
+    },
+    {
+      "public_id": "p-e8142f6e0df1ab90d09ef95bfa02a47e",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Using positional information to provide context for biological image analysis with MorphoGraphX 2.0.",
+      "journal": "eLife",
+      "authors": [
+        "Strauss S, Runions A, Lane B, Eschweiler D, Bajpai N, Trozzi N, Routier-Kierzkowska AL, Yoshida S, Rodrigues da Silveira S, Vijayan A, Tofanelli R, Majda M, Echevin E, Le Gloanec C, Bertrand-Rakusova H, Adibi M, Schneitz K, Bassel GW, Kierzkowski D, Stegmaier J, Tsiantis M, Smith RS."
+      ],
+      "doi": "10.7554/elife.72601",
+      "compute": "CPU",
+      "validated_on": "2026-12-05",
+      "demonstration": "Adapted Python reproduction of the MorphoGraphX 2.0 gynoecium analysis (eLife 72601 Fig 4E-H): the authors' released segmented mesh, measure exports, hand-labeled SVM training cells and released model parameters are re-analyzed in Colab; our RBF-SVM reproduces their published 867-cell classification at 86% agreement, while MGX's GUI, mesh extraction and CNN add-on stay out of scope.",
+      "semantic_tags": [
+        "modality:microscopy",
+        "task:annotation_qc",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "Fig 4E data: the authors' segmented gynoecium surface mesh (parsed from MGXM 2.0) colored by their exported cell minor-axis-length heat values",
+        "caption": "Fig 4E data: the authors' segmented gynoecium surface mesh (parsed from MGXM 2.0) colored by their exported cell minor-axis-length heat values"
+      }
     }
   ]
 }
