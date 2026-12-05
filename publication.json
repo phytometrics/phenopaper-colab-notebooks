@@ -19851,6 +19851,40 @@
         "alt": "Original test-split seed images with each pretrained model's top-1 prediction compared against the ground-truth species (OK = correct, WRONG = incorrect).",
         "caption": "Original test-split seed images with each pretrained model's top-1 prediction compared against the ground-truth species (OK = correct, WRONG = incorrect)."
       }
+    },
+    {
+      "public_id": "p-a02b8543119c309dd79ea5f838a54027",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Quantifying uncertainty in high resolution biophysical variable retrieval with machine learning",
+      "journal": "Remote Sensing of Environment",
+      "authors": [
+        "Martínez-Ferrer L, Moreno-Martínez Á, Campos-Taberner M, García-Haro FJ, Muñoz Marí J, Running SW, Kimball J, Clinton N, Camps-Valls G."
+      ],
+      "doi": "10.1016/j.rse.2022.113199",
+      "compute": "CPU",
+      "validated_on": "2026-12-05",
+      "demonstration": "Exact NumPy port of the authors' pinned GEE BioNet code computing FAPAR and LAI with epistemic, aleatoric and calibrated total uncertainty on one real 18x18 km Landsat 5 window (Aug 2011) with the authors' illustrative constant band errors; HISTARFM production chain and dataset-level validation out of scope.",
+      "semantic_tags": [
+        "modality:spectral",
+        "organ:whole_plant",
+        "task:physiology",
+        "trait:leaf_traits",
+        "trait:photosynthesis",
+        "trait:water_status"
+      ],
+      "preview": {
+        "alt": "Landsat 5 TM true-color input (B3,B2,B1) of the 18x18 km window at the authors' example point, with the authors' validity mask applied (masked pixels black)",
+        "caption": "Landsat 5 TM true-color input (B3,B2,B1) of the 18x18 km window at the authors' example point, with the authors' validity mask applied (masked pixels black)"
+      }
     }
   ]
 }
