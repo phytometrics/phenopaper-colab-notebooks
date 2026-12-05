@@ -19755,6 +19755,38 @@
         "alt": "Raw 5-minute trajectories of CR and PO in a 120 um trap, coloured by the authors' per-frame motility states (stop/run/shock-tumble)",
         "caption": "Raw 5-minute trajectories of CR and PO in a 120 um trap, coloured by the authors' per-frame motility states (stop/run/shock-tumble)"
       }
+    },
+    {
+      "public_id": "p-9340b1bd54cf0ccc0cff900f94014dab",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Integration of physiologically relevant photosynthetic energy flows into whole genome models of light-driven metabolism.",
+      "journal": "The Plant journal : for cell and molecular biology",
+      "authors": [
+        "Broddrick JT, Ware MA, Jallet D, Palsson BO, Peers G."
+      ],
+      "doi": "10.1111/tpj.15965",
+      "compute": "CPU",
+      "validated_on": "2026-12-05",
+      "demonstration": "Recreates the author notebooks 3A/3B on one CPU runtime: builds LL/HL iLB1035 models from the pinned iLB1034 base model with the PAM fluorescence pseudo-reaction and D1-repair maintenance, then runs the 27-combination dynamic growth sweeps (paper Figure 3) and the Table-2 constraint hierarchy with parsimonious FBA; notebooks 1, 2, 4 and 5A/5B and the Data S1 methods are out of scope.",
+      "semantic_tags": [
+        "modality:fluorescence",
+        "task:physiology",
+        "trait:growth_development",
+        "trait:photosynthesis"
+      ],
+      "preview": {
+        "alt": "Simulated growth rates of Phaeodactylum tricornutum for 27 parameter combinations per condition (LL, HL, HL+bicarbonate), recreating paper Figure 3; means match the published values.",
+        "caption": "Simulated growth rates of Phaeodactylum tricornutum for 27 parameter combinations per condition (LL, HL, HL+bicarbonate), recreating paper Figure 3; means match the published values."
+      }
     }
   ]
 }
