@@ -19697,6 +19697,33 @@
         "alt": "Imported chestnut fisheye image (blue channel) with the applied Coolpix4500+FC-E8 circular mask (hemispheR display output)",
         "caption": "Imported chestnut fisheye image (blue channel) with the applied Coolpix4500+FC-E8 circular mask (hemispheR display output)"
       }
+    },
+    {
+      "public_id": "p-4a049de208a7ff6d15a2c51a7ce2fe71",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "GliaMorph: a modular image analysis toolkit to quantify Müller glial cell morphology.",
+      "journal": "Development (Cambridge, England)",
+      "authors": [
+        "Kugler E, Bravo I, Durmishi X, Marcotti S, Beqiri S, Carrington A, Stramer B, Mattar P, MacDonald RB."
+      ],
+      "doi": "10.1242/dev.201008",
+      "compute": "CPU",
+      "validated_on": "2026-12-05",
+      "demonstration": "Runs the authors' pinned GliaMorph Fiji macros (subregionTool with the authors' shipped line ROIs, splitChannelsTool, zonationTool) headlessly in Colab on the minimum 3-dpf zebrafish retina example, reproducing the apicobasal zonation profiles exactly against the authors' shipped reference outputs; segmentation/quantification steps and interactive ROI drawing are out of scope.",
+      "semantic_tags": [],
+      "preview": {
+        "alt": "Input MIP (e1) of the 3-dpf double-transgenic zebrafish retina with the authors' drawn line ROI from RoiSetLine.zip (Zenodo 5735442) overlaid",
+        "caption": "Input MIP (e1) of the 3-dpf double-transgenic zebrafish retina with the authors' drawn line ROI from RoiSetLine.zip (Zenodo 5735442) overlaid"
+      }
     }
   ]
 }
