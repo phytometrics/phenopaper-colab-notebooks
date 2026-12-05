@@ -19787,6 +19787,37 @@
         "alt": "Simulated growth rates of Phaeodactylum tricornutum for 27 parameter combinations per condition (LL, HL, HL+bicarbonate), recreating paper Figure 3; means match the published values.",
         "caption": "Simulated growth rates of Phaeodactylum tricornutum for 27 parameter combinations per condition (LL, HL, HL+bicarbonate), recreating paper Figure 3; means match the published values."
       }
+    },
+    {
+      "public_id": "p-a37fb864fddc6dddfd0c8b689478feb2",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Quantifying yeast microtubules and spindles using the Toolkit for Automated Microtubule Tracking (TAMiT)",
+      "journal": null,
+      "authors": [
+        "Ansari S, Gergely ZR, Flynn P, Li G, Moore JK, Betterton MD."
+      ],
+      "doi": "10.1101/2023.02.07.527544",
+      "compute": "CPU",
+      "validated_on": "2026-12-05",
+      "demonstration": "Runs the authors' TAMiT SPB detection demo (paper Section 2.2) verbatim under Octave on the author sample image_spb.tif; the companion spindle line demo is blocked inside the pinned author code and is documented, not executed.",
+      "semantic_tags": [
+        "modality:fluorescence",
+        "organ:cell",
+        "task:tracking"
+      ],
+      "preview": {
+        "alt": "TAMiT SPB detection demo output: author sample image_spb.tif (max projection), Gaussian-filtered image, and detected SPB candidate centroids (red)",
+        "caption": "TAMiT SPB detection demo output: author sample image_spb.tif (max projection), Gaussian-filtered image, and detected SPB candidate centroids (red)"
+      }
     }
   ]
 }
