@@ -19928,6 +19928,46 @@
         "alt": "Three URC test images with the authors' gt_4 reference point annotations (green) overlaid.",
         "caption": "Three URC test images with the authors' gt_4 reference point annotations (green) overlaid."
       }
+    },
+    {
+      "public_id": "p-c4c8014e32b0c1d4a02efd0b7025bbeb",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "KRUSHAK HITHAISHI: A MULTIMODAL AI-ENABLED PLATFORM FOR CROP LEAF DISEASE CLASSIFICATION AND MULTILINGUAL FARMER ASSISTANCE",
+      "journal": "EPH - International Journal of Science and Engineering",
+      "authors": [
+        "G. Likhith Kumar",
+        "Pooja V",
+        "G. Sravan",
+        "S. Vishnu Vardhan",
+        "Rashmi P. Karchi"
+      ],
+      "doi": "10.67772/mrezr297",
+      "compute": "CPU",
+      "validated_on": "2026-12-05",
+      "demonstration": "Loads the authors' bundled MobileNetV2 (15-class) and EfficientNetB0 (tomato 10-class) Keras models at a pinned commit and runs their documented preprocessing/inference on two PlantVillage leaf images; a single-example plausibility check that does not verify the paper's reported accuracies.",
+      "semantic_tags": [
+        "crop:pepper",
+        "crop:potato",
+        "crop:tomato",
+        "modality:rgb",
+        "organ:leaf",
+        "task:classification",
+        "task:stress_disease",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "PlantVillage tomato leaf inputs with folder-based reference labels, model prediction overlay, and top-5 class probabilities (MobileNetV2)",
+        "caption": "PlantVillage tomato leaf inputs with folder-based reference labels, model prediction overlay, and top-5 class probabilities (MobileNetV2)"
+      }
     }
   ]
 }
