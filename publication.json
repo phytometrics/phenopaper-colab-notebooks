@@ -19885,6 +19885,49 @@
         "alt": "Landsat 5 TM true-color input (B3,B2,B1) of the 18x18 km window at the authors' example point, with the authors' validity mask applied (masked pixels black)",
         "caption": "Landsat 5 TM true-color input (B3,B2,B1) of the 18x18 km window at the authors' example point, with the authors' validity mask applied (masked pixels black)"
       }
+    },
+    {
+      "public_id": "p-598d7fb8f0b2d32bcf6b474a0ada7636",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "GPDS-Net: Rice plant counting from low-altitude unmanned aerial vehicle images based on global-feature perception and dot-map supervision",
+      "journal": "Smart Agricultural Technology",
+      "authors": [
+        "Xue Zhang",
+        "Xiaodong Bai",
+        "Mohd Halim Mohd Noor",
+        "Aiping Yang",
+        "Jianjun Wang",
+        "Hongyan Liu",
+        "Jianguo Yao"
+      ],
+      "doi": "10.1016/j.atech.2026.102485",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-05",
+      "demonstration": "Reproduces the authors' released URC test evaluation (109 images, checkpoint best_model.pth) with MAE 7.23 / RMSE 9.63 vs paper 7.0/9.5; training and external-dataset generalization are out of scope.",
+      "semantic_tags": [
+        "crop:maize",
+        "crop:rice",
+        "environment:aerial",
+        "environment:field",
+        "organ:root",
+        "organ:whole_plant",
+        "task:counting",
+        "task:object_detection",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "Three URC test images with the authors' gt_4 reference point annotations (green) overlaid.",
+        "caption": "Three URC test images with the authors' gt_4 reference point annotations (green) overlaid."
+      }
     }
   ]
 }
