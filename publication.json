@@ -19818,6 +19818,39 @@
         "alt": "TAMiT SPB detection demo output: author sample image_spb.tif (max projection), Gaussian-filtered image, and detected SPB candidate centroids (red)",
         "caption": "TAMiT SPB detection demo output: author sample image_spb.tif (max projection), Gaussian-filtered image, and detected SPB candidate centroids (red)"
       }
+    },
+    {
+      "public_id": "p-861b6af947318c7bb19dd15180b1ce52",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "OpenSeed: Towards an open-source seed image analysis ecosystem.",
+      "journal": "Plant phenomics (Washington, D.C.)",
+      "authors": [
+        "Liu Y, Bai T, Li T, Fu X, Zheng Y, Hu X."
+      ],
+      "doi": "10.1016/j.plaphe.2026.100302",
+      "compute": "CPU",
+      "validated_on": "2026-12-05",
+      "demonstration": "Runs the released pretrained MNv4-Conv-S and ViT-B/16 ONNX classifiers with the authors' exact test preprocessing on a deterministic 12-image, 12-species sample of the OpenSeed-LZU test split; a small-sample sanity check, not the paper's 30,762-image benchmark.",
+      "semantic_tags": [
+        "environment:field",
+        "environment:laboratory",
+        "organ:seed",
+        "organ:whole_plant",
+        "task:classification"
+      ],
+      "preview": {
+        "alt": "Original test-split seed images with each pretrained model's top-1 prediction compared against the ground-truth species (OK = correct, WRONG = incorrect).",
+        "caption": "Original test-split seed images with each pretrained model's top-1 prediction compared against the ground-truth species (OK = correct, WRONG = incorrect)."
+      }
     }
   ]
 }
