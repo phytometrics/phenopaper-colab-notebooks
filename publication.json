@@ -20124,6 +20124,38 @@
         "alt": "Manhattan plot from the authors' MTMCSKAT_workflow on their 200-genotype poplar example (Chr10 example region): initial SKAT p-values with the top window's permutation-based empirical p-value",
         "caption": "Manhattan plot from the authors' MTMCSKAT_workflow on their 200-genotype poplar example (Chr10 example region): initial SKAT p-values with the top window's permutation-based empirical p-value"
       }
+    },
+    {
+      "public_id": "p-c7a9ac79b2207c1a6fadf9254a88bb72",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "IRimage: open source software for processing images from infrared thermal cameras.",
+      "journal": "PeerJ. Computer science",
+      "authors": [
+        "Pereyra Irujo G."
+      ],
+      "doi": "10.7717/peerj-cs.977",
+      "compute": "CPU",
+      "validated_on": "2026-12-06",
+      "demonstration": "Reproduces the IRimage temperature algorithm (paper Eqs. 1-13) on the authors' bundled test fixture and one paper-validation image, matching the authors' own IRimage output exactly and FLIR Tools within 0.001 C per pixel; single-example scope, ImageJ macro translated to Python.",
+      "semantic_tags": [
+        "modality:thermal",
+        "organ:leaf",
+        "task:preprocessing",
+        "trait:temperature"
+      ],
+      "preview": {
+        "alt": "Original FLIR radiometric JPG (left) and the per-pixel temperature computed in Colab with the paper's IRimage algorithm, rendered with the authors' IRimage.lut palette (right).",
+        "caption": "Original FLIR radiometric JPG (left) and the per-pixel temperature computed in Colab with the paper's IRimage algorithm, rendered with the authors' IRimage.lut palette (right)."
+      }
     }
   ]
 }
