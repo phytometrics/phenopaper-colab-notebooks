@@ -20059,6 +20059,39 @@
         "alt": "Example images in the concentration-weighted PC1-PC2 morphospace (PC1 = length/size, PC2 = width; color = sample concentration)",
         "caption": "Example images in the concentration-weighted PC1-PC2 morphospace (PC1 = length/size, PC2 = width; color = sample concentration)"
       }
+    },
+    {
+      "public_id": "p-59e7b328953a864b2d2c6137014d80e8",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Nontargeted metabolomics-based multiple machine learning modeling boosts early accurate detection for citrus Huanglongbing.",
+      "journal": "Horticulture research",
+      "authors": [
+        "Wang Z, Niu Y, Vashisth T, Li J, Madden R, Livingston TS, Wang Y."
+      ],
+      "doi": "10.1093/hr/uhac145",
+      "compute": "CPU",
+      "validated_on": "2026-12-06",
+      "demonstration": "Executed the paper's six-classifier 12-fold cross-validated metabolomics ML pipeline on the released CN feature tables in Colab; CV accuracies exactly match Table 1 CN, while the author's released external-test step is reported as non-executable (108 vs 707 feature mismatch).",
+      "semantic_tags": [
+        "crop:citrus",
+        "modality:spectroscopy",
+        "task:classification",
+        "task:stress_disease",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "Mean ROC curves per classifier (LR-L1, LR-L2, MLP, RF, GBDT, linear SVM) from the reproduced 12-fold cross-validation on the CN feature tables",
+        "caption": "Mean ROC curves per classifier (LR-L1, LR-L2, MLP, RF, GBDT, linear SVM) from the reproduced 12-fold cross-validation on the CN feature tables"
+      }
     }
   ]
 }
