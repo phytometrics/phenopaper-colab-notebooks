@@ -20156,6 +20156,40 @@
         "alt": "Original FLIR radiometric JPG (left) and the per-pixel temperature computed in Colab with the paper's IRimage algorithm, rendered with the authors' IRimage.lut palette (right).",
         "caption": "Original FLIR radiometric JPG (left) and the per-pixel temperature computed in Colab with the paper's IRimage algorithm, rendered with the authors' IRimage.lut palette (right)."
       }
+    },
+    {
+      "public_id": "p-eb88796123bf697f04ea25eacc25d83e",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Landsat-based detection of mast events in white spruce (Picea glauca) forests",
+      "journal": "Remote sensing of environment.",
+      "authors": [
+        "Garcia M, Zuckerberg B, LaMontagne JM, Townsend PA."
+      ],
+      "doi": "10.1016/j.rse.2020.112278",
+      "compute": "CPU",
+      "validated_on": "2026-12-06",
+      "demonstration": "Reproduces the paper's statistical core on the authors' committed VI-slope table: color VIs carry no mast signal (kappa 0), moisture VIs detect mast years (kappa 0.253), NDVI+NBR is best (kappa 0.359); upstream Landsat preprocessing is out of scope.",
+      "semantic_tags": [
+        "environment:field",
+        "modality:spectral",
+        "organ:seed",
+        "task:classification",
+        "trait:reproductive_traits",
+        "trait:water_status"
+      ],
+      "preview": {
+        "alt": "Late-season Landsat VI slopes from the authors' committed regression table (commit 0aaa6dae), mast site-years marked in red",
+        "caption": "Late-season Landsat VI slopes from the authors' committed regression table (commit 0aaa6dae), mast site-years marked in red"
+      }
     }
   ]
 }
