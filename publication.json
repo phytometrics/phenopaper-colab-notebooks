@@ -20190,6 +20190,44 @@
         "alt": "Late-season Landsat VI slopes from the authors' committed regression table (commit 0aaa6dae), mast site-years marked in red",
         "caption": "Late-season Landsat VI slopes from the authors' committed regression table (commit 0aaa6dae), mast site-years marked in red"
       }
+    },
+    {
+      "public_id": "p-49d21be543ada2c09dc80e26e9349b6c",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Development and Preliminary Image-Based Evaluation of a Standard Area Diagram Set for Downy Mildew (Peronospora sparsa) Severity on Detached Rose Leaves",
+      "journal": "International Journal of Plant Biology",
+      "authors": [
+        "Pablo Israel Alvarez-Romero",
+        "Ana María Gramal-Andrango",
+        "Lisbeth del Rocío Espinoza-Lozano",
+        "Hamilton Octavio Intriago-Reyna",
+        "Vanessa Belén Morales-León",
+        "Ana Francisca Tibúrcia Amorim Ferreira e Ferreira"
+      ],
+      "doi": "10.3390/ijpb17110132",
+      "compute": "CPU",
+      "validated_on": "2026-12-07",
+      "demonstration": "Reruns the authors' deposited R analysis (File S1) end-to-end on the anonymised rater matrix, reproducing Lin's concordance statistics and figures with summary_R.txt byte-identical to the authors' deposited results; the article's SAD effect is confounded with session order (preliminary evaluation).",
+      "semantic_tags": [
+        "environment:greenhouse",
+        "modality:rgb",
+        "organ:leaf",
+        "task:stress_disease",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "Evaluation leaf image C01 (400 dpi scan from the author deposit) labeled with its Assess 2.0 reference severity (11.76% diseased area) and two example rater estimates",
+        "caption": "Evaluation leaf image C01 (400 dpi scan from the author deposit) labeled with its Assess 2.0 reference severity (11.76% diseased area) and two example rater estimates"
+      }
     }
   ]
 }
