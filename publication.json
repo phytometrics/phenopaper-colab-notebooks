@@ -20026,6 +20026,39 @@
         "alt": "Left: Pou4f3-channel maximum-intensity projection of the authors' neomycin-treated example utricle CZI (input). Right: the authors' macro output — bare outlines of the 1113 automatically counted particles (Analyze Particles, size 21-inf um^2, circularity 0.30-1.00).",
         "caption": "Left: Pou4f3-channel maximum-intensity projection of the authors' neomycin-treated example utricle CZI (input). Right: the authors' macro output — bare outlines of the 1113 automatically counted particles (Analyze Particles, size 21-inf um^2, circularity 0.30-1.00)."
       }
+    },
+    {
+      "public_id": "p-ac5859de56ce2b4e1084b339dae79585",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Length, width, shape regularity, and chain structure: time series analysis of phytoplankton morphology from imagery.",
+      "journal": "Limnology and oceanography",
+      "authors": [
+        "Sonnet V, Guidi L, Mouw CB, Puggioni G, Ayata SD."
+      ],
+      "doi": "10.1002/lno.12171",
+      "compute": "CPU",
+      "validated_on": "2026-12-06",
+      "demonstration": "Re-runs the authors' concentration-weighted Box-Cox PCA morphospace workflow (spidr) on their bundled 25,750-image example and validates the SVD reprojection on CPU; the full 68.5M-image reprojection, RDA and DLM analyses are out of scope because their inputs are not archived.",
+      "semantic_tags": [
+        "environment:field",
+        "organ:cell",
+        "task:morphology",
+        "task:time_series",
+        "trait:architecture"
+      ],
+      "preview": {
+        "alt": "Example images in the concentration-weighted PC1-PC2 morphospace (PC1 = length/size, PC2 = width; color = sample concentration)",
+        "caption": "Example images in the concentration-weighted PC1-PC2 morphospace (PC1 = length/size, PC2 = width; color = sample concentration)"
+      }
     }
   ]
 }
