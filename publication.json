@@ -20092,6 +20092,38 @@
         "alt": "Mean ROC curves per classifier (LR-L1, LR-L2, MLP, RF, GBDT, linear SVM) from the reproduced 12-fold cross-validation on the CN feature tables",
         "caption": "Mean ROC curves per classifier (LR-L1, LR-L2, MLP, RF, GBDT, linear SVM) from the reproduced 12-fold cross-validation on the CN feature tables"
       }
+    },
+    {
+      "public_id": "p-8d438d4f53947f115777a1c77f62ee2f",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "GWAS identifies candidate genes controlling adventitious rooting in Populus trichocarpa",
+      "journal": null,
+      "authors": [
+        "Nagle MF, Yuan J, Kaur D, Ma C, Peremyslova E, Jiang Y, Willig CJ, Goralogia GS, de Rivera AN, McEldowney M, Goddard A, Magnuson A, Muchero W, Fuxin L, Strauss SH."
+      ],
+      "doi": "10.1101/2022.06.14.496209",
+      "compute": "CPU",
+      "validated_on": "2026-12-06",
+      "demonstration": "Runs the authors' pinned MTMC-SKAT R package (mtmcskat v0.1.1 @ f4fd793) on the authors' embedded 200-genotype poplar example: their full test suite passes against shipped reference results and the documented end-to-end GWAS workflow produces a results table and Manhattan plot; the paper's own root-trait GWAS data is private (on request only), so this validates the association-mapping machinery, not the published root-trait results.",
+      "semantic_tags": [
+        "crop:poplar",
+        "organ:root",
+        "task:morphology",
+        "trait:root_architecture"
+      ],
+      "preview": {
+        "alt": "Manhattan plot from the authors' MTMCSKAT_workflow on their 200-genotype poplar example (Chr10 example region): initial SKAT p-values with the top window's permutation-based empirical p-value",
+        "caption": "Manhattan plot from the authors' MTMCSKAT_workflow on their 200-genotype poplar example (Chr10 example region): initial SKAT p-values with the top window's permutation-based empirical p-value"
+      }
     }
   ]
 }
