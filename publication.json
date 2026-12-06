@@ -19999,6 +19999,33 @@
         "alt": "Fig 4E data: the authors' segmented gynoecium surface mesh (parsed from MGXM 2.0) colored by their exported cell minor-axis-length heat values",
         "caption": "Fig 4E data: the authors' segmented gynoecium surface mesh (parsed from MGXM 2.0) colored by their exported cell minor-axis-length heat values"
       }
+    },
+    {
+      "public_id": "p-5dda5470d0d690540a9a89b5220173a4",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Semi-automated quantification of hair cells in the mature mouse utricle.",
+      "journal": "Hearing research",
+      "authors": [
+        "Sung CYW, Barzik M, Costain T, Wang L, Cunningham LL."
+      ],
+      "doi": "10.1016/j.heares.2021.108429",
+      "compute": "CPU",
+      "validated_on": "2026-12-05",
+      "demonstration": "Runs the authors' published ImageJ utricle hair-cell counting macro headless in Fiji on the authors' neomycin-treated example CZI (raw automated count 1113 Pou4f3+ particles); the paper's manual-correction step and dataset-level statistics are not reproduced.",
+      "semantic_tags": [],
+      "preview": {
+        "alt": "Left: Pou4f3-channel maximum-intensity projection of the authors' neomycin-treated example utricle CZI (input). Right: the authors' macro output — bare outlines of the 1113 automatically counted particles (Analyze Particles, size 21-inf um^2, circularity 0.30-1.00).",
+        "caption": "Left: Pou4f3-channel maximum-intensity projection of the authors' neomycin-treated example utricle CZI (input). Right: the authors' macro output — bare outlines of the 1113 automatically counted particles (Analyze Particles, size 21-inf um^2, circularity 0.30-1.00)."
+      }
     }
   ]
 }
