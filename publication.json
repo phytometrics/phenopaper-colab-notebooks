@@ -20228,6 +20228,37 @@
         "alt": "Evaluation leaf image C01 (400 dpi scan from the author deposit) labeled with its Assess 2.0 reference severity (11.76% diseased area) and two example rater estimates",
         "caption": "Evaluation leaf image C01 (400 dpi scan from the author deposit) labeled with its Assess 2.0 reference severity (11.76% diseased area) and two example rater estimates"
       }
+    },
+    {
+      "public_id": "p-3298ea6ef97ea42752a26bc1d72d404d",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Estimating chromosome sizes from karyotype images enables validation of de novo assemblies",
+      "journal": null,
+      "authors": [
+        "Ludwig A, Dibrov A, Myers G, Pippel M."
+      ],
+      "doi": "10.1101/2022.05.22.492982",
+      "compute": "CPU",
+      "validated_on": "2026-12-06",
+      "demonstration": "Headless CPU re-run of the napari-kics KICS pipeline (thresholding, labeling, automatic chromosome naming, size estimation) on the bundled human male karyotype sample; estimates correlate r=0.995 with the bundled reference lengths, with GUI-only manual curation replaced by a documented largest-46-component selection.",
+      "semantic_tags": [
+        "modality:microscopy",
+        "task:morphology",
+        "task:segmentation"
+      ],
+      "preview": {
+        "alt": "Bundled human male karyotype sample with KICS automatic chromosome tags (author guess_chromosome_labels, headless re-run)",
+        "caption": "Bundled human male karyotype sample with KICS automatic chromosome tags (author guess_chromosome_labels, headless re-run)"
+      }
     }
   ]
 }
