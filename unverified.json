@@ -516,6 +516,26 @@
       "notebook_sha256": "ebf35265ec74c0ae87f68a50b3dc17cf24c7dd5c7abbf014c3e607006fab9603",
       "source_sha256": "5c0b26bfbdfeec863f8a5a7ee15fe2f09992efa4167fbb8b66dc802334e83913",
       "code_cells": 11
+    },
+    {
+      "public_id": "p-8d91e051b612d7b11eb21044c24f2cd9",
+      "title": "Proximal Remote Sensing of Oil Palm Basal Stem Rot Using Deep Learning Vision Algorithms and Ground-based Images",
+      "journal": "International journal of intelligent engineering and systems",
+      "authors": [
+        "Wan Siu Hong",
+        "Jonathan Yong Chung Ee",
+        "Jin Yuan Chan",
+        "Mohamad Izzuddin Anuar",
+        "Mahmud Iwan Solihin"
+      ],
+      "investigation_run_id": "p-8d91e051b612d7b11eb21044c24f2cd9-20261207T174532Z-2801097",
+      "status": "blocked",
+      "reason": "Material source blocker verified in Colab: the paper's severity-labeling stage requires YOLO-format annotation files, which are not publicly available. The bundled sample_of_annotated_images_v2.zip at pinned commit 02f14fa contains only three JPG collage grids (byte-verified 2026-12-07: no data.yaml, no label .txt files); raw images are restricted by the authors' data sharing agreement; README-promised data/splits manifests are absent; one bounded Roboflow Universe search returned HTTP 403 (edge block, not bypassed). Investigation's minimal_reproduction claim that the sample could seed the run is falsified. Delivered CODE-ONLY / NOT EXECUTED notebook with guard; no runtime was executed.",
+      "created_on": "2026-12-08",
+      "notebook_path": "notebooks/unverified/p-8d91e051b612d7b11eb21044c24f2cd9.ipynb",
+      "notebook_sha256": "09ce03f0735d0a563a273b9d876c467f817ecd1a260ad30b61c38cc0001831f2",
+      "source_sha256": "d207dd59c4c2ef29af9075333c6c7208648047b6a4c00f895c525e5b78c294b2",
+      "code_cells": 7
     }
   ]
 }
