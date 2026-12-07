@@ -20561,6 +20561,37 @@
         "alt": "Observed digitized leaf reflectance (points) versus PROSPECT-5 MAP fit (lines) for lianas and trees at Sanchez_PNM",
         "caption": "Observed digitized leaf reflectance (points) versus PROSPECT-5 MAP fit (lines) for lianas and trees at Sanchez_PNM"
       }
+    },
+    {
+      "public_id": "p-4033f53b7e732e82be37508df9a52285",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Crop loss identification at field parcel scale using satellite remote sensing and machine learning",
+      "journal": null,
+      "authors": [
+        "Hiremath S, Wittke S, Palosuo T, Kaivosoja J, Tao F, Proll M, Puttonen E, Peltonen-Sainio P, Marttinen P, Mamitsuka H."
+      ],
+      "doi": "10.1101/2021.05.07.443072",
+      "compute": "CPU",
+      "validated_on": "2026-12-07",
+      "demonstration": "Runs the authors' pinned crop-loss pipeline on their bundled synthetic NDVI time series (within-year RF+Mean+MI, 10 seeds x 10-fold CV); synthetic code-execution check only, not a reproduction of the paper's restricted-data results.",
+      "semantic_tags": [
+        "environment:field",
+        "organ:whole_plant",
+        "task:classification"
+      ],
+      "preview": {
+        "alt": "Within-year RF+Mean+MI ROC AUC on the authors' synthetic NDVI data (10 seeds x 10-fold CV); synthetic check, not a paper result",
+        "caption": "Within-year RF+Mean+MI ROC AUC on the authors' synthetic NDVI data (10 seeds x 10-fold CV); synthetic check, not a paper result"
+      }
     }
   ]
 }
