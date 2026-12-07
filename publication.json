@@ -20292,6 +20292,54 @@
         "alt": "Author-labeled blooming (YES) Sentinel-2 patches (136x136, RGB) from the Zenodo model package, the reproduction's inference inputs",
         "caption": "Author-labeled blooming (YES) Sentinel-2 patches (136x136, RGB) from the Zenodo model package, the reproduction's inference inputs"
       }
+    },
+    {
+      "public_id": "p-32c8220dae3944cfe7992a22709c1ee1",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Phenomic prediction I: Plot‐level prediction of lodging severity in sorghum breeding trials using UAV‐based photogrammetric height data",
+      "journal": "The Plant Phenome Journal",
+      "authors": [
+        "Srinivasa Reddy Mothukuri",
+        "Sean Reynolds Massey-Reed",
+        "Andries B. Potgieter",
+        "Kenneth Laws",
+        "Colleen Hunt",
+        "Esinam Nancy Amuzu‐Aweh",
+        "Mark Cooper",
+        "Emma Mace",
+        "David Jordan"
+      ],
+      "doi": "10.1002/ppj2.70115",
+      "compute": "CPU",
+      "validated_on": "2026-12-07",
+      "demonstration": "Adapted 10-iteration 80/20 repeated cross-validation (authors' caret pipeline, reduced RF sweep) of six lodging-prediction models plus the Ensemble Naive Average on the authors' staged UAV percentile data; ensemble r=0.800±0.013, RMSE=17.9±0.4 within the paper's abstract-level reference ranges, but not the paper's full 100-iteration analysis.",
+      "semantic_tags": [
+        "crop:sorghum",
+        "environment:aerial",
+        "environment:field",
+        "modality:photogrammetry",
+        "modality:point_cloud",
+        "organ:root",
+        "organ:seed",
+        "organ:whole_plant",
+        "task:stress_disease",
+        "trait:plant_height",
+        "trait:stress_response",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Observed vs Ensemble Naive Average-predicted lodging (%), pooled over 10 cross-validation iterations on 2,675 sorghum plots; dashed line is 1:1.",
+        "caption": "Observed vs Ensemble Naive Average-predicted lodging (%), pooled over 10 cross-validation iterations on 2,675 sorghum plots; dashed line is 1:1."
+      }
     }
   ]
 }
