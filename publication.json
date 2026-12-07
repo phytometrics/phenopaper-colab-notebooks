@@ -20497,6 +20497,40 @@
         "alt": "3D view of the otic-epithelium sample: crust surface through cell centroids, centroids coloured by skewness, apico-basal polarity vectors ('in', apical side)",
         "caption": "3D view of the otic-epithelium sample: crust surface through cell centroids, centroids coloured by skewness, apico-basal polarity vectors ('in', apical side)"
       }
+    },
+    {
+      "public_id": "p-a3b70860711f1a0ab741c474adc03385",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Why can we detect lianas from space?",
+      "journal": null,
+      "authors": [
+        "Visser MD, Detto M, Meunier F, Wu J, Foster JR, Marvin DC, van Bodegom PM, Bongalov B, Nunes MH, Coomes D, Verbeeck H, Guzmán Q JA, Sanchez-Azofeifa A, Chandler CJ, van der Heijden GM, Boyd DS, Foody GM, Cutler ME, Broadbent EN, Serbin SP, Schnitzer S, Rodríguez-Ronderos ME, Sterck F, Medina-Vega JA, Pacala S."
+      ],
+      "doi": "10.1101/2021.09.30.462145",
+      "compute": "CPU",
+      "validated_on": "2026-12-07",
+      "demonstration": "Runs the paper-cited ccrtm 0.1.6 forward RTM (PROSPECT-D x2 + 4SAIL2) on paper-verified liana parameters to show that flatter liana leaf angles raise NIR/SWIR canopy reflectance; dataset-scale inversions and leaf-chemistry contrasts remain out of scope.",
+      "semantic_tags": [
+        "environment:aerial",
+        "environment:field",
+        "modality:spectral",
+        "organ:leaf",
+        "organ:whole_plant",
+        "trait:leaf_traits"
+      ],
+      "preview": {
+        "alt": "Simulated canopy reflectance: liana-infested vs liana-free tropical canopy and their difference (ccrtm 0.1.6 forward chain)",
+        "caption": "Simulated canopy reflectance: liana-infested vs liana-free tropical canopy and their difference (ccrtm 0.1.6 forward chain)"
+      }
     }
   ]
 }
