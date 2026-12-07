@@ -20822,6 +20822,40 @@
         "alt": "Paired OctPlantNet released sample corn_0303: pre-VFPS annotated cloud colored by author instance labels (left) and its 4096-point model input colored by author stem/leaf semantic labels (right); renderings created by this notebook from the authors' annotations.",
         "caption": "Paired OctPlantNet released sample corn_0303: pre-VFPS annotated cloud colored by author instance labels (left) and its 4096-point model input colored by author stem/leaf semantic labels (right); renderings created by this notebook from the authors' annotations."
       }
+    },
+    {
+      "public_id": "p-674fbd879680a82f26c2c6d09fac6ce1",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Eucalyptus growth recognition using machine learning methods and spectral variables",
+      "journal": "Forest ecology and management",
+      "authors": [
+        "de Oliveira BR, da Silva AAP, Teodoro LPR, de Azevedo GB, Azevedo GTdOS, Baio FHR, Sobrinho RL, da Silva Junior CA, Teodoro PE."
+      ],
+      "doi": null,
+      "compute": "CPU",
+      "validated_on": "2026-12-07",
+      "demonstration": "Re-executes the authors' pinned two-step workflow (per-date KMeans growth clustering, then ExtraTrees/RandomForest species recognition from 27 UAV spectral attributes with 10-fold CV; RF@10 trees on 24 features reached 0.747 vs the paper's 0.76) on the authors' complete published dataset; full paper text was unread (closed access).",
+      "semantic_tags": [
+        "crop:eucalyptus",
+        "environment:aerial",
+        "modality:spectral",
+        "organ:whole_plant",
+        "task:classification",
+        "trait:plant_height"
+      ],
+      "preview": {
+        "alt": "Measured DBH/Ht inputs per date with the author's KMeans centroids and cluster-radius circles (step 1 of the reproduction)",
+        "caption": "Measured DBH/Ht inputs per date with the author's KMeans centroids and cluster-radius circles (step 1 of the reproduction)"
+      }
     }
   ]
 }
