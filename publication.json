@@ -20340,6 +20340,38 @@
         "alt": "Observed vs Ensemble Naive Average-predicted lodging (%), pooled over 10 cross-validation iterations on 2,675 sorghum plots; dashed line is 1:1.",
         "caption": "Observed vs Ensemble Naive Average-predicted lodging (%), pooled over 10 cross-validation iterations on 2,675 sorghum plots; dashed line is 1:1."
       }
+    },
+    {
+      "public_id": "p-0b5b411af73a01072c2f7309d614a82d",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Accounting for variability when resurrecting dormant propagules substantiates their use in eco-evolutionary studies.",
+      "journal": "Evolutionary applications",
+      "authors": [
+        "Vahsen ML, Gentile RM, Summers JL, Kleiner HS, Foster B, McCormack RM, James EW, Koch RA, Metts DL, Saunders C, Megonigal JP, Blum MJ, McLachlan JS."
+      ],
+      "doi": "10.1111/eva.13316",
+      "compute": "CPU",
+      "validated_on": "2026-12-07",
+      "demonstration": "Reproduced the paper's 210Pb depth-age calibration and the two preferred hierarchical Bayesian germination models (beta-binomial and zero-inflated, Models 3/4) with the authors' exact sampler settings; the age-slope posterior (-1.32 [-1.62,-1.04]) matches the published value, while the rejected binomial models, LOO and full figure suite are out of scope.",
+      "semantic_tags": [
+        "environment:field",
+        "organ:seed",
+        "task:physiology",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "Germination probability vs seed depth (seed-age proxy) from the reproduced beta-binomial Model 3: posterior median and 95% band; analog of the paper's Figure 3b (age slope -1.32, 95% CI [-1.62,-1.04]).",
+        "caption": "Germination probability vs seed depth (seed-age proxy) from the reproduced beta-binomial Model 3: posterior median and 95% band; analog of the paper's Figure 3b (age slope -1.32, 95% CI [-1.62,-1.04])."
+      }
     }
   ]
 }
