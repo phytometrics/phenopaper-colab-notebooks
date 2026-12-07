@@ -20932,6 +20932,40 @@
         "alt": "Sample input images per class from the authors' bundled Potato.7z archive (Early blight, Late blight, healthy; no preprocessing)",
         "caption": "Sample input images per class from the authors' bundled Potato.7z archive (Early blight, Late blight, healthy; no preprocessing)"
       }
+    },
+    {
+      "public_id": "p-64e945849d07773d35a16b899a41984e",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Effects of drying and milling treatments on estimates of foliar functional traits with VSWIR spectroscopy",
+      "journal": "bioRxiv",
+      "authors": [
+        "Breuert, Z.",
+        "Majerus, A.",
+        "Frye, H. A.",
+        "Townsend, P. A."
+      ],
+      "doi": "10.64898/2026.11.11.765977",
+      "compute": "CPU",
+      "validated_on": "2026-12-07",
+      "demonstration": "Runs the authors' ChemistryAnalysis.R nearly verbatim in R on the Zenodo deposit to compare spectrally predicted nitrogen and calcium against Brookside wet chemistry by drying x milling treatment (RMSE/NRMSE and variance partitioning); the brms Bayesian ANOVA refit and raw .asd pipeline are out of scope.",
+      "semantic_tags": [
+        "modality:spectroscopy",
+        "organ:leaf",
+        "task:physiology"
+      ],
+      "preview": {
+        "alt": "Observed Brookside wet-chemistry vs spectrally predicted nitrogen and calcium by drying x milling treatment (author Fig. 3 analogue, RMSE/NRMSE annotated)",
+        "caption": "Observed Brookside wet-chemistry vs spectrally predicted nitrogen and calcium by drying x milling treatment (author Fig. 3 analogue, RMSE/NRMSE annotated)"
+      }
     }
   ]
 }
