@@ -20372,6 +20372,36 @@
         "alt": "Germination probability vs seed depth (seed-age proxy) from the reproduced beta-binomial Model 3: posterior median and 95% band; analog of the paper's Figure 3b (age slope -1.32, 95% CI [-1.62,-1.04]).",
         "caption": "Germination probability vs seed depth (seed-age proxy) from the reproduced beta-binomial Model 3: posterior median and 95% band; analog of the paper's Figure 3b (age slope -1.32, 95% CI [-1.62,-1.04])."
       }
+    },
+    {
+      "public_id": "p-6e9015161e5c813022a7831f254a31fb",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "The role of Cytochrome b 6 f in the control of steady-state photosynthesis: a conceptual and quantitative model.",
+      "journal": "Photosynthesis research",
+      "authors": [
+        "Johnson JE, Berry JA."
+      ],
+      "doi": "10.1007/s11120-021-00840-4",
+      "compute": "CPU",
+      "validated_on": "2026-12-07",
+      "demonstration": "Runs the authors' unmodified Octave forward light-response examples (static and dynamic PSII/PSI cross-sections) on a CPU runtime and matches the committed Example-1 reference outputs to machine precision; the paper's sine-wave experiment and GA inversion are out of scope (materials not archived).",
+      "semantic_tags": [
+        "organ:leaf",
+        "trait:photosynthesis"
+      ],
+      "preview": {
+        "alt": "Reproduced Example-1 light response: PSII/PSI cross-sections, photochemical/NPQ/residual yields, and net assimilation An versus PAR (authors' code run unmodified in GNU Octave).",
+        "caption": "Reproduced Example-1 light response: PSII/PSI cross-sections, photochemical/NPQ/residual yields, and net assimilation An versus PAR (authors' code run unmodified in GNU Octave)."
+      }
     }
   ]
 }
