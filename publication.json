@@ -20669,6 +20669,55 @@
         "alt": "Sample green-tape point cloud (scene 8_13dec24_65_44) with the computed HSV tape mask overlay: in-window points coloured (753/60000), others greyed; top and side views in pre-scale units.",
         "caption": "Sample green-tape point cloud (scene 8_13dec24_65_44) with the computed HSV tape mask overlay: in-window points coloured (753/60000), others greyed; top and side views in pre-scale units."
       }
+    },
+    {
+      "public_id": "p-e042e1346d7024332fb550681040b5b9",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Learning LiDAR-Derived Tree Geometry From RGB-D Toward Leaf Area Estimation",
+      "journal": "IEEE Robotics and Automation Letters",
+      "authors": [
+        "Freddy Sikouonmeu",
+        "Manuela Zude-Sasse",
+        "Dominique Courault",
+        "Νίκος Τσούλιας",
+        "Marco Bignardi",
+        "André Chanzy",
+        "Marina Höhne",
+        "Martin Atzmueller"
+      ],
+      "doi": "10.1109/lra.2026.3754361",
+      "compute": "CPU",
+      "validated_on": "2026-12-07",
+      "demonstration": "Runs the authors' five-minute MVDesc-Net smoke demo, data to report, end-to-end on free Colab CPU over a synthetic IrriWell-layout dataset; numbers are meaningless by design and the leaf-area steps are skipped because only 2 of 6 trees have measured LA.",
+      "semantic_tags": [
+        "crop:apple",
+        "environment:field",
+        "modality:mesh_voxel",
+        "modality:multimodal",
+        "modality:point_cloud",
+        "modality:rgbd",
+        "organ:leaf",
+        "organ:whole_plant",
+        "task:morphology",
+        "task:reconstruction",
+        "trait:architecture",
+        "trait:growth_development",
+        "trait:leaf_traits",
+        "trait:plant_height"
+      ],
+      "preview": {
+        "alt": "Synthetic demo input: RGB camera view and matching depth map of one tree side from the author's IrriWell-layout data generator (seed 0).",
+        "caption": "Synthetic demo input: RGB camera view and matching depth map of one tree side from the author's IrriWell-layout data generator (seed 0)."
+      }
     }
   ]
 }
