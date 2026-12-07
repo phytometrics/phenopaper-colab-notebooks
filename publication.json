@@ -20718,6 +20718,39 @@
         "alt": "Synthetic demo input: RGB camera view and matching depth map of one tree side from the author's IrriWell-layout data generator (seed 0).",
         "caption": "Synthetic demo input: RGB camera view and matching depth map of one tree side from the author's IrriWell-layout data generator (seed 0)."
       }
+    },
+    {
+      "public_id": "p-ff872c2cca3bc50c573bc1ea913cb242",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "hemispheR: an R package for fisheye canopy image analysis",
+      "journal": null,
+      "authors": [
+        "Chianucci F, Macek M."
+      ],
+      "doi": "10.1101/2022.04.01.486683",
+      "compute": "CPU",
+      "validated_on": "2026-12-08",
+      "demonstration": "Executes the authors' pinned hemispheR v1.2.0 four-step R pipeline (import, Otsu binarization, FC-E8 gap fraction, LAI inversion) on the bundled chestnut fisheye sample on CPU, reproducing the README reference outputs (Le 3.66, thd 107) within ±0.05; dataset-level case-study validation is out of scope.",
+      "semantic_tags": [
+        "environment:field",
+        "organ:whole_plant",
+        "task:morphology",
+        "trait:architecture",
+        "trait:leaf_traits"
+      ],
+      "preview": {
+        "alt": "Binary fisheye classification of the bundled chestnut sample overlaid with the applied 5 zenith rings and 8 azimuth sectors (hemispheR gapfrac_fisheye, FC-E8 lens correction)",
+        "caption": "Binary fisheye classification of the bundled chestnut sample overlaid with the applied 5 zenith rings and 8 azimuth sectors (hemispheR gapfrac_fisheye, FC-E8 lens correction)"
+      }
     }
   ]
 }
