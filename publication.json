@@ -20467,6 +20467,36 @@
         "alt": "Author example camera roots with this run's ViT MTL 2Cls-1R predictions overlaid: predicted class (CONTROL/DRR) and 0-5 severity score per image",
         "caption": "Author example camera roots with this run's ViT MTL 2Cls-1R predictions overlaid: predicted class (CONTROL/DRR) and 0-5 severity score per image"
       }
+    },
+    {
+      "public_id": "p-0d776f9550968775352efe36e76746f0",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Origami: Single-cell oriented 3D shape dynamics of folding epithelia from fluorescence microscopy images",
+      "journal": null,
+      "authors": [
+        "Mendonca T, Jones AA, Pozo JM, Baxendale S, Whitfield TT, Frangi AF."
+      ],
+      "doi": "10.1101/2021.05.13.443974",
+      "compute": "CPU",
+      "validated_on": "2026-12-07",
+      "demonstration": "Headless Python port of the Origami MATLAB pipeline computing apico-basal polarity vectors and oriented single-cell shape features on the authors' bundled pre-segmented zebrafish otic-epithelium sample (41 cells after boundary removal); adapted demonstration, not a full-paper validation.",
+      "semantic_tags": [
+        "modality:microscopy",
+        "organ:inflorescence"
+      ],
+      "preview": {
+        "alt": "3D view of the otic-epithelium sample: crust surface through cell centroids, centroids coloured by skewness, apico-basal polarity vectors ('in', apical side)",
+        "caption": "3D view of the otic-epithelium sample: crust surface through cell centroids, centroids coloured by skewness, apico-basal polarity vectors ('in', apical side)"
+      }
     }
   ]
 }
