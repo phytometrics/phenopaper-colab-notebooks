@@ -20856,6 +20856,47 @@
         "alt": "Measured DBH/Ht inputs per date with the author's KMeans centroids and cluster-radius circles (step 1 of the reproduction)",
         "caption": "Measured DBH/Ht inputs per date with the author's KMeans centroids and cluster-radius circles (step 1 of the reproduction)"
       }
+    },
+    {
+      "public_id": "p-cbbb3d66b14b4df6f169a71e3c521305",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Where Pretrained Models Fall Short: Domain-specific Deep Learning for Mitochondria and Cristae Segmentation in Volume EM",
+      "journal": "bioRxiv",
+      "authors": [
+        "Freckmann, L.",
+        "Schadt, L. C.",
+        "Moschref, F. S.",
+        "Bahr, J. N.",
+        "Kim, Y.",
+        "Muth, S.",
+        "Steyer, A. M.",
+        "Brose, N.",
+        "Wichmann, C.",
+        "Cooper, B. H.",
+        "Moebius, W.",
+        "Pape, C."
+      ],
+      "doi": "10.64898/2026.11.27.769664",
+      "compute": "CPU",
+      "validated_on": "2026-12-08",
+      "demonstration": "Runs the SynapseNet crista-morphometry pipeline headlessly on the authors' synthetic test fixtures at pinned commit 8e5da9e, verifying all author assertions and the headless CLI; real EM data, training, and inference are out of scope (no public data deposit).",
+      "semantic_tags": [
+        "modality:microscopy",
+        "task:segmentation"
+      ],
+      "preview": {
+        "alt": "Sheet-fixture mitochondrion (gray) with the author pipeline's approximated inner membrane (green), crista mask (red), and detected crista-membrane junction (yellow), mid z-slice",
+        "caption": "Sheet-fixture mitochondrion (gray) with the author pipeline's approximated inner membrane (green), crista mask (red), and detected crista-membrane junction (yellow), mid z-slice"
+      }
     }
   ]
 }
