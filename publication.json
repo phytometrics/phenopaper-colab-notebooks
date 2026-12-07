@@ -20531,6 +20531,36 @@
         "alt": "Simulated canopy reflectance: liana-infested vs liana-free tropical canopy and their difference (ccrtm 0.1.6 forward chain)",
         "caption": "Simulated canopy reflectance: liana-infested vs liana-free tropical canopy and their difference (ccrtm 0.1.6 forward chain)"
       }
+    },
+    {
+      "public_id": "p-eef8da64a062704f51879174e021a564",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Liana optical traits increase tropical forest albedo and reduce ecosystem productivity",
+      "journal": "Global Change Biology",
+      "authors": [
+        "Meunier F, Visser MD, Shiklomanov A, Dietze MC, Guzmán Q JA, Sanchez-Azofeifa A, De Deurwaerder HPT, Krishna Moorthy SM, Schnitzer SA, Marvin DC, Longo M, Chang L, Broadbent EN, Almeyda Zambrano AM, Muller-Landau H, Detto M, Verbeeck H."
+      ],
+      "doi": "10.1101/2021.06.08.447067",
+      "compute": "CPU",
+      "validated_on": "2026-12-07",
+      "demonstration": "PROSPECT-5 Bayesian leaf-trait inversion (author R code, PEcAnRTM+BayesianTools) fit to released digitized liana vs tree leaf spectra for one study site (Sanchez_PNM), with growth-form posterior comparison; canopy/ED2 stages and other sites omitted and MCMC shortened for the minimal demo.",
+      "semantic_tags": [
+        "organ:leaf",
+        "organ:whole_plant"
+      ],
+      "preview": {
+        "alt": "Observed digitized leaf reflectance (points) versus PROSPECT-5 MAP fit (lines) for lianas and trees at Sanchez_PNM",
+        "caption": "Observed digitized leaf reflectance (points) versus PROSPECT-5 MAP fit (lines) for lianas and trees at Sanchez_PNM"
+      }
     }
   ]
 }
