@@ -20785,6 +20785,43 @@
         "alt": "Reproduced ten-model comparison chart (author main.py output): predicted vs observed defoliation rate (%) under accession-grouped 10-fold CV on the deposited sample tables, colored by observation date.",
         "caption": "Reproduced ten-model comparison chart (author main.py output): predicted vs observed defoliation rate (%) under accession-grouped 10-fold CV on the deposited sample tables, colored by observation date."
       }
+    },
+    {
+      "public_id": "p-f44e9ea0db5c6f79131d28db83d37de4",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "OctPlantNet: An efficient and robust octree-based framework for synchronized semantic-instance segmentation of maize vegetative organs from terrestrial LiDAR point clouds",
+      "journal": "Artificial Intelligence in Agriculture",
+      "authors": [
+        "Xianda Huang",
+        "Wei Su",
+        "Xin Su",
+        "Zhi Li",
+        "Juepeng Zheng"
+      ],
+      "doi": "10.1016/j.aiia.2026.11.009",
+      "compute": "CPU",
+      "validated_on": "2026-12-07",
+      "demonstration": "Loads and SHA256-verifies the authors' four released maize point-cloud samples plus paired 4096-point model inputs at pinned commit b4776cd and renders their instance/semantic annotations with the authors' loader; the OctPlantNet network and weights are unreleased, so no segmentation is reproduced.",
+      "semantic_tags": [
+        "crop:maize",
+        "modality:point_cloud",
+        "organ:leaf",
+        "organ:stem",
+        "task:segmentation"
+      ],
+      "preview": {
+        "alt": "Paired OctPlantNet released sample corn_0303: pre-VFPS annotated cloud colored by author instance labels (left) and its 4096-point model input colored by author stem/leaf semantic labels (right); renderings created by this notebook from the authors' annotations.",
+        "caption": "Paired OctPlantNet released sample corn_0303: pre-VFPS annotated cloud colored by author instance labels (left) and its 4096-point model input colored by author stem/leaf semantic labels (right); renderings created by this notebook from the authors' annotations."
+      }
     }
   ]
 }
