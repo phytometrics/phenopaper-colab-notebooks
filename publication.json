@@ -20897,6 +20897,41 @@
         "alt": "Sheet-fixture mitochondrion (gray) with the author pipeline's approximated inner membrane (green), crista mask (red), and detected crista-membrane junction (yellow), mid z-slice",
         "caption": "Sheet-fixture mitochondrion (gray) with the author pipeline's approximated inner membrane (green), crista mask (red), and detected crista-membrane junction (yellow), mid z-slice"
       }
+    },
+    {
+      "public_id": "p-b07795c4bf5a22ada2f6d43951659cd7",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "LCE-Net: A Lightweight Attention-Enhanced EfficientNet for Potato Leaf Disease Classification",
+      "journal": "Potato research",
+      "authors": [
+        "Li S, Mou F, Teng L."
+      ],
+      "doi": null,
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-08",
+      "demonstration": "Trains the authors' pinned LCE-Net (EfficientNet-B0 + Lite-CBAM) end-to-end for 50 epochs on the repository's bundled 1500-image 3-class potato archive on a T4 GPU, reaching validation accuracy 1.0000 on the held-out 20% split; single 80/20 split only, baselines/ablations/Grad-CAM omitted (no public code).",
+      "semantic_tags": [
+        "crop:potato",
+        "organ:leaf",
+        "task:classification",
+        "task:object_detection",
+        "task:stress_disease",
+        "trait:disease_symptoms",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Sample input images per class from the authors' bundled Potato.7z archive (Early blight, Late blight, healthy; no preprocessing)",
+        "caption": "Sample input images per class from the authors' bundled Potato.7z archive (Early blight, Late blight, healthy; no preprocessing)"
+      }
     }
   ]
 }
