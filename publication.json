@@ -20751,6 +20751,40 @@
         "alt": "Binary fisheye classification of the bundled chestnut sample overlaid with the applied 5 zenith rings and 8 azimuth sectors (hemispheR gapfrac_fisheye, FC-E8 lens correction)",
         "caption": "Binary fisheye classification of the bundled chestnut sample overlaid with the applied 5 zenith rings and 8 azimuth sectors (hemispheR gapfrac_fisheye, FC-E8 lens correction)"
       }
+    },
+    {
+      "public_id": "p-8a582d76cb6b31dcae2015ace5015f3e",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Multi-temporal UAV multispectral phenotyping and machine learning for modeling cotton defoliation dynamics across diverse accessions",
+      "journal": "Plant phenomics (Washington, D.C.)",
+      "authors": [
+        "Li M, Feng Q, Li X, Wang G, Du M, Wan S, Dong H, Ren M, Yang Z, Feng L, Chen G."
+      ],
+      "doi": "10.1016/j.plaphe.2026.100295",
+      "compute": "CPU",
+      "validated_on": "2026-12-07",
+      "demonstration": "Reran the authors' ten-regressor defoliation-rate comparison (10-fold accession-grouped CV) with main.py on the deposited sample feature tables on CPU, plus the best-model population inversion; reproduced paper-scale R2/RMSE magnitudes (0.48-0.62 / 10.0-11.7%) while the best-model ranking differs from Table 3.",
+      "semantic_tags": [
+        "crop:cotton",
+        "environment:aerial",
+        "modality:spectral",
+        "organ:leaf",
+        "task:time_series",
+        "trait:leaf_traits"
+      ],
+      "preview": {
+        "alt": "Reproduced ten-model comparison chart (author main.py output): predicted vs observed defoliation rate (%) under accession-grouped 10-fold CV on the deposited sample tables, colored by observation date.",
+        "caption": "Reproduced ten-model comparison chart (author main.py output): predicted vs observed defoliation rate (%) under accession-grouped 10-fold CV on the deposited sample tables, colored by observation date."
+      }
     }
   ]
 }
