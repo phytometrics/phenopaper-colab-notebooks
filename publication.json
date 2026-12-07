@@ -20259,6 +20259,39 @@
         "alt": "Bundled human male karyotype sample with KICS automatic chromosome tags (author guess_chromosome_labels, headless re-run)",
         "caption": "Bundled human male karyotype sample with KICS automatic chromosome tags (author guess_chromosome_labels, headless re-run)"
       }
+    },
+    {
+      "public_id": "p-e7cd3948f4d5048ad0c7d342cac8a1e8",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "The flowering of Atlantic Forest Pleroma trees.",
+      "journal": "Scientific reports",
+      "authors": [
+        "Wagner FH."
+      ],
+      "doi": "10.1038/s41598-021-99304-x",
+      "compute": "CPU",
+      "validated_on": "2026-12-07",
+      "demonstration": "Runs the author's pretrained epoch-4331 Pleroma blooming detector (R/Keras model ported to Python, 25,448,686 parameters, md5-verified Zenodo weights) on a deterministic 240-patch sample of the packaged 136x136 Sentinel-2 example patches with the author's preprocessing; training and domain-scale prediction are out of scope.",
+      "semantic_tags": [
+        "environment:aerial",
+        "modality:spectral",
+        "organ:flower",
+        "task:classification",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "Author-labeled blooming (YES) Sentinel-2 patches (136x136, RGB) from the Zenodo model package, the reproduction's inference inputs",
+        "caption": "Author-labeled blooming (YES) Sentinel-2 patches (136x136, RGB) from the Zenodo model package, the reproduction's inference inputs"
+      }
     }
   ]
 }
