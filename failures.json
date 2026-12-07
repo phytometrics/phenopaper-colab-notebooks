@@ -2072,6 +2072,20 @@
       "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-12-04T10:28:10.514Z] from simulated scenes show that the LAI estimated using the 1DFD                             Data will be made available on request. | [2026-12-04T10:28:10.514Z] method from digital cover photography (DCP) images achieves the best | [2026-12-04T10:28:10.514Z] agreement with a reference LAI (RMSE = 0.28 and R2 = 0.98 for circular                   Acknowledgements | Required queue-result.json is unavailable or invalid: FileNotFoundError",
       "created_on": "2026-12-04",
       "notebook_path": "notebooks/unverified/p-4192133f886e8efd4d7565dd78c32925.ipynb"
+    },
+    {
+      "public_id": "p-85b014c4d768cf96717a4e3d4516702d",
+      "title": "ChroMo , an Application for Unsupervised Analysis of Chromosome Movements in Meiosis.",
+      "journal": "Cells",
+      "authors": [
+        "León-Periñán D, Fernández-Álvarez A."
+      ],
+      "investigation_run_id": "p-85b014c4d768cf96717a4e3d4516702d-20261206T160135Z-1139034",
+      "run_id": "p-85b014c4d768cf96717a4e3d4516702d-20261207T052031Z",
+      "status": "failed",
+      "reason": "Fresh Colab CPU validation failed on dependency completeness, and the 3-session budget is exhausted. Attempt 1 (chromo-final-85b0, logs/final_cpu_exec.log): pipeline cell failed because the author code requires segclust2d/mclust/tie/tseries/dplR/ggpubr ATTACHED (app.R requires all packages); repaired and validated in the diagnostic session (repair_diag_exec.log: segment.timeseries 0.9 s, 49 segments, Mclust 8 clusters, PIPELINE OK) except the plot cell. Attempt 2 (chromo-retry-85b0, logs/final_cpu2_exec.log): pipeline failed with 'there is no package called tseries' because the notebook's apt list lacked r-cran-tseries (na.remove for stats::spectrum). Repair applied to the notebook source (r-cran-tseries + r-cran-digest added to apt list and source fallback; plots.R now sourced in the plot cell) and statically validated, but no session budget remains for a fresh top-to-bottom run. The repaired notebook is deliverables/p-85b014c4d768cf96717a4e3d4516702d.ipynb (sha256 5c0b26bfbdfeec863f8",
+      "created_on": "2026-12-07",
+      "notebook_path": "notebooks/unverified/p-85b014c4d768cf96717a4e3d4516702d.ipynb"
     }
   ]
 }
