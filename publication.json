@@ -20966,6 +20966,41 @@
         "alt": "Observed Brookside wet-chemistry vs spectrally predicted nitrogen and calcium by drying x milling treatment (author Fig. 3 analogue, RMSE/NRMSE annotated)",
         "caption": "Observed Brookside wet-chemistry vs spectrally predicted nitrogen and calcium by drying x milling treatment (author Fig. 3 analogue, RMSE/NRMSE annotated)"
       }
+    },
+    {
+      "public_id": "p-da4247e87f71bf79eb6d760b2a465a00",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Semantic Segmentation for Leaf-Level Severity Grading of Coffee Leaf Rust and American Leaf Spot on Flatbed Scans",
+      "journal": "MDPI AG",
+      "authors": [
+        "Chéry C, Morales Peña VH."
+      ],
+      "doi": "10.20944/preprints202611.1573.v1",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-08",
+      "demonstration": "Re-runs the six released ONNX models on the 100-scan public validation subset with the authors' exact protocol and matches their released per-image table (prediction diffs within GPU numeric drift); test-set metrics and withheld analyses are out of scope.",
+      "semantic_tags": [
+        "crop:coffee",
+        "environment:field",
+        "environment:laboratory",
+        "organ:leaf",
+        "organ:whole_plant",
+        "task:segmentation",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "Input flatbed scan with the authors' reference lesion-mask annotation (red) for one rust and one leaf-spot leaf",
+        "caption": "Input flatbed scan with the authors' reference lesion-mask annotation (red) for one rust and one leaf-spot leaf"
+      }
     }
   ]
 }
