@@ -93,15 +93,17 @@ review records stay separate from the live publication checkout, under
 `~/.local/state/phenopaper-colab-quality/review-runs/`; publish only sanitized
 records via `stage-reviews`. Neither daemon pushes public changes.
 
-On the publication workstation, copy the finished `release/` dossier for an
-individual candidate. Run `python3 tools/revision_release.py --bundle PRIVATE_RELEASE`
-to reverify all runtimes and the exact independent pass. After inspecting the
-original and selected publication preview for redistribution, run the same command
-on a clean `codex/` branch at current origin/main with `--run-dir EMPTY_PRIVATE_DIR
---caption "..." --summary "..." --archive-cleared --open-pr`. The publisher preserves
+Keep the `release/` dossier and raw Colab logs on DGX. From a clean, full
+publication worktree on a separate `codex/` branch at current origin/main, run
+`python3 tools/revision_release.py --bundle PRIVATE_RELEASE` to reverify all
+runtimes and the exact independent pass. After inspecting the original and selected
+previews for redistribution, run it again with `--run-dir EMPTY_PRIVATE_DIR
+--caption "..." --summary "..." --archive-cleared`. The publisher preserves
 authoring provenance, the first notebook/preview and the review records in one
-commit. It never pushes directly to main. Check the PR head and the current source
-before merging with the normal GitHub review workflow.
+local commit. Fetch only that branch to the Mac over SSH, inspect its diff, and
+publish through a GitHub PR from the Mac. Do not transfer the dossier or use a
+DGX credential to push these revisions. Check the PR head and current source before
+merging.
 
 Read current counts, budget reservations and pending items on DGX with
 `python3 ~/phenopaper-colab-review/tools/quality_worker.py status`; logs are available
