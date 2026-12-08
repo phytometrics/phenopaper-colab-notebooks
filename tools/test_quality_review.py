@@ -101,6 +101,88 @@ class IndependentQualityTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "URL"):
             quality.apply_edits(notebook, {"edits": [{"cell": 1, "source": 'load("https://example.com/new")'}]})
 
+    def test_local_patch_replaces_exact_spans_and_tracks_unresolved_findings(self):
+        source = nb("rate = 1\nepochs = 2\nprint(rate)")
+        findings = result(True)["findings"] + [{"cells": [0]}]
+        proposal = {"edits": [{"cell": 1, "old": "epochs = 2", "new": "epochs = 3"},
+                              {"cell": 1, "old": "rate = 1", "new": "rate = 10"}], "unresolved": []}
+        draft, unresolved, edited = quality.patch_candidate(source, proposal, findings)
+        self.assertEqual(draft["cells"][1]["source"], "rate = 10\nepochs = 3\nprint(rate)")
+        self.assertEqual(draft["cells"][1]["outputs"], [])
+        self.assertIsNone(draft["cells"][1]["execution_count"])
+        self.assertEqual(unresolved, [1])
+        self.assertEqual(edited, [1])
+        self.assertEqual(json.loads(source)["cells"][1]["execution_count"], 1)
+
+    def test_local_patch_never_applies_ambiguous_overlapping_or_unsafe_edits(self):
+        source = nb('x = 1\ny = 1\nprint(x)\nload("https://example.org/known")')
+        findings = result(True)["findings"]
+        cases = [
+            ([{"cell": 1, "old": "= 1", "new": "= 2"}], "exactly once"),
+            ([{"cell": 1, "old": "x = 10", "new": "x = 2"}], "exactly once"),
+            ([{"cell": 1, "old": "x = 1", "new": "x = 2"},
+              {"cell": 1, "old": "x = 1\ny = 1", "new": "x = y = 3"}], "overlap"),
+            ([{"cell": 0, "old": "Explain", "new": "Describe"}], "not cited"),
+            ([{"cell": True, "old": "print(x)", "new": "print(y)"}], "not cited"),
+            ([{"cell": 1, "old": "print(x)", "new": "print("}], "Python syntax"),
+            ([{"cell": 1, "old": "known", "new": "invented"}], "URL"),
+            ([{"cell": 1, "old": "print(x)", "new": "x = 'ghp_thisisafakecredential'"}], "credential"),
+        ]
+        for edits, why in cases:
+            with self.subTest(why=why), self.assertRaisesRegex(model.RevisionOutputError, why):
+                quality.patch_candidate(source, {"edits": edits, "unresolved": []}, findings)
+
+    def test_revision_json_accepts_single_fence_and_never_salvages_ambiguous_json(self):
+        self.assertEqual(model.revision_json('''Here is the patch.\n```JSON\r\n{"edits": []}\r\n```\nDone.'''),
+                         {"edits": []})
+        for text in ('{"edits":[]', '{"a":1} {"a":2}', '{"a":1,"a":2}', '[]',
+                     'Here is {"a":1}\n```json\n{"a":2}\n```', '```\n{}\n```\n```\n{}\n```'):
+            with self.subTest(text=text), self.assertRaises(model.RevisionOutputError):
+                model.revision_json(text)
+
+    def test_revision_retries_only_a_recoverable_patch_once(self):
+        from unittest.mock import Mock
+        outcome = {"edits": [{"cell": 1, "old": "print(1)", "new": "print(2)"}], "unresolved": []}
+        findings = result(True)["findings"]
+        generator = Mock(side_effect=[model.RevisionOutputError("token limit"), outcome])
+        _, meta = quality.propose_revision(nb(), findings, "prompt", generator)
+        self.assertEqual(meta, {"attempts": 2, "edited_cells": [1], "unresolved_findings": [], "patch_protocol": 1})
+        self.assertIn("token limit", generator.call_args.args[0])
+        generator = Mock(side_effect=model.RevisionUnavailable("timed out"))
+        with self.assertRaises(model.RevisionUnavailable):
+            quality.propose_revision(nb(), findings, "prompt", generator)
+        self.assertEqual(generator.call_count, 1)
+        generator = Mock(side_effect=model.RevisionOutputError("bad patch"))
+        with self.assertRaisesRegex(model.RevisionOutputError, "after 2 attempts"):
+            quality.propose_revision(nb(), findings, "prompt", generator)
+        self.assertEqual(generator.call_count, 2)
+        generator = Mock(return_value={"edits": [], "unresolved": [0]})
+        with self.assertRaisesRegex(ValueError, "manual revision"):
+            quality.propose_revision(nb(), findings, "prompt", generator)
+        self.assertEqual(generator.call_count, 1)
+
+    def test_glm_distinguishes_length_empty_and_transport_failures(self):
+        for reason, content, why in [("length", '{"edits":[]}', "token limit"), ("stop", None, "empty")]:
+            with patch.object(model, "upstream", return_value={"choices": [
+                {"finish_reason": reason, "message": {"content": content}}]}) as upstream:
+                with self.assertRaisesRegex(model.RevisionOutputError, why):
+                    model.complete_glm("fixture", "prompt")
+                body = upstream.call_args.args[1]
+                self.assertEqual(body["response_format"], {"type": "json_object"})
+                self.assertEqual(body["reasoning_effort"], "low")
+        with patch.object(model, "upstream", side_effect=TimeoutError("private details")):
+            with self.assertRaisesRegex(model.RevisionUnavailable, "^GLM request timed out$"):
+                model.complete_glm("fixture", "prompt")
+
+    def test_candidate_file_is_complete_and_never_overwritten(self):
+        with TemporaryDirectory() as folder:
+            target = Path(folder)/"attempt"/"draft.ipynb"
+            quality.save_candidate(target, {"original": 1})
+            with self.assertRaises(FileExistsError):
+                quality.save_candidate(target, {"overwriting": 1})
+            self.assertEqual(json.loads(target.read_bytes()), {"original": 1})
+            self.assertEqual(list(target.parent.iterdir()), [target])
+
     def test_archive_keeps_original_notebook_preview_and_first_metadata_after_second_revision(self):
         with TemporaryDirectory() as folder:
             repo = Path(folder)

@@ -93,6 +93,20 @@ class WorkerQueueTest(unittest.TestCase):
         self.assertIsNone(worker.claim(self.db,"review",self.now))
         self.assertEqual(worker.claim(self.db,"review",self.now+10)["pid"],self.old)
 
+    def test_revision_gateway_hold_leaves_revision_jobs_queued_and_not_review(self):
+        both = {**self.baseline,self.new:("c"*40,None,"2026-12-08")}
+        worker.sync(self.db,both,"x"*40,self.now,self.baseline)
+        row = self.row(self.old)
+        record = {"result":{"decision":"revise","findings":[{"axis":"execution","priority":"high"}]}}
+        worker.finish_review(self.db,row,self.root/"review.json",record)
+        with self.db:
+            self.db.execute("INSERT INTO meta VALUES('revision-hold-until',?)", (str(self.now+10),))
+        self.assertIsNone(worker.claim(self.db,"revision",self.now))
+        self.assertEqual(self.row(self.old)["revision"],"queued")
+        self.assertEqual(worker.claim(self.db,"review",self.now)["pid"],self.new)
+        self.assertEqual(worker.status(self.db)["revision_hold_until"],self.now+10)
+        self.assertEqual(worker.claim(self.db,"revision",self.now+10)["pid"],self.old)
+
 
 if __name__ == "__main__":
     unittest.main()

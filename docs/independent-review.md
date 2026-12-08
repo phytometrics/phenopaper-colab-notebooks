@@ -51,12 +51,21 @@ millionths of a US dollar. No key is written into either unit.
 
 One revision process consumes actionable reviews in severity order. It uses one
 of the existing Colab GLM admissions only while editing. It never reserves idle
-GLM capacity or expands the common three-session limit. Each candidate is an
+GLM capacity or expands the common three-session limit. GLM proposes short exact
+source replacements in review-cited cells, not whole-cell rewrites. The worker
+rejects truncated or ambiguous JSON, overlapping or stale anchors, new URLs
+and new syntax errors in ordinary Python cells. It makes at most one targeted
+retry on an invalid patch, releases admission between requests, and leaves
+unsupported findings for manual work. A local relay or gateway outage leaves
+the affected job for inspection and pauses revision claims for ten minutes.
+There is no repeat Console charge or D1 traffic from revision attempts. Each candidate is an
 unexecuted notebook under
 `~/.local/state/phenopaper-colab-quality/candidates/<public_id>/<version>/draft.ipynb`;
-`revision.json` records both digests and the source review. The worker leaves it
+`revision.json` records both digests, the source review, edited cell indexes,
+attempt count, and explicitly unresolved review findings. The worker leaves it
 at `awaiting_validation`. Run the fresh Colab execution and independent re-review
-from the existing workflow before the normal archived replacement PR. New automatic
+against all original findings before the normal archived replacement PR. A draft
+with unresolved findings is not a passed revision. New automatic
 review records stay separate from the live publication checkout, under
 `~/.local/state/phenopaper-colab-quality/review-runs/`; publish only sanitized
 records via `stage-reviews`. Neither daemon pushes public changes.
