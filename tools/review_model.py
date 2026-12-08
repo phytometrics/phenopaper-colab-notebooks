@@ -60,7 +60,8 @@ def console_key(path=None):
 
 def upstream(url, body, key):
     msg = request.Request(url, data=json.dumps(body).encode(),
-                          headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+                          headers={"Content-Type": "application/json", "Accept": "application/json",
+                                   "User-Agent": "PhenoPaper-Colab-Review/1.0", "Authorization": f"Bearer {key}"})
     class NoRedirect(request.HTTPRedirectHandler):
         def redirect_request(self, *args, **kwargs):
             return None
