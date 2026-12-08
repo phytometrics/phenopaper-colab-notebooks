@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -70,6 +71,18 @@ class WorkerQueueTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"review-budget"):
             worker.reserve(self.db,new,1,1000,2000,350,self.now+2*86400)
         worker.reserve(self.db,new,1000,1000,2000,350,self.now+31*86400)
+
+    def test_both_workers_can_initialize_the_same_queue_at_boot(self):
+        root = self.root/"new"
+        root.mkdir()
+        def connect_version():
+            db = worker.connect(root)
+            try:
+                return db.execute("PRAGMA user_version").fetchone()[0]
+            finally:
+                db.close()
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            self.assertEqual(list(pool.map(lambda _: connect_version(),range(8))),[1]*8)
 
 
 if __name__ == "__main__":
