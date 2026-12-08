@@ -21109,6 +21109,44 @@
         "alt": "Sample test6.xyz delineated by the pinned third-party pipeline: DSM background, retained treetops (red squares) and watershed crown boundaries (red lines); the paper's energy-function water expansion is not implemented publicly and is substituted by this watershed.",
         "caption": "Sample test6.xyz delineated by the pinned third-party pipeline: DSM background, retained treetops (red squares) and watershed crown boundaries (red lines); the paper's energy-function water expansion is not implemented publicly and is substituted by this watershed."
       }
+    },
+    {
+      "public_id": "p-addf8a67707761f0e238ac56220fca4f",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "The global distribution of human-visible flower color diversity",
+      "journal": "bioRxiv",
+      "authors": [
+        "Boyko, J.",
+        "Sinnott-Armstrong, M. A.",
+        "Dellinger, A. S.",
+        "Foisy, M.",
+        "Laitinen, M. M.",
+        "Schramek, E.",
+        "Weber, M.",
+        "Vasconcelos, T."
+      ],
+      "doi": "10.64898/2026.10.26.762001",
+      "compute": "CPU",
+      "validated_on": "2026-12-08",
+      "demonstration": "Runs the authors' unmodified color-matrix rebuild script on the released per-image scores in a fresh Colab CPU runtime and matches the authors' released results_11.csv cell-for-cell (1,299,144 observations); GPT-5-nano scoring and R curation are out of scope.",
+      "semantic_tags": [
+        "modality:rgb",
+        "organ:flower",
+        "trait:pigment_color"
+      ],
+      "preview": {
+        "alt": "Global flower-color composition of the curated dataset (White 33.2%, Yellow 22.6%), rebuilt in Colab from the authors' released data",
+        "caption": "Global flower-color composition of the curated dataset (White 33.2%, Yellow 22.6%), rebuilt in Colab from the authors' released data"
+      }
     }
   ]
 }
