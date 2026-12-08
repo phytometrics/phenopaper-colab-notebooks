@@ -18,6 +18,9 @@ from urllib import error, request
 CONSOLE = "https://opencode.ai/inference/openai/v1/responses"
 GLM = "http://127.0.0.1:8020/v1/chat/completions"
 MAX_OUTPUT = 4096
+GLM_MAX_OUTPUT = 6144
+GLM_HTTP_TIMEOUT = 360
+GLM_OPENCODE_TIMEOUT = 395
 MAX_RESPONSE = 1_000_000
 
 
@@ -107,7 +110,7 @@ def console_key(path=None):
     return key
 
 
-def upstream(url, body, key):
+def upstream(url, body, key, *, timeout=110):
     msg = request.Request(url, data=json.dumps(body).encode(),
                           headers={"Content-Type": "application/json", "Accept": "application/json",
                                    "User-Agent": "PhenoPaper-Colab-Review/1.0", "Authorization": f"Bearer {key}"})
@@ -116,7 +119,7 @@ def upstream(url, body, key):
             return None
     opener = request.build_opener(request.ProxyHandler({}), NoRedirect())
     try:
-        with opener.open(msg, timeout=110) as response:
+        with opener.open(msg, timeout=timeout) as response:
             raw = response.read(MAX_RESPONSE + 1)
     except error.HTTPError as exc:
         exc.close()
@@ -155,8 +158,8 @@ def complete_console(model, prompt, images, key, *, budget, max_output=MAX_OUTPU
 
 
 def complete_glm(model, prompt):
-    body = {"model": model, "messages": [{"role": "user", "content": prompt}], "stream": False, "max_tokens": MAX_OUTPUT}
-    result = upstream(GLM, body, "local")
+    body = {"model": model, "messages": [{"role": "user", "content": prompt}], "stream": False, "max_tokens": GLM_MAX_OUTPUT}
+    result = upstream(GLM, body, "local", timeout=GLM_HTTP_TIMEOUT)
     choice = result["choices"][0]
     if choice["finish_reason"] != "stop" or not isinstance(choice["message"].get("content"), str):
         raise ValueError("Incomplete or unsupported model response")
@@ -210,7 +213,7 @@ def relay(model, generate):
         worker.join()
 
 
-def opencode(opencode_path, model, generate):
+def opencode(opencode_path, model, generate, *, timeout=145, output_limit=MAX_OUTPUT):
     with tempfile.TemporaryDirectory(prefix="phenopaper-review-") as name, relay(model, generate) as (url, token, outcome):
         root = Path(name)
         config = {
@@ -219,7 +222,7 @@ def opencode(opencode_path, model, generate):
             "share": "disabled", "provider": {"review-local": {
                 "npm": "@ai-sdk/openai-compatible", "name": "Review relay",
                 "options": {"baseURL": url, "apiKey": token},
-                "models": {model: {"name": model, "limit": {"context": 131072, "output": MAX_OUTPUT}}},
+                "models": {model: {"name": model, "limit": {"context": 131072, "output": output_limit}}},
             }},
         }
         cfg = root / "opencode.json"
@@ -233,7 +236,7 @@ def opencode(opencode_path, model, generate):
         result = subprocess.run([str(opencode_path), "run", "--pure", "--format", "json",
                                  "--title", "PhenoPaper independent notebook quality",
                                  "--model", f"review-local/{model}", "Request the prepared review result."],
-                                cwd=name, env=env, capture_output=True, timeout=145, check=False)
+                                cwd=name, env=env, capture_output=True, timeout=timeout, check=False)
         try:
             events = [json.loads(line) for line in result.stdout.splitlines() if line.startswith(b"{")]
         except (ValueError, UnicodeError):
@@ -241,6 +244,9 @@ def opencode(opencode_path, model, generate):
         delivered = "".join(e.get("part", {}).get("text", "") for e in events if e.get("type") == "text")
         if result.returncode or outcome["error"] or not delivered or delivered.strip() != (outcome["answer"] or "").strip():
             raise ValueError("OpenCode review did not complete: " + (outcome["error"] or "check isolated provider setup"))
+        delivered = delivered.strip()
+        if delivered.startswith("```json\n") and delivered.endswith("\n```"):
+            delivered = delivered[8:-4].strip()
         value = json.loads(delivered)
         if not isinstance(value, dict):
             raise ValueError("Model result must be a JSON object")
