@@ -139,6 +139,32 @@ class IndependentQualityTest(unittest.TestCase):
                 post(token)
             denied.exception.close()
 
+    def test_console_uses_existing_console_credential_and_native_image_request(self):
+        with TemporaryDirectory() as folder:
+            auth = Path(folder)/"auth.json"
+            auth.write_text(json.dumps({"opencode": {"type": "api", "key": "console-fixture"},
+                                        "opencode-go": {"type": "api", "key": "go-fixture"}}))
+            auth.chmod(0o600)
+            key = model.console_key(auth)
+            self.assertEqual(key, "console-fixture")
+            reply = {"model": VERSION, "status": "completed", "usage": {"input_tokens": 100, "output_tokens": 10},
+                     "output": [{"type": "reasoning"}, {"type": "message", "content": [
+                         {"type": "output_text", "text": '{"image":true}'}
+                     ]}]}
+            with patch.object(model, "upstream", return_value=reply) as upstream:
+                text = model.complete_console(VERSION, "inspect", ["data:image/png;base64,fixture"], key,
+                                              budget=(Path(folder)/"budget", Decimal(4), Decimal(15)))
+            self.assertEqual(json.loads(text), {"image": True})
+            url, body, key = upstream.call_args.args
+            self.assertEqual(url, "https://opencode.ai/inference/openai/v1/responses")
+            self.assertEqual(body["input"][0]["content"][1]["type"], "input_image")
+            self.assertFalse(body["store"])
+            self.assertEqual(key, "console-fixture")
+            auth.chmod(0o644)
+            with self.assertRaisesRegex(ValueError, "owner-only"):
+                model.console_key(auth)
+
+
 
 if __name__ == "__main__":
     unittest.main()

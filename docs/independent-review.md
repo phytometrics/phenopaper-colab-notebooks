@@ -5,13 +5,12 @@ The existing production authoring queue continues to create new notebooks. Run q
 ## Review the pinned publication
 
 1. Fetch main from the public repo and pin its full SHA. Save the output of `python3 tools/quality_review.py pilot --commit COMMIT` to the operator's private run folder. Review only the entries from this list. Before sending any images or paper excerpts, check redistribution and external processing permissions. Only use published notebook content and permitted primary evidence with section/page labels. Keep all source payloads, samples and weights in Colab.
-2. On DGX, provision an owner-managed, narrowly scoped OpenAI credential as `OPENAI_API_KEY` through the host's protected environment. Choose the exact OpenAI API model ID with image and Chat Completions support. Try GPT-6.2 Sol first if the key exposes it. Use a supported OpenAI vision model otherwise. Start with a public image canary; if image review is unavailable, do not treat those papers as visually verified.
-3. Run the command below for each approved notebook. Supply current list prices for the exact model in USD per million tokens. The worker reserves conservative text, image and completion estimates in the owner-only ledger at `~/.local/state/phenopaper-colab-review-budget` before a request. It stops at the cumulative $5 pilot ceiling. Keep that ledger across invocations (including the canary and re-reviews). Failed and ambiguous requests still reserve their allowance. This is a local spending guard based on the configured rates, not a provider billing cap. Do not use it with a model whose pricing or 512-pixel image charge is unknown.
+2. On DGX, the reviewer reads the existing owner-only OpenCode **Console** (formerly Zen) API credential. It does not read the Go credential, require a separate OpenAI key, or expose the Console key to the isolated OpenCode subprocess. The default model is `gpt-6.2-sol`. Run `quality_review.py vision-canary --commit COMMIT --public-id p-ID` on an approved public preview first. Confirm the response describes the actual illustration and reports token usage before running the pilot.
+3. Review requests use Console's Responses endpoint. The worker reserves conservative text, image and completion estimates in the owner-only ledger at `~/.local/state/phenopaper-colab-review-budget` before each request. It stops at the cumulative $5 ceiling. Keep that ledger across the canary, pilot and re-reviews. Failed and ambiguous requests still reserve their allowance. The default Sol reserve uses the higher advertised rates ($4 input / $15 output per million); pass verified reserve rates explicitly for a different model. This is a local spending guard, not a provider billing cap.
 4. Review summaries are written to a private output root. The tool never sends the local environment to the agent, reads only the pinned public notebook and provided public evidence, disables model tools, and makes at most one upstream request per invocation. It never runs notebook code or publishes. Use `stage-reviews` on a separate `codex/` branch to render the public review list once an operator has checked what will be disclosed. Push the task branch and use a PR.
 
 ```sh
 python3 tools/quality_review.py review --commit COMMIT --public-id p-ID \
-  --model EXACT_OPENAI_API_MODEL --input-usd INPUT_RATE --output-usd OUTPUT_RATE \
   --send-public-images --public-evidence PUBLIC_EXCERPTS_WITH_LOCATORS.txt \
   --output-root PRIVATE_RUN
 ```
@@ -28,4 +27,4 @@ Omit `--send-public-images` if approval for the images is missing and leave visu
 
 Before expanding by 25, compare eight pilot reviews against human judgments: no missed critical issue and at least seven agreements on whether revision is needed. Do not count insufficient-evidence cases as passed revisions.
 
-Reference: [OpenAI Chat Completions API](https://developers.openai.com/api/reference/resources/chat).
+Reference: [OpenCode Console models and pricing](https://opencode.ai/docs/console/models).

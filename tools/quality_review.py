@@ -7,7 +7,6 @@ import base64
 from decimal import Decimal
 import io
 import json
-import os
 from pathlib import Path
 import random
 import re
@@ -20,7 +19,7 @@ import review_records as records
 
 REPO = Path(__file__).resolve().parents[1]
 ORIGIN = "https://github.com/phytometrics/phenopaper-colab-notebooks.git"
-OPENAI_KEY = "OPENAI_API_KEY"
+CONSOLE_MODEL = "gpt-6.2-sol"
 GLM_MODEL = "GLM-5.3-Flash"
 MAX_NOTEBOOK = 25_000_000
 MAX_PROMPT = 95_000
@@ -152,7 +151,7 @@ def review(args, entry, original, preview):
     previous = records.load_record(args.before_review, args.public_id, original) if args.before_review else None
     preview = args.candidate_preview.read_bytes() if args.candidate_preview else (None if args.candidate else preview)
     if args.candidate and (not previous or previous["result"]["decision"] != "revise"
-                           or previous["source_commit"] != args.commit or previous["model"] != args.model):
+                           or previous["source_commit"] != args.commit or previous["model"] != f"opencode/{args.model}"):
         raise ValueError("Re-review requires the actionable review for this source and the same independent model")
     if args.candidate and notebook == original:
         raise ValueError("Candidate must differ from the original")
@@ -166,7 +165,7 @@ def review(args, entry, original, preview):
         raise ValueError("Review input is oversized or contains possible credentials")
     record = {"rubric": records.RUBRIC, "public_id": args.public_id, "source_commit": args.commit,
               "notebook_sha256": records.digest(notebook), "preview_sha256": records.digest(preview) if preview else None,
-              "model": args.model, "parent_sha256": records.digest(original) if previous else None,
+              "model": f"opencode/{args.model}", "parent_sha256": records.digest(original) if previous else None,
               "images_inspected": len(images), "evidence_sha256": records.digest(paper.encode()) if paper else None}
     # This path is also suitable for a host-only review cache. A deliberate
     # evidence/model change uses a new cache directory; never reuse a mismatched record.
@@ -180,10 +179,8 @@ def review(args, entry, original, preview):
     generation = (entry.get("generation") or {}).get("model") or ""
     if "gpt" in generation.lower() or "openai" in generation.lower():
         raise ValueError("Choose a reviewer independent of this notebook's recorded OpenAI generator")
-    key = os.environ.get(OPENAI_KEY)
-    if not key:
-        raise ValueError("OPENAI_API_KEY is not configured on the DGX review host")
-    result = review_model.opencode(args.opencode, args.model, lambda: review_model.complete(
+    key = review_model.console_key()
+    result = review_model.opencode(args.opencode, args.model, lambda: review_model.complete_console(
         args.model, prompt, images, key, budget=(LEDGER, args.input_usd, args.output_usd)))
     records.review_result(result, len(cells))
     visual = bool(preview) or any("image/png" in (o.get("data") or {})
@@ -191,9 +188,11 @@ def review(args, entry, original, preview):
     if result["decision"] == "pass" and visual and (
             not locators or result["axes"]["images"] != "pass" or result["axes"]["visualization"] != "pass"
             or (preview and "GitHub thumbnail" not in locators)):
-        raise ValueError("A visual pass requires actual image and visualization inspection")
+        result.update(decision="insufficient_evidence", summary="The candidate lacks sufficient visual inspection for a pass.")
+        result["axes"]["visualization"] = "insufficient_evidence"
     if result["scope"] == "performance_reproduction" and result["decision"] == "pass" and not paper:
-        raise ValueError("A paper performance pass requires public primary evidence")
+        result.update(decision="insufficient_evidence", summary="A paper performance pass requires primary evidence from the paper.")
+        result["axes"]["training"] = "insufficient_evidence"
     records.save_record(args.output_root, {**record, "result": result}, cache=True)
     print(out)
 
@@ -269,8 +268,7 @@ def revise(args, original):
     sys.path.insert(0, str(tools))
     from model_slots import model_slot
     with model_slot("colab"):
-        edits = review_model.opencode(args.opencode, GLM_MODEL, lambda: review_model.complete(
-            GLM_MODEL, prompt, [], "local", glm=True))
+        edits = review_model.opencode(args.opencode, GLM_MODEL, lambda: review_model.complete_glm(GLM_MODEL, prompt))
     candidate = apply_edits(original, edits)
     args.candidate.parent.mkdir(parents=True, exist_ok=True)
     with args.candidate.open("x", encoding="utf-8") as out:
@@ -297,17 +295,18 @@ def main():
     preview_cmd.add_argument("notebook", type=Path)
     preview_cmd.add_argument("index", type=int)
     preview_cmd.add_argument("output", type=Path)
-    for command in ("review", "revise"):
+    for command in ("review", "revise", "vision-canary"):
         options = sub.add_parser(command)
         options.add_argument("--commit", required=True)
         options.add_argument("--public-id", required=True)
         options.add_argument("--candidate", type=Path, required=command == "revise")
         options.add_argument("--before-review", type=Path, required=command == "revise")
         options.add_argument("--opencode", type=Path, default=Path.home()/".opencode/bin/opencode")
+        if command in {"review", "vision-canary"}:
+            options.add_argument("--model", default=CONSOLE_MODEL)
+            options.add_argument("--input-usd", default=Decimal(4), type=price, help="Conservative reserve rate; USD per million input tokens")
+            options.add_argument("--output-usd", default=Decimal(15), type=price, help="Conservative reserve rate; USD per million output tokens")
         if command == "review":
-            options.add_argument("--model", required=True)
-            options.add_argument("--input-usd", required=True, type=price)
-            options.add_argument("--output-usd", required=True, type=price)
             options.add_argument("--send-public-images", action="store_true")
             options.add_argument("--candidate-preview", type=Path)
             options.add_argument("--public-evidence", type=Path)
@@ -326,9 +325,24 @@ def main():
             out.write(preview)
         return
     entry, notebook, preview = source(args.commit, args.public_id)
-    if args.command == "review":
+    if args.command in {"review", "vision-canary"}:
         if not records.MODEL.fullmatch(args.model) or "/" in args.model or not args.model.startswith("gpt-"):
-            raise ValueError("Choose an exact OpenAI GPT API model ID")
+            raise ValueError("Choose an exact OpenCode Console GPT model ID")
+        if args.command == "vision-canary":
+            if not preview:
+                raise ValueError("Choose a published notebook with a preview")
+            result = review_model.opencode(args.opencode, args.model, lambda: review_model.complete_console(
+                args.model, "Inspect the attached public preview. State two concrete visible features without inferring "
+                "the source paper, in a JSON object with a single key observations containing two strings.",
+                [thumbnail(preview)], review_model.console_key(),
+                budget=(LEDGER, args.input_usd, args.output_usd), max_output=512))
+            observations = result.get("observations")
+            if set(result) != {"observations"} or not isinstance(observations, list) or len(observations) != 2:
+                raise ValueError("Vision probe did not return both observations")
+            for value in observations:
+                records.plain(value, 180)
+            print(json.dumps(result, ensure_ascii=False))
+            return
         if bool(args.candidate) != bool(args.before_review) or (args.candidate_preview and not args.candidate):
             raise ValueError("Supply --candidate and --before-review together for re-review")
         review(args, entry, notebook, preview)
