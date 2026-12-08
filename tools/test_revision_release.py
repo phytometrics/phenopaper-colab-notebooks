@@ -1,0 +1,83 @@
+import base64
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+import colab_validation as val
+import quality_worker as worker
+import revision_release as release
+from test_colab_validation import events, nb
+from test_quality_review import PID, SHA, png, record
+
+
+class RevisionRelease(unittest.TestCase):
+    def test_release_reverifies_actual_artifacts_and_independent_preview(self):
+        image = png("green")
+        original = nb(["print(1)"])
+        draft = nb(["print(2)"])
+        output = nb(["print(2)"],outputs=[[{"output_type":"display_data","data":{"image/png":base64.b64encode(image).decode()}}]])
+        history = events(["print(2)"])
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            run = folder/("colab-"+"a"*24)
+            run.mkdir()
+            (folder/"draft.ipynb").write_bytes(draft)
+            source = record(original,None,True)
+            source["result"]["findings"][0]["cells"] = [0]
+            after = record(output,image,False,original)
+            val.durable_json(folder/"before.json",source)
+            val.durable_json(folder/"after.json",after)
+            e = val.verify_output(draft,output,history,"CPU",0)
+            val.durable_json(run/"attempt.json",{"runtime":"CPU","phase":"finished","failure":None,
+                "draft_sha256":val.sha(draft),"cli_exit_code":0,**e})
+            (run/"candidate_output.ipynb").write_bytes(output)
+            (run/"cells.jsonl").write_bytes(history)
+            (run/"stop.log").write_text("[colab] Session terminated.")
+            (run/"exec.log").write_text("local CLI output")
+            report = {"status":"validation_passed","public_id":PID,"source_commit":SHA,"draft_sha256":val.sha(draft),
+                "runtimes":{"CPU":{"attempt":run.name,**e}}}
+            val.durable_json(folder/"validation.json",report)
+            entry = {"compute":"CPU"}
+            summary=release.gather(folder,PID,entry,original,None,source,SHA)
+            d,r,hw,runs,executed,i,preview,cell=summary
+            out=folder/"bundle"
+            release.bundle(out,pid=PID,entry=entry,draft=d,report=r,hardware=hw,runs=runs,output=executed,index=i,
+                           preview=preview,cell=cell,before_path=folder/"before.json",after_path=folder/"after.json")
+            with patch.object(release.quality,"source",return_value=(entry,original,None)):
+                self.assertEqual(release.checked_bundle(out)[4],output)
+                (out/"preview.png").write_bytes(png("red"))
+                with self.assertRaisesRegex(ValueError,"independent pass"):
+                    release.checked_bundle(out)
+            with self.assertRaisesRegex(ValueError,"every original runtime"):
+                release.evidence(folder,report,{"compute":"CPU + T4 GPU"},draft)
+
+    def test_revision_stages_claim_without_leasing_extra_reviews(self):
+        now=1796769990
+        with TemporaryDirectory() as tmp:
+            db=worker.connect(Path(tmp))
+            worker.sync(db,{PID:("1"*40,None,"2026-12-09")},SHA,now)
+            with db:
+                db.execute("UPDATE versions SET review='revise',revision='validation_passed'")
+            self.assertEqual(worker.claim(db,"review",now)["revision"],"validation_passed")
+            self.assertIsNone(worker.claim(db,"review",now))
+            with db:
+                db.execute("UPDATE versions SET revision='repair_queued'")
+            self.assertEqual(worker.claim(db,"revision",now)["revision"],"repair_queued")
+            self.assertIsNone(worker.claim(db,"revision",now))
+
+    def test_remove_only_legacy_allocation_holds(self):
+        with TemporaryDirectory() as tmp:
+            db=worker.connect(Path(tmp))
+            worker.sync(db,{PID:("1"*40,None,"2026-12-09")},SHA,10)
+            with db:
+                db.execute("UPDATE versions SET revision='awaiting_validation',message='Daily Colab allocation limit reached',defer_until=20")
+                db.execute("INSERT INTO meta VALUES('validation-hold-until','20')")
+                db.execute("INSERT INTO meta VALUES('review-hold-until','40')")
+            worker.remove_legacy_validation_gate(db)
+            self.assertEqual(db.execute("SELECT key FROM meta WHERE key LIKE '%hold%'").fetchall()[0][0],"review-hold-until")
+            self.assertEqual(db.execute("SELECT defer_until FROM versions").fetchone()[0],0)
+
+
+if __name__=="__main__":
+    unittest.main()

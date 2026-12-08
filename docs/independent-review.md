@@ -68,8 +68,9 @@ attempt count, and explicitly unresolved review findings. It enters
 without GLM admission or D1 access. It uses the installed Colab CLI and the same
 DGX allocation guard as original authoring. It runs the exact draft in a new owned
 session for every runtime in the original publication's compute field (CPU, T4,
-or both). The default daily ceiling is four allocations UTC, at most two of them T4.
-Temporary capacity refusals defer validation. New shell, dependency, dynamic
+or both). The author and validator share at most two active Colab sessions. Validation
+has no default daily cap; the optional `--validation-daily` is independent of this
+shared limit. Temporary capacity refusals defer validation. New shell, dependency, dynamic
 execution or private access requirements are routed for manual inspection instead
 of being executed unattended.
 
@@ -78,13 +79,27 @@ cell history under the same private candidate directory. It checks the actual
 hardware, all code cell sources and execution events, and error outputs, even
 when the CLI exits zero. It stops only its own named runtime, never blindly
 resubmits interrupted code, and keeps the published notebook and initial archive
-unchanged. An execution result is not a scientific pass. Compare candidate plots,
-metrics and baselines against the original acceptance criteria and run independent
-re-review before the normal archived replacement PR. Missing previously saved
+unchanged. A confirmed code-cell exception can trigger one evidence-led repair in
+a new draft directory, then another complete run. An uncertain transport outcome,
+unconfirmed cleanup, or unsupported execution setup does not submit more code.
+An execution result is not a scientific pass. The reviewer prioritizes exact
+executed candidates under the existing daily/monthly Console budget and checks
+every original finding. A request for changes may use the same one-repair allowance.
+A pass writes a private, digest-verified `release/` dossier. Missing previously saved
 images or tables are flagged even when the code ran. New automatic
 review records stay separate from the live publication checkout, under
 `~/.local/state/phenopaper-colab-quality/review-runs/`; publish only sanitized
 records via `stage-reviews`. Neither daemon pushes public changes.
+
+On the publication workstation, copy the finished `release/` dossier for an
+individual candidate. Run `python3 tools/revision_release.py --bundle PRIVATE_RELEASE`
+to reverify all runtimes and the exact independent pass. After inspecting the
+original and selected publication preview for redistribution, run the same command
+on a clean `codex/` branch at current origin/main with `--run-dir EMPTY_PRIVATE_DIR
+--caption "..." --summary "..." --archive-cleared --open-pr`. The publisher preserves
+authoring provenance, the first notebook/preview and the review records in one
+commit. It never pushes directly to main. Check the PR head and the current source
+before merging with the normal GitHub review workflow.
 
 Read current counts, budget reservations and pending items on DGX with
 `python3 ~/phenopaper-colab-review/tools/quality_worker.py status`; logs are available

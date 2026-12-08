@@ -1,0 +1,203 @@
+"""Bind a re-review and a GitHub replacement to exact Colab execution evidence."""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+from types import SimpleNamespace
+
+import colab_validation as val
+import publication as pub
+import quality_review as quality
+import review_records as records
+
+
+ATTEMPT = re.compile(r"colab-[0-9a-f]{24}\Z")
+
+
+def load(path, limit=64_000):
+    return json.loads(val.read(path,limit))
+
+
+def pngs(notebook):
+    return [(i, n) for i,c in enumerate(notebook["cells"]) for n in c.get("outputs", [])
+            if n.get("data", {}).get("image/png") is not None]
+
+
+def evidence(folder, report, entry, draft):
+    if (report.get("status") != "validation_passed" or report.get("draft_sha256") != val.sha(draft)
+            or set(report.get("runtimes", {})) != set(val.RUNTIMES[entry["compute"]])):
+        raise ValueError("Release requires successful execution on every original runtime")
+    runs = {}
+    for hardware, row in report["runtimes"].items():
+        name = row.get("attempt", "")
+        if not ATTEMPT.fullmatch(name):
+            raise ValueError("Invalid Colab evidence location")
+        run = folder/name
+        if run.is_symlink():
+            raise ValueError("Unexpected linked Colab attempt")
+        attempt = load(run/"attempt.json")
+        output = val.read(run/"candidate_output.ipynb")
+        history = val.read(run/"cells.jsonl")
+        stop_log = val.read(run/"stop.log",1_000_000)
+        if (attempt.get("runtime") != hardware or attempt.get("phase") != "finished" or attempt.get("failure") is not None
+                or attempt.get("draft_sha256") != val.sha(draft) or attempt.get("cli_exit_code") != 0
+                or b"Session terminated." not in stop_log and b"not found." not in stop_log):
+            raise ValueError("Colab execution or owned-runtime cleanup was not confirmed")
+        observed = val.verify_output(draft,output,history,hardware,attempt["cli_exit_code"])
+        if any(observed[k] != row.get(k) for k in observed) or observed["executed_sha256"] != attempt.get("executed_sha256"):
+            raise ValueError("Colab artifacts no longer match their validated digest")
+        runs[hardware] = (run,output)
+    # CPU is primary when both original paths are required and prove execution.
+    hardware = "CPU" if "CPU" in runs else "T4"
+    return hardware,runs
+
+
+def select_preview(original, old_preview, output, findings):
+    old = val.notebook(original)
+    new = val.notebook(output)
+    candidates = pngs(new)
+    prior_index = None
+    if old_preview is not None:
+        for index,_ in enumerate(pngs(old)):
+            if pub.get_preview(old,index) == old_preview:
+                prior_index = pngs(old)[index][0]
+                break
+    review_cells = {i for f in findings if f["axis"] in {"images","visualization"} for i in f["cells"]}
+    preview_cells = {int(i) for f in findings if f["axis"] in {"images","visualization"}
+                     and re.search(r"\b(?:thumbnail|preview)\b",f.get("acceptance",""),re.I)
+                     for i in re.findall(r"\bcell\s+(\d+)\b",f.get("acceptance",""),re.I)}
+    if not candidates:
+        raise ValueError("No saved PNG is available to review as the publication preview")
+    order = sorted(range(len(candidates)),key=lambda j:(candidates[j][0] not in preview_cells,
+        candidates[j][0] not in review_cells,candidates[j][0]!=prior_index,j))
+    index = order[0]
+    return index,pub.get_preview(new,index),candidates[index][0]
+
+
+def safe_text(notebook):
+    # Screen notebook text; raw CLI logs, local paths, credentials and datasets
+    # are not sent to the model. Detect known credential forms independently.
+    doc = val.notebook(notebook)
+    credential = re.compile(r"""(?i)(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|\bAIza[\w-]{28,}|\bAKIA[A-Z0-9]{16}\b|\b(?:access_token|refresh_token|api_key)\s*[=:]\s*['"][^'"\s]{12,})""")
+    for cell in doc["cells"]:
+        text = quality.lines(cell.get("source"))
+        for out in cell.get("outputs",[]):
+            text += "\n"+quality.lines(out.get("text") or (out.get("data") or {}).get("text/plain"))
+        if quality.CREDENTIAL.search(text) or credential.search(text):
+            raise ValueError("Notebook text may contain credentials; external review and publication blocked")
+
+
+def gather(folder,pid,entry,original,old_preview,before,commit):
+    draft=val.read(folder/"draft.ipynb",quality.MAX_NOTEBOOK)
+    report=load(folder/"validation.json")
+    if report.get("public_id")!=pid or report.get("source_commit")!=commit:
+        raise ValueError("Execution report is for a different publication")
+    hardware,runs=evidence(folder,report,entry,draft)
+    path,output=runs[hardware]
+    safe_text(output)
+    index,preview,cell=select_preview(original,old_preview,output,before["result"]["findings"])
+    return draft,report,hardware,runs,output,index,preview,cell
+
+
+def bundle(out, *, pid, entry, draft, report, hardware, runs, output, index, preview, cell, before_path, after_path):
+    before=val.read(before_path,60_000); after=val.read(after_path,60_000)
+    payload={"public_id":pid,"source_commit":report["source_commit"],"compute":entry["compute"],
+             "draft_sha256":val.sha(draft),"output_sha256":val.sha(output),"preview_sha256":val.sha(preview),
+             "preview_index":index,"preview_cell":cell,"primary_runtime":hardware,
+             "runtimes":{hw:path.name for hw,(path,_) in runs.items()}}
+    out.mkdir(mode=0o700,parents=True,exist_ok=True)
+    for path,data in {"draft.ipynb":draft,"before.json":before,"after.json":after,"preview.png":preview}.items():
+        (out/path).write_bytes(data)
+    val.durable_json(out/"validation.json",report)
+    for path,_ in runs.values():
+        dest=out/path.name
+        dest.mkdir(mode=0o700,exist_ok=True)
+        for name in ("candidate_output.ipynb","cells.jsonl","attempt.json","stop.log","exec.log"):
+            shutil.copyfile(path/name,dest/name)
+    # Written last. Without this marker the bundle is not eligible for release.
+    val.durable_json(out/"release.json",payload)
+
+
+def checked_bundle(folder):
+    manifest=load(folder/"release.json")
+    pid=manifest["public_id"]
+    commit=manifest["source_commit"]
+    entry,original,old_preview=quality.source(commit,pid)
+    before=records.load_record(folder/"before.json",pid,original)
+    draft,report,hardware,runs,output,index,preview,_=gather(folder,pid,entry,original,old_preview,before,commit)
+    after=records.load_record(folder/"after.json",pid,output)
+    if (before["result"]["decision"]!="revise" or after["result"]["decision"]!="pass"
+            or before["source_commit"]!=commit or before["model"]!=after["model"]
+            or after["source_commit"]!=commit or after["parent_sha256"]!=val.sha(original)
+            or after["preview_sha256"]!=val.sha(preview) or val.read(folder/"preview.png")!=preview
+            or manifest["draft_sha256"]!=val.sha(draft) or manifest["output_sha256"]!=val.sha(output)
+            or manifest["preview_sha256"]!=val.sha(preview) or manifest["preview_index"]!=index
+            or manifest["compute"]!=entry["compute"] or manifest["primary_runtime"]!=hardware):
+        raise ValueError("Release dossier does not match the independent pass and executed artifacts")
+    return pid,entry,report,runs[hardware][0],output,index,after
+
+
+def prepare(folder,run_dir,caption,summary,clearance):
+    if not clearance:
+        raise ValueError("Check the original notebook and both previews for redistribution before archive clearance")
+    pid,entry,report,primary,output,index,after=checked_bundle(folder)
+    if not run_dir.is_dir() or any(run_dir.iterdir()):
+        raise ValueError("Use a fresh empty private run directory outside the checkout")
+    if pub.REPO in run_dir.resolve().parents or pub.REPO==run_dir.resolve():
+        raise ValueError("Release evidence must remain outside the Git checkout")
+    for dirname in ("deliverables","sources"):
+        (run_dir/dirname).mkdir()
+    (run_dir/"deliverables"/f"{pid}.ipynb").write_bytes(output)
+    val.durable_json(run_dir/"sources"/"paper_api.json",{"data":{
+        "public_id":pid,"title":entry["title"],"journal":entry.get("journal"),"doi":entry.get("doi"),
+        "authors":entry.get("authors",[]),"tags":entry.get("semantic_tags",[])}})
+    (run_dir/"deliverables"/"report.md").write_text("Independent executed-notebook review: "+after["result"]["summary"]+"\n")
+    output_path=primary/"candidate_output.ipynb"
+    pub.publish(SimpleNamespace(public_id=pid,run_dir=run_dir,executed_output=output_path,cli_log=primary/"exec.log",
+        compute=entry["compute"],validated_on=datetime.fromisoformat(report["finished_at"]).date().isoformat(),
+        demonstration=entry["demonstration"],preview_index=index,preview_caption=caption,replace=True,
+        before_review=folder/"before.json",after_review=folder/"after.json",archive_cleared=True,revision_summary=summary))
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--bundle",type=Path,required=True)
+    p.add_argument("--run-dir",type=Path)
+    p.add_argument("--caption")
+    p.add_argument("--summary")
+    p.add_argument("--archive-cleared",action="store_true")
+    p.add_argument("--open-pr",action="store_true",help="Push the reviewed replacement branch and open its PR from the publication workstation")
+    args=p.parse_args()
+    if args.run_dir is None:
+        if args.open_pr:
+            p.error("--open-pr requires a new local release commit")
+        pid,_,r,_,_,_,_=checked_bundle(args.bundle)
+        print(f"Verified release dossier for {pid} on {', '.join(r['runtimes'])}")
+        return
+    if not args.caption or not args.summary:
+        p.error("A verified preview caption and revision summary are required for publication.")
+    prepare(args.bundle,args.run_dir,args.caption,args.summary,args.archive_cleared)
+    if args.open_pr:
+        branch = pub.git("branch","--show-current")
+        pid = load(args.bundle/"release.json")["public_id"]
+        if (not branch.startswith("codex/") or pub.git("remote","get-url","origin") != quality.ORIGIN
+                or pub.git("rev-parse","HEAD^") != pub.git("rev-parse","origin/main")):
+            raise ValueError("Release branch must have exactly one replacement commit from current origin/main")
+        pub.git("push","--set-upstream","origin",branch)
+        subprocess.run(["gh","pr","create","--repo","phytometrics/phenopaper-colab-notebooks",
+            "--base","main","--head",branch,"--title",f"Publish independently reviewed Colab revision {pid}",
+            "--body","The exact notebook and preview passed independent re-review after fresh execution of every originally supported runtime. The initial files and review history are archived."],
+            cwd=pub.REPO,check=True)
+
+
+if __name__=="__main__":
+    try:
+        main()
+    except BaseException:
+        pub.rollback_mutation()
+        raise

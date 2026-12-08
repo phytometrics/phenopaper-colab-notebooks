@@ -36,6 +36,10 @@ class ManualValidation(ValueError):
 class BadExecution(ValueError):
     """Evidence of an error in the attempted notebook execution."""
 
+    def __init__(self, message, *, cell=None, error=None, evidence=None):
+        super().__init__(message)
+        self.cell, self.error, self.evidence = cell,error,evidence
+
 
 class RuntimeProblem(RuntimeError):
     """Provider, cleanup or evidence problem, not a scientific failure."""
@@ -169,12 +173,36 @@ def output_counts(doc):
             if out.get("output_type") == "error":
                 name = str(out.get("ename", "Error"))
                 safe = name if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,60}",name) else "Error"
-                raise BadExecution(f"Notebook cell {i}: {safe}")
+                files = re.findall(r"(?<![A-Za-z0-9_])[A-Za-z0-9_-]+\.(?:csv|txt|png|jpe?g|zip|json|tif|npy|npz|pth)(?![A-Za-z0-9_])",
+                                   str(out.get("evalue",""))[:700], re.I)
+                file = files[-1] if files and safe == "FileNotFoundError" else None
+                raise BadExecution(f"Notebook cell {i}: {safe}",cell=i,error=safe,evidence=file)
             data = out.get("data") or {}
             counts["images"] += int(any(kind.startswith("image/") for kind in data))
             counts["text"] += int(bool(out.get("text") or data.get("text/plain")))
             counts["tables"] += int("text/html" in data and "<table" in quality.lines(data["text/html"]).lower())
     return {name: counts[name] for name in ("images", "text", "tables")}
+
+
+def fix_figure_order(draft, error):
+    """Repair the observed family-plot order bug, only on the known source shape."""
+    name = "family_archetype_proportions.png"
+    path = "/content/"+name
+    if error != {"cell":23,"type":"FileNotFoundError","file":name}:
+        return None
+    doc = notebook(draft)
+    src = cells(doc)
+    display = f'display(IPyImage(filename="{path}"))'
+    explanation = 'print("Family-plot denominators are the genotypes per family tabulated by the proportions cell (partial demonstration, no statistical test).")'
+    if (len(src)<=25 or src[23][0]!="code" or src[25][0]!="code"
+            or src[23][1].splitlines().count(display)!=1 or src[23][1].splitlines().count(explanation)!=1
+            or f'png("{path}"' not in src[25][1] or display in src[25][1]):
+        return None
+    consumer = "\n".join(line for line in src[23][1].splitlines() if line not in (display,explanation))
+    producer = src[25][1].rstrip()+"\n\nfrom pathlib import Path\n"
+    producer += f'if Path("{path}").is_file():\n    {display}\n    {explanation}\n'
+    producer += 'else:\n    print("No family proportions figure was generated for this subset.")\n'
+    return quality.apply_edits(draft,{"edits":[{"cell":23,"source":consumer},{"cell":25,"source":producer}]})
 
 
 def verify_output(draft, output, history, hardware, exit_code):
