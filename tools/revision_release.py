@@ -79,6 +79,21 @@ def select_preview(original, old_preview, output, findings):
     return index,pub.get_preview(new,index),candidates[index][0]
 
 
+def verified_png_labels(output,preview,preview_cell):
+    """Use filenames only when the executed output's raw PNG hashes match."""
+    doc=val.notebook(output)
+    present={val.sha(pub.get_preview(doc,i)) for i in range(len(pngs(doc)))}
+    roles={val.sha(preview):f"byte-identical to the selected saved PNG output of cell {preview_cell}"}
+    for cell in doc["cells"]:
+        for out in cell.get("outputs",[]):
+            text=quality.lines(out.get("text") or (out.get("data") or {}).get("text/plain"))
+            for filename,hash_ in re.findall(r"(?m)^PHENOPAPER_SAVED_PNG ([A-Za-z0-9_-]+\.png) ([0-9a-f]{64})\s*$",text):
+                if hash_ in present:
+                    role="publication thumbnail, also the separately saved exact overview" if hash_==val.sha(preview) else "separate PNG; not the publication thumbnail"
+                    roles[hash_]=f"emitted directly from {filename} ({role})"
+    return roles
+
+
 def safe_text(notebook):
     # Screen notebook text; raw CLI logs, local paths, credentials and datasets
     # are not sent to the model. Detect known credential forms independently.

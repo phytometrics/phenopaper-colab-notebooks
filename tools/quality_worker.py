@@ -532,7 +532,8 @@ def rereview_one(db,root,row,args):
     quality.review(SimpleNamespace(commit=commit,public_id=row["pid"],candidate=runs[hw][0]/"candidate_output.ipynb",
         before_review=before_path,candidate_preview=preview_file,send_public_images=True,public_evidence=None,
         output_root=cache,opencode=args.opencode,model=quality.CONSOLE_MODEL,input_usd=Decimal(2),
-        output_usd=Decimal(10),reserve_call=take_budget,settle_call=settle_for(root),verified_execution=receipt),entry,original,old_preview)
+        output_usd=Decimal(10),reserve_call=take_budget,settle_call=settle_for(root),verified_execution=receipt,
+        asset_labels=release.verified_png_labels(output,preview,cell)),entry,original,old_preview)
     path = records.record_path(cache,{"public_id":row["pid"],"notebook_sha256":val_digest(output)},cache=True)
     after = records.load_record(path,row["pid"],output)
     if after["result"]["decision"]=="pass":

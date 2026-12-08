@@ -110,16 +110,20 @@ def thumbnail(raw):
     return "data:image/png;base64," + base64.b64encode(out.getvalue()).decode()
 
 
-def evidence(notebook, preview=None, send_images=False, *, priority=(), extra_text=0):
+def evidence(notebook, preview=None, send_images=False, *, priority=(), extra_text=0, asset_labels=None):
     doc = json.loads(notebook)
     if doc.get("nbformat") != 4 or not isinstance(doc.get("cells"), list):
         raise ValueError("Not an nbformat 4 notebook")
     rows, images, locators = [], [], []
+    asset_labels = asset_labels or {}
+    def label(raw, base):
+        return base + (f" — {asset_labels[records.digest(raw)]}" if records.digest(raw) in asset_labels else "")
     if send_images and preview:
         images.append(thumbnail(preview))
-        locators.append("GitHub thumbnail")
+        locators.append(label(preview,"GitHub thumbnail"))
     for index, cell in enumerate(doc["cells"]):
         texts = []
+        png_index = 0
         for output in cell.get("outputs", []):
             data = output.get("data") or {}
             text = lines(output.get("text") or data.get("text/plain"))
@@ -132,13 +136,14 @@ def evidence(notebook, preview=None, send_images=False, *, priority=(), extra_te
                 else:
                     texts.append(text[:450])
             if (send_images and data.get("image/png") and len(images) < 4):
+                png_index += 1
                 raw = base64.b64decode(lines(data["image/png"]))
                 # The selected thumbnail often reappears as the first saved output.
                 if raw != preview:
                     rendered = thumbnail(raw)
                     if rendered not in images:
                         images.append(rendered)
-                        locators.append(f"cell {index}, saved PNG")
+                        locators.append(label(raw,f"cell {index}, saved PNG output {png_index}"))
         rows.append({"cell": index, "type": cell["cell_type"], "source": lines(cell.get("source")), "outputs": texts})
     return rows, images, locators
 
@@ -205,7 +210,7 @@ def review(args, entry, original, preview):
     verified = getattr(args,"verified_execution",None)
     priority = {i for finding in previous["result"]["findings"] for i in finding["cells"]} if verified and previous else set()
     cells, images, locators = evidence(notebook, preview, args.send_public_images, priority=priority,
-                                      extra_text=11000 if verified else 0)
+        extra_text=11000 if verified else 0,asset_labels=getattr(args,"asset_labels",None))
     paper = args.public_evidence.read_text(encoding="utf-8") if args.public_evidence else None
     packet = {"published_scope": entry["demonstration"], "paper_title": entry["title"], "paper_doi": entry.get("doi"),
               "paper_evidence_with_locators": paper, "images_in_attachment_order": locators, "notebook": cells,
@@ -243,7 +248,7 @@ def review(args, entry, original, preview):
                                 for c in json.loads(notebook)["cells"] for o in c.get("outputs", []))
     if result["decision"] == "pass" and visual and (
             not locators or result["axes"]["images"] != "pass" or result["axes"]["visualization"] != "pass"
-            or (preview and "GitHub thumbnail" not in locators)):
+            or (preview and not any(x.startswith("GitHub thumbnail") for x in locators))):
         result.update(decision="insufficient_evidence", summary="The candidate lacks sufficient visual inspection for a pass.")
         result["axes"]["visualization"] = "insufficient_evidence"
     if result["scope"] == "performance_reproduction" and result["decision"] == "pass" and not paper:
