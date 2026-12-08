@@ -138,13 +138,14 @@ def upstream(url, body, key, *, timeout=110):
     return json.loads(raw)
 
 
-def complete_console(model, prompt, images, key, *, budget, max_output=MAX_OUTPUT, reserve_call=None):
+def complete_console(model, prompt, images, key, *, budget, max_output=MAX_OUTPUT, reserve_call=None, settle_call=None):
     ledger, input_price, output_price = budget
     amount = reserve_amount(prompt, len(images), input_price, output_price)
+    ticket = None
     if reserve_call is None:
         reserve(ledger, amount, 5_000_000)
     else:
-        reserve_call(amount)
+        ticket = reserve_call(amount)
     body = {"model": model, "input": [{"role": "user", "content": [
         {"type": "input_text", "text": prompt},
         *({"type": "input_image", "image_url": image, "detail": "high"} for image in images),
@@ -163,6 +164,11 @@ def complete_console(model, prompt, images, key, *, budget, max_output=MAX_OUTPU
                    for part in item.get("content", []) if part.get("type") == "output_text" and isinstance(part.get("text"), str))
     if not text:
         raise ValueError("Console returned no usable review text")
+    if settle_call and type(ticket) is int and all(type(usage.get(f)) is int and usage[f]>=0 for f in ("input_tokens","output_tokens")):
+        actual = int((Decimal(usage["input_tokens"])*input_price+Decimal(usage["output_tokens"])*output_price
+                      ).to_integral_value(rounding=ROUND_CEILING))
+        if 0 < actual <= amount:
+            settle_call(ticket,amount,actual,served,usage["input_tokens"],usage["output_tokens"])
     return text
 
 

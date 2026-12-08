@@ -65,6 +65,7 @@ class RevisionRelease(unittest.TestCase):
                 db.execute("UPDATE versions SET revision='repair_queued'")
             self.assertEqual(worker.claim(db,"revision",now)["revision"],"repair_queued")
             self.assertIsNone(worker.claim(db,"revision",now))
+            db.close()
 
     def test_remove_only_legacy_allocation_holds(self):
         with TemporaryDirectory() as tmp:
@@ -77,6 +78,19 @@ class RevisionRelease(unittest.TestCase):
             worker.remove_legacy_validation_gate(db)
             self.assertEqual(db.execute("SELECT key FROM meta WHERE key LIKE '%hold%'").fetchall()[0][0],"review-hold-until")
             self.assertEqual(db.execute("SELECT defer_until FROM versions").fetchone()[0],0)
+            db.close()
+
+    def test_only_a_metered_reservation_can_release_budget(self):
+        with TemporaryDirectory() as tmp:
+            db=worker.connect(Path(tmp))
+            worker.sync(db,{PID:("1"*40,None,"2026-12-09")},SHA,10)
+            row=db.execute("SELECT * FROM versions").fetchone()
+            first=worker.reserve(db,row,300,1000,3000,500,10)
+            uncertain=worker.reserve(db,row,200,1000,3000,500,10)
+            self.assertTrue(worker.reconcile_charge(db,first,300,100,"gpt-6.2-sol",45,1))
+            self.assertFalse(worker.reconcile_charge(db,first,300,100,"gpt-6.2-sol",45,1))
+            self.assertEqual(dict(db.execute("SELECT id,micros FROM reservations")),{first:100,uncertain:200})
+            db.close()
 
 
 if __name__=="__main__":

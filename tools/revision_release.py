@@ -69,7 +69,7 @@ def select_preview(original, old_preview, output, findings):
                 break
     review_cells = {i for f in findings if f["axis"] in {"images","visualization"} for i in f["cells"]}
     preview_cells = {int(i) for f in findings if f["axis"] in {"images","visualization"}
-                     and re.search(r"\b(?:thumbnail|preview)\b",f.get("acceptance",""),re.I)
+                     and re.search(r"\b(?:thumbnail|preview|PNG)\b",f.get("acceptance",""),re.I)
                      for i in re.findall(r"\bcell\s+(\d+)\b",f.get("acceptance",""),re.I)}
     if not candidates:
         raise ValueError("No saved PNG is available to review as the publication preview")

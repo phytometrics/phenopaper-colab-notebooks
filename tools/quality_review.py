@@ -223,7 +223,7 @@ def review(args, entry, original, preview):
     key = review_model.console_key()
     result = review_model.opencode(args.opencode, args.model, lambda: review_model.complete_console(
         args.model, prompt, images, key, budget=(LEDGER, args.input_usd, args.output_usd),
-        reserve_call=getattr(args, "reserve_call", None)))
+        reserve_call=getattr(args, "reserve_call", None),settle_call=getattr(args,"settle_call",None)))
     reconcile_review(result, len(cells))
     visual = bool(preview) or any("image/png" in (o.get("data") or {})
                                 for c in json.loads(notebook)["cells"] for o in c.get("outputs", []))

@@ -84,7 +84,9 @@ a new draft directory, then another complete run. An uncertain transport outcome
 unconfirmed cleanup, or unsupported execution setup does not submit more code.
 An execution result is not a scientific pass. The reviewer prioritizes exact
 executed candidates under the existing daily/monthly Console budget and checks
-every original finding. A request for changes may use the same one-repair allowance.
+every original finding. Verified completed token receipts release unused parts
+of their budget reservation. Unknown outcomes remain fully reserved.
+A request for changes may use the same one-repair allowance.
 A pass writes a private, digest-verified `release/` dossier. Missing previously saved
 images or tables are flagged even when the code ran. New automatic
 review records stay separate from the live publication checkout, under
