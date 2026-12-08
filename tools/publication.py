@@ -655,7 +655,8 @@ def publish(args: argparse.Namespace) -> None:
     dt.date.fromisoformat(args.validated_on)
     if args.compute not in {"CPU", "T4 GPU", "CPU + T4 GPU"}:
         fail("Unsupported compute label")
-    with (REPO / ".git" / "publication.lock").open("w") as handle:
+    git_dir = Path(git("rev-parse","--path-format=absolute","--git-common-dir"))
+    with (git_dir / "publication.lock").open("w") as handle:
         fcntl.flock(handle, fcntl.LOCK_EX)
         if git("status", "--porcelain"):
             fail("Publication repository has uncommitted changes")
@@ -682,6 +683,7 @@ def publish(args: argparse.Namespace) -> None:
         if revision is not None:
             old = target_notebook.read_bytes()
             original_review = review_records.load_record(args.before_review, args.public_id, old)
+            entry["generation"] = existing.get("generation")
             # Prove the reviewed version also existed at its immutable source commit.
             try:
                 git("merge-base", "--is-ancestor", original_review["source_commit"], "HEAD")

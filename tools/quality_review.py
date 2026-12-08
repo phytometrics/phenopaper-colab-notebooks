@@ -414,8 +414,9 @@ def revise(args, original):
     before = records.load_record(args.before_review, args.public_id, original)
     if before["result"]["decision"] != "revise" or before["source_commit"] != args.commit:
         raise ValueError("Revision requires an actionable review of this exact published version")
-    cells, _, _ = evidence(original)
-    findings = before["result"]["findings"]
+    working = getattr(args,"working",None) or original
+    cells, _, _ = evidence(working)
+    findings = before["result"]["findings"] + getattr(args,"repair_findings",[])
     prompt = revision_prompt(cells, findings)
     if args.candidate.exists():
         raise ValueError("Candidate file already exists")
@@ -436,7 +437,7 @@ def revise(args, original):
                                          timeout=review_model.GLM_OPENCODE_TIMEOUT, output_limit=review_model.GLM_MAX_OUTPUT,
                                          revision=True)
 
-    candidate, metadata = propose_revision(original, findings, prompt, generate,
+    candidate, metadata = propose_revision(working, findings, prompt, generate,
         notice=lambda reason: print(f"GLM patch retry: {reason}", file=sys.stderr, flush=True))
     save_candidate(args.candidate, candidate)
     print(args.candidate)
