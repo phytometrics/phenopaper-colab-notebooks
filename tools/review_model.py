@@ -1,5 +1,6 @@
 """Run one isolated OpenCode turn through a bounded, tool-free DGX relay."""
 from contextlib import contextmanager
+from collections import Counter
 from decimal import Decimal, ROUND_CEILING
 import fcntl
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -7,30 +8,80 @@ import json
 import os
 from pathlib import Path
 import secrets
+import stat
 import subprocess
 import tempfile
 import threading
-from urllib import request
+import sys
+from urllib import error, request
 
-OPENAI = "https://api.openai.com/v1/chat/completions"
+CONSOLE = "https://opencode.ai/inference/openai/v1/responses"
 GLM = "http://127.0.0.1:8020/v1/chat/completions"
 MAX_OUTPUT = 4096
 MAX_RESPONSE = 1_000_000
 
 
-def reserve(ledger, amount, cap):
-    # Reserve before sending. A timeout still counts and must never resubmit itself.
+@contextmanager
+def budget_entries(ledger):
     with open(ledger, "a+", encoding="ascii", opener=lambda path, flags: os.open(path, flags | os.O_NOFOLLOW, 0o600)) as stream:
-        if os.fstat(stream.fileno()).st_mode & 0o077:
+        state = os.fstat(stream.fileno())
+        if state.st_mode & 0o077 or state.st_uid != os.getuid() or not stat.S_ISREG(state.st_mode):
             raise ValueError("Review budget ledger must be owner-only")
         fcntl.flock(stream, fcntl.LOCK_EX)
         stream.seek(0)
-        used = sum(int(line) for line in stream)
+        reservations, settled = Counter(), {}
+        for line in stream:
+            row = json.loads(line)
+            if type(row) is int and row > 0:
+                reservations[row] += 1
+            elif (isinstance(row, dict) and set(row) == {"id", "reserved", "verified_max"}
+                  and isinstance(row["id"], str) and row["id"] not in settled
+                  and type(row["reserved"]) is int and type(row["verified_max"]) is int
+                  and 0 <= row["verified_max"] <= row["reserved"]):
+                settled[row["id"]] = row
+            else:
+                raise ValueError("Invalid review budget ledger")
+        remaining = reservations - Counter(row["reserved"] for row in settled.values())
+        for amount, count in Counter(row["reserved"] for row in settled.values()).items():
+            if count > reservations[amount]:
+                raise ValueError("Review ledger reconciles more requests than reserved")
+        used = sum(amount * count for amount, count in remaining.items()) + sum(row["verified_max"] for row in settled.values())
+        yield stream, used, remaining, settled
+
+
+def sync_ledger(stream):
+    stream.flush()
+    os.fsync(stream.fileno())
+
+
+def reserve(ledger, amount, cap):
+    # Reserve before sending. A timeout still counts and must never resubmit itself.
+    with budget_entries(ledger) as (stream, used, _, _settled):
         if amount < 1 or used + amount > cap:
             raise ValueError("Pilot review budget exhausted")
         stream.write(f"{amount}\n")
-        stream.flush()
-        os.fsync(stream.fileno())
+        sync_ledger(stream)
+
+
+def settle_reservations(ledger, rows):
+    """Account only for verified request-token pairs. Keep all unknown charges reserved."""
+    with budget_entries(ledger) as (stream, used, remaining, settled):
+        pending = []
+        for key, reserved, verified_max in rows:
+            row = {"id": key, "reserved": reserved, "verified_max": verified_max}
+            if key in settled:
+                if row != settled[key]:
+                    raise ValueError("Review settlement does not match prior evidence")
+                continue
+            if type(reserved) is not int or type(verified_max) is not int or not 0 <= verified_max <= reserved or remaining[reserved] <= 0:
+                raise ValueError("Cannot reconcile an unverified review reservation")
+            remaining[reserved] -= 1
+            settled[key] = row
+            pending.append(row)
+        for row in pending:
+            stream.write(json.dumps(row, ensure_ascii=True) + "\n")
+        sync_ledger(stream)
+        return used - sum(row["reserved"] - row["verified_max"] for row in pending)
 
 
 def reserve_amount(prompt, image_count, input_price, output_price):
@@ -42,29 +93,66 @@ def reserve_amount(prompt, image_count, input_price, output_price):
     return int(units.to_integral_value(rounding=ROUND_CEILING))
 
 
-def complete(model, prompt, images, key, *, glm=False, budget=None):
-    body = {"model": model, "messages": [{"role": "user", "content": [
-        {"type": "text", "text": prompt},
-        *({"type": "image_url", "image_url": {"url": image}} for image in images),
-    ]}], "stream": False}
-    body["max_tokens" if glm else "max_completion_tokens"] = MAX_OUTPUT
-    if not glm:
-        ledger, input_price, output_price = budget
-        reserve(ledger, reserve_amount(prompt, len(images), input_price, output_price), 5_000_000)
-    msg = request.Request(GLM if glm else OPENAI, data=json.dumps(body).encode(),
-                          headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+def console_key(path=None):
+    """Use only DGX's already-authorized Console profile. Never reuse Go or export the key."""
+    path = path or Path.home()/".local/share/opencode/auth.json"
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), "rb") as stream:
+        info = os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077 or info.st_size > 262144:
+            raise ValueError("OpenCode credentials must be an owner-only regular file")
+        profile = json.load(stream).get("opencode", {})
+    key = profile.get("key")
+    if profile.get("type") != "api" or not isinstance(key, str) or not key.strip() or any(c.isspace() for c in key):
+        raise ValueError("No OpenCode Console API credential is configured on DGX")
+    return key
+
+
+def upstream(url, body, key):
+    msg = request.Request(url, data=json.dumps(body).encode(),
+                          headers={"Content-Type": "application/json", "Accept": "application/json",
+                                   "User-Agent": "PhenoPaper-Colab-Review/1.0", "Authorization": f"Bearer {key}"})
     class NoRedirect(request.HTTPRedirectHandler):
         def redirect_request(self, *args, **kwargs):
             return None
     opener = request.build_opener(request.ProxyHandler({}), NoRedirect())
-    with opener.open(msg, timeout=110) as response:
-        raw = response.read(MAX_RESPONSE + 1)
+    try:
+        with opener.open(msg, timeout=110) as response:
+            raw = response.read(MAX_RESPONSE + 1)
+    except error.HTTPError as exc:
+        exc.close()
+        raise ValueError(f"Model gateway HTTP {exc.code}") from None
     if len(raw) > MAX_RESPONSE:
         raise ValueError("Oversized model response")
-    result = json.loads(raw)
+    return json.loads(raw)
+
+
+def complete_console(model, prompt, images, key, *, budget, max_output=MAX_OUTPUT):
+    ledger, input_price, output_price = budget
+    reserve(ledger, reserve_amount(prompt, len(images), input_price, output_price), 5_000_000)
+    body = {"model": model, "input": [{"role": "user", "content": [
+        {"type": "input_text", "text": prompt},
+        *({"type": "input_image", "image_url": image, "detail": "high"} for image in images),
+    ]}], "stream": False, "store": False, "max_output_tokens": max_output,
+        "reasoning": {"effort": "low"}, "text": {"format": {"type": "json_object"}}}
+    result = upstream(CONSOLE, body, key)
     served = result.get("model")
-    if not glm and (not isinstance(served, str) or (served != model and not served.startswith(model + "-"))):
-        raise ValueError("Unexpected OpenAI response model")
+    if not isinstance(served, str) or (served != model and not served.startswith(model + "-")):
+        raise ValueError("Unexpected Console response model")
+    usage = result.get("usage") or {}
+    if all(type(usage.get(field)) is int and usage[field] >= 0 for field in ("input_tokens", "output_tokens")):
+        print(f"Console usage: model={served} input_tokens={usage['input_tokens']} output_tokens={usage['output_tokens']}", file=sys.stderr)
+    if result.get("status") != "completed" or not isinstance(result.get("output"), list):
+        raise ValueError("Incomplete Console response")
+    text = "".join(part["text"] for item in result["output"] if item.get("type") == "message"
+                   for part in item.get("content", []) if part.get("type") == "output_text" and isinstance(part.get("text"), str))
+    if not text:
+        raise ValueError("Console returned no usable review text")
+    return text
+
+
+def complete_glm(model, prompt):
+    body = {"model": model, "messages": [{"role": "user", "content": prompt}], "stream": False, "max_tokens": MAX_OUTPUT}
+    result = upstream(GLM, body, "local")
     choice = result["choices"][0]
     if choice["finish_reason"] != "stop" or not isinstance(choice["message"].get("content"), str):
         raise ValueError("Incomplete or unsupported model response")
@@ -84,7 +172,7 @@ def relay(model, generate):
             size = int(self.headers.get("Content-Length", "0"))
             if (self.headers.get("Authorization") != "Bearer " + token
                     or self.path != "/v1/chat/completions" or outcome["used"] or not 0 < size <= 128_000):
-                self.send_error(409)
+                self.send_error(403)
                 return
             self.rfile.read(size)
             outcome["used"] = True
@@ -92,7 +180,9 @@ def relay(model, generate):
                 answer = generate()
             except Exception as error:
                 outcome["error"] = str(error) if isinstance(error, ValueError) else type(error).__name__
-                self.send_error(502)
+                # The upstream outcome is already recorded. Do not let the
+                # OpenCode SDK retry a paid request or wait on its retry loop.
+                self.send_error(400)
                 return
             outcome["answer"] = answer
             chunk = {"id": "colab-review", "object": "chat.completion.chunk", "created": 0, "model": model}

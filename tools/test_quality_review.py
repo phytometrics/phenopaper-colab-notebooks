@@ -74,6 +74,16 @@ class IndependentQualityTest(unittest.TestCase):
         value["findings"][0]["cells"] = [9]
         with self.assertRaises(ValueError):
             records.review_result(value, 2)
+
+    def test_reconcile_prefers_actionable_findings_over_inconsistent_model_verdict(self):
+        value = result(True)
+        value["decision"] = "insufficient_evidence"
+        value["axes"]["execution"] = "pass"
+        self.assertEqual(quality.reconcile_review(value, 2)["decision"], "revise")
+        self.assertEqual(value["axes"]["execution"], "revise")
+        value = result(True)
+        value["findings"] = []
+        self.assertEqual(quality.reconcile_review(value, 2)["decision"], "insufficient_evidence")
         value = result()
         value["summary"] = "sk-proj-abcdefghijklmnopqr"
         with self.assertRaises(ValueError):
@@ -138,6 +148,45 @@ class IndependentQualityTest(unittest.TestCase):
             with self.assertRaises(error.HTTPError) as denied:
                 post(token)
             denied.exception.close()
+
+    def test_console_uses_existing_console_credential_and_native_image_request(self):
+        with TemporaryDirectory() as folder:
+            auth = Path(folder)/"auth.json"
+            auth.write_text(json.dumps({"opencode": {"type": "api", "key": "console-fixture"},
+                                        "opencode-go": {"type": "api", "key": "go-fixture"}}))
+            auth.chmod(0o600)
+            key = model.console_key(auth)
+            self.assertEqual(key, "console-fixture")
+            reply = {"model": VERSION, "status": "completed", "usage": {"input_tokens": 100, "output_tokens": 10},
+                     "output": [{"type": "reasoning"}, {"type": "message", "content": [
+                         {"type": "output_text", "text": '{"image":true}'}
+                     ]}]}
+            with patch.object(model, "upstream", return_value=reply) as upstream:
+                text = model.complete_console(VERSION, "inspect", ["data:image/png;base64,fixture"], key,
+                                              budget=(Path(folder)/"budget", Decimal(4), Decimal(15)))
+            self.assertEqual(json.loads(text), {"image": True})
+            url, body, key = upstream.call_args.args
+            self.assertEqual(url, "https://opencode.ai/inference/openai/v1/responses")
+            self.assertEqual(body["input"][0]["content"][1]["type"], "input_image")
+            self.assertFalse(body["store"])
+            self.assertEqual(key, "console-fixture")
+            auth.chmod(0o644)
+            with self.assertRaisesRegex(ValueError, "owner-only"):
+                model.console_key(auth)
+
+    def test_settlement_is_idempotent_and_never_releases_unknown_reservations(self):
+        with TemporaryDirectory() as folder:
+            ledger = Path(folder)/"budget"
+            model.reserve(ledger, 80, 120)
+            model.reserve(ledger, 40, 120)
+            self.assertEqual(model.settle_reservations(ledger, [("verified", 80, 20)]), 60)
+            self.assertEqual(model.settle_reservations(ledger, [("verified", 80, 20)]), 60)
+            with self.assertRaisesRegex(ValueError, "unverified"):
+                model.settle_reservations(ledger, [("unmatched", 80, 5)])
+            with self.assertRaisesRegex(ValueError, "budget"):
+                model.reserve(ledger, 61, 120)
+            model.reserve(ledger, 60, 120)
+
 
 
 if __name__ == "__main__":
