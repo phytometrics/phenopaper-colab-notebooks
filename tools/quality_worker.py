@@ -140,6 +140,8 @@ def import_reviews(db, root, commit, paths):
                             or not quality.blob(commit,f"archive/{pid}/README.md",optional=True)):
                         continue
                 finish_review(db,row,record_path,record)
+                if record.get("parent_sha256") and record["result"]["decision"]=="pass":
+                    validation_terminal(db,row["id"],"published","Published notebook matches the independently reviewed revision")
                 break
             except (ValueError, KeyError, subprocess.SubprocessError):
                 continue
