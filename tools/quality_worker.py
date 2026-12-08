@@ -188,8 +188,40 @@ def reserve(db, row, amount, cap, month_cap, backfill_cap, now):
             raise ValueError("review-budget:all:" + str(day+86400))
         if not row["fresh"] and backfill+amount > backfill_cap:
             raise ValueError("review-budget:backfill:" + str(day+86400))
-        db.execute("INSERT INTO reservations(at,version,backfill,micros) VALUES(?,?,?,?)",
-                   (now,row["id"],1-row["fresh"],amount))
+        inserted = db.execute("INSERT INTO reservations(at,version,backfill,micros) VALUES(?,?,?,?)",
+                              (now,row["id"],1-row["fresh"],amount))
+        return inserted.lastrowid
+
+
+def reconcile_charge(db,ticket,reserved,used,model,input_tokens,output_tokens):
+    if not 0<used<=reserved or (input_tokens*2+output_tokens*10)!=used:
+        raise ValueError("Console settlement does not match configured rates")
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        key = f"console-metering:{ticket}"
+        if db.execute("SELECT 1 FROM meta WHERE key=?",(key,)).fetchone():
+            return False
+        result = db.execute("UPDATE reservations SET micros=? WHERE id=? AND micros=?",(used,ticket,reserved))
+        if result.rowcount!=1:
+            raise ValueError("Console reservation changed before settlement")
+        db.execute("INSERT INTO meta VALUES(?,?)",(key,json.dumps({"model":model,"reserved":reserved,
+            "settled":used,"input_tokens":input_tokens,"output_tokens":output_tokens})))
+        return True
+
+
+def settle_for(root):
+    def settle(*args):
+        try:
+            db = connect(root)
+            try:
+                reconcile_charge(db,*args)
+            finally:
+                db.close()
+        except (ValueError,sqlite3.Error):
+            # Keep the conservative reservation. Don't discard a good
+            # independent review or resend a billed request over reconciliation.
+            print("Console token receipt could not be reconciled; reservation retained",flush=True)
+    return settle
 
 
 def claim(db, role, now):
@@ -315,7 +347,8 @@ def pause_validation(db, row_id, reason, now):
     # Capacity wait did not submit any code. A definite provider refusal may
     # defer the draft, but hours of refusal cannot create an endless retry loop.
     daily = reason in {"Daily Colab allocation limit reached","Daily T4 allocation limit reached"}
-    full = reason in {"The two Colab runtime slots are occupied","Another Colab runtime allocation is in progress"}
+    full = reason in {"The two Colab runtime slots are occupied","Another Colab runtime allocation is in progress",
+                      "Colab CLI session output was not recognized"}
     hold_until = utc_periods(now)[0]+86400 if daily else now+(60 if full else VALIDATION_WAIT_SECONDS)
     with db:
         db.execute("""UPDATE versions SET revision='awaiting_validation',defer_until=?,message=?
@@ -489,13 +522,13 @@ def rereview_one(db,root,row,args):
     def take_budget(amount):
         other = connect(root)
         try:
-            reserve(other,{**row,"fresh":1},amount,args.day,args.month,args.backfill,int(time.time()))
+            return reserve(other,{**row,"fresh":1},amount,args.day,args.month,args.backfill,int(time.time()))
         finally:
             other.close()
     quality.review(SimpleNamespace(commit=commit,public_id=row["pid"],candidate=runs[hw][0]/"candidate_output.ipynb",
         before_review=before_path,candidate_preview=preview_file,send_public_images=True,public_evidence=None,
         output_root=cache,opencode=args.opencode,model=quality.CONSOLE_MODEL,input_usd=Decimal(2),
-        output_usd=Decimal(10),reserve_call=take_budget),entry,original,old_preview)
+        output_usd=Decimal(10),reserve_call=take_budget,settle_call=settle_for(root)),entry,original,old_preview)
     path = records.record_path(cache,{"public_id":row["pid"],"notebook_sha256":val_digest(output)},cache=True)
     after = records.load_record(path,row["pid"],output)
     if after["result"]["decision"]=="pass":
@@ -586,10 +619,11 @@ def review_one(db, root, row, args):
     def take_budget(amount):
         other = connect(root)
         try:
-            reserve(other,row,amount,args.day,args.month,args.backfill,int(time.time()))
+            return reserve(other,row,amount,args.day,args.month,args.backfill,int(time.time()))
         finally:
             other.close()
     clean.reserve_call = take_budget
+    clean.settle_call = settle_for(root)
     quality.review(clean,entry,original,preview)
     stub = {"public_id":row["pid"],"notebook_sha256":records.digest(original)}
     path = records.record_path(out,stub,cache=True)
