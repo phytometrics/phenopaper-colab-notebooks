@@ -216,7 +216,8 @@ def review(args, entry, original, preview):
         raise ValueError("Choose a reviewer independent of this notebook's recorded OpenAI generator")
     key = review_model.console_key()
     result = review_model.opencode(args.opencode, args.model, lambda: review_model.complete_console(
-        args.model, prompt, images, key, budget=(LEDGER, args.input_usd, args.output_usd)))
+        args.model, prompt, images, key, budget=(LEDGER, args.input_usd, args.output_usd),
+        reserve_call=getattr(args, "reserve_call", None)))
     reconcile_review(result, len(cells))
     visual = bool(preview) or any("image/png" in (o.get("data") or {})
                                 for c in json.loads(notebook)["cells"] for o in c.get("outputs", []))
@@ -302,7 +303,12 @@ def revise(args, original):
     tools = Path.home() / "phenotyping-colab" / "tools"
     sys.path.insert(0, str(tools))
     from model_slots import model_slot
-    with model_slot("colab"):
+    import inspect
+    stop = getattr(args, "stop", None)
+    supports_stop = "stop_event" in inspect.signature(model_slot).parameters
+    with model_slot("colab", **({"stop_event": stop} if stop is not None and supports_stop else {})):
+        if stop is not None and stop.is_set():
+            raise ValueError("Stopped before starting GLM authoring")
         edits = review_model.opencode(args.opencode, GLM_MODEL, lambda: review_model.complete_glm(GLM_MODEL, prompt))
     candidate = apply_edits(original, edits)
     args.candidate.parent.mkdir(parents=True, exist_ok=True)
