@@ -129,13 +129,15 @@ class IndependentQualityTest(unittest.TestCase):
         with model.relay(VERSION, lambda: '{"ok":true}') as (url, token, outcome):
             def post(key):
                 return request.urlopen(request.Request(url + "/chat/completions", data=b"{}", headers={"Authorization": "Bearer "+key}), timeout=3)
-            with self.assertRaises(error.HTTPError):
+            with self.assertRaises(error.HTTPError) as denied:
                 post("wrong")
+            denied.exception.close()
             self.assertFalse(outcome["used"])
             with post(token) as response:
                 self.assertIn(b"[DONE]", response.read())
-            with self.assertRaises(error.HTTPError):
+            with self.assertRaises(error.HTTPError) as denied:
                 post(token)
+            denied.exception.close()
 
 
 if __name__ == "__main__":

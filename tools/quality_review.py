@@ -19,6 +19,7 @@ import review_model
 import review_records as records
 
 REPO = Path(__file__).resolve().parents[1]
+ORIGIN = "https://github.com/phytometrics/phenopaper-colab-notebooks.git"
 OPENAI_KEY = "OPENAI_API_KEY"
 GLM_MODEL = "GLM-5.3-Flash"
 MAX_NOTEBOOK = 25_000_000
@@ -46,8 +47,11 @@ def blob(commit, path, optional=False):
 def source(commit, pid, *, published=True):
     if not records.SHA.fullmatch(commit) or not records.ID.fullmatch(pid):
         raise ValueError("Use a full immutable commit and a public paper ID")
-    if published and subprocess.run(["git", "-C", str(REPO), "merge-base", "--is-ancestor", commit, "origin/main"], timeout=30).returncode:
-        raise ValueError("Source commit must belong to the published origin/main history")
+    if published:
+        if git("remote", "get-url", "origin").decode().strip() != ORIGIN:
+            raise ValueError("Only the PhenoPaper public notebook origin may supply external review material")
+        if subprocess.run(["git", "-C", str(REPO), "merge-base", "--is-ancestor", commit, "origin/main"], timeout=30).returncode:
+            raise ValueError("Source commit must belong to the published origin/main history")
     data = json.loads(blob(commit, "publication.json"))
     entries = [entry for entry in data["notebooks"] if entry["public_id"] == pid]
     if len(entries) != 1:

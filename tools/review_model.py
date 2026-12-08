@@ -62,6 +62,9 @@ def complete(model, prompt, images, key, *, glm=False, budget=None):
     if len(raw) > MAX_RESPONSE:
         raise ValueError("Oversized model response")
     result = json.loads(raw)
+    served = result.get("model")
+    if not glm and (not isinstance(served, str) or (served != model and not served.startswith(model + "-"))):
+        raise ValueError("Unexpected OpenAI response model")
     choice = result["choices"][0]
     if choice["finish_reason"] != "stop" or not isinstance(choice["message"].get("content"), str):
         raise ValueError("Incomplete or unsupported model response")
@@ -128,11 +131,13 @@ def opencode(opencode_path, model, generate):
         cfg = root / "opencode.json"
         cfg.write_text(json.dumps(config), encoding="utf-8")
         env = {"PATH": os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"),
-               "HOME": name, "XDG_CONFIG_HOME": name, "XDG_CACHE_HOME": str(root / "cache"),
+               "XDG_CONFIG_HOME": name, "XDG_CACHE_HOME": str(root / "cache"),
                "XDG_DATA_HOME": str(root / "data"), "XDG_STATE_HOME": str(root / "state"),
                "OPENCODE_CONFIG": str(cfg), "OPENCODE_DISABLE_AUTOUPDATE": "true",
-               "OPENCODE_DISABLE_DEFAULT_PLUGINS": "true", "OPENCODE_DISABLE_MODELS_FETCH": "true"}
+               "OPENCODE_DISABLE_DEFAULT_PLUGINS": "true", "OPENCODE_DISABLE_MODELS_FETCH": "true",
+               "OPENCODE_DISABLE_CLAUDE_CODE": "true", "OPENCODE_DISABLE_EXTERNAL_SKILLS": "true"}
         result = subprocess.run([str(opencode_path), "run", "--pure", "--format", "json",
+                                 "--title", "PhenoPaper independent notebook quality",
                                  "--model", f"review-local/{model}", "Request the prepared review result."],
                                 cwd=name, env=env, capture_output=True, timeout=145, check=False)
         try:
