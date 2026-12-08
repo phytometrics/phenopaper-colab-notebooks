@@ -23,6 +23,7 @@ import review_records as records
 
 BASELINE = "b7c3df9cd581e66b2266c1fa4be1a0fcf6f17bc8"
 DEFAULT_STATE = Path.home()/".local/state/phenopaper-colab-quality"
+REVISION_GATE_SECONDS = 600
 STOP = threading.Event()
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS versions(
@@ -180,7 +181,7 @@ def reserve(db, row, amount, cap, month_cap, backfill_cap, now):
 def claim(db, role, now):
     with db:
         db.execute("BEGIN IMMEDIATE")
-        hold = db.execute("SELECT value FROM meta WHERE key='review-hold-until'").fetchone() if role=="review" else None
+        hold = db.execute("SELECT value FROM meta WHERE key=?", (role+"-hold-until",)).fetchone()
         if hold and int(hold[0]) > now:
             return None
         order = ("revision_rank DESC, " if role=="revision" else "") + "fresh DESC, validation_date DESC, seen DESC, pid"
@@ -246,13 +247,15 @@ def revise_one(db, root, row, args):
     commit = review["source_commit"]
     _, original, _ = quality.source(commit,row["pid"])
     target = candidate_path(root,row)
-    quality.revise(SimpleNamespace(public_id=row["pid"],commit=commit,before_review=Path(row["record"]),
-                                  candidate=target,opencode=args.opencode,stop=STOP),original)
+    metadata = quality.revise(SimpleNamespace(public_id=row["pid"],commit=commit,before_review=Path(row["record"]),
+                                              candidate=target,opencode=args.opencode,stop=STOP),original)
     records.dump(target.parent/"revision.json",{"public_id":row["pid"],"source_commit":commit,
         "original_sha256":records.digest(original),"draft_sha256":records.digest(target.read_bytes()),
-        "review_record":row["record"],"status":"awaiting_validation","model":quality.GLM_MODEL})
+        "review_record":row["record"],"status":"awaiting_validation","model":quality.GLM_MODEL,**metadata})
+    outstanding = len(metadata["unresolved_findings"])
     with db:
-        db.execute("UPDATE versions SET revision='awaiting_validation',message=NULL WHERE id=?",(row["id"],))
+        db.execute("UPDATE versions SET revision='awaiting_validation',message=? WHERE id=?",(
+            f"Draft leaves {outstanding} review finding(s) unresolved" if outstanding else None,row["id"]))
 
 
 def status(db):
@@ -264,8 +267,9 @@ def status(db):
     summary["attention"] = [dict(row) for row in db.execute("""SELECT pid,review,revision,message FROM versions
                             WHERE active=1 AND (review='attention' OR revision='attention') ORDER BY seen DESC LIMIT 10""")]
     summary["workers"] = dict(db.execute("SELECT key,value FROM meta WHERE key LIKE 'worker-%' OR key='commit'"))
-    hold = db.execute("SELECT value FROM meta WHERE key='review-hold-until'").fetchone()
-    summary["review_hold_until"] = int(hold[0]) if hold else None
+    for role in ("review", "revision"):
+        hold = db.execute("SELECT value FROM meta WHERE key=?", (role+"-hold-until",)).fetchone()
+        summary[role+"_hold_until"] = int(hold[0]) if hold else None
     backfill = db.execute("SELECT value FROM meta WHERE key='review-backfill-hold-until'").fetchone()
     summary["backfill_hold_until"] = int(backfill[0]) if backfill else None
     return summary
@@ -333,6 +337,12 @@ def main():
                     provider = re.search(r"Model gateway HTTP (401|403|429|5\d\d)\b",msg) if args.role=="review" else None
                     if provider or (args.role=="review" and "credential" in msg):
                         db.execute("INSERT OR REPLACE INTO meta VALUES('review-hold-until',?)",(str(int(time.time())+3600),))
+                    if args.role=="revision" and isinstance(exc, quality.review_model.RevisionUnavailable):
+                        # A local outage is not a separate notebook failure for
+                        # every queued job. Do not automatically resend the
+                        # request with an unknown outcome.
+                        db.execute("INSERT OR REPLACE INTO meta VALUES('revision-hold-until',?)",
+                                   (str(int(time.time())+REVISION_GATE_SECONDS),))
                     if until:
                         gate = "review-hold-until" if until[1]=="all" else "review-backfill-hold-until"
                         db.execute("INSERT OR REPLACE INTO meta VALUES(?,?)",(gate,until[2]))

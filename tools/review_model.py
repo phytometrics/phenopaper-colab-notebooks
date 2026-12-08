@@ -7,6 +7,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import stat
 import subprocess
@@ -22,6 +23,14 @@ GLM_MAX_OUTPUT = 6144
 GLM_HTTP_TIMEOUT = 360
 GLM_OPENCODE_TIMEOUT = 395
 MAX_RESPONSE = 1_000_000
+
+
+class RevisionOutputError(ValueError):
+    """A completed or token-capped local request that warrants one correction."""
+
+
+class RevisionUnavailable(ValueError):
+    """Transport/provider failure. Never immediately resend the same request."""
 
 
 @contextmanager
@@ -158,18 +167,40 @@ def complete_console(model, prompt, images, key, *, budget, max_output=MAX_OUTPU
 
 
 def complete_glm(model, prompt):
-    body = {"model": model, "messages": [{"role": "user", "content": prompt}], "stream": False, "max_tokens": GLM_MAX_OUTPUT}
-    result = upstream(GLM, body, "local", timeout=GLM_HTTP_TIMEOUT)
-    choice = result["choices"][0]
-    if choice["finish_reason"] != "stop" or not isinstance(choice["message"].get("content"), str):
-        raise ValueError("Incomplete or unsupported model response")
-    return choice["message"]["content"]
+    body = {"model": model, "messages": [{"role": "user", "content": prompt}], "stream": False,
+            "max_tokens": GLM_MAX_OUTPUT, "reasoning_effort": "low", "response_format": {"type": "json_object"}}
+    try:
+        result = upstream(GLM, body, "local", timeout=GLM_HTTP_TIMEOUT)
+    except (OSError, ValueError) as exc:
+        category = "request timed out" if isinstance(exc, TimeoutError) or (
+            isinstance(exc, error.URLError) and isinstance(exc.reason, TimeoutError)) else "gateway unavailable"
+        if type(exc) is ValueError and re.fullmatch(r"Model gateway HTTP [1-5]\d\d", str(exc)):
+            category = str(exc)
+        raise RevisionUnavailable("GLM " + category) from None
+    try:
+        choice = result["choices"][0]
+        reason = choice["finish_reason"]
+        content = choice["message"].get("content")
+    except (AttributeError, KeyError, IndexError, TypeError):
+        raise RevisionUnavailable("GLM gateway returned an invalid completion envelope") from None
+    usage = result.get("usage")
+    tokens = usage.get("completion_tokens") if isinstance(usage, dict) else None
+    finish = reason if reason in ("stop", "length", "content_filter", "tool_calls") else "unsupported"
+    print(f"GLM completion: finish={finish} completion_tokens={tokens if type(tokens) is int else 'unknown'}",
+          file=sys.stderr, flush=True)
+    if reason == "length":
+        raise RevisionOutputError("GLM reached the output token limit")
+    if reason != "stop":
+        raise RevisionOutputError("GLM returned no usable patch (" + finish + ")")
+    if not isinstance(content, str) or not content.strip():
+        raise RevisionOutputError("GLM returned an empty patch response")
+    return content
 
 
 @contextmanager
 def relay(model, generate):
     """The child receives no credentials or source files. Only the parent sends vetted inputs."""
-    outcome = {"used": False, "answer": None, "error": None}
+    outcome = {"used": False, "answer": None, "error": None, "revision_error": None}
     token = secrets.token_urlsafe(24)
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -187,6 +218,8 @@ def relay(model, generate):
                 answer = generate()
             except Exception as error:
                 outcome["error"] = str(error) if isinstance(error, ValueError) else type(error).__name__
+                if isinstance(error, (RevisionOutputError, RevisionUnavailable)):
+                    outcome["revision_error"] = error
                 # The upstream outcome is already recorded. Do not let the
                 # OpenCode SDK retry a paid request or wait on its retry loop.
                 self.send_error(400)
@@ -213,7 +246,33 @@ def relay(model, generate):
         worker.join()
 
 
-def opencode(opencode_path, model, generate, *, timeout=145, output_limit=MAX_OUTPUT):
+def revision_json(delivered):
+    # Permit a single complete fenced response (with optional explanatory prose
+    # outside it). Never pick an arbitrary object from a truncated/mixed reply.
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise RevisionOutputError("GLM patch JSON contains a duplicate field")
+            result[key] = value
+        return result
+
+    try:
+        blocks = list(re.finditer(r"(?ims)^[ \t]*```(?:json)?[ \t]*\r?\n(.*?)\r?\n[ \t]*```[ \t]*$", delivered))
+        if blocks and not delivered.lstrip().startswith("{"):
+            if len(blocks) != 1 or any(re.search(r"```|[{}]", outside)
+                                      for outside in (delivered[:blocks[0].start()], delivered[blocks[0].end():])):
+                raise RevisionOutputError("GLM returned ambiguous patch JSON")
+            delivered = blocks[0][1]
+        value = json.loads(delivered, object_pairs_hook=unique)
+    except (json.JSONDecodeError, RecursionError, UnicodeError):
+        raise RevisionOutputError("GLM did not return one complete JSON patch") from None
+    if not isinstance(value, dict):
+        raise RevisionOutputError("GLM patch must be one JSON object")
+    return value
+
+
+def opencode(opencode_path, model, generate, *, timeout=145, output_limit=MAX_OUTPUT, revision=False):
     with tempfile.TemporaryDirectory(prefix="phenopaper-review-") as name, relay(model, generate) as (url, token, outcome):
         root = Path(name)
         config = {
@@ -233,18 +292,29 @@ def opencode(opencode_path, model, generate, *, timeout=145, output_limit=MAX_OU
                "OPENCODE_CONFIG": str(cfg), "OPENCODE_DISABLE_AUTOUPDATE": "true",
                "OPENCODE_DISABLE_DEFAULT_PLUGINS": "true", "OPENCODE_DISABLE_MODELS_FETCH": "true",
                "OPENCODE_DISABLE_CLAUDE_CODE": "true", "OPENCODE_DISABLE_EXTERNAL_SKILLS": "true"}
-        result = subprocess.run([str(opencode_path), "run", "--pure", "--format", "json",
-                                 "--title", "PhenoPaper independent notebook quality",
-                                 "--model", f"review-local/{model}", "Request the prepared review result."],
-                                cwd=name, env=env, capture_output=True, timeout=timeout, check=False)
+        try:
+            result = subprocess.run([str(opencode_path), "run", "--pure", "--format", "json",
+                                     "--title", "PhenoPaper independent notebook quality",
+                                     "--model", f"review-local/{model}", "Request the prepared review result."],
+                                    cwd=name, env=env, capture_output=True, timeout=timeout, check=False)
+        except (OSError, subprocess.TimeoutExpired):
+            if revision:
+                raise RevisionUnavailable("GLM OpenCode relay could not complete") from None
+            raise
         try:
             events = [json.loads(line) for line in result.stdout.splitlines() if line.startswith(b"{")]
         except (ValueError, UnicodeError):
             events = []
         delivered = "".join(e.get("part", {}).get("text", "") for e in events if e.get("type") == "text")
         if result.returncode or outcome["error"] or not delivered or delivered.strip() != (outcome["answer"] or "").strip():
+            if revision:
+                if outcome["revision_error"] is not None:
+                    raise outcome["revision_error"]
+                raise RevisionUnavailable("GLM OpenCode relay could not deliver a verified response")
             raise ValueError("OpenCode review did not complete: " + (outcome["error"] or "check isolated provider setup"))
         delivered = delivered.strip()
+        if revision:
+            return revision_json(delivered)
         if delivered.startswith("```json\n") and delivered.endswith("\n```"):
             delivered = delivered[8:-4].strip()
         value = json.loads(delivered)
