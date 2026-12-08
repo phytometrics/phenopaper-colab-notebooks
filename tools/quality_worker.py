@@ -11,19 +11,24 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import signal
 import sqlite3
 import subprocess
+import sys
 import threading
 import time
 from types import SimpleNamespace
+import uuid
 
+import colab_validation as validation
 import quality_review as quality
 import review_records as records
 
 BASELINE = "b7c3df9cd581e66b2266c1fa4be1a0fcf6f17bc8"
 DEFAULT_STATE = Path.home()/".local/state/phenopaper-colab-quality"
 REVISION_GATE_SECONDS = 600
+VALIDATION_WAIT_SECONDS = 1800
 STOP = threading.Event()
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS versions(
@@ -184,6 +189,15 @@ def claim(db, role, now):
         hold = db.execute("SELECT value FROM meta WHERE key=?", (role+"-hold-until",)).fetchone()
         if hold and int(hold[0]) > now:
             return None
+        if role == "validation":
+            if db.execute("SELECT 1 FROM meta WHERE key='validation-cleanup-hold'").fetchone():
+                return None
+            row = db.execute("""SELECT * FROM versions WHERE active=1 AND review='revise'
+                AND revision='awaiting_validation' AND defer_until<=?
+                ORDER BY revision_rank DESC,fresh DESC,validation_date DESC,seen DESC,pid LIMIT 1""",(now,)).fetchone()
+            if row:
+                db.execute("UPDATE versions SET revision='validation_running',message=NULL WHERE id=?",(row["id"],))
+            return row
         order = ("revision_rank DESC, " if role=="revision" else "") + "fresh DESC, validation_date DESC, seen DESC, pid"
         backfill = db.execute("SELECT value FROM meta WHERE key='review-backfill-hold-until'").fetchone() if role=="review" else None
         newer_only = " AND fresh=1" if backfill and int(backfill[0])>now else ""
@@ -206,6 +220,178 @@ def recover(db, root, role):
         for row in db.execute(f"SELECT * FROM versions WHERE {role}='running'").fetchall():
             state = "awaiting_validation" if role=="revision" and candidate_path(root,row).is_file() else "attention"
             db.execute(f"UPDATE versions SET {role}=?,message='Interrupted; inspect existing artifacts' WHERE id=?",(state,row["id"]))
+
+
+def validation_terminal(db, row_id, status, reason):
+    with db:
+        db.execute("UPDATE versions SET revision=?,defer_until=0,message=? WHERE id=?",
+                   (status,reason,row_id))
+
+
+def recover_validation(db, root, cli):
+    """Release exact owned sessions and never rerun an interrupted execution."""
+    hold = False
+    for row in db.execute("SELECT * FROM versions WHERE revision IN ('validation_running','validation_attention')").fetchall():
+        parent = candidate_path(root,row).parent
+        for path in parent.glob("colab-*/attempt.json"):
+            attempt = json.loads(validation.read(path,16_000))
+            if attempt.get("phase") in {"allocation_requested","executing","cleanup_unconfirmed"}:
+                try:
+                    validation.stop_owned(cli,attempt["session"],path.parent,validation.environment(path.parent))
+                except (validation.RuntimeProblem,OSError):
+                    hold = True
+                    continue
+                attempt.update(phase="finished",failure="Interrupted",finished_at=validation.stamp())
+                validation.durable_json(path,attempt)
+        if row["revision"] == "validation_running":
+            summary = parent/"validation.json"
+            if summary.is_file():
+                final = json.loads(validation.read(summary,64000))
+                if final.get("status") in {"validation_passed","validation_failed","validation_attention","validation_blocked"}:
+                    validation_terminal(db,row["id"],final["status"],final.get("reason"))
+                    continue
+            validation_terminal(db,row["id"],"validation_attention","Interrupted Colab validation; inspect owned run before retrying")
+    with db:
+        if hold:
+            db.execute("INSERT OR REPLACE INTO meta VALUES('validation-cleanup-hold','1')")
+        else:
+            db.execute("DELETE FROM meta WHERE key='validation-cleanup-hold'")
+
+
+def reserve_validation(db, daily_limit, hardware, now):
+    from colab_allocation import AllocationWait
+    day = utc_periods(now)[0]
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        settings = dict(db.execute("SELECT key,value FROM meta WHERE key LIKE 'validation-perday-%'"))
+        if int(settings.get("validation-perday-date","0")) != day:
+            settings = {}
+        count = int(settings.get("validation-perday-count","0"))
+        t4 = int(settings.get("validation-perday-t4","0"))
+        if count >= daily_limit:
+            raise AllocationWait("Daily Colab allocation limit reached")
+        if hardware == "T4" and t4 >= max(1,daily_limit//2):
+            raise AllocationWait("Daily T4 allocation limit reached")
+        db.executemany("INSERT OR REPLACE INTO meta VALUES(?,?)",(
+            ("validation-perday-date",str(day)),("validation-perday-count",str(count+1)),
+            ("validation-perday-t4",str(t4+(hardware=="T4")))))
+
+
+def pause_validation(db, row_id, reason, now):
+    # Capacity wait did not submit any code. A definite provider refusal may
+    # defer the draft, but hours of refusal cannot create an endless retry loop.
+    daily = reason in {"Daily Colab allocation limit reached","Daily T4 allocation limit reached"}
+    hold_until = utc_periods(now)[0]+86400 if daily else now+VALIDATION_WAIT_SECONDS
+    with db:
+        db.execute("""UPDATE versions SET revision='awaiting_validation',defer_until=?,message=?
+                     WHERE id=?""",(hold_until,reason,row_id))
+        if reason != "Daily T4 allocation limit reached":
+            db.execute("INSERT OR REPLACE INTO meta VALUES('validation-hold-until',?)",(str(hold_until),))
+
+
+def validation_one(db, root, row, args):
+    from colab_allocation import AllocationUncertain, AllocationWait, admission
+    target = candidate_path(root,row)
+    report = {"version":row["id"],"public_id":row["pid"],"runtimes":{},"started_at":validation.stamp()}
+    def current():
+        active = db.execute("SELECT active FROM versions WHERE id=?",(row["id"],)).fetchone()
+        if not active or not active[0]:
+            return False
+        notebook = f"notebooks/{row['pid']}.ipynb"
+        preview = f"assets/previews/{row['pid']}.png"
+        entries = {}
+        for line in quality.git("ls-tree","origin/main","--",notebook,preview).decode().splitlines():
+            info,path = line.split("\t",1)
+            entries[path] = info.split()[2]
+        return entries.get(notebook) == row["notebook_blob"] and entries.get(preview) == row["preview_blob"]
+    try:
+        meta = json.loads(validation.read(target.parent/"revision.json",64000))
+        draft = validation.read(target,quality.MAX_NOTEBOOK)
+        if (meta.get("public_id") != row["pid"] or meta.get("draft_sha256") != validation.sha(draft)
+                or meta.get("review_record") != row["record"]):
+            raise validation.ManualValidation("Draft identity does not match its queued review")
+        entry,original,_ = quality.source(meta["source_commit"],row["pid"])
+        before = records.load_record(Path(row["record"]),row["pid"],original)
+        if (meta.get("original_sha256") != validation.sha(original)
+                or before["source_commit"] != meta["source_commit"] or before["result"]["decision"] != "revise"
+                or not current()):
+            raise validation.ManualValidation("Draft source is no longer the active reviewed notebook")
+        runtimes = validation.RUNTIMES.get(entry.get("compute"))
+        if not runtimes:
+            raise validation.ManualValidation("Original validation hardware is unknown")
+        report.update(draft_sha256=validation.sha(draft),source_commit=meta["source_commit"],
+                      review_record=row["record"],required_runtimes=runtimes,
+                      changed_cells=validation.eligible(original,draft),unresolved_findings=meta.get("unresolved_findings"),
+                      original_outputs=validation.output_counts(validation.notebook(original)))
+        for hardware in runtimes:
+            if STOP.is_set():
+                raise AllocationWait("Validation stopped safely before starting the next runtime")
+            # If CPU passed and the T4 allocation was deferred, reuse only
+            # saved evidence matching these exact draft bytes and hardware.
+            previous = None
+            for attempt_path in sorted(target.parent.glob("colab-*/attempt.json"),reverse=True):
+                saved = json.loads(validation.read(attempt_path,16000))
+                if (saved.get("phase") == "finished" and saved.get("runtime") == hardware and saved.get("failure") is None
+                        and saved.get("draft_sha256") == report["draft_sha256"] and "executed_sha256" in saved):
+                    out = validation.read(attempt_path.parent/"candidate_output.ipynb")
+                    if validation.sha(out) != saved["executed_sha256"]:
+                        raise validation.RuntimeProblem("Previous Colab output failed its digest check")
+                    previous = {k:saved[k] for k in ("executed_code_cells","outputs","executed_sha256")}
+                    previous["attempt"] = attempt_path.parent.name
+                    break
+            if previous:
+                report["runtimes"][hardware] = previous
+                continue
+            if hardware == "T4" and not args.validation_t4:
+                raise validation.ManualValidation("T4 execution is not enabled on this worker")
+            key = "validation-provider-refusals:"+row["id"]
+            rejected = db.execute("SELECT value FROM meta WHERE key=?",(key,)).fetchone()
+            if rejected and int(rejected[0]) >= 3:
+                raise validation.RuntimeProblem("Colab capacity refused this draft three times; evidence retained")
+            folder = target.parent/("colab-"+uuid.uuid4().hex[:24])
+            folder.mkdir(mode=0o700)
+            try:
+                result = validation.run_runtime(args.colab,hardware,draft,folder,admission,
+                    lambda hw: reserve_validation(db,args.validation_daily,hw,int(time.time())),current)
+            except AllocationWait as exc:
+                if str(exc) == "Colab provider refused the requested runtime":
+                    with db:
+                        db.execute("INSERT OR REPLACE INTO meta VALUES(?,?)",(key,str(1+(int(rejected[0]) if rejected else 0))))
+                # A capacity/budget wait leaves no evidence to inspect if no
+                # new call was sent. Retain actual allocation refusal logs.
+                if not (folder/"new.log").exists():
+                    shutil.rmtree(folder)
+                raise
+            report["runtimes"][hardware] = {**result,"attempt":folder.name}
+        state, reason = "validation_passed", "All required Colab runtimes executed; scientific review still required"
+        if any(report["original_outputs"][k] and not result["outputs"][k]
+               for result in report["runtimes"].values() for k in ("images","tables")):
+            state, reason = "validation_attention", "Execution completed, but a previously saved image or table output is missing"
+    except AllocationWait as exc:
+        reason = str(exc)
+        if reason == "Validation stopped safely before starting the next runtime":
+            with db:
+                db.execute("UPDATE versions SET revision='awaiting_validation' WHERE id=?",(row["id"],))
+        else:
+            pause_validation(db,row["id"],reason,int(time.time()))
+        return "awaiting_validation"
+    except validation.ManualValidation as exc:
+        state,reason = "validation_blocked",str(exc)
+    except validation.BadExecution as exc:
+        state,reason = "validation_failed",str(exc)
+    except (validation.RuntimeProblem,AllocationUncertain) as exc:
+        state,reason = "validation_attention",str(exc)
+        if "cleanup is unconfirmed" in reason:
+            with db:
+                db.execute("INSERT OR REPLACE INTO meta VALUES('validation-cleanup-hold','1')")
+    except (ValueError,KeyError,TypeError,OSError,subprocess.SubprocessError) as exc:
+        state,reason = "validation_attention",f"Colab validation input or evidence unavailable ({type(exc).__name__})"
+    report.update(status=state,reason=reason,finished_at=validation.stamp())
+    if target.parent.is_dir():
+        validation.durable_json(target.parent/"validation.json",report)
+    validation_terminal(db,row["id"],state,reason)
+    print("validation",row["pid"],state,reason,flush=True)
+    return state
 
 
 def finish_review(db, row, path, review):
@@ -267,26 +453,44 @@ def status(db):
     summary["attention"] = [dict(row) for row in db.execute("""SELECT pid,review,revision,message FROM versions
                             WHERE active=1 AND (review='attention' OR revision='attention') ORDER BY seen DESC LIMIT 10""")]
     summary["workers"] = dict(db.execute("SELECT key,value FROM meta WHERE key LIKE 'worker-%' OR key='commit'"))
-    for role in ("review", "revision"):
+    for role in ("review", "revision", "validation"):
         hold = db.execute("SELECT value FROM meta WHERE key=?", (role+"-hold-until",)).fetchone()
         summary[role+"_hold_until"] = int(hold[0]) if hold else None
     backfill = db.execute("SELECT value FROM meta WHERE key='review-backfill-hold-until'").fetchone()
     summary["backfill_hold_until"] = int(backfill[0]) if backfill else None
+    summary["validation_cleanup_hold"] = bool(db.execute(
+        "SELECT 1 FROM meta WHERE key='validation-cleanup-hold'").fetchone())
+    summary["validation_recent"] = [dict(r) for r in db.execute("""SELECT pid,revision,message FROM versions
+        WHERE active=1 AND revision IN ('validation_running','validation_failed','validation_attention',
+        'validation_blocked','validation_passed') ORDER BY revision_rank DESC,seen DESC LIMIT 10""")]
     return summary
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("role", choices=("review","revision","status"))
+    parser.add_argument("role", choices=("review","revision","validation","status"))
     parser.add_argument("--state",type=Path,default=DEFAULT_STATE)
     parser.add_argument("--opencode",type=Path,default=Path.home()/".opencode/bin/opencode")
     parser.add_argument("--day",type=int,default=1_000_000,help="Review daily limit, millionths of a US dollar")
     parser.add_argument("--month",type=int,default=15_000_000)
     parser.add_argument("--backfill",type=int,default=350_000)
+    parser.add_argument("--colab",type=Path,default=Path.home()/".local/bin/colab")
+    parser.add_argument("--validation-daily",type=int,default=4)
+    parser.add_argument("--validation-t4",action="store_true")
     parser.add_argument("--once",action="store_true")
     args = parser.parse_args()
     if not 0 <= args.backfill <= args.day <= args.month:
         parser.error("Require 0 <= backfill <= day <= month")
+    if not 1 <= args.validation_daily <= 12:
+        parser.error("Require a bounded daily Colab allocation limit (1–12)")
+    if args.role == "validation":
+        sys.path.insert(0,str(Path.home()/"phenotyping-colab/tools"))
+        try:
+            from colab_allocation import admission  # Require deployed shared author/validator admission.
+        except ImportError:
+            parser.error("DGX shared Colab admission is not deployed")
+        if not args.colab.is_absolute() or not os.access(args.colab,os.X_OK):
+            parser.error("A working absolute Colab CLI path is required")
     root = args.state
     if args.role == "status" and not (root/"queue.sqlite3").is_file():
         parser.error("The quality queue does not exist")
@@ -304,7 +508,10 @@ def main():
     with (root/(args.role+".lock")).open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         db = connect(root)
-        recover(db,root,args.role)
+        if args.role == "validation":
+            recover_validation(db,root,args.colab)
+        else:
+            recover(db,root,args.role)
         next_fetch = 0
         while not STOP.is_set():
             now = int(time.time())
@@ -325,9 +532,16 @@ def main():
                 STOP.wait(15)
                 continue
             try:
-                (review_one if args.role=="review" else revise_one)(db,root,row,args)
-                print(args.role,row["pid"],"finished",flush=True)
+                if args.role == "validation":
+                    outcome = validation_one(db,root,row,args)
+                    print(args.role,row["pid"],outcome,flush=True)
+                else:
+                    (review_one if args.role=="review" else revise_one)(db,root,row,args)
+                    print(args.role,row["pid"],"finished",flush=True)
             except Exception as exc:
+                if args.role == "validation":
+                    print("validation",row["pid"],type(exc).__name__,"; stopping to reconcile",flush=True)
+                    raise
                 msg = str(exc)[:300] if isinstance(exc,ValueError) else type(exc).__name__
                 until = re.fullmatch(r"OpenCode review did not complete: review-budget:(all|backfill):(\d+)",msg)
                 cancelled = type(exc).__name__=="ModelSlotCancelled" or msg=="Stopped before starting GLM authoring"

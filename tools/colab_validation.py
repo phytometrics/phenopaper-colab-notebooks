@@ -1,0 +1,299 @@
+"""Execute a pinned revision only on an owned remote Colab runtime."""
+from __future__ import annotations
+
+import ast
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import uuid
+
+import quality_review as quality
+
+RUNTIMES = {"CPU": ("CPU",), "T4 GPU": ("T4",), "CPU + T4 GPU": ("CPU", "T4")}
+MAX_ARTIFACT = 100_000_000
+MAX_CELL_SECONDS = 1800
+MAX_RUN_SECONDS = 4200
+SAFE_SESSION = re.compile(r"ppq-[a-f0-9]{24}\Z")
+PRIVATE = re.compile(r"\b(?:drive\s*\.\s*mount|auth\s*\.\s*authenticate_user|userdata|google\.auth\.default|getpass)\b")
+SENSITIVE = {"eval", "exec", "compile", "__import__", "system", "popen", "subprocess", "socket", "urlopen",
+             "urlretrieve", "requests", "urllib", "httpx", "wget", "gdown", "importlib", "runpy", "ctypes", "cloudpickle",
+             "pickle", "torch.hub", "os.environ", "os.getenv", "shutil.unpack_archive", "download", "from_pretrained",
+             "get_ipython"}
+SAFE_ADDED_IMPORTS = {"collections", "copy", "dataclasses", "itertools", "json", "math", "operator", "pathlib",
+                      "random", "statistics", "typing", "warnings", "numpy", "matplotlib", "pandas"}
+PYTHON_CELL_MAGICS = ("%capture", "%time", "%timeit")
+
+
+class ManualValidation(ValueError):
+    """Not suitable for unattended execution; keep the draft and explain why."""
+
+
+class BadExecution(ValueError):
+    """Evidence of an error in the attempted notebook execution."""
+
+
+class RuntimeProblem(RuntimeError):
+    """Provider, cleanup or evidence problem, not a scientific failure."""
+
+
+def stamp():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def read(path, limit=MAX_ARTIFACT):
+    if path.is_symlink() or not path.is_file() or not 0 < path.stat().st_size <= limit:
+        raise RuntimeProblem("Required Colab artifact missing or too large")
+    return path.read_bytes()
+
+
+def durable_json(path, value):
+    tmp = path.with_suffix(".next")
+    with tmp.open("w", encoding="utf-8") as stream:
+        json.dump(value, stream, ensure_ascii=False, indent=2)
+        stream.write("\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(tmp, path)
+
+
+def notebook(raw):
+    doc = json.loads(raw)
+    if doc.get("nbformat") != 4 or not isinstance(doc.get("cells"), list):
+        raise ValueError("Expected an nbformat 4 notebook")
+    return doc
+
+
+def cells(doc):
+    return [(c["cell_type"], quality.lines(c.get("source"))) for c in doc["cells"]]
+
+
+def dotted(node):
+    if isinstance(node, ast.Name):
+        return node.id
+    if isinstance(node, ast.Attribute):
+        left = dotted(node.value)
+        return left + "." + node.attr if left else node.attr
+    return ""
+
+
+def capabilities(text):
+    shells = Counter()
+    python = []
+    for i,line in enumerate(text.splitlines()):
+        stripped = line.lstrip()
+        if stripped.startswith(("!", "%", "?")):
+            if stripped.startswith("%%"):
+                if i != 0 or stripped[1:].split()[0] not in PYTHON_CELL_MAGICS:
+                    raise ManualValidation("Changed cell uses a non-Python cell magic")
+            elif stripped.startswith(("%run", "%load")):
+                raise ManualValidation("Changed cell uses a file-executing or non-Python magic")
+            shells[stripped] += 1
+            python.append(line[:len(line)-len(stripped)] + "pass")
+        else:
+            python.append(line)
+    try:
+        tree = ast.parse("\n".join(python))
+    except (SyntaxError, RecursionError):
+        raise ManualValidation("Changed code could not be safely inspected as Python") from None
+    imports = set()
+    calls = Counter()
+    aliases = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for mod in node.names:
+                imports.add(mod.name)
+                aliases[mod.asname or mod.name] = mod.name
+        elif isinstance(node, ast.ImportFrom):
+            for member in node.names:
+                imports.add((node.module or "") + "." + member.name)
+                aliases[member.asname or member.name] = (node.module or "")+"."+member.name
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            key = dotted(node.func)
+            first, dot, rest = key.partition(".")
+            expanded = aliases.get(first, first) + dot + rest
+            if any(k.startswith(s+".") or k.endswith("."+s) or k == s
+                   for s in SENSITIVE for k in (key, expanded)):
+                calls[ast.dump(node, include_attributes=False)] += 1
+        elif isinstance(node, ast.Name) and node.id.startswith("__") and node.id not in {"__name__", "__file__"}:
+            calls[node.id] += 1
+    return shells, imports, calls
+
+
+def eligible(original, draft):
+    old, new = notebook(original), notebook(draft)
+    a, b = cells(old), cells(new)
+    if len(a) != len(b) or any(x[0] != y[0] for x, y in zip(a, b)) or a == b:
+        raise ManualValidation("Draft must be a source-only change to the pinned notebook")
+    if old.get("metadata", {}) != new.get("metadata", {}) or new.get("metadata", {}).get("kernelspec", {}).get("name", "python3") != "python3":
+        raise ManualValidation("Kernel or notebook metadata requires inspection")
+    # Reapply the revision gate in case an older artifact was altered.
+    try:
+        quality.apply_edits(original, {"edits": [{"cell":i, "source":y[1]}
+                           for i,(x,y) in enumerate(zip(a,b)) if x != y]})
+    except ValueError:
+        raise ManualValidation("Draft did not pass source, URL or credential checks") from None
+    changed = []
+    for i, ((kind, previous), (_, current), entry) in enumerate(zip(a,b,new["cells"])):
+        if kind == "code":
+            if entry.get("outputs") or entry.get("execution_count") is not None:
+                raise ManualValidation("Draft includes saved code outputs")
+            if PRIVATE.search(current) or quality.CREDENTIAL.search(current):
+                raise ManualValidation(f"Cell {i} may require private Colab credentials or Drive")
+            if previous != current:
+                old_shell, old_import, old_calls = capabilities(previous)
+                shell, imports, calls = capabilities(current)
+                if shell - old_shell or calls - old_calls or any(
+                        mod.split(".")[0] not in SAFE_ADDED_IMPORTS for mod in imports - old_import):
+                    raise ManualValidation(f"Cell {i} changes shell, network, dynamic code or dependency setup")
+        if previous != current:
+            changed.append(i)
+    if not any(kind == "code" and text.strip() for kind,text in b):
+        raise ManualValidation("Notebook has no executable cells")
+    return changed
+
+
+def output_counts(doc):
+    counts = Counter()
+    for i, cell in enumerate(doc["cells"]):
+        for out in cell.get("outputs", []):
+            if out.get("output_type") == "error":
+                name = str(out.get("ename", "Error"))
+                safe = name if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,60}",name) else "Error"
+                raise BadExecution(f"Notebook cell {i}: {safe}")
+            data = out.get("data") or {}
+            counts["images"] += int(any(kind.startswith("image/") for kind in data))
+            counts["text"] += int(bool(out.get("text") or data.get("text/plain")))
+            counts["tables"] += int("text/html" in data and "<table" in quality.lines(data["text/html"]).lower())
+    return {name: counts[name] for name in ("images", "text", "tables")}
+
+
+def verify_output(draft, output, history, hardware, exit_code):
+    planned, actual = notebook(draft), notebook(output)
+    expected = [(i, text) for i,(kind,text) in enumerate(cells(planned)) if kind == "code"]
+    if cells(actual) != cells(planned):
+        raise RuntimeProblem("Executed notebook source differs from the queued draft")
+    counts = output_counts(actual)  # v0.7.5 can exit zero with an error output.
+    events = [json.loads(line) for line in history.decode().splitlines() if line.strip()]
+    creation = [event for event in events if event.get("event_type") == "session_created"]
+    if len(creation) != 1 or creation[0].get("accelerator") != ("NONE" if hardware == "CPU" else "T4"):
+        raise RuntimeProblem("Fresh Colab runtime or requested hardware could not be verified")
+    executed = [event for event in events if event.get("event_type") == "execution"]
+    if exit_code or len(executed) != len(expected):
+        raise RuntimeProblem(f"Full Colab execution could not be verified ({len(executed)}/{len(expected)} code cells)")
+    for serial, ((i, text), event) in enumerate(zip(expected, executed)):
+        cell = actual["cells"][i]
+        if (text != event.get("code") or cell.get("id") != event.get("cell_id") or not cell.get("id")
+                or event.get("cell_index") != (serial if len(expected)>1 else None)
+                or not isinstance(event.get("outputs"), list)):
+            raise RuntimeProblem("Colab execution history does not match the saved code cells")
+        if any(out.get("output_type") == "error" for out in event["outputs"]):
+            raise BadExecution(f"Colab execution history reports an error in notebook cell {i}")
+    return {"executed_code_cells": len(executed), "outputs": counts, "executed_sha256": sha(output)}
+
+
+def cli_run(cli, arguments, log, env, timeout):
+    with log.open("ab") as stream:
+        try:
+            return subprocess.run([str(cli), *arguments], stdin=subprocess.DEVNULL, stdout=stream,
+                                  stderr=subprocess.STDOUT, env=env, timeout=timeout, check=False).returncode
+        except subprocess.TimeoutExpired:
+            return None
+
+
+def stop_owned(cli, session, folder, env):
+    if not SAFE_SESSION.fullmatch(session):
+        raise RuntimeProblem("Cannot stop a session not owned by quality validation")
+    log_path = folder/"stop.log"
+    previous = log_path.stat().st_size if log_path.exists() else 0
+    code = cli_run(cli, ["stop", "-s", session], log_path, env, 70)
+    if code != 0:
+        raise RuntimeProblem("Owned Colab runtime cleanup could not be confirmed")
+    with log_path.open("rb") as stream:
+        stream.seek(previous)
+        log = stream.read().decode(errors="replace")
+    if "Session terminated." not in log and f"Session '{session}' not found." not in log:
+        raise RuntimeProblem("Owned Colab runtime cleanup could not be confirmed")
+
+
+def environment(folder):
+    # No production environment variables or --env values reach the remote notebook.
+    scratch = folder/"tmp"
+    scratch.mkdir(exist_ok=True, mode=0o700)
+    return {"HOME": str(Path.home()), "PATH": os.environ.get("PATH","/usr/bin:/bin"),
+            "TMPDIR": str(scratch), "NO_COLOR": "1", "TERM": "dumb", "PYTHONUNBUFFERED": "1"}
+
+
+def run_runtime(cli, hardware, draft, folder, admission, before_allocate, current):
+    from colab_allocation import AllocationUncertain, AllocationWait
+    session = "ppq-" + uuid.uuid4().hex[:24]
+    env = environment(folder)
+    input_path = folder/"candidate.ipynb"
+    input_path.write_bytes(draft)
+    attempt = {"session": session, "runtime": hardware, "started_at": stamp(), "draft_sha256": sha(draft),
+               "phase": "preflight"}
+    state_path = folder/"attempt.json"
+    durable_json(state_path, attempt)
+    cleanup_needed = False
+    problem = None
+    try:
+        with admission(cli, env=env) as (_sessions, allocate):
+            if not current():
+                raise ManualValidation("Published version changed before Colab allocation")
+            before_allocate(hardware)
+            attempt["phase"] = "allocation_requested"
+            durable_json(state_path, attempt)
+            cleanup_needed = True
+            cmd = ["new","-s",session] + (["--gpu","T4"] if hardware == "T4" else [])
+            with (folder/"new.log").open("wb") as log:
+                result = allocate(cmd, stdout=log, stderr=subprocess.STDOUT)
+            if result.returncode:
+                log = (folder/"new.log").read_text(errors="replace")
+                if "Allocation refused (precondition failed)" in log:
+                    cleanup_needed = False  # The gateway explicitly rejected assignment.
+                    raise AllocationWait("Colab provider refused the requested runtime")
+                raise RuntimeProblem("Colab runtime creation failed; see new.log")
+        if cli_run(cli, ["status","-s",session], folder/"status.log",env,35) != 0:
+            raise RuntimeProblem("Colab runtime status could not be confirmed")
+        status = (folder/"status.log").read_text(errors="replace")
+        if not re.search(r"^\["+re.escape(session)+r"\].*\| Hardware: "+re.escape(hardware)+r" \|", status, re.M):
+            raise RuntimeProblem("Colab runtime status did not confirm the requested hardware")
+        attempt["phase"] = "executing"
+        durable_json(state_path, attempt)
+        code = cli_run(cli, ["exec","-s",session,"-f",str(input_path),"--timeout",str(MAX_CELL_SECONDS)],
+                       folder/"exec.log",env,MAX_RUN_SECONDS)
+        attempt["cli_exit_code"] = code
+        durable_json(state_path, attempt)
+        log_code = cli_run(cli, ["log","-s",session,"-o",str(folder/"cells.jsonl")],folder/"history.log",env,90)
+        if code is None:
+            raise RuntimeProblem("Colab execution timed out; not retried automatically")
+        if log_code != 0:
+            raise RuntimeProblem("Colab cell history could not be exported")
+        executed = folder/"candidate_output.ipynb"
+        if code != 0 and not executed.is_file():
+            raise RuntimeProblem("Colab CLI exited before writing its output; see exec.log")
+        evidence = verify_output(draft, read(executed), read(folder/"cells.jsonl"), hardware, code)
+        attempt.update(evidence)
+        return evidence
+    except (ManualValidation, RuntimeProblem, BadExecution, AllocationWait, AllocationUncertain, OSError, ValueError) as exc:
+        problem = type(exc).__name__
+        raise
+    finally:
+        if cleanup_needed:
+            try:
+                stop_owned(cli, session, folder, env)
+            except (RuntimeProblem, OSError):
+                attempt.update(phase="cleanup_unconfirmed", failure=problem, finished_at=stamp())
+                durable_json(state_path, attempt)
+                raise RuntimeProblem("Owned Colab runtime cleanup is unconfirmed; inspect the attempt before retrying") from None
+        attempt.update(phase="finished", failure=problem, finished_at=stamp())
+        durable_json(state_path, attempt)
