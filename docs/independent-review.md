@@ -86,6 +86,9 @@ An execution result is not a scientific pass. The reviewer prioritizes exact
 executed candidates under the existing daily/monthly Console budget and checks
 every original finding. Verified completed token receipts release unused parts
 of their budget reservation. Unknown outcomes remain fully reserved.
+Re-review sees the checked fresh-run receipt, saved preview locator, and longer
+bounded excerpts from the cells cited by reviewers. The full private logs are
+kept locally and are not sent to Console.
 A request for changes may use the same one-repair allowance.
 A pass writes a private, digest-verified `release/` dossier. Missing previously saved
 images or tables are flagged even when the code ran. New automatic
