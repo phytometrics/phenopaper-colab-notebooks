@@ -169,6 +169,9 @@ def reserve(db, row, amount, cap, month_cap, backfill_cap, now):
 def claim(db, role, now):
     with db:
         db.execute("BEGIN IMMEDIATE")
+        hold = db.execute("SELECT value FROM meta WHERE key='review-hold-until'").fetchone() if role=="review" else None
+        if hold and int(hold[0]) > now:
+            return None
         order = ("revision_rank DESC, " if role=="revision" else "") + "fresh DESC, validation_date DESC, seen DESC, pid"
         tail = "AND defer_until<=?" if role=="review" else "AND review='revise' AND record IS NOT NULL AND defer_until<=?"
         row = db.execute(f"SELECT * FROM versions WHERE active=1 AND {role}='queued' {tail} ORDER BY {order} LIMIT 1",(now,)).fetchone()
@@ -247,6 +250,8 @@ def status(db):
     summary["attention"] = [dict(row) for row in db.execute("""SELECT pid,review,revision,message FROM versions
                             WHERE active=1 AND (review='attention' OR revision='attention') ORDER BY seen DESC LIMIT 10""")]
     summary["workers"] = dict(db.execute("SELECT key,value FROM meta WHERE key LIKE 'worker-%' OR key='commit'"))
+    hold = db.execute("SELECT value FROM meta WHERE key='review-hold-until'").fetchone()
+    summary["review_hold_until"] = int(hold[0]) if hold else None
     return summary
 
 
@@ -307,6 +312,11 @@ def main():
                 until = re.fullmatch(r"OpenCode review did not complete: review-budget:(\d+)",msg)
                 cancelled = type(exc).__name__=="ModelSlotCancelled" or msg=="Stopped before starting GLM authoring"
                 with db:
+                    # Stop draining the paid queue if a provider-wide incident is
+                    # blocking requests. Never automatically retry an uncertain 5xx.
+                    provider = re.search(r"Model gateway HTTP (401|403|429|5\d\d)\b",msg) if args.role=="review" else None
+                    if provider or (args.role=="review" and "credential" in msg):
+                        db.execute("INSERT OR REPLACE INTO meta VALUES('review-hold-until',?)",(str(int(time.time())+3600),))
                     db.execute(f"UPDATE versions SET {args.role}=?,defer_until=?,message=? WHERE id=?",
                                ("queued" if until or cancelled else "attention",int(until[1]) if until else 0,msg,row["id"]))
                 print(args.role,row["pid"],msg,flush=True)
