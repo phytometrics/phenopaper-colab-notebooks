@@ -513,7 +513,7 @@ def rereview_one(db,root,row,args):
     draft,report,hw,runs,output,index,preview,cell = release.gather(folder,row["pid"],entry,original,old_preview,before,commit)
     if report.get("version") != row["id"] or metadata["draft_sha256"] != val_digest(draft):
         raise ValueError("The executed draft is not the current queued version")
-    cache = folder/"rereview"
+    cache = folder/"rereview-v2"
     cache.mkdir(mode=0o700,exist_ok=True)
     preview_file = cache/"preview.png"
     preview_file.write_bytes(preview)
@@ -525,10 +525,14 @@ def rereview_one(db,root,row,args):
             return reserve(other,{**row,"fresh":1},amount,args.day,args.month,args.backfill,int(time.time()))
         finally:
             other.close()
+    receipt = {"claim":("Fresh owned Colab runtimes ran the notebook from the beginning. Exact code cells, ordered "
+        "events and error-free outputs were verified; this is not a scientific pass."),
+        "runtime_code_cell_counts":{key:report["runtimes"][key]["executed_code_cells"] for key in runs},
+        "preview_saved_png_cell":cell,"preview_sha256":val_digest(preview)}
     quality.review(SimpleNamespace(commit=commit,public_id=row["pid"],candidate=runs[hw][0]/"candidate_output.ipynb",
         before_review=before_path,candidate_preview=preview_file,send_public_images=True,public_evidence=None,
         output_root=cache,opencode=args.opencode,model=quality.CONSOLE_MODEL,input_usd=Decimal(2),
-        output_usd=Decimal(10),reserve_call=take_budget,settle_call=settle_for(root)),entry,original,old_preview)
+        output_usd=Decimal(10),reserve_call=take_budget,settle_call=settle_for(root),verified_execution=receipt),entry,original,old_preview)
     path = records.record_path(cache,{"public_id":row["pid"],"notebook_sha256":val_digest(output)},cache=True)
     after = records.load_record(path,row["pid"],output)
     if after["result"]["decision"]=="pass":
@@ -560,7 +564,10 @@ def repair_one(db,root,row,args):
     if report.get("status")=="validation_passed":
         entry,_,old_preview = quality.source(before["source_commit"],row["pid"])
         _,_,_,_,output,_,_,_ = release.gather(target.parent,row["pid"],entry,original,old_preview,before,before["source_commit"])
-        path = records.record_path(target.parent/"rereview",{"public_id":row["pid"],"notebook_sha256":val_digest(output)},cache=True)
+        cache = target.parent/"rereview-v2"
+        if not cache.is_dir():
+            cache = target.parent/"rereview"
+        path = records.record_path(cache,{"public_id":row["pid"],"notebook_sha256":val_digest(output)},cache=True)
         additional = records.load_record(path,row["pid"],output)["result"]["findings"]
         if not additional:
             raise ValueError("No actionable re-review finding")

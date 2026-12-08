@@ -9,9 +9,17 @@ import quality_worker as worker
 import revision_release as release
 from test_colab_validation import events, nb
 from test_quality_review import PID, SHA, png, record
+import quality_review
 
 
 class RevisionRelease(unittest.TestCase):
+    def test_reviewer_receives_tail_of_priority_output_with_bounded_excerpts(self):
+        notebook=nb(["first","second"],outputs=[[{"output_type":"stream","text":"x"*5000+"COMPLETE TEST RESULT"}],
+                   [{"output_type":"stream","text":"y"*5000}]])
+        rows,_,_=quality_review.evidence(notebook,priority={0},extra_text=2000)
+        self.assertTrue(rows[0]["outputs"][0].endswith("COMPLETE TEST RESULT"))
+        self.assertLessEqual(len(rows[0]["outputs"][0]),2450)
+        self.assertEqual(len(rows[1]["outputs"][0]),450)
     def test_release_reverifies_actual_artifacts_and_independent_preview(self):
         image = png("green")
         original = nb(["print(1)"])

@@ -110,7 +110,7 @@ def thumbnail(raw):
     return "data:image/png;base64," + base64.b64encode(out.getvalue()).decode()
 
 
-def evidence(notebook, preview=None, send_images=False):
+def evidence(notebook, preview=None, send_images=False, *, priority=(), extra_text=0):
     doc = json.loads(notebook)
     if doc.get("nbformat") != 4 or not isinstance(doc.get("cells"), list):
         raise ValueError("Not an nbformat 4 notebook")
@@ -124,7 +124,13 @@ def evidence(notebook, preview=None, send_images=False):
             data = output.get("data") or {}
             text = lines(output.get("text") or data.get("text/plain"))
             if text and len(texts) < 3:
-                texts.append(text[:450])
+                allowance = min(2750,extra_text,max(0,len(text)-450)) if index in priority else 0
+                if allowance:
+                    limit=450+allowance
+                    extra_text-=allowance
+                    texts.append(text if len(text)<=limit else text[:limit-360]+"\n[excerpt clipped]\n"+text[-330:])
+                else:
+                    texts.append(text[:450])
             if (send_images and data.get("image/png") and len(images) < 4):
                 raw = base64.b64decode(lines(data["image/png"]))
                 # The selected thumbnail often reappears as the first saved output.
@@ -196,12 +202,20 @@ def review(args, entry, original, preview):
         raise ValueError("Re-review requires the actionable review for this source and the same independent model")
     if args.candidate and notebook == original:
         raise ValueError("Candidate must differ from the original")
-    cells, images, locators = evidence(notebook, preview, args.send_public_images)
+    verified = getattr(args,"verified_execution",None)
+    priority = {i for finding in previous["result"]["findings"] for i in finding["cells"]} if verified and previous else set()
+    cells, images, locators = evidence(notebook, preview, args.send_public_images, priority=priority,
+                                      extra_text=11000 if verified else 0)
     paper = args.public_evidence.read_text(encoding="utf-8") if args.public_evidence else None
     packet = {"published_scope": entry["demonstration"], "paper_title": entry["title"], "paper_doi": entry.get("doi"),
               "paper_evidence_with_locators": paper, "images_in_attachment_order": locators, "notebook": cells,
               "previous_findings": previous["result"]["findings"] if previous else None}
+    if verified:
+        packet["verified_execution_receipt"] = verified
     prompt = RUBRIC_PROMPT + "\n" + json.dumps(packet, ensure_ascii=False)
+    if verified and len(prompt.encode()) > MAX_PROMPT:
+        packet["notebook"], _, _ = evidence(notebook)
+        prompt = RUBRIC_PROMPT + "\n" + json.dumps(packet, ensure_ascii=False)
     if len(prompt.encode()) > MAX_PROMPT or CREDENTIAL.search(prompt):
         raise ValueError("Review input is oversized or contains possible credentials")
     record = {"rubric": records.RUBRIC, "public_id": args.public_id, "source_commit": args.commit,
