@@ -84,6 +84,15 @@ class WorkerQueueTest(unittest.TestCase):
         with ThreadPoolExecutor(max_workers=4) as pool:
             self.assertEqual(list(pool.map(lambda _: connect_version(),range(8))),[1]*8)
 
+    def test_backfill_hold_does_not_fan_out_deferred_jobs_or_block_latest(self):
+        both = {**self.baseline,self.new:("c"*40,None,"2026-12-08")}
+        worker.sync(self.db,both,"x"*40,self.now,self.baseline)
+        with self.db:
+            self.db.execute("INSERT INTO meta VALUES('review-backfill-hold-until',?)", (str(self.now+10),))
+        self.assertEqual(worker.claim(self.db,"review",self.now)["pid"],self.new)
+        self.assertIsNone(worker.claim(self.db,"review",self.now))
+        self.assertEqual(worker.claim(self.db,"review",self.now+10)["pid"],self.old)
+
 
 if __name__ == "__main__":
     unittest.main()
