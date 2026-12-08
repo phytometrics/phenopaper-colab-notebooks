@@ -18,6 +18,7 @@ import json
 import math
 from pathlib import Path
 import re
+import review_records
 import shutil
 import subprocess
 import sys
@@ -623,6 +624,17 @@ def publish(args: argparse.Namespace) -> None:
     if any(term in report for term in ("code-only / not executed", "execution failed", "not validated")):
         fail("Report indicates notebook is unexecuted or failed")
     image = get_preview(result["notebook"], args.preview_index)
+    revision = None
+    if args.replace:
+        if not (args.before_review and args.after_review and args.revision_summary and args.archive_cleared):
+            fail("Replacement needs both review records, a revision summary and explicit archive clearance")
+        if not git("branch", "--show-current").startswith("codex/"):
+            fail("Prepare a reviewed replacement on a dedicated codex/ branch, not the live publication checkout")
+        revision = review_records.load_record(args.after_review, args.public_id, notebook_path.read_bytes())
+        if revision["preview_sha256"] != review_records.digest(image) or revision["images_inspected"] < 1:
+            fail("The saved publication preview must match the preview independently reviewed")
+    elif args.before_review or args.after_review or args.revision_summary or args.archive_cleared:
+        fail("Revision arguments require --replace")
     entry = {
         "public_id": args.public_id,
         "generation": generation.for_run(run_dir),
@@ -647,19 +659,42 @@ def publish(args: argparse.Namespace) -> None:
         fcntl.flock(handle, fcntl.LOCK_EX)
         if git("status", "--porcelain"):
             fail("Publication repository has uncommitted changes")
-        ensure_github_access()
-        git("pull", "--ff-only", "origin", "main")
-        begin_mutation()
+        if revision is None:
+            ensure_github_access()
+            git("pull", "--ff-only", "origin", "main")
+        else:
+            git("fetch", "--quiet", "origin", "main")
+            if git("rev-parse", "HEAD") != git("rev-parse", "origin/main"):
+                fail("Replacement branch must start at current origin/main; create a fresh branch without resetting existing work")
         data = load_manifest()
         existing = next((e for e in data["notebooks"] if e["public_id"] == args.public_id), None)
         target_notebook = REPO / "notebooks" / f"{args.public_id}.ipynb"
         target_preview = REPO / "assets" / "previews" / f"{args.public_id}.png"
+        if revision is not None and existing is None:
+            fail("Replacement target is not in the current publication manifest")
         if existing and not args.replace:
             if target_notebook.read_bytes() == notebook_path.read_bytes():
                 print(f"Already published: {args.public_id}")
                 finish_mutation()
                 return
             fail("Notebook already exists; pass --replace for an intentional update")
+        begin_mutation()
+        if revision is not None:
+            old = target_notebook.read_bytes()
+            original_review = review_records.load_record(args.before_review, args.public_id, old)
+            # Prove the reviewed version also existed at its immutable source commit.
+            try:
+                git("merge-base", "--is-ancestor", original_review["source_commit"], "HEAD")
+                original_blob = git("rev-parse", original_review["source_commit"] + ":" + str(target_notebook.relative_to(REPO)))
+                if original_blob != git("rev-parse", "HEAD:" + str(target_notebook.relative_to(REPO))):
+                    fail("The original published notebook changed after review")
+            except ValueError:
+                fail("The pinned review source does not match the live notebook")
+            review_records.archive_revision(
+                REPO, existing, old, target_preview.read_bytes() if target_preview.exists() else None,
+                notebook_path.read_bytes(), original_review, revision,
+                original_review["source_commit"], args.revision_summary,
+            )
         if existing:
             data["notebooks"].remove(existing)
         data["notebooks"].append(entry)
@@ -675,11 +710,17 @@ def publish(args: argparse.Namespace) -> None:
             subprocess.run([sys.executable, str(REPO / "tools/publish_unverified.py"), "render"], check=True)
             git("add", "--", "unverified.json", "UNVERIFIED.md", "FAILED.md", "README.md")
         git("add", "--", str(target_notebook.relative_to(REPO)), str(target_preview.relative_to(REPO)), "publication.json", "README.md", "catalog", str(SUMMARY.relative_to(REPO)), str(MONTAGE.relative_to(REPO)))
+        if revision is not None:
+            git("add", "--", "archive", "reviews")
         if not git("diff", "--cached", "--name-only"):
             print(f"Already up to date: {args.public_id}")
             finish_mutation()
             return
         git("commit", "-m", f"Publish validated Colab notebook {args.public_id}")
+        if revision is not None:
+            finish_mutation()
+            print("Prepared revision and initial archive in one local commit. Publish through a reviewed PR.")
+            return
         git("push", "origin", "main")
         remote_head = git("ls-remote", "origin", "refs/heads/main").split()[0]
         if remote_head != git("rev-parse", "HEAD"):
@@ -704,6 +745,10 @@ def main() -> None:
     pub.add_argument("--preview-index", required=True, type=int)
     pub.add_argument("--preview-caption", required=True)
     pub.add_argument("--replace", action="store_true")
+    pub.add_argument("--before-review", type=Path)
+    pub.add_argument("--after-review", type=Path)
+    pub.add_argument("--revision-summary")
+    pub.add_argument("--archive-cleared", action="store_true", help="Operator checked the initial version and preview for archival redistribution")
     args = parser.parse_args()
     if args.command == "render":
         data = load_manifest()

@@ -8,6 +8,8 @@ AI-verified Google Colab demonstrations for selected plant phenotyping papers. E
 
 公開論文の解析手順を小さな例で実行できる Colab ノートブックです。
 
+[Independent reviews](reviews/index.md) · [Initial notebook versions](archive/README.md)
+
 ## About PhenoPaper / PhenoPaperについて
 
 This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phenotyping-platform.com/). Browse this collection on the [public Colab notebook gallery (no account required)](https://phytometrics.github.io/phenopaper-colab-notebooks/).
