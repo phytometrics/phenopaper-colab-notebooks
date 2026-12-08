@@ -536,6 +536,25 @@
       "notebook_sha256": "09ce03f0735d0a563a273b9d876c467f817ecd1a260ad30b61c38cc0001831f2",
       "source_sha256": "d207dd59c4c2ef29af9075333c6c7208648047b6a4c00f895c525e5b78c294b2",
       "code_cells": 7
+    },
+    {
+      "public_id": "p-0b7d9917477a20dad7dde28c6cf52be5",
+      "title": "Ensemble YOLO architectures and UAV imagery for robust on-tree durian detection",
+      "journal": "Smart Agricultural Technology",
+      "authors": [
+        "Thitinan Kliangsuwan",
+        "Sakon Buthong",
+        "Siriphong Chotirat",
+        "Warodom Werapun"
+      ],
+      "investigation_run_id": "p-0b7d9917477a20dad7dde28c6cf52be5-20261208T192830Z-78550",
+      "status": "blocked",
+      "reason": "Investigation id matches intake exactly (not superseded). Verified author code @cc04322, full text via OpenAlex W7224091810 (Table 4 reference metrics), and a CPU probe proving ultralytics==8.2.103 works on current Colab. Complete, statically valid partial-reproduction notebook (YOLOv8n baseline, paper hyperparameters, 273-image test split) is preserved in deliverables/. BLOCKER: the authors' Roboflow dataset requires an API key (probed HTTP 401 without key); ROBOFLOW_API_KEY is unset on DGX and no credential-compliant injection path exists, so the required T4 validation run cannot be executed this invocation. Operator decision requested: provide an authorized Roboflow key route (requeue with resume_run_dir to run T4 validation + publication) or publish the notebook as an UNVERIFIED/INCOMPLETE reference via the host queue's unverified path.",
+      "created_on": "2026-12-09",
+      "notebook_path": "notebooks/unverified/p-0b7d9917477a20dad7dde28c6cf52be5.ipynb",
+      "notebook_sha256": "a09c7d9265868c75709bee3e9b897762450c1e0adad9ae0d84746f7c44e08d77",
+      "source_sha256": "06bf0ee826b0ab7c988a980481fa38a35e4503366d8ddb4657c57a2b48fa7d4c",
+      "code_cells": 12
     }
   ]
 }
