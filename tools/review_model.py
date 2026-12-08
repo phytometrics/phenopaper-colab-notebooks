@@ -122,7 +122,7 @@ def relay(model, generate):
             size = int(self.headers.get("Content-Length", "0"))
             if (self.headers.get("Authorization") != "Bearer " + token
                     or self.path != "/v1/chat/completions" or outcome["used"] or not 0 < size <= 128_000):
-                self.send_error(409)
+                self.send_error(403)
                 return
             self.rfile.read(size)
             outcome["used"] = True
@@ -130,7 +130,9 @@ def relay(model, generate):
                 answer = generate()
             except Exception as error:
                 outcome["error"] = str(error) if isinstance(error, ValueError) else type(error).__name__
-                self.send_error(502)
+                # The upstream outcome is already recorded. Do not let the
+                # OpenCode SDK retry a paid request or wait on its retry loop.
+                self.send_error(400)
                 return
             outcome["answer"] = answer
             chunk = {"id": "colab-review", "object": "chat.completion.chunk", "created": 0, "model": model}
