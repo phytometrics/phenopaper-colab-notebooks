@@ -74,6 +74,16 @@ class IndependentQualityTest(unittest.TestCase):
         value["findings"][0]["cells"] = [9]
         with self.assertRaises(ValueError):
             records.review_result(value, 2)
+
+    def test_reconcile_prefers_actionable_findings_over_inconsistent_model_verdict(self):
+        value = result(True)
+        value["decision"] = "insufficient_evidence"
+        value["axes"]["execution"] = "pass"
+        self.assertEqual(quality.reconcile_review(value, 2)["decision"], "revise")
+        self.assertEqual(value["axes"]["execution"], "revise")
+        value = result(True)
+        value["findings"] = []
+        self.assertEqual(quality.reconcile_review(value, 2)["decision"], "insufficient_evidence")
         value = result()
         value["summary"] = "sk-proj-abcdefghijklmnopqr"
         with self.assertRaises(ValueError):
@@ -163,6 +173,19 @@ class IndependentQualityTest(unittest.TestCase):
             auth.chmod(0o644)
             with self.assertRaisesRegex(ValueError, "owner-only"):
                 model.console_key(auth)
+
+    def test_settlement_is_idempotent_and_never_releases_unknown_reservations(self):
+        with TemporaryDirectory() as folder:
+            ledger = Path(folder)/"budget"
+            model.reserve(ledger, 80, 120)
+            model.reserve(ledger, 40, 120)
+            self.assertEqual(model.settle_reservations(ledger, [("verified", 80, 20)]), 60)
+            self.assertEqual(model.settle_reservations(ledger, [("verified", 80, 20)]), 60)
+            with self.assertRaisesRegex(ValueError, "unverified"):
+                model.settle_reservations(ledger, [("unmatched", 80, 5)])
+            with self.assertRaisesRegex(ValueError, "budget"):
+                model.reserve(ledger, 61, 120)
+            model.reserve(ledger, 60, 120)
 
 
 

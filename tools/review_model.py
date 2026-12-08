@@ -1,5 +1,6 @@
 """Run one isolated OpenCode turn through a bounded, tool-free DGX relay."""
 from contextlib import contextmanager
+from collections import Counter
 from decimal import Decimal, ROUND_CEILING
 import fcntl
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -20,19 +21,67 @@ MAX_OUTPUT = 4096
 MAX_RESPONSE = 1_000_000
 
 
-def reserve(ledger, amount, cap):
-    # Reserve before sending. A timeout still counts and must never resubmit itself.
+@contextmanager
+def budget_entries(ledger):
     with open(ledger, "a+", encoding="ascii", opener=lambda path, flags: os.open(path, flags | os.O_NOFOLLOW, 0o600)) as stream:
-        if os.fstat(stream.fileno()).st_mode & 0o077:
+        state = os.fstat(stream.fileno())
+        if state.st_mode & 0o077 or state.st_uid != os.getuid() or not stat.S_ISREG(state.st_mode):
             raise ValueError("Review budget ledger must be owner-only")
         fcntl.flock(stream, fcntl.LOCK_EX)
         stream.seek(0)
-        used = sum(int(line) for line in stream)
+        reservations, settled = Counter(), {}
+        for line in stream:
+            row = json.loads(line)
+            if type(row) is int and row > 0:
+                reservations[row] += 1
+            elif (isinstance(row, dict) and set(row) == {"id", "reserved", "verified_max"}
+                  and isinstance(row["id"], str) and row["id"] not in settled
+                  and type(row["reserved"]) is int and type(row["verified_max"]) is int
+                  and 0 <= row["verified_max"] <= row["reserved"]):
+                settled[row["id"]] = row
+            else:
+                raise ValueError("Invalid review budget ledger")
+        remaining = reservations - Counter(row["reserved"] for row in settled.values())
+        for amount, count in Counter(row["reserved"] for row in settled.values()).items():
+            if count > reservations[amount]:
+                raise ValueError("Review ledger reconciles more requests than reserved")
+        used = sum(amount * count for amount, count in remaining.items()) + sum(row["verified_max"] for row in settled.values())
+        yield stream, used, remaining, settled
+
+
+def sync_ledger(stream):
+    stream.flush()
+    os.fsync(stream.fileno())
+
+
+def reserve(ledger, amount, cap):
+    # Reserve before sending. A timeout still counts and must never resubmit itself.
+    with budget_entries(ledger) as (stream, used, _, _settled):
         if amount < 1 or used + amount > cap:
             raise ValueError("Pilot review budget exhausted")
         stream.write(f"{amount}\n")
-        stream.flush()
-        os.fsync(stream.fileno())
+        sync_ledger(stream)
+
+
+def settle_reservations(ledger, rows):
+    """Account only for verified request-token pairs. Keep all unknown charges reserved."""
+    with budget_entries(ledger) as (stream, used, remaining, settled):
+        pending = []
+        for key, reserved, verified_max in rows:
+            row = {"id": key, "reserved": reserved, "verified_max": verified_max}
+            if key in settled:
+                if row != settled[key]:
+                    raise ValueError("Review settlement does not match prior evidence")
+                continue
+            if type(reserved) is not int or type(verified_max) is not int or not 0 <= verified_max <= reserved or remaining[reserved] <= 0:
+                raise ValueError("Cannot reconcile an unverified review reservation")
+            remaining[reserved] -= 1
+            settled[key] = row
+            pending.append(row)
+        for row in pending:
+            stream.write(json.dumps(row, ensure_ascii=True) + "\n")
+        sync_ledger(stream)
+        return used - sum(row["reserved"] - row["verified_max"] for row in pending)
 
 
 def reserve_amount(prompt, image_count, input_price, output_price):
