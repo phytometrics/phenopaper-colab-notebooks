@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b21594f4a7da06a3a6ce6157ffe29e50",
+  "source_commit": "dd625250cd9c75238cdfd0891775c63415e47273",
+  "notebook_sha256": "590821275aaae9bb05b5e6d105a9582d1d5771d0ea4b8672fdcd707fd153933a",
+  "preview_sha256": "e867ecf743e19b4d867cb580bd242ca7ebea4baffdd218ac90522946f6cca14c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "82ef9d7f0091b9acf6261aa1c92b169a5d0dca94ccb1a7a3d3a568fd9024232b",
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The fresh Colab run reports successful Arduino Uno builds for both unmodified sketches and exact agreement at all 512 programmed LED indices per sketch against references derived from the downloaded firmware. The revised S6 explanation identifies which writes win and which indices remain off. The supplied thumbnail shows the port output on a shared PWM scale, and the separate S6 detail distinguishes 0, 10, and 20 across the two blocks. The STL views are identified as author design inputs. This pass is limited to the firmware builds and programmed PWM values under an assumed layout; it does not verify physical light fields or claims in the unavailable Section 2.1 / Figure S1 passage.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": []
+  }
+}
