@@ -1,0 +1,49 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-61a6050762a9ebd5d9bb785d2c368efe",
+  "source_commit": "f9c10b00b9f1c5bfe156597b253f0850eaa268cc",
+  "notebook_sha256": "c6618d01fe857f0283dfbc9d63f2f0d0b790c7bdd8152a007cb6030d2a4a2898",
+  "preview_sha256": "77fe38b0e656888d7a89eadd0b9b4f10aa7718a26d05cd2e645ac876a582271b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows an end-to-end execution check of the released SVR script on bundled random data. It does not reproduce paper performance. The thumbnail conveys no result, and the evidence is insufficient to verify the training protocol against the paper.",
+    "axes": {
+      "execution": "pass",
+      "images": "not_applicable",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          8,
+          10,
+          11
+        ],
+        "evidence": "The supplied thumbnail is a mostly blank placeholder. The metric output does not state the scale or units of RMSE.",
+        "change": "Replace the placeholder with a legible summary generated from the run, label training and cross-validation metrics separately, and state the RMSE scale or note that physical units are undocumented.",
+        "acceptance": "The rendered thumbnail identifies the random workbook and the pipeline check, shows at least one computed result, and does not imply a comparison with paper performance."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          8,
+          9
+        ],
+        "evidence": "The notebook describes a feature-subset search, a five-fold grid search, and final leave-one-out scoring. The output shows selected features, parameters, and metrics, but not the split or seed settings or whether scaling and selection were nested within the final evaluation. No passages from Sections 2.3–2.4 were supplied to verify the claimed correspondence.",
+        "change": "Show the relevant pinned script excerpts or runtime diagnostics for split and seed settings, search size, and fit order. Supply the cited paper passages or limit the claim to running the released script. If preprocessing or selection used the full workbook before final scoring, label the metrics as pipeline diagnostics rather than independent validation.",
+        "acceptance": "Visible evidence establishes the split, seed behavior, search size, and fit order; any paper correspondence is supported by cited passages or removed. Metrics remain explicitly limited to the random workbook, with paper baselines and performance comparisons out of scope."
+      }
+    ]
+  }
+}

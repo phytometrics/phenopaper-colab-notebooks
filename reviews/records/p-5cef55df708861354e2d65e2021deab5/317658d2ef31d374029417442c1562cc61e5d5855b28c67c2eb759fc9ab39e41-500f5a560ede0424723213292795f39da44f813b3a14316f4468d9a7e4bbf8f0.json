@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-5cef55df708861354e2d65e2021deab5",
+  "source_commit": "f9c10b00b9f1c5bfe156597b253f0850eaa268cc",
+  "notebook_sha256": "317658d2ef31d374029417442c1562cc61e5d5855b28c67c2eb759fc9ab39e41",
+  "preview_sha256": "c1fc74db16fa9e6cee47be89c24a453153bc7550d25263497ed4f24c8f735f36",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs show a pinned-package run that selected three traits from a six-ratio demo pool. The notebook does not reproduce genomic prediction performance. The dendrogram mislabels the selection pool, and missing paper excerpts and clipped validation output limit verification.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          15,
+          17,
+          22
+        ],
+        "evidence": "The code downloads a pinned commit and computes results rather than hardcoding them. The clipped reference output shows small differences for visible rows and a zero exit status, but not the complete comparison. The check covers 350-vs-X co-heritability values, not the full grid or final selection. Cell 0 names the wrong input file, and no paper section excerpts were supplied to verify method alignment.",
+        "change": "Name the actual bundled test subset, distinguish the reference check from grid and selection execution, and provide compact, unclipped run evidence. Supply paper excerpts with section labels for claims of method alignment.",
+        "acceptance": "A clean Colab run shows the pinned checkout, actual 1,920-row input, reference row count, maximum errors with applicable tolerances, explicit assertion success, and final selection. Paper-faithfulness claims are supported by supplied passages or narrowed to a package demonstration."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          18,
+          19
+        ],
+        "evidence": "Two plots are visible for three named attachment slots, so the thumbnail, inline output, and saved PNG cannot all be matched to inspectable bytes. The plots depict derived results, not raw input images or genomic predictions.",
+        "change": "Provide a clear mapping from each attachment role to its image and identify the plotted scores and selection overlays as derived results.",
+        "acceptance": "Each named image is inspectable and traceable to the generated plot, with any intentional reuse documented."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          17,
+          18,
+          19
+        ],
+        "evidence": "The dendrogram says top 1% but shows six leaves from the top-10% pool; the actual top-1% cutoff retained one ratio. The leaves lack ratio identifiers. The heatmap labels wavelength axes in nm, but the missing-value tiles and selection circles are not explained in the figure.",
+        "change": "Regenerate the dendrogram with the actual cutoff and ratio labels. Explain missing cells and selected-ratio markers on the heatmap, and correct the candidate counts in the narrative.",
+        "acceptance": "The dendrogram identifies the six top-10% candidates and three clusters, the text reports one top-1% candidate out of 51 scored pairs, and the heatmap explains its colors and selection markers."
+      }
+    ]
+  }
+}

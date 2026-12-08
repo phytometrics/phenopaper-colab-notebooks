@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-cbbb3d66b14b4df6f169a71e3c521305",
+  "source_commit": "f9c10b00b9f1c5bfe156597b253f0850eaa268cc",
+  "notebook_sha256": "c83623b9d1898628fb7a523073d8f8d02d45aca3d546d59bb4f871193868e864",
+  "preview_sha256": "76a04bc95a6e31e43882dc1bd00a5bebafb6a23608d54ba4387aa098ca33d272",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The notebook calls the morphometry backend and CLI on synthetic masks rather than hardcoding results. The supplied record does not establish full author-test coverage or a clean pinned run, and the input preview misses the lamellae it is meant to show. This is a synthetic execution check, not a partial reproduction of paper results or a performance reproduction. No paper section evidence was supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          10,
+          14,
+          16,
+          18,
+          21
+        ],
+        "evidence": "The install excerpt ends at metadata preparation, and the result tables are clipped. The supplied evidence does not establish that the copied checks cover all claimed author assertions. The CLI logs report a CSV write, but the code does not check the process exit status and reuses an output directory where a stale CSV could pass validation.",
+        "change": "Record the resolved commit and dependency versions, run the named upstream tests or map the notebook checks to their pinned source, and run the CLI with a checked exit status in a fresh output directory. Limit the claims to the checks actually run.",
+        "acceptance": "An unclipped fresh CPU run records the installed commit and versions, identifies every test or assertion claimed as verified, and shows the CLI exiting successfully and creating a new CSV that passes the stated checks."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          7,
+          8,
+          13,
+          14
+        ],
+        "evidence": "The supplied input PNG shows no red crista mask in the lamellar panel: the selected z slice falls between sheets. The thumbnail is meaningful as a synthetic junction overlay and identifies its input masks and derived outputs; it is not raw EM, manual annotation, or a segmentation prediction.",
+        "change": "Add an orthogonal input view that cuts across the lamellar stack, and retain an explicit legend distinguishing synthetic input masks from derived membrane and junction labels.",
+        "acceptance": "The saved preview visibly shows multiple lamellae and the solid-block control from the actual backend inputs, and the thumbnail remains clearly identified as a synthetic overlay."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          8,
+          12,
+          14
+        ],
+        "evidence": "The slice plots label the horizontal axis y and the vertical axis x, but the plotted arrays are indexed as rows y and columns x. In cell 8 the extents also use the wrong dimensions for that array orientation. The result chart compares both controls, but the smaller anisotropy value is not readable at the plotted scale and its exact value is clipped in the text output.",
+        "change": "Correct the slice labels and physical extents, or transpose the arrays to match the intended axes. State that volume fraction is dimensionless, document the anisotropy metric's units or dimensionless status, and show both exact values.",
+        "acceptance": "Saved plots map each pixel axis to the correct coordinate and nanometre extent, and both controls' metric values and units are readable without relying on clipped output."
+      }
+    ]
+  }
+}

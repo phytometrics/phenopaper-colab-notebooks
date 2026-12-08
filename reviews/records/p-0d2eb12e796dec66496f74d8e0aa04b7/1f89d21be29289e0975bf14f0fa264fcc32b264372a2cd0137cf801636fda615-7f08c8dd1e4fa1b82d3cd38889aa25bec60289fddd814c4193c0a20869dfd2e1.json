@@ -1,0 +1,56 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-0d2eb12e796dec66496f74d8e0aa04b7",
+  "source_commit": "f9c10b00b9f1c5bfe156597b253f0850eaa268cc",
+  "notebook_sha256": "1f89d21be29289e0975bf14f0fa264fcc32b264372a2cd0137cf801636fda615",
+  "preview_sha256": "6957168196110136f5fb30f423d2130cd454e06eb8440483f5dbde341885e633",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The captured outputs support a CPU inference smoke test on two author-provided inputs. The testcase statistics are 5.0–7.7% below the shipped reference; this does not establish regression agreement, explain the differences, or reproduce paper performance. No paper passages or section labels were supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          12,
+          14,
+          15,
+          16,
+          18,
+          22,
+          23
+        ],
+        "evidence": "The CLI logs and archive-derived statistics support real inference rather than hardcoded results. Both runs print exmask_enabled: False, but the notebook says exclusion masking defaults to ON, and the sample reports nonzero mask pixels. Loading a model does not resolve what was applied. The comparison has no stated tolerance or controlled environment comparison, and the weight output is clipped.",
+        "change": "Reconcile the reported setting with the actual mask behavior for each run. Report the deltas as measured differences with unknown cause unless tested, and include complete download and run evidence.",
+        "acceptance": "Fresh CPU outputs identify the downloaded weights, effective masking behavior, and generated artifacts for both inputs. The comparison is labeled as a smoke-test diagnostic unless a justified regression criterion is applied; any claimed cause of the deltas is supported by a controlled comparison."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          16,
+          19,
+          20,
+          21,
+          22
+        ],
+        "evidence": "The thumbnail shows the input, predicted segmentation, and skeleton, but the skeleton is difficult to read at thumbnail scale. The shared resize helper specifies no mask-safe resampling. Kimura length units are explained in prose but omitted from the tables themselves.",
+        "change": "Use a legible detail crop or inset, render categorical masks without blending class colors, and label Kimura length in pixel units in both tables.",
+        "acceptance": "The saved thumbnail makes the input, prediction, and skeleton distinguishable at its published size, with a legend matching the displayed classes. Both tables show units alongside the measurements."
+      }
+    ]
+  }
+}

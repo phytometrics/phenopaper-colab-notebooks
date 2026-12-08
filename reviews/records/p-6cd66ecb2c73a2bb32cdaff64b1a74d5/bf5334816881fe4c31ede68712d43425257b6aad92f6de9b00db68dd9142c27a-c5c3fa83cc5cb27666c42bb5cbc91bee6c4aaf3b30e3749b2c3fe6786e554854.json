@@ -1,0 +1,86 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6cd66ecb2c73a2bb32cdaff64b1a74d5",
+  "source_commit": "f9c10b00b9f1c5bfe156597b253f0850eaa268cc",
+  "notebook_sha256": "bf5334816881fe4c31ede68712d43425257b6aad92f6de9b00db68dd9142c27a",
+  "preview_sha256": "fc1db445cac8c80c8082eb9685273340ed3837567e33865062b74ceab2bccb97",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook contains substantive analysis code and reports 313 objects from 10 scans and 1,398 complete phenotype rows. A clean end-to-end run is not established, the segmentation overlay is not inspectable, and a fixed five-archetype fit does not establish recovery of the paper's model selection. No performance reproduction is demonstrated.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          5,
+          7,
+          11,
+          13,
+          15,
+          17,
+          27
+        ],
+        "evidence": "The install and download logs are clipped. Cell 15 uses an undefined ax, selects an overlay by glob, and the export looks for a different filename than the one printed. Cell 17 passes a two-column data frame and a per-row grouping vector to tapply, which does not group data-frame rows as intended; the displayed table does not establish that the submitted code ran.",
+        "change": "Group coordinate rows explicitly by scan for KDH, use a single explicit overlay path, and fail on missing required artifacts or subprocess errors.",
+        "acceptance": "A fresh CPU run shows package versions, verified downloads, 10 scan-level geometry rows computed from object measurements, 313 measured objects, and all required exports, including the overlay, without relying on cached files or notebook state."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          11,
+          13,
+          15
+        ],
+        "evidence": "The supplied preview shows identifiable color scans on dark backgrounds, contrary to the preview description. The code selects the first ten valid files in filename order, which is not evidence of representativeness. No overlay image bytes were supplied, so segmentation cannot be visually checked.",
+        "change": "Describe the inputs as shown, list all selected archive members, disclose the convenience sample, and show raw scans beside their generated overlays, including examples beyond the first scan. Label overlays as predictions, not manual annotations.",
+        "acceptance": "Inspectable, filename-matched input and prediction images trace to the archive and the same runs that produced the counts. Any lack of manual reference annotations is explicit, and no representativeness or accuracy claim is made without evidence."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          19,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "evidence": "The thumbnail is meaningful as an input example, and the scatter plot distinguishes observations from fitted extremes, but its axes use only column codes despite apparent standardization. The RSS figure leaves k=6–9 blank without explanation, and the family plot is not supplied for inspection.",
+        "change": "Define the plotted variables and their scale, add a legend and archetype IDs, and mark unavailable RSS values explicitly. If family proportions remain in scope, display the plot and label its denominators.",
+        "acceptance": "Rendered figures distinguish observed points, fitted extremes, and unavailable fits; explain the axis scale; and do not imply that the dashed line establishes a minimum over k=1–9."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          25,
+          28
+        ],
+        "evidence": "Seed 1234 and five restarts are specified for a descriptive full-data fit; a holdout is not required for that scope. RSS is unavailable for k=6–9, k=5 is fixed in code, and the assignment counts are clipped. The scan-derived second ratio is algebraically the first minus one and is not shown to match KDH_KH. The family join can repeat genotypes. No passage was supplied from Results, \"Archetypal analysis of the oat inflorescence\", to verify the claimed selection rule or agreement.",
+        "change": "Verify the feature definitions and distinguish the scan geometry from the Dataset 1 fit. Report restart and convergence diagnostics, full-precision RSS against low-k fits, and complete assignment counts. Audit unique genotype IDs and family join multiplicity. Present k=5 as prespecified unless model selection is demonstrated.",
+        "acceptance": "Outputs reconcile 1,398 complete rows with unique genotype and assignment counts, explain all failed or missing fits, and use one verified family mapping per genotype if family results are retained. Any claim of paper agreement is supported by the named Results section and a like-for-like comparison; otherwise the notebook claims only a fixed-k partial demonstration."
+      }
+    ]
+  }
+}

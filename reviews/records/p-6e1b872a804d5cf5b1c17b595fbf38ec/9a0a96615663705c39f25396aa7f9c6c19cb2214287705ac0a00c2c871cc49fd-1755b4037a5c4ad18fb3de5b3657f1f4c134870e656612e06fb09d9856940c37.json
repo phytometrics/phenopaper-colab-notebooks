@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6e1b872a804d5cf5b1c17b595fbf38ec",
+  "source_commit": "f9c10b00b9f1c5bfe156597b253f0850eaa268cc",
+  "notebook_sha256": "9a0a96615663705c39f25396aa7f9c6c19cb2214287705ac0a00c2c871cc49fd",
+  "preview_sha256": "63ef90e2d6d8453cd63c709734b80a87392d11c35f473b3ac87b358d099b2df0",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook replots author-derived flux means and computes OLS from downloaded workbooks rather than hardcoding results. The supplied images show the intended outputs, but the Fig. 1 check does not establish agreement with the paper, and the clipped Table 2 comparison does not verify all published values.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          18,
+          22
+        ],
+        "evidence": "The source downloads and checks author files, parses the publisher workbook, and computes results. Saved outputs are clipped before the download summary, final comparison checks, and last complete CSV row, so a clean end-to-end run is not confirmed.",
+        "change": "Run all cells in a fresh Colab runtime and provide a compact, unclipped run summary.",
+        "acceptance": "The run shows all 16 author files verified, the publisher workbook parsed, all eight comparison rows and final check outcomes, and an eight-row CSV export."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          7,
+          8,
+          9,
+          10,
+          12
+        ],
+        "evidence": "The thumbnail is representative, but time labels are crowded and the two shading meanings are not in the legend. Cell 10 labels wider hardcoded bounds as the reported range. The cited Sec. 3.1 passage and publisher Fig. 1 were not supplied, and an across-period peak summary does not validate the 30-minute curves.",
+        "change": "Use readable clock-time ticks and label both shading conditions. Supply the publisher figure and relevant Sec. 3.1 excerpt, and compare the 30-minute curves and shading directly. Treat the peak summary as context unless the paper supports using it as a 30-minute criterion.",
+        "acceptance": "The rendered figure has legible time and flux axes and explains the shading. A direct reference comparison documents agreement or discrepancies, and no peak verdict misstates the paper's bounds."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          16,
+          18,
+          22,
+          23
+        ],
+        "evidence": "This is deterministic descriptive OLS, so a train/test split, seed, iterative budget, and predictive baseline are not required. The visible output reports full-series counts matching 8/8, but matching counts do not establish identical screening under Sec. 2.2 or Sec. 3.1. The notebook omits the publisher's R2 and RMSE columns, does not explicitly require all eight distinct periods in the comparison, and the final deltas and verdicts are clipped.",
+        "change": "Document the fitted rows and screening against the relevant paper passages, require exactly the eight expected periods, and compare n, slope, intercept, r, R2, and RMSE with the publisher values using stated tolerances.",
+        "acceptance": "An unclipped eight-period report shows exact sample-count agreement and per-metric differences against justified tolerances. Any unresolved screening or numerical discrepancy is disclosed and the reproduction claim is narrowed accordingly."
+      }
+    ]
+  }
+}
