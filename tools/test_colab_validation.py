@@ -33,6 +33,7 @@ class ColabValidationTest(unittest.TestCase):
     def test_statically_allows_science_changes_but_not_new_shell_or_private_credentials(self):
         original = nb(["import numpy as np\nx = np.arange(3)","print(x)"])
         self.assertEqual(val.eligible(original,nb(["import numpy as np\nx = np.arange(4)","print(x)"])),[0])
+        self.assertEqual(val.eligible(nb(["%%capture\nx = 2"]),nb(["%%capture\nx = 3"])),[0])
         for spurious in ("!pip install surprise", "import subprocess\nsubprocess.run(['python','a.py'])",
                          "import socket as s\ns.socket()", "eval('1')", "from google.colab import userdata\nuserdata.get('x')",
                          "from os import system as shell\nshell('python external.py')"):

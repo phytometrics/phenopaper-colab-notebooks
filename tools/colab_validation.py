@@ -24,8 +24,9 @@ SENSITIVE = {"eval", "exec", "compile", "__import__", "system", "popen", "subpro
              "urlretrieve", "requests", "urllib", "httpx", "wget", "gdown", "importlib", "runpy", "ctypes", "cloudpickle",
              "pickle", "torch.hub", "os.environ", "os.getenv", "shutil.unpack_archive", "download", "from_pretrained",
              "get_ipython"}
-SAFE_ADDED_IMPORTS = {"collections", "copy", "dataclasses", "itertools", "json", "math", "operator", "random",
-                      "statistics", "typing", "warnings", "numpy", "matplotlib", "pandas"}
+SAFE_ADDED_IMPORTS = {"collections", "copy", "dataclasses", "itertools", "json", "math", "operator", "pathlib",
+                      "random", "statistics", "typing", "warnings", "numpy", "matplotlib", "pandas"}
+PYTHON_CELL_MAGICS = ("%capture", "%time", "%timeit")
 
 
 class ManualValidation(ValueError):
@@ -87,10 +88,13 @@ def dotted(node):
 def capabilities(text):
     shells = Counter()
     python = []
-    for line in text.splitlines():
+    for i,line in enumerate(text.splitlines()):
         stripped = line.lstrip()
         if stripped.startswith(("!", "%", "?")):
-            if stripped.startswith(("%%", "%run", "%load")):
+            if stripped.startswith("%%"):
+                if i != 0 or stripped[1:].split()[0] not in PYTHON_CELL_MAGICS:
+                    raise ManualValidation("Changed cell uses a non-Python cell magic")
+            elif stripped.startswith(("%run", "%load")):
                 raise ManualValidation("Changed cell uses a file-executing or non-Python magic")
             shells[stripped] += 1
             python.append(line[:len(line)-len(stripped)] + "pass")
