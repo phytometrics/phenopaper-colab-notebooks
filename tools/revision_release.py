@@ -68,9 +68,13 @@ def select_preview(original, old_preview, output, findings):
                 prior_index = pngs(old)[index][0]
                 break
     review_cells = {i for f in findings if f["axis"] in {"images","visualization"} for i in f["cells"]}
+    preview_cells = {int(i) for f in findings if f["axis"] in {"images","visualization"}
+                     and re.search(r"\b(?:thumbnail|preview)\b",f.get("acceptance",""),re.I)
+                     for i in re.findall(r"\bcell\s+(\d+)\b",f.get("acceptance",""),re.I)}
     if not candidates:
         raise ValueError("No saved PNG is available to review as the publication preview")
-    order = sorted(range(len(candidates)),key=lambda j:(candidates[j][0]!=prior_index,candidates[j][0] not in review_cells,j))
+    order = sorted(range(len(candidates)),key=lambda j:(candidates[j][0] not in preview_cells,
+        candidates[j][0] not in review_cells,candidates[j][0]!=prior_index,j))
     index = order[0]
     return index,pub.get_preview(new,index),candidates[index][0]
 
