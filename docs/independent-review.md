@@ -31,8 +31,9 @@ Reference: [OpenCode Console models and pricing](https://opencode.ai/docs/consol
 
 ## Continuous review and one-slot GLM revision on DGX
 
-The two user services `phenopaper-colab-quality-review.service` and
-`phenopaper-colab-quality-revision.service` run from the separate public checkout
+The user services `phenopaper-colab-quality-review.service`,
+`phenopaper-colab-quality-revision.service` and
+`phenopaper-colab-quality-validation.service` run from the separate public checkout
 `~/phenopaper-colab-review`; do not install them into the existing authoring service.
 The review worker fetches GitHub main once per three minutes while running. Only
 manifest-listed notebooks enter the queue. It identifies each version by notebook
@@ -62,19 +63,36 @@ There is no repeat Console charge or D1 traffic from revision attempts. Each can
 unexecuted notebook under
 `~/.local/state/phenopaper-colab-quality/candidates/<public_id>/<version>/draft.ipynb`;
 `revision.json` records both digests, the source review, edited cell indexes,
-attempt count, and explicitly unresolved review findings. The worker leaves it
-at `awaiting_validation`. Run the fresh Colab execution and independent re-review
-against all original findings before the normal archived replacement PR. A draft
-with unresolved findings is not a passed revision. New automatic
+attempt count, and explicitly unresolved review findings. It enters
+`awaiting_validation`. The separate validation worker takes one draft at a time,
+without GLM admission or D1 access. It uses the installed Colab CLI and the same
+DGX allocation guard as original authoring. It runs the exact draft in a new owned
+session for every runtime in the original publication's compute field (CPU, T4,
+or both). The default daily ceiling is four allocations UTC, at most two of them T4.
+Temporary capacity refusals defer validation. New shell, dependency, dynamic
+execution or private access requirements are routed for manual inspection instead
+of being executed unattended.
+
+The worker stores a per-draft `validation.json`, CLI logs, the executed notebook and
+cell history under the same private candidate directory. It checks the actual
+hardware, all code cell sources and execution events, and error outputs, even
+when the CLI exits zero. It stops only its own named runtime, never blindly
+resubmits interrupted code, and keeps the published notebook and initial archive
+unchanged. An execution result is not a scientific pass. Compare candidate plots,
+metrics and baselines against the original acceptance criteria and run independent
+re-review before the normal archived replacement PR. Missing previously saved
+images or tables are flagged even when the code ran. New automatic
 review records stay separate from the live publication checkout, under
 `~/.local/state/phenopaper-colab-quality/review-runs/`; publish only sanitized
 records via `stage-reviews`. Neither daemon pushes public changes.
 
 Read current counts, budget reservations and pending items on DGX with
 `python3 ~/phenopaper-colab-review/tools/quality_worker.py status`; logs are available
-through `journalctl --user -u phenopaper-colab-quality-review -u phenopaper-colab-quality-revision`.
+through `journalctl --user -u phenopaper-colab-quality-review -u phenopaper-colab-quality-revision -u phenopaper-colab-quality-validation`.
 Before updating this dedicated runtime, send SIGUSR1 to its main processes via the
 local service manager and wait for them to finish the current job and exit successfully.
-Only then fetch and switch this checkout to the reviewed merge SHA, copy the two
+Only then fetch and switch this checkout to the reviewed merge SHA, install the
 versioned service files into `~/.config/systemd/user/`, run `systemctl --user daemon-reload`,
-and start the two services. Keep other producers and any existing manual pauses intact.
+and resume the required services. The Atlas `colab-admission` scope must already
+be deployed before enabling validation. Keep other producers and any existing
+manual pauses intact.

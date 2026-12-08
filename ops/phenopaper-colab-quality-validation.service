@@ -1,0 +1,19 @@
+[Unit]
+Description=PhenoPaper Colab quality execution validation worker
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/phenopaper-colab-review
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 %h/phenopaper-colab-review/tools/quality_worker.py validation --validation-t4
+UMask=0077
+PrivateTmp=yes
+KillMode=mixed
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=4600
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
