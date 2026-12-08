@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-676bd2b6c0020eb8a2ba4b41e580ca41",
+  "source_commit": "f9c10b00b9f1c5bfe156597b253f0850eaa268cc",
+  "notebook_sha256": "405a824250efc54d75a3756283a869aa5d07035309109f0e3c739f51edd0fdbe",
+  "preview_sha256": "3799b59d20d046a2dc2a80bda0cce9122b6145e497d8230311c22d64e90c077f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The supplied outputs show a download-to-inference run with 120 detections across 27 images and a computed length KS result that matches the notebook's stated reference to three decimals. The diameter result differs, and the paper's Section 3 was not supplied for independent verification. Training and AP evaluation are outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          19,
+          23,
+          29,
+          30
+        ],
+        "evidence": "The code computes the KS statistics from inference and calliper data; only the comparison references are hardcoded. The length result rounds to the stated reference, but diameter is 0.058/0.987 versus the stated 0.083/0.801. Section 3 is cited but unavailable, so the reference values and protocol cannot be independently checked. A nonsignificant KS result does not establish equivalence, and the proposed explanation for the diameter discrepancy is unsupported.",
+        "change": "Supply the relevant Section 3 passage and protocol evidence, report the diameter discrepancy explicitly, and limit the conclusion to what the standardized distribution tests show.",
+        "acceptance": "The source evidence supports the declared comparison, fresh outputs compute both results from the downloaded inputs, and the summary distinguishes rounded agreement for length from the diameter discrepancy without claiming equivalence or an unverified cause."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          7,
+          11,
+          19,
+          21,
+          30
+        ],
+        "evidence": "The raw and VIA panels are distinguishable, but both previews use the first sorted image. The prediction panel and thumbnail show one contour on black, obscuring its position on the input. The code selects mask index zero without checking area despite labeling it the largest detection. Equal aggregate counts do not verify that the detections correspond to the 120 reference fruits.",
+        "change": "Overlay predictions on their source images, show a documented selection spanning the evaluation set, and verify the image-to-annotation mapping. Describe the count as aggregate unless instance correspondence is checked.",
+        "acceptance": "Rendered examples from both camera groups identify source filenames and distinguish inputs, VIA annotations, and predictions. Any selected mask is labeled by its actual selection rule, and count claims do not imply unverified instance matches."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          21,
+          25,
+          27,
+          30
+        ],
+        "evidence": "The supplied ECDFs distinguish measured from predicted series and identify z-scoring in the titles. The area plot and interpretation label mask area as px rather than square pixels, and the thumbnail's black prediction panel prevents a meaningful spatial comparison.",
+        "change": "Label area in square pixels, put dimensionless z-score labels on the comparison axes, and regenerate the thumbnail with predictions visible on the input.",
+        "acceptance": "Saved plots use correct units and readable comparison labels, and the thumbnail clearly distinguishes input, reference annotations, and spatially aligned predictions."
+      }
+    ]
+  }
+}

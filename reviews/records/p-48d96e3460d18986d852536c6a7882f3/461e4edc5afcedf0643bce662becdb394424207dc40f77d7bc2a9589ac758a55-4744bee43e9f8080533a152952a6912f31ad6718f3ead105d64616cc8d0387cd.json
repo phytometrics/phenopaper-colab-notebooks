@@ -1,0 +1,54 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-48d96e3460d18986d852536c6a7882f3",
+  "source_commit": "f9c10b00b9f1c5bfe156597b253f0850eaa268cc",
+  "notebook_sha256": "461e4edc5afcedf0643bce662becdb394424207dc40f77d7bc2a9589ac758a55",
+  "preview_sha256": "4d68b52738e1e6f7e1d1bbd6718e2af5db730620e6cf78599f332e4c189941c0",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The supplied outputs support a single-seed training run with computed holdout metrics, not reproduction of paper-level performance. Exact fidelity to the paper and pinned author script remains unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          22,
+          23,
+          25
+        ],
+        "evidence": "The thumbnail meaningfully shows held-out observations versus predictions with correctly labeled DOY axes. Its red fit is not identified in the image, there is no 1:1 reference, and points overlap the metric annotations, which omit day units. The importance figure does not identify the sine target or the first-stage fit.",
+        "change": "Label the OLS fit, add a distinct 1:1 reference, move metrics clear of the points, and identify the importance chart as coming from the first-stage sine model.",
+        "acceptance": "Updated rendered figures and thumbnail distinguish the fitted and identity lines, show readable metric annotations with day units where applicable, and name the model stage and target on the importance chart."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          13,
+          15,
+          17,
+          19,
+          21,
+          26,
+          27,
+          28
+        ],
+        "evidence": "The code uses split seed 542, model seed 100, a 30% holdout of 854 rows, and four 1,000-tree fits with train-only feature selection. It computes OLS R² of 0.6272 and linear DOY RMSE of 56.30 days. No pinned script excerpts or paper passages are supplied to verify exact fidelity or the Abstract figures cited in cell 26. No same-split baseline or author reference run is shown.",
+        "change": "Supply the relevant pinned script excerpts and paper passages with section labels, or narrow the fidelity claims and remove unsupported paper figures. Label the reported R² as OLS-fit R², and compare the holdout results with a training-only baseline or a matching author reference run.",
+        "acceptance": "The candidate outputs report comparable metrics for the same held-out rows. Each retained fidelity claim is traceable to supplied source evidence, and the single-seed results remain distinct from paper-level performance."
+      }
+    ]
+  }
+}

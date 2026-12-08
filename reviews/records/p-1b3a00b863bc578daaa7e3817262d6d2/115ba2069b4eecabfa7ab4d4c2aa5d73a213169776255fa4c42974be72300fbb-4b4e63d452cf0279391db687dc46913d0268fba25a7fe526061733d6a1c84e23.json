@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-1b3a00b863bc578daaa7e3817262d6d2",
+  "source_commit": "f9c10b00b9f1c5bfe156597b253f0850eaa268cc",
+  "notebook_sha256": "115ba2069b4eecabfa7ab4d4c2aa5d73a213169776255fa4c42974be72300fbb",
+  "preview_sha256": "1547808a81fa2a27a7cfd9ab35cb490e26f2826f75eb5f62de5976edb55cdcfa",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a real run of the pinned author demo, not a paper performance reproduction. The saved evidence is clipped before the complete weight comparison and the claimed test Pearson correlation of 0.9459. The supplied plots support a visual comparison of training traces, not exact numerical agreement.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          12,
+          18,
+          20
+        ],
+        "evidence": "The supplied images show phenotype inputs and a run/reference pair of training traces. The thumbnail shows weight trajectories, but its source is not identified, and the two labeled weight plots are not both supplied as inspectable images. No supplied image shows held-out predictions.",
+        "change": "Attach both weight plots, identify the thumbnail's source, and label the phenotype histograms as observed inputs and the learning curves as optimization outputs.",
+        "acceptance": "Both weight plots are inspectable and labeled as run or reference, and the thumbnail is traceable to one of them. No learning curve is presented as a held-out prediction plot."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          12,
+          17,
+          18,
+          20
+        ],
+        "evidence": "The histogram x-axis says only 'value', and the learning curves say 'Training accuracy' without distinguishing the cross-validation objective from held-out Pearson correlation. The thumbnail is relevant to weight learning.",
+        "change": "State the phenotype units or mark them undocumented. Identify the training metric and compare run and reference curves with clearly labeled panels and common scales.",
+        "acceptance": "Readers can identify the trait scale, the dimensionless weights, the iteration axis, and the distinction between the training objective and held-out Pearson correlation."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          12,
+          16,
+          20,
+          23
+        ],
+        "evidence": "The notebook reports seed 121, five-fold CV, a 50-iteration cap, and a run ending at iteration 46. The saved split summary and reference comparison are clipped, leaving the full eight-weight match and test Pearson 0.9459 unverified. The comparison code prints Pearson to four decimals and does not assert equality. The cited Method section is unavailable for checking paper alignment.",
+        "change": "Save a compact record of train/test counts, split disjointness, seed, CV settings, and run/reference results. Compare all eight weights and both test correlations explicitly, distinguishing exact equality from agreement after rounding. Supply the Method passage or limit configuration claims to the pinned demo.",
+        "acceptance": "Unclipped outputs show the split checks, seed, CV settings, stopping iteration, all eight weight comparisons, and both test correlations at stored precision, with explicit comparison results. The bundled reference is sufficient for this demo scope; paper baselines remain out of scope."
+      }
+    ]
+  }
+}

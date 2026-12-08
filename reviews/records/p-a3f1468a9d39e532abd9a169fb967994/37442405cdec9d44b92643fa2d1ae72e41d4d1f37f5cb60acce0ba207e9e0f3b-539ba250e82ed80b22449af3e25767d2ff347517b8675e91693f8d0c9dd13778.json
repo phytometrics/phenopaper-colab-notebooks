@@ -1,0 +1,69 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a3f1468a9d39e532abd9a169fb967994",
+  "source_commit": "f9c10b00b9f1c5bfe156597b253f0850eaa268cc",
+  "notebook_sha256": "37442405cdec9d44b92643fa2d1ae72e41d4d1f37f5cb60acce0ba207e9e0f3b",
+  "preview_sha256": "139231a1aa9b6652226510e799c46eb084bfae00b00431bc36ab9d8e6f51fa4e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The notebook shows a runnable single-image pipeline that computes mass estimates from measured areas using fixed coefficients, not hardcoded per-fruit results. The verbatim run does not verify the input it actually reads, and the displayed mask is mislabeled. Neither paper-method fidelity nor predictive performance is established.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          12,
+          15,
+          16,
+          18,
+          20,
+          23
+        ],
+        "evidence": "Cell 12 verifies the pinned JPEG, but cell 16 sources a script that independently reads a mutable branch copy. Cell 18 uses the verified local JPEG. The saved source and tables are clipped, so they do not establish that the two runs agree. No passage from the cited Image analysis section was supplied.",
+        "change": "Verify the bytes actually consumed by the verbatim run, publish the complete script and results, and compare the two runs. Support the Image analysis fidelity claim with the relevant passage or limit the claim to running the repository example.",
+        "acceptance": "A fresh CPU run records successful downloads and execution, verifies the script and consumed image, and publishes all 20 computed measurements, their range, and a comparison between the two runs."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          13,
+          14,
+          16,
+          22
+        ],
+        "evidence": "The pinned JPEG check is logged, but the raw preview is only a display placeholder. The supplied thumbnail shows predicted gram labels, and the two supplied stage images are grayscale and a binary mask. No raw image bytes or saved verbatim overlay are supplied for direct comparison, and the claimed link to the paper's setup is unverified.",
+        "change": "Supply the raw input and final overlay as inspectable saved outputs. Label the mask and overlay as algorithm outputs, not ground truth, and describe the image as a repository example rather than a representative dataset sample.",
+        "acceptance": "The review can inspect the verified raw JPEG and match the derived images and prediction overlay to that same input, with each image's role clearly labeled."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          17,
+          18,
+          20,
+          21,
+          22
+        ],
+        "evidence": "Cell 18 saves the threshold mask before erosion and dilation, but cells 21 and 22 label it as post-morphology. The thumbnail is meaningful and labels estimates in grams, but it does not verify the saved overlay. The visible table does not explicitly state that areas are in pixels squared on the resized image.",
+        "change": "Relabel the threshold mask, show the post-morphology mask used for measurement, and present both alongside the raw input and saved prediction overlay. State the area and centroid units and identify the thumbnail as a prediction example.",
+        "acceptance": "All stages are visible in order and accurately labeled, the measured mask can be compared with the threshold mask and overlay, and the table specifies resized-image pixels for centroids, pixels squared for area, and grams for estimated mass."
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-d9dd30bad55e1f1258900ce0e831bf27",
+  "source_commit": "f9c10b00b9f1c5bfe156597b253f0850eaa268cc",
+  "notebook_sha256": "bd8901b46fb8433a184a9f21fdd6dac29ce8e1e20300337bae648ae9265f08d5",
+  "preview_sha256": "6d052c36fb819fc6f62991bfa44dc7aea0a93237ef7715a5d8f60739d923e9de",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes results from deposited data and shows representative examples of the three watering regimes. It is more than an execution check, but the incomplete run evidence, sampler divergences, and unavailable paper passages do not support the stated agreement claims.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          6,
+          14,
+          24,
+          26,
+          28,
+          32
+        ],
+        "evidence": "The download checksum is reported as verified, and the contrast code computes estimates rather than substituting paper values. However, the supplied extraction, mask, fit, and comparison outputs are clipped. The 33-row export message does not establish that all seven fits and all reported comparisons completed successfully in one fresh run.",
+        "change": "Provide an unclipped fresh CPU run record and the generated comparison table.",
+        "acceptance": "One top-to-bottom run shows checksum verification, processing of all 24 cubes, completion of all seven fits, and a 33-row export with finite computed contrast estimates and interval bounds."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          21,
+          28,
+          29,
+          30
+        ],
+        "evidence": "The saved plot separates differences and ratios and marks their null values. Its axes do not state the units, the ratio panel calls Student-t scale ratios standard deviations without explanation, and the dense labels are small. Paper interval bounds are present in code but not plotted.",
+        "change": "Label mean differences in index units and ratios as unitless Student-t scale ratios. Improve label readability and show the available reference intervals alongside the fitted intervals.",
+        "acceptance": "At the published display size, contrast labels are readable and units, null values, and the two sources of estimates and intervals are clear. Direction-only references are not displayed as numeric estimates."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          11,
+          12,
+          14,
+          20
+        ],
+        "evidence": "Seeded, stratified 10-fold CV selects the SVM cost and reports 0.922 on those same folds. This is a tuning score, not a held-out estimate comparable to the notebook's quoted 45/47. Pixels from the same pot or acquisition can cross folds, and the aggregate sample counts do not show whether every pot contributes grid pixels.",
+        "change": "Separate tuning from evaluation, report a majority-class baseline on the same evaluation split, and check per-pot retention. Use acquisition-grouped evaluation where feasible or explicitly limit the CV result to tuning.",
+        "acceptance": "Outputs show the seed, split unit, class counts, metric, baseline, and retained grid counts for all pots. The selected CV score is not presented as reproducing the paper's held-out accuracy."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          21,
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          33
+        ],
+        "evidence": "The seed and reduced draw count are disclosed, but the saved log shows 15 divergences for RGI and another warning reporting 36. Complete convergence diagnostics and contrast intervals are missing. No independent passages from the cited Abstract or Results: Vegetation Indexes are supplied to verify reference values, contrast definitions, or the claimed agreement.",
+        "change": "Publish per-fit and contrast diagnostics, investigate divergences before interpreting affected estimates, and supply locatable paper excerpts. Verify the prior and contrast definitions against the author analysis or document the differences. Treat proposed causes of discrepancies as hypotheses unless tested.",
+        "acceptance": "All seven fits have complete divergence, R-hat, effective sample size, and contrast uncertainty outputs. Agreement claims are limited to diagnostically reliable contrasts checked against the supplied paper passages using explicit comparison criteria; unresolved fits and unverified comparisons are labeled as such."
+      }
+    ]
+  }
+}

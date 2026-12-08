@@ -1,0 +1,43 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-dc3f89f59fbebda2aed792de1c7d31ab",
+  "source_commit": "f9c10b00b9f1c5bfe156597b253f0850eaa268cc",
+  "notebook_sha256": "fba88c762d063f6e0f40de88df0b9740cdf358d650fe96436f2ce689a47dd815",
+  "preview_sha256": "55c308f06b0316a606739964541af7a36bc7d3dba904588494e93e2f8182636f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes a fit for one membrane spectrum and shows a meaningful measured-versus-fitted thumbnail. This is not a reproduction of leaf performance. The supplied record does not establish fidelity to Sect. 3.5 or substantiate the convergence claim.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          5,
+          6,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          15
+        ],
+        "evidence": "No Sect. 3.5 passage or upstream source excerpt is supplied to verify the port, settings, or reference values. Cell 12 is clipped before the fit errors and step count. The fitted exponent is 1.9 versus 1.8, and attenuation differs by about 2%; the attribution to floating-point ordering is unsupported. The exponent sweep uses the full measured range, so the full-range plot is not wholly out-of-fit. No random seed or dataset split is needed for this deterministic single-spectrum fit.",
+        "change": "Supply the relevant Sect. 3.5 passage and pinned upstream evidence for the code, settings, reference outputs, and independent measurements. Publish the complete comparison and report initial, post-descent, and post-sweep errors, actual steps, and the stop reason. Define agreement tolerances, clarify which frequencies each stage uses, and remove or substantiate the floating-point explanation.",
+        "acceptance": "An unclipped fresh-run record shows the initial-fit baseline, stage-by-stage metrics, step count, stop reason, and all parameter comparisons. The supplied sources support the Sect. 3.5 mapping and reference provenance. The notebook applies stated tolerances, explains or discloses discrepancies, and does not present the full-range curve as held-out validation."
+      }
+    ]
+  }
+}

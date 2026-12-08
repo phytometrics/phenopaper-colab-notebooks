@@ -1,0 +1,51 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-76fffb6187b1fe5617e51ee9cd999232",
+  "source_commit": "f9c10b00b9f1c5bfe156597b253f0850eaa268cc",
+  "notebook_sha256": "99b6b59e029cbe4ddf945bc29e989e5d99ef8fc29f6ca7e192826b1910881cb7",
+  "preview_sha256": "bc17ba039fddda6d6f8fa410335c2b1da18e9177892fff3f07f7f266372647d3",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs show a pinned R script run and a six-case cross-check, but the 191-case analysis feeds ploidy prefixes into the calculator instead of chromosome counts. The resulting scores and thumbnail do not substantiate the declared scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          15,
+          17,
+          18,
+          19,
+          21,
+          24
+        ],
+        "evidence": "The saved outputs show a successful supplement download and 191 scored rows, but the parser reads 2n = 60 as 2 and 3n = 21 as 3. The displayed input rows contain triples of 2, and the resulting 175 homoploid classifications are not validated chromosome-count results. No paper passages were supplied to verify the reported discrepancies.",
+        "change": "Parse the chromosome count rather than the ploidy prefix. Preserve source strings and case IDs, document how ambiguous counts are handled, and rerun the analysis. Keep published comparisons explicitly unverified.",
+        "acceptance": "A clean run shows parser tests for standard and irregular values, a case-level audit of ambiguous entries, and all 191 source rows accounted for with scored and unresolved totals. Report all 191 as scored only if every mapping is justified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          21,
+          22,
+          23
+        ],
+        "evidence": "The supplied thumbnail is identifiable as a notebook-generated plot of computed outputs, not source imagery or an author figure. Its labels identify dimensionless PDI and case counts, but it plots the misparsed results. A violin also suggests a distribution for a category containing only two cases.",
+        "change": "Regenerate the figure and thumbnail from audited results. Use points for sparse categories and disclose the number of scored and unresolved cases.",
+        "acceptance": "The rendered figure and thumbnail are legible, match the corrected result table, and distinguish notebook-generated scores from any unverified published comparison."
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a9054ee37fbd531f77ffafad5cc8674e",
+  "source_commit": "f9c10b00b9f1c5bfe156597b253f0850eaa268cc",
+  "notebook_sha256": "c2804eba8784c1d4faeacd1072b62e12a4a4c2acf3f288bbf47bad7402d3ec88",
+  "preview_sha256": "332ae6e7f5b2610c7049e8e3b7a1f3c593fd69e502a0d837c52dd0fbda8d3b1c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The notebook contains real SavedModel inference code rather than hardcoded predictions, and the supplied images show the intended eight-photo demo. The clipped execution record does not establish a complete fresh Colab run. This is not a performance reproduction, and the paper's Table 1 claims could not be verified from the supplied evidence.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          12,
+          14,
+          16,
+          20
+        ],
+        "evidence": "The saved download log ends at 80 MB before the final size check. Later outputs show a loaded model and inference timing, but both result tables are clipped. Cell 20 asserts a fresh run without supplying the complete run record.",
+        "change": "Provide an untruncated fresh CPU Colab run record, including the completed download check and the full generated results table.",
+        "acceptance": "One fresh run shows the release archive download completing, the intended SavedModel loading, and all eight inputs producing class and severity predictions in the exported CSV."
+      }
+    ]
+  }
+}

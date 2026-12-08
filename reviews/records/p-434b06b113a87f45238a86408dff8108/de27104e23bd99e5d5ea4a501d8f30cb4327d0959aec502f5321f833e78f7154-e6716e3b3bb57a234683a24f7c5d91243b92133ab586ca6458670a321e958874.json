@@ -1,0 +1,67 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-434b06b113a87f45238a86408dff8108",
+  "source_commit": "f9c10b00b9f1c5bfe156597b253f0850eaa268cc",
+  "notebook_sha256": "de27104e23bd99e5d5ea4a501d8f30cb4327d0959aec502f5321f833e78f7154",
+  "preview_sha256": "4b44fc45c628d8abda7d976adb6a2c68ac04564c4231c69e46ac5935b898de83",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs support a runnable three-image count demonstration, not paper-level performance reproduction. The declared three-image MER comparison is missing: the notebook measures only primary-image predictions and does not measure the reference boxes. No paper passages were supplied to verify the paper protocol, and the cited upstream implementation was not independently verified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          17,
+          21,
+          24,
+          25,
+          26
+        ],
+        "evidence": "The saved logs show downloads, real inference, and computed counts for all three images. Cell 25 computes MER dimensions only for primary-image predictions; it has no reference measurements or paired differences, and its saved output is clipped. Cell 0 still describes a one-image scope.",
+        "change": "Compute prediction and reference box MER dimensions for all three images, compare matched objects, and align the scope statements with the executed workflow. Describe the dimensions as box-derived pixel measurements, not calibrated or contour-derived measurements.",
+        "acceptance": "A fresh CPU run produces all three count comparisons and complete per-object outputs with sample IDs, match status, predicted and reference dimensions in pixels, and paired differences. Exact GUI-equivalence claims are supported by the relevant pinned source excerpts or qualified."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          12,
+          13,
+          15,
+          19,
+          26
+        ],
+        "evidence": "The supplied primary-image overlays visibly distinguish reference annotations from predictions. The other two images are identified in the archive-selection code and count table, but no visual evidence is supplied for their input or label alignment. The attachment manifest calls the reference overlay the thumbnail without explaining that role.",
+        "change": "Show each raw input alongside its reference and prediction overlays. Identify the archive member for each sample, label the thumbnail as a reference overlay or replace it with a labeled comparison, and describe the selection as deterministic rather than representative of S2.",
+        "acceptance": "Saved figures let a reviewer inspect all three image-label pairings and distinguish raw input, reference annotations, and predictions. The thumbnail's role and the limits of sample selection are explicit."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          20,
+          21,
+          23,
+          24,
+          25
+        ],
+        "evidence": "The count chart labels the quantity and separates predictions from references, but there is no paired MER comparison. The table's matched-at-IoU statistic allows one prediction to count for multiple references, so it does not establish one-to-one pairs.",
+        "change": "Use a documented one-to-one matching rule at IoU 0.5 and add a paired measurement table or plot with pixel units, sample identifiers, and unmatched counts.",
+        "acceptance": "Saved outputs show prediction and reference counts and paired MER length and width for all three samples. Each prediction and reference appears in at most one pair, and matched plus unmatched totals reconcile with the count table."
+      }
+    ]
+  }
+}

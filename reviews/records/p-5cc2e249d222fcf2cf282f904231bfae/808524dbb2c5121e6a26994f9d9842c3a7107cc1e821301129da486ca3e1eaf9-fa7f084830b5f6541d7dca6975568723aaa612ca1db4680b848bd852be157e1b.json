@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-5cc2e249d222fcf2cf282f904231bfae",
+  "source_commit": "f9c10b00b9f1c5bfe156597b253f0850eaa268cc",
+  "notebook_sha256": "808524dbb2c5121e6a26994f9d9842c3a7107cc1e821301129da486ca3e1eaf9",
+  "preview_sha256": "29aca0a895def80fcc50708b629f2fc61ddf781137338ef8e365c4c02d14461d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "The notebook contains real training and evaluation code, and its saved reports agree with the computed accuracy table: 78.91%, 86.72%, and 85.70%. The transfer-learning results are 0.31 and 0.46 percentage points above the notebook's stated Table 1 references. That arithmetic checks out, but clipped run logs and missing paper passages prevent verification of the full 40-epoch performance claim.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "insufficient_evidence"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          2,
+          7,
+          9,
+          11,
+          23,
+          29,
+          43,
+          45,
+          48
+        ],
+        "evidence": "Dataset counts and computed results are saved, but download and split logs are clipped, the archive digest is not visible, and the GPU output does not identify a T4. The comparison ROC output is also clipped.",
+        "change": "Save a compact fresh-runtime completion record with the GPU model, dependency versions, completed dataset and weight loads, archive digest, split counts, and final evaluation and export status.",
+        "acceptance": "One fresh run records successful downloads and loads, identifies the T4, accounts for all 9,781 images, and completes evaluation, plotting, and CSV export without substituting hardcoded run results."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          6,
+          7,
+          13,
+          14,
+          15,
+          33,
+          37,
+          39,
+          41
+        ],
+        "evidence": "The supplied thumbnail shows varied palm-fruit photos, but it has no visible labels or traceable sample IDs. Cell 15 uses actual generator inputs and folder-derived labels in code, but its rendered grid is not supplied. The supplied curve PNGs are aggregate metrics, not annotated inputs or individual predictions.",
+        "change": "Save a class-stratified input grid with dataset-relative sample IDs and clearly marked ground-truth labels. Document how the thumbnail was selected and label any prediction examples separately.",
+        "acceptance": "The visible grid covers all five classes, can be traced to the released archive, and distinguishes model inputs and ground truth from predictions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          21,
+          27,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47
+        ],
+        "evidence": "The thumbnail conveys the task and the three supplied curve PNGs are readable. The curves lack y-axis labels, label both accuracy series as Training Accuracy, and use different y-axis ranges. The combined curve legend says ResNet50 rather than ResNet50V2. Confusion-matrix and ROC rendering cannot be checked from the clipped outputs.",
+        "change": "Label loss, accuracy fractions, and epoch numbering explicitly; identify each model correctly; and save the combined comparison, confusion matrices, and ROC panels. Use class names in ROC legends and state whether confusion-matrix values are counts or rates.",
+        "acceptance": "Saved plots identify the model, split, class, and metric; use shared scales where models are compared; and show readable legends, axes, and units."
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-11c4b6b273fd39d69633ddcae1b70f2b",
+  "source_commit": "f9c10b00b9f1c5bfe156597b253f0850eaa268cc",
+  "notebook_sha256": "f3c6d7e455d06c176f593557ce8f5e53d1422671234c423407aedc6d516515e3",
+  "preview_sha256": "cb6627043dc5857e3bf12cbe90a8db0cbbdc5b5df12b5830a933eab179728393",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook contains runnable code and saved results for a one-image overlay and a one-cloud DBSCAN demonstration, not a performance reproduction. The depth colorbar does not describe the displayed colors, and missing paper excerpts and clipped logs limit verification of method fidelity and end-to-end execution.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          5,
+          7,
+          11,
+          15,
+          19,
+          21,
+          23,
+          27
+        ],
+        "evidence": "The code downloads selected archive members, parses 428,408 vertices, and computes clustering and centroids rather than hardcoding results. The saved tuning output is clipped before the selected row, and the export output is clipped before the save confirmation.",
+        "change": "Save a clean CPU run with a compact tuning summary and verify the exported CSV by reading it back.",
+        "acceptance": "Unclipped outputs show successful extraction, the selected parameters matching the full-cloud fit, and a readable CSV with one row per reported non-noise cluster."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          10,
+          13,
+          16,
+          17,
+          24,
+          25
+        ],
+        "evidence": "The thumbnail is meaningful and labels the outlines as references. The RGB/depth pair is useful, but the depth colorbar is attached to a precolored RGB image and does not map the displayed jet colors to depth. The stated invalid value also enters the normalization. Cluster axes have metre labels, but the plot does not visibly key the noise color.",
+        "change": "Plot scalar depth with a matching colormap and millimetre colorbar after verifying the depth scale and masking invalid pixels. Add a visible key for cluster colors and noise.",
+        "acceptance": "The rendered depth scale matches the displayed colors, invalid pixels are distinguishable, and the cluster image explains its color encoding without implying agreement with reference objects."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          20,
+          21,
+          22,
+          23,
+          27,
+          28
+        ],
+        "evidence": "No classifier is trained, so a train/test split, training iterations, and a classifier baseline are not required. The seeded 12-setting DBSCAN search scores only non-noise points, and the complete ranking is not visible. The paper's Methods, Data Annotation and Segmentation (3D), is not supplied for comparison. The largest reported cluster contains 189,698 points, so the epsilon cap alone does not establish that clusters correspond to individual bunches.",
+        "change": "Provide the relevant Methods excerpt, publish every grid result with non-noise coverage, and distinguish notebook-specific choices from the paper procedure. Describe the outputs as geometric clusters unless object correspondence is checked.",
+        "acceptance": "The complete grid makes the selected pair auditable, the supplied Methods text supports the claimed overlap, and the interpretation does not treat silhouette or cluster count as localization accuracy."
+      }
+    ]
+  }
+}
