@@ -1,0 +1,7 @@
+{
+  "source_commit": "dd625250cd9c75238cdfd0891775c63415e47273",
+  "notebook_sha256": "82ef9d7f0091b9acf6261aa1c92b169a5d0dca94ccb1a7a3d3a568fd9024232b",
+  "preview_sha256": "5b9db421ca556f2ed5f8a55ecb46e521f9b6f1dae0254e055f65d45b372fe562",
+  "validated_on": "2026-12-08",
+  "preview_caption": "The paper's four 3D-printed parts (supplementary STL files S1-S4) rendered in Colab from the SHA-256-verified supplementary ZIP."
+}

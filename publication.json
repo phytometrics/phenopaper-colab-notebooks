@@ -21045,38 +21045,6 @@
       }
     },
     {
-      "public_id": "p-b21594f4a7da06a3a6ce6157ffe29e50",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.19.6",
-        "model": "spark-local/GLM-5.3-Flash",
-        "parameters": {
-          "variant": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "An Open-Source Platform for Cultivation and Phenotyping of Growth, Photophysiology and Motility in Biofilm-Forming Diatoms",
-      "journal": "Phycology",
-      "authors": [
-        "Alexandra Bastos",
-        "João Serôdio"
-      ],
-      "doi": "10.3390/phycology6040138",
-      "compute": "CPU",
-      "validated_on": "2026-12-08",
-      "demonstration": "Compiles both BenthicLighter Arduino sketches (Files S5-S6) for the Arduino Uno in Colab and renders the programmed LED light fields as an AI-adapted Python port; no hardware, printing, or biological experiments are reproduced.",
-      "semantic_tags": [
-        "modality:fluorescence",
-        "trait:biomass",
-        "trait:photosynthesis"
-      ],
-      "preview": {
-        "alt": "The paper's four 3D-printed parts (supplementary STL files S1-S4) rendered in Colab from the SHA-256-verified supplementary ZIP.",
-        "caption": "The paper's four 3D-printed parts (supplementary STL files S1-S4) rendered in Colab from the SHA-256-verified supplementary ZIP."
-      }
-    },
-    {
       "public_id": "p-60ddf1e714e6537dc887d06e70d77fe1",
       "generation": {
         "harness": "OpenCode",
@@ -21146,6 +21114,38 @@
       "preview": {
         "alt": "Global flower-color composition of the curated dataset (White 33.2%, Yellow 22.6%), rebuilt in Colab from the authors' released data",
         "caption": "Global flower-color composition of the curated dataset (White 33.2%, Yellow 22.6%), rebuilt in Colab from the authors' released data"
+      }
+    },
+    {
+      "public_id": "p-b21594f4a7da06a3a6ce6157ffe29e50",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "An Open-Source Platform for Cultivation and Phenotyping of Growth, Photophysiology and Motility in Biofilm-Forming Diatoms",
+      "journal": "Phycology",
+      "authors": [
+        "Alexandra Bastos",
+        "João Serôdio"
+      ],
+      "doi": "10.3390/phycology6040138",
+      "compute": "CPU",
+      "validated_on": "2026-12-08",
+      "demonstration": "Compiles both BenthicLighter Arduino sketches (Files S5-S6) for the Arduino Uno in Colab and renders the programmed LED light fields as an AI-adapted Python port; no hardware, printing, or biological experiments are reproduced.",
+      "semantic_tags": [
+        "modality:fluorescence",
+        "trait:biomass",
+        "trait:photosynthesis"
+      ],
+      "preview": {
+        "alt": "Programmed BenthicLighter PWM values for the Bastos and Serôdio S5 and S6 sketches (CC BY 4.0), rendered on an assumed row-major grid; not a measurement.",
+        "caption": "Programmed BenthicLighter PWM values for the Bastos and Serôdio S5 and S6 sketches (CC BY 4.0), rendered on an assumed row-major grid; not a measurement."
       }
     }
   ]
