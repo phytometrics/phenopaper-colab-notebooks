@@ -21001,6 +21001,48 @@
         "alt": "Input flatbed scan with the authors' reference lesion-mask annotation (red) for one rust and one leaf-spot leaf",
         "caption": "Input flatbed scan with the authors' reference lesion-mask annotation (red) for one rust and one leaf-spot leaf"
       }
+    },
+    {
+      "public_id": "p-19ea9f7fc6f7525caa9fbe89c35b9e52",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Evaluating Cultivar-Associated Spectral Regression for Tomato Soluble Solids Using Hyperspectral Imaging",
+      "journal": "Horticulturae",
+      "authors": [
+        "Xingwu Tian",
+        "Siyu Wang",
+        "Luotong Zhang",
+        "Jiayu Yang",
+        "Wencheng Pan",
+        "Yongting Guo",
+        "Miaomiao Liu",
+        "Longguo Wu",
+        "Yune Cao"
+      ],
+      "doi": "10.3390/horticulturae12111444",
+      "compute": "CPU",
+      "validated_on": "2026-12-08",
+      "demonstration": "Re-runs the paper's eight-fold leave-one-cultivar-out DG-SSDA v2 experiment end-to-end with the authors' unmodified supplementary code on the archived 480-spectrum dataset; pooled LOGO R2 remains negative (about -1.74), confirming no transfer to unseen cultivars. Single-experiment scope; other models and the random-split table are not reproduced.",
+      "semantic_tags": [
+        "crop:tomato",
+        "modality:spectral",
+        "organ:fruit",
+        "organ:seed",
+        "task:physiology",
+        "task:preprocessing"
+      ],
+      "preview": {
+        "alt": "480 out-of-fold LOGO predictions versus recorded cultivar SSC (Brix), authors' pipeline re-run in this notebook",
+        "caption": "480 out-of-fold LOGO predictions versus recorded cultivar SSC (Brix), authors' pipeline re-run in this notebook"
+      }
     }
   ]
 }
