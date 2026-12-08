@@ -168,9 +168,11 @@ def reserve(db, row, amount, cap, month_cap, backfill_cap, now):
                FROM reservations WHERE at>=?""",(day,day,month)).fetchone()
         if total+amount > month_cap:
             next_month = datetime.fromtimestamp(month,timezone.utc) + timedelta(days=32)
-            raise ValueError("review-budget:" + str(int(next_month.replace(day=1).timestamp())))
-        if daily+amount > cap or (not row["fresh"] and backfill+amount > backfill_cap):
-            raise ValueError("review-budget:" + str(day+86400))
+            raise ValueError("review-budget:all:" + str(int(next_month.replace(day=1).timestamp())))
+        if daily+amount > cap:
+            raise ValueError("review-budget:all:" + str(day+86400))
+        if not row["fresh"] and backfill+amount > backfill_cap:
+            raise ValueError("review-budget:backfill:" + str(day+86400))
         db.execute("INSERT INTO reservations(at,version,backfill,micros) VALUES(?,?,?,?)",
                    (now,row["id"],1-row["fresh"],amount))
 
@@ -182,7 +184,10 @@ def claim(db, role, now):
         if hold and int(hold[0]) > now:
             return None
         order = ("revision_rank DESC, " if role=="revision" else "") + "fresh DESC, validation_date DESC, seen DESC, pid"
-        tail = "AND defer_until<=?" if role=="review" else "AND review='revise' AND record IS NOT NULL AND defer_until<=?"
+        backfill = db.execute("SELECT value FROM meta WHERE key='review-backfill-hold-until'").fetchone() if role=="review" else None
+        newer_only = " AND fresh=1" if backfill and int(backfill[0])>now else ""
+        tail = ("AND defer_until<=?" + newer_only if role=="review" else
+                "AND review='revise' AND record IS NOT NULL AND defer_until<=?")
         row = db.execute(f"SELECT * FROM versions WHERE active=1 AND {role}='queued' {tail} ORDER BY {order} LIMIT 1",(now,)).fetchone()
         if row:
             db.execute(f"UPDATE versions SET {role}='running',message=NULL WHERE id=?",(row["id"],))
@@ -261,6 +266,8 @@ def status(db):
     summary["workers"] = dict(db.execute("SELECT key,value FROM meta WHERE key LIKE 'worker-%' OR key='commit'"))
     hold = db.execute("SELECT value FROM meta WHERE key='review-hold-until'").fetchone()
     summary["review_hold_until"] = int(hold[0]) if hold else None
+    backfill = db.execute("SELECT value FROM meta WHERE key='review-backfill-hold-until'").fetchone()
+    summary["backfill_hold_until"] = int(backfill[0]) if backfill else None
     return summary
 
 
@@ -318,7 +325,7 @@ def main():
                 print(args.role,row["pid"],"finished",flush=True)
             except Exception as exc:
                 msg = str(exc)[:300] if isinstance(exc,ValueError) else type(exc).__name__
-                until = re.fullmatch(r"OpenCode review did not complete: review-budget:(\d+)",msg)
+                until = re.fullmatch(r"OpenCode review did not complete: review-budget:(all|backfill):(\d+)",msg)
                 cancelled = type(exc).__name__=="ModelSlotCancelled" or msg=="Stopped before starting GLM authoring"
                 with db:
                     # Stop draining the paid queue if a provider-wide incident is
@@ -326,8 +333,11 @@ def main():
                     provider = re.search(r"Model gateway HTTP (401|403|429|5\d\d)\b",msg) if args.role=="review" else None
                     if provider or (args.role=="review" and "credential" in msg):
                         db.execute("INSERT OR REPLACE INTO meta VALUES('review-hold-until',?)",(str(int(time.time())+3600),))
+                    if until:
+                        gate = "review-hold-until" if until[1]=="all" else "review-backfill-hold-until"
+                        db.execute("INSERT OR REPLACE INTO meta VALUES(?,?)",(gate,until[2]))
                     db.execute(f"UPDATE versions SET {args.role}=?,defer_until=?,message=? WHERE id=?",
-                               ("queued" if until or cancelled else "attention",int(until[1]) if until else 0,msg,row["id"]))
+                               ("queued" if until or cancelled else "attention",int(until[2]) if until else 0,msg,row["id"]))
                 print(args.role,row["pid"],msg,flush=True)
             if args.once:
                 break

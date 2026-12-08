@@ -309,7 +309,8 @@ def revise(args, original):
     with model_slot("colab", **({"stop_event": stop} if stop is not None and supports_stop else {})):
         if stop is not None and stop.is_set():
             raise ValueError("Stopped before starting GLM authoring")
-        edits = review_model.opencode(args.opencode, GLM_MODEL, lambda: review_model.complete_glm(GLM_MODEL, prompt))
+        edits = review_model.opencode(args.opencode, GLM_MODEL, lambda: review_model.complete_glm(GLM_MODEL, prompt),
+                                      timeout=review_model.GLM_OPENCODE_TIMEOUT, output_limit=review_model.GLM_MAX_OUTPUT)
     candidate = apply_edits(original, edits)
     args.candidate.parent.mkdir(parents=True, exist_ok=True)
     with args.candidate.open("x", encoding="utf-8") as out:
