@@ -1,0 +1,189 @@
+"""Review records and immutable originals for the trusted notebook publisher."""
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+from pathlib import Path
+import re
+
+RUBRIC = "colab-quality-v1"
+ID = re.compile(r"p-[a-f0-9]{32}\Z")
+SHA = re.compile(r"[a-f0-9]{40}\Z")
+DIGEST = re.compile(r"[a-f0-9]{64}\Z")
+MODEL = re.compile(r"[A-Za-z0-9_.:/-]{1,120}\Z")
+AXES = {"execution", "images", "visualization", "training"}
+PNG = b"\x89PNG\r\n\x1a\n"
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def dump(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def plain(value, maximum=700):
+    # Public summaries are deliberately text-only, with source references supplied
+    # separately by the trusted runner. Reject likely credentials and raw markup.
+    if (not isinstance(value, str) or not value.strip() or len(value) > maximum
+            or re.search(r"[<>\x00-\x1f]|https?://|\\|!\[|\]\(", value)
+            or re.search(r"(?i)\b(?:sk-(?:proj-)?[\w-]{12,}|gh[pousr]_[\w-]{12,}|Bearer\s+[\w.-]{12,})", value)):
+        raise ValueError("Invalid or potentially private public review text")
+    return value
+
+
+def review_result(value, cells):
+    if not isinstance(value, dict) or set(value) != {"decision", "scope", "summary", "axes", "findings"}:
+        raise ValueError("Invalid review result fields")
+    if value["decision"] not in {"pass", "revise", "insufficient_evidence"} or value["scope"] not in {
+        "execution_check", "partial_reproduction", "performance_reproduction", "unknown"
+    }:
+        raise ValueError("Invalid decision or scope")
+    plain(value["summary"])
+    if not isinstance(value["axes"], dict) or set(value["axes"]) != AXES:
+        raise ValueError("All four review axes are required")
+    for state in value["axes"].values():
+        if state not in {"pass", "revise", "insufficient_evidence", "not_applicable"}:
+            raise ValueError("Invalid axis result")
+    findings = value["findings"]
+    if not isinstance(findings, list) or len(findings) > 12:
+        raise ValueError("Invalid findings")
+    for finding in findings:
+        if not isinstance(finding, dict) or set(finding) != {"axis", "priority", "cells", "evidence", "change", "acceptance"}:
+            raise ValueError("Invalid finding fields")
+        if finding["axis"] not in AXES or finding["priority"] not in {"critical", "high", "normal"}:
+            raise ValueError("Invalid finding priority or axis")
+        loc = finding["cells"]
+        if not isinstance(loc, list) or not 1 <= len(loc) <= 12 or any(type(i) is not int or not 0 <= i < cells for i in loc):
+            raise ValueError("Finding needs actual zero-based cell locators")
+        for field in ("evidence", "change", "acceptance"):
+            plain(finding[field])
+    failing = {axis for axis, state in value["axes"].items() if state == "revise"}
+    if failing != {f["axis"] for f in findings} or bool(failing) != (value["decision"] == "revise"):
+        raise ValueError("Decision, failing axes, and findings disagree")
+    if value["decision"] == "pass" and ("insufficient_evidence" in value["axes"].values() or value["scope"] == "unknown"):
+        raise ValueError("Insufficient evidence cannot pass")
+    return value
+
+
+def load_record(path, public_id, notebook):
+    if not path.is_file() or path.stat().st_size > 60_000:
+        raise ValueError("Missing or oversized review record")
+    value = json.loads(path.read_bytes())
+    if (value.get("rubric") != RUBRIC or value.get("public_id") != public_id
+            or value.get("notebook_sha256") != digest(notebook)
+            or not isinstance(value.get("model"), str) or not MODEL.fullmatch(value["model"])
+            or not SHA.fullmatch(str(value.get("source_commit")))
+            or (value.get("preview_sha256") is not None and not DIGEST.fullmatch(str(value["preview_sha256"])))):
+        raise ValueError("Review identity does not match notebook")
+    if set(value) != {"rubric", "public_id", "source_commit", "notebook_sha256", "preview_sha256",
+                      "model", "parent_sha256", "images_inspected", "evidence_sha256", "result"}:
+        raise ValueError("Unexpected review fields")
+    if (value["parent_sha256"] is not None and not DIGEST.fullmatch(str(value["parent_sha256"]))) or (
+            value["evidence_sha256"] is not None and not DIGEST.fullmatch(str(value["evidence_sha256"]))):
+        raise ValueError("Invalid review evidence hash")
+    if type(value["images_inspected"]) is not int or not 0 <= value["images_inspected"] <= 4:
+        raise ValueError("Invalid image count")
+    review_result(value["result"], len(json.loads(notebook)["cells"]))
+    return value
+
+
+def note(value):
+    return html.escape(value).replace("[", "&#91;").replace("]", "&#93;").replace("|", "&#124;").replace("`", "&#96;")
+
+
+def record_path(repo, record, *, cache=False):
+    stem = record["notebook_sha256"]
+    if not cache:
+        stem += "-" + digest(json.dumps(record, sort_keys=True, ensure_ascii=False).encode())
+    return repo / "reviews" / "records" / record["public_id"] / (stem + ".json")
+
+
+def save_record(repo, record, *, cache=False):
+    path = record_path(repo, record, cache=cache)
+    if path.exists():
+        if json.loads(path.read_bytes()) != record:
+            raise ValueError("This notebook version already has a different public review")
+    else:
+        dump(path, record)
+
+
+def update_reviews(repo):
+    root = repo / "reviews"
+    root.mkdir(exist_ok=True)
+    lines = ["# Independent notebook reviews", "", "Reviews describe a specific notebook version. They do not approve a PhenoPaper Catalog entry.",
+             "", "[Initial versions and revision notes](../archive/README.md)", "", "| Notebook | Version | Decision | Review |", "|---|---|---|---|"]
+    for path in sorted((root / "records").glob("*/*.json")):
+        row = json.loads(path.read_bytes())
+        pid, sha = path.parent.name, row["notebook_sha256"]
+        if (not ID.fullmatch(pid) or not DIGEST.fullmatch(sha)
+                or row["public_id"] != pid or record_path(repo, row) != path
+                or row.get("result", {}).get("decision") not in {"pass", "revise", "insufficient_evidence"}):
+            raise ValueError("Invalid stored review index row")
+        lines.append(f"| [{pid}](../notebooks/{pid}.ipynb) | `{sha[:12]}` | {row['result']['decision']} | [Record](records/{pid}/{path.name}) |")
+    (root / "index.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def archive_revision(repo, old_entry, old, old_preview, new, before, after, old_commit, revision_summary):
+    """Write the first reviewed version byte for byte, in the publication transaction."""
+    pid = before["public_id"]
+    preview_sha = digest(old_preview) if old_preview is not None else None
+    if (not ID.fullmatch(pid) or not SHA.fullmatch(old_commit)
+            or digest(old) != before["notebook_sha256"] or preview_sha != before["preview_sha256"]
+            or digest(new) != after["notebook_sha256"] or after["parent_sha256"] != digest(old)
+            or before["source_commit"] != after["source_commit"]
+            or before["result"]["decision"] != "revise" or after["result"]["decision"] != "pass"
+            or before["model"] != after["model"] or digest(old) == digest(new)):
+        raise ValueError("Revision requires a pinned actionable review and an independent pass on the changed notebook")
+    plain(revision_summary, 1000)
+    root = repo / "archive" / pid
+    root.mkdir(parents=True, exist_ok=True)
+    marker = root / "original.json"
+    initial = root / "initial.ipynb"
+    preview = root / "initial-preview.png"
+    if marker.exists():
+        metadata = json.loads(marker.read_bytes())
+        if digest(initial.read_bytes()) != metadata["notebook_sha256"] or (
+            (digest(preview.read_bytes()) if preview.exists() else None) != metadata["preview_sha256"]
+        ):
+            raise ValueError("Existing initial archive was modified")
+    else:
+        if initial.exists() or preview.exists() or (root / "README.md").exists():
+            raise ValueError("Incomplete initial archive")
+        if old_preview is not None and not old_preview.startswith(PNG):
+            raise ValueError("Original preview is not PNG")
+        metadata = {"source_commit": old_commit, "notebook_sha256": digest(old), "preview_sha256": preview_sha,
+                    "validated_on": old_entry["validated_on"], "preview_caption": (old_entry.get("preview") or {}).get("caption")}
+        initial.write_bytes(old)
+        if old_preview is not None:
+            preview.write_bytes(old_preview)
+        dump(marker, metadata)
+    readme = root / "README.md"
+    if readme.exists():
+        header = readme.read_text(encoding="utf-8").rstrip()
+    else:
+        header = (
+            f"# {note(old_entry['title'])}\n\n[Paper](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/{pid})"
+            f" · [Current notebook](../../notebooks/{pid}.ipynb) · [Initial notebook](initial.ipynb)\n\n"
+            f"Initial validation date: {metadata['validated_on']}\n\n"
+            f"Source commit: `{metadata['source_commit']}`\n\n"
+        )
+        header += ("![Initial preview](initial-preview.png)\n\n"
+                   + note(metadata["preview_caption"] or "Initial preview")) if preview.exists() else "No initial preview was published."
+    before_path = "../../" + record_path(repo, before).relative_to(repo).as_posix()
+    after_path = "../../" + record_path(repo, after).relative_to(repo).as_posix()
+    readme.write_text(
+        f"{header}\n\n## Revision `{digest(new)[:12]}`\n\n"
+        f"[Reason and findings]({before_path}) · [Passed re-review]({after_path})\n\n"
+        f"{note(revision_summary)}\n\nValidation: {note(after['result']['summary'])}\n", encoding="utf-8")
+    archive = repo / "archive"
+    entries = [p.name for p in sorted(archive.iterdir()) if ID.fullmatch(p.name) and (p / "README.md").is_file()]
+    (archive / "README.md").write_text(
+        "# Initial notebook versions\n\nThese records are revision history, outside the current notebook catalog.\n\n"
+        + "".join(f"- [{name}]({name}/README.md)\n" for name in entries), encoding="utf-8")
+    save_record(repo, before)
+    save_record(repo, after)
+    update_reviews(repo)
