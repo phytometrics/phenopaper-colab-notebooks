@@ -21075,6 +21075,40 @@
         "alt": "The paper's four 3D-printed parts (supplementary STL files S1-S4) rendered in Colab from the SHA-256-verified supplementary ZIP.",
         "caption": "The paper's four 3D-printed parts (supplementary STL files S1-S4) rendered in Colab from the SHA-256-verified supplementary ZIP."
       }
+    },
+    {
+      "public_id": "p-60ddf1e714e6537dc887d06e70d77fe1",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Individual tree crown segmentation from airborne LiDAR data using a novel Gaussian filter and energy function minimization-based approach",
+      "journal": "Remote sensing of environment.",
+      "authors": [
+        "Yun T, Jiang K, Li G, Eichhorn MP, Fan J, Liu F, Chen B, An F, Cao L."
+      ],
+      "doi": "10.1016/j.rse.2021.112307",
+      "compute": "CPU",
+      "validated_on": "2026-12-08",
+      "demonstration": "Executed the pinned third-party Python implementation (jdjiang312/Single-Tree-Segmentation @ 8cc9d448) verbatim on the bundled sample test6.xyz: denoising, 0.18 m DSM, the paper's dual Gaussian filter, ISODATA-aided treetop detection and angle screening; crown delineation uses the script's watershed substitute, not the paper's energy-function water expansion.",
+      "semantic_tags": [
+        "crop:eucalyptus",
+        "environment:aerial",
+        "modality:point_cloud",
+        "organ:whole_plant",
+        "task:object_detection",
+        "task:segmentation"
+      ],
+      "preview": {
+        "alt": "Sample test6.xyz delineated by the pinned third-party pipeline: DSM background, retained treetops (red squares) and watershed crown boundaries (red lines); the paper's energy-function water expansion is not implemented publicly and is substituted by this watershed.",
+        "caption": "Sample test6.xyz delineated by the pinned third-party pipeline: DSM background, retained treetops (red squares) and watershed crown boundaries (red lines); the paper's energy-function water expansion is not implemented publicly and is substituted by this watershed."
+      }
     }
   ]
 }
