@@ -144,11 +144,21 @@ def reconcile_review(result, cell_count):
         "pass", "revise", "insufficient_evidence"
     }:
         return records.review_result(result, cell_count)
-    failing = {finding["axis"] for finding in result["findings"]}
+    located = []
+    unlocated = set()
+    for finding in result["findings"]:
+        indexes = finding.get("cells")
+        if isinstance(indexes, list) and 1 <= len(indexes) <= 12 and all(
+                type(index) is int and 0 <= index < cell_count for index in indexes):
+            located.append(finding)
+        else:
+            unlocated.add(finding["axis"])
+    result["findings"] = located
+    failing = {finding["axis"] for finding in located}
     for axis, state in result["axes"].items():
         if axis in failing:
             result["axes"][axis] = "revise"
-        elif state == "revise":
+        elif state == "revise" or axis in unlocated:
             result["axes"][axis] = "insufficient_evidence"
     result["decision"] = ("revise" if failing else
         "insufficient_evidence" if result["decision"] != "pass" or result.get("scope") == "unknown"
