@@ -1,0 +1,76 @@
+from datetime import datetime, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+import quality_worker as worker
+
+
+class WorkerQueueTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.db = worker.connect(self.root)
+        self.now = int(datetime(2026,12,8,4,tzinfo=timezone.utc).timestamp())
+        self.old = "p-"+"1"*32
+        self.new = "p-"+"2"*32
+        self.baseline = {self.old:("a"*40,"b"*40,"2026-12-01")}
+
+    def tearDown(self):
+        self.db.close()
+        self.temp.cleanup()
+
+    def row(self, pid, active=1):
+        return self.db.execute("SELECT * FROM versions WHERE pid=? AND active=?", (pid,active)).fetchone()
+
+    def test_new_and_new_thumbnail_get_priority_and_old_queued_version_stops(self):
+        initial = {**self.baseline,self.new:("c"*40,"d"*40,"2026-12-08")}
+        worker.sync(self.db,initial,"x"*40,self.now,self.baseline)
+        current = worker.claim(self.db,"review",self.now)
+        self.assertEqual(current["pid"],self.new)
+        self.assertEqual(self.row(self.old)["fresh"],0)
+        next_versions = {**initial,self.new:("c"*40,"e"*40,"2026-12-09")}
+        worker.sync(self.db,next_versions,"y"*40,self.now+1)
+        candidate = worker.claim(self.db,"review",self.now+1)
+        self.assertEqual(candidate["preview_blob"],"e"*40)
+        self.assertEqual(self.row(self.new,0)["id"],current["id"])
+        worker.sync(self.db,next_versions,"z"*40,self.now+2)
+        self.assertEqual(worker.claim(self.db,"review",self.now+2)["pid"],self.old)
+        self.assertIsNone(worker.claim(self.db,"review",self.now+2))
+
+    def test_existing_review_is_not_rebilled_and_queues_revision_only_once(self):
+        worker.sync(self.db,self.baseline,"x"*40,self.now,self.baseline)
+        row = self.row(self.old)
+        record = {"result":{"decision":"revise","findings":[{"axis":"execution","priority":"critical"}]}}
+        worker.finish_review(self.db,row,self.root/"review.json",record)
+        self.assertIsNone(worker.claim(self.db,"review",self.now))
+        self.assertEqual(worker.claim(self.db,"revision",self.now)["pid"],self.old)
+        worker.finish_review(self.db,row,self.root/"review.json",record)
+        self.assertIsNone(worker.claim(self.db,"revision",self.now))
+        self.assertEqual(self.row(self.old)["revision_rank"],32)
+
+    def test_crashed_review_is_never_charged_again_automatically(self):
+        worker.sync(self.db,self.baseline,"x"*40,self.now,self.baseline)
+        worker.claim(self.db,"review",self.now)
+        worker.recover(self.db,self.root,"review")
+        self.assertEqual(self.row(self.old)["review"],"attention")
+        self.assertIsNone(worker.claim(self.db,"review",self.now))
+
+    def test_backfill_cannot_consume_reserved_capacity_for_new_and_cap_resets(self):
+        both={**self.baseline,self.new:("c"*40,None,"2026-12-08")}
+        worker.sync(self.db,both,"x"*40,self.now,self.baseline)
+        old,new=self.row(self.old),self.row(self.new)
+        worker.reserve(self.db,old,350,1000,2000,350,self.now)
+        with self.assertRaisesRegex(ValueError,"review-budget"):
+            worker.reserve(self.db,old,1,1000,2000,350,self.now)
+        worker.reserve(self.db,new,650,1000,2000,350,self.now)
+        with self.assertRaisesRegex(ValueError,"review-budget"):
+            worker.reserve(self.db,new,1,1000,2000,350,self.now)
+        worker.reserve(self.db,new,1000,1000,2000,350,self.now+86400)
+        with self.assertRaisesRegex(ValueError,"review-budget"):
+            worker.reserve(self.db,new,1,1000,2000,350,self.now+2*86400)
+        worker.reserve(self.db,new,1000,1000,2000,350,self.now+31*86400)
+
+
+if __name__ == "__main__":
+    unittest.main()

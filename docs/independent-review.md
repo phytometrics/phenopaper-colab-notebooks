@@ -28,3 +28,44 @@ Omit `--send-public-images` if approval for the images is missing and leave visu
 Before expanding by 25, compare eight pilot reviews against human judgments: no missed critical issue and at least seven agreements on whether revision is needed. Do not count insufficient-evidence cases as passed revisions.
 
 Reference: [OpenCode Console models and pricing](https://opencode.ai/docs/console/models).
+
+## Continuous review and one-slot GLM revision on DGX
+
+The two user services `phenopaper-colab-quality-review.service` and
+`phenopaper-colab-quality-revision.service` run from the separate public checkout
+`~/phenopaper-colab-review`; do not install them into the existing authoring service.
+The review worker fetches GitHub main once per three minutes while running. Only
+manifest-listed notebooks enter the queue. It identifies each version by notebook
+and preview Git objects and the rubric/model, imports already published reviews,
+and gives new or changed versions priority over historical backfill. A metadata-only
+commit or restart does not create duplicate work. Public notebook source and saved
+figures are the only paid model input. There is no D1 polling or write.
+
+The default caps are $1 per UTC day, $15 per UTC calendar month, and at most $0.35 of
+the daily allowance for backfill. The rest is reserved for newly published or changed
+notebooks. The review worker charges the conservative reservation before the request,
+even for unknown outcomes; interrupted or rejected jobs are visible as requiring attention.
+To change limits, use a user systemd drop-in to replace the review service's `ExecStart`
+with the same command and add the `--day`, `--month` and `--backfill` values in
+millionths of a US dollar. No key is written into either unit.
+
+One revision process consumes actionable reviews in severity order. It uses one
+of the existing Colab GLM admissions only while editing. It never reserves idle
+GLM capacity or expands the common three-session limit. Each candidate is an
+unexecuted notebook under
+`~/.local/state/phenopaper-colab-quality/candidates/<public_id>/<version>/draft.ipynb`;
+`revision.json` records both digests and the source review. The worker leaves it
+at `awaiting_validation`. Run the fresh Colab execution and independent re-review
+from the existing workflow before the normal archived replacement PR. New automatic
+review records stay separate from the live publication checkout, under
+`~/.local/state/phenopaper-colab-quality/review-runs/`; publish only sanitized
+records via `stage-reviews`. Neither daemon pushes public changes.
+
+Read current counts, budget reservations and pending items on DGX with
+`python3 ~/phenopaper-colab-review/tools/quality_worker.py status`; logs are available
+through `journalctl --user -u phenopaper-colab-quality-review -u phenopaper-colab-quality-revision`.
+Before updating this dedicated runtime, send SIGUSR1 to its main processes via the
+local service manager and wait for them to finish the current job and exit successfully.
+Only then fetch and switch this checkout to the reviewed merge SHA, copy the two
+versioned service files into `~/.config/systemd/user/`, run `systemctl --user daemon-reload`,
+and start the two services. Keep other producers and any existing manual pauses intact.

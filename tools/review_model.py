@@ -126,9 +126,13 @@ def upstream(url, body, key):
     return json.loads(raw)
 
 
-def complete_console(model, prompt, images, key, *, budget, max_output=MAX_OUTPUT):
+def complete_console(model, prompt, images, key, *, budget, max_output=MAX_OUTPUT, reserve_call=None):
     ledger, input_price, output_price = budget
-    reserve(ledger, reserve_amount(prompt, len(images), input_price, output_price), 5_000_000)
+    amount = reserve_amount(prompt, len(images), input_price, output_price)
+    if reserve_call is None:
+        reserve(ledger, amount, 5_000_000)
+    else:
+        reserve_call(amount)
     body = {"model": model, "input": [{"role": "user", "content": [
         {"type": "input_text", "text": prompt},
         *({"type": "input_image", "image_url": image, "detail": "high"} for image in images),
