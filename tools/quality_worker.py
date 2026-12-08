@@ -41,11 +41,20 @@ CREATE INDEX IF NOT EXISTS reservations_time ON reservations(at);
 
 
 def connect(root):
-    db = sqlite3.connect(root/"queue.sqlite3", timeout=20)
-    db.row_factory = sqlite3.Row
-    db.execute("PRAGMA journal_mode=WAL")
-    db.executescript(SCHEMA)
-    return db
+    # Both persistent services can start at the same time after a boot. SQLite
+    # does not reliably wait when two connections try to change journal mode.
+    with (root/"database-init.lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        db = sqlite3.connect(root/"queue.sqlite3", timeout=20)
+        db.row_factory = sqlite3.Row
+        try:
+            if not db.execute("PRAGMA user_version").fetchone()[0]:
+                db.execute("PRAGMA journal_mode=WAL")
+                db.executescript(SCHEMA+"PRAGMA user_version=1;")
+            return db
+        except BaseException:
+            db.close()
+            raise
 
 
 def inventory(commit):
