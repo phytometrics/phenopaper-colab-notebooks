@@ -2086,6 +2086,20 @@
       "reason": "Fresh Colab CPU validation failed on dependency completeness, and the 3-session budget is exhausted. Attempt 1 (chromo-final-85b0, logs/final_cpu_exec.log): pipeline cell failed because the author code requires segclust2d/mclust/tie/tseries/dplR/ggpubr ATTACHED (app.R requires all packages); repaired and validated in the diagnostic session (repair_diag_exec.log: segment.timeseries 0.9 s, 49 segments, Mclust 8 clusters, PIPELINE OK) except the plot cell. Attempt 2 (chromo-retry-85b0, logs/final_cpu2_exec.log): pipeline failed with 'there is no package called tseries' because the notebook's apt list lacked r-cran-tseries (na.remove for stats::spectrum). Repair applied to the notebook source (r-cran-tseries + r-cran-digest added to apt list and source fallback; plots.R now sourced in the plot cell) and statically validated, but no session budget remains for a fresh top-to-bottom run. The repaired notebook is deliverables/p-85b014c4d768cf96717a4e3d4516702d.ipynb (sha256 5c0b26bfbdfeec863f8",
       "created_on": "2026-12-07",
       "notebook_path": "notebooks/unverified/p-85b014c4d768cf96717a4e3d4516702d.ipynb"
+    },
+    {
+      "public_id": "p-89f614f4a29ef7d07f0ce0b5b88f3d72",
+      "title": "Neighbor QTL: an interval mapping method for quantitative trait loci underlying plant neighborhood effects.",
+      "journal": "G3 (Bethesda, Md.)",
+      "authors": [
+        "Sato Y, Takeda K, Nagano AJ."
+      ],
+      "investigation_run_id": "p-89f614f4a29ef7d07f0ce0b5b88f3d72-20261209T095838Z-1076769",
+      "run_id": "p-89f614f4a29ef7d07f0ce0b5b88f3d72-20261209T101557Z-306d7e03",
+      "status": "failed",
+      "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-12-09T10:57:05.105Z] ✗ cd /home/phyto/phenotyping-colab/runs/p-89f614f4a29ef7d07f0ce0b5b88f3d72-20261209T101557Z-306d7e03/logs && mv ../deliverables/p-89f614f4a29ef7d07f0ce0b5b88f3d72_output.ipynb diag1_failed_output.ipynb && cp diag_ | [2026-12-09T10:57:05.106Z] Error: The user rejected permission to use this specific tool call. | [2026-12-09T10:57:06.472Z] Archiving the failed diagnostic output, then re-running the repaired notebook in the same diagnostic session (packages already installed there, so this validates all repaired stages quickly). | Required queue-result.json is unavailable or invalid: FileNotFoundError",
+      "created_on": "2026-12-09",
+      "notebook_path": "notebooks/unverified/p-89f614f4a29ef7d07f0ce0b5b88f3d72.ipynb"
     }
   ]
 }
