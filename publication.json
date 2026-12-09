@@ -11555,43 +11555,6 @@
       }
     },
     {
-      "public_id": "p-6cd66ecb2c73a2bb32cdaff64b1a74d5",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.18.34",
-        "model": "spark-local/GLM-5.3-Flash-EXL3",
-        "parameters": {
-          "variant": "high",
-          "reasoning_effort": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "Archetypes of inflorescence: genome-wide association networks of panicle morphometric, growth, and disease variables in a multiparent oat population.",
-      "journal": "Genetics",
-      "authors": [
-        "Carlson CH, Fiedler JD, Naraghi SM, Nazareno ES, Ardayfio NK, McMullen MS, Kianian SF."
-      ],
-      "doi": "10.1093/genetics/iyac128",
-      "compute": "CPU",
-      "validated_on": "2026-10-24",
-      "demonstration": "Partial CPU reproduction (R via Rscript): pliman spikelet segmentation of 10 OxS panicle scans (313 objects) and archetypes::stepArchetypes kite-ratio analysis of Dataset 1 (1398 genotypes, 5 archetypes); full GWAS/SpATS scope omitted.",
-      "semantic_tags": [
-        "crop:oat",
-        "environment:field",
-        "organ:inflorescence",
-        "task:morphology",
-        "task:stress_disease",
-        "trait:architecture",
-        "trait:disease_symptoms",
-        "trait:growth_development"
-      ],
-      "preview": {
-        "alt": "pliman segmentation overlay: OxS panicle scan with numbered spikelet objects under the authors' parameters",
-        "caption": "pliman segmentation overlay: OxS panicle scan with numbered spikelet objects under the authors' parameters"
-      }
-    },
-    {
       "public_id": "p-4c96e2dcd4f0c243f1c5d62101143904",
       "generation": {
         "harness": "OpenCode",
@@ -21221,6 +21184,43 @@
       "preview": {
         "alt": "Regenerated Figure 3: macro-F1 of the spectral views and representations, rebuilt from the authors' shipped per-fold results",
         "caption": "Regenerated Figure 3: macro-F1 of the spectral views and representations, rebuilt from the authors' shipped per-fold results"
+      }
+    },
+    {
+      "public_id": "p-6cd66ecb2c73a2bb32cdaff64b1a74d5",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash-EXL3",
+        "parameters": {
+          "variant": "high",
+          "reasoning_effort": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Archetypes of inflorescence: genome-wide association networks of panicle morphometric, growth, and disease variables in a multiparent oat population.",
+      "journal": "Genetics",
+      "authors": [
+        "Carlson CH, Fiedler JD, Naraghi SM, Nazareno ES, Ardayfio NK, McMullen MS, Kianian SF."
+      ],
+      "doi": "10.1093/genetics/iyac128",
+      "compute": "CPU",
+      "validated_on": "2026-12-09",
+      "demonstration": "Partial CPU reproduction on public oat data. Ten scans with 313 predicted objects and a paired image audit. Separate fixed-five stepArchetypes analysis on 1398 eligible Dataset 1 genotypes with audit diagnostics and descriptive family proportions. No ground-truth accuracy or model-selection reproduction.",
+      "semantic_tags": [
+        "crop:oat",
+        "environment:field",
+        "organ:inflorescence",
+        "task:morphology",
+        "task:stress_disease",
+        "trait:architecture",
+        "trait:disease_symptoms",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "Three oat panicle scans beside the corresponding numbered prediction overlays. The overlay and count for each scan come from the same run.",
+        "caption": "Three oat panicle scans beside the corresponding numbered prediction overlays. The overlay and count for each scan come from the same run."
       }
     }
   ]
