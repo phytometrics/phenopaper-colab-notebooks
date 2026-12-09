@@ -87,8 +87,13 @@ executed candidates under the existing daily/monthly Console budget and checks
 every original finding. Verified completed token receipts release unused parts
 of their budget reservation. Unknown outcomes remain fully reserved.
 Re-review sees the checked fresh-run receipt, saved preview locator, and longer
-bounded excerpts from the cells cited by reviewers. The full private logs are
-kept locally and are not sent to Console.
+bounded excerpts from the cells cited by reviewers. The four-image limit stays
+the same. Attach the selected preview and cover the previous visual findings
+before including extra figures from an earlier cell. Preserve any proven filenames
+and report cells containing saved PNGs omitted by the attachment limit. For imaging
+reproductions, prefer a single matched input/prediction panel with scan IDs and
+counts from the measured run over unrelated raw and prediction galleries.
+The full private logs are kept locally and are not sent to Console.
 A request for changes may use the same one-repair allowance.
 A pass writes a private, digest-verified `release/` dossier. Missing previously saved
 images or tables are flagged even when the code ran. New automatic
