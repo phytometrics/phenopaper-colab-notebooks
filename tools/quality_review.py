@@ -110,17 +110,27 @@ def thumbnail(raw):
     return "data:image/png;base64," + base64.b64encode(out.getvalue()).decode()
 
 
-def evidence(notebook, preview=None, send_images=False, *, priority=(), extra_text=0, asset_labels=None):
+def evidence(notebook, preview=None, send_images=False, *, priority=(), extra_text=0,
+             asset_labels=None, image_groups=(), inventory=None):
     doc = json.loads(notebook)
     if doc.get("nbformat") != 4 or not isinstance(doc.get("cells"), list):
         raise ValueError("Not an nbformat 4 notebook")
     rows, images, locators = [], [], []
     asset_labels = asset_labels or {}
-    def label(raw, base):
-        return base + (f" — {asset_labels[records.digest(raw)]}" if records.digest(raw) in asset_labels else "")
-    if send_images and preview:
-        images.append(thumbnail(preview))
-        locators.append(label(preview,"GitHub thumbnail"))
+    preview_digest = records.digest(preview) if send_images and preview else None
+    selected = set()
+    covered_cells = set()
+    candidates = []
+
+    def add(raw, digest, base):
+        rendered = thumbnail(raw)
+        if rendered not in images:
+            images.append(rendered)
+            locators.append(base + (f" — {asset_labels[digest]}" if digest in asset_labels else ""))
+        selected.add(digest)
+
+    if preview_digest:
+        add(preview, preview_digest, "GitHub thumbnail")
     for index, cell in enumerate(doc["cells"]):
         texts = []
         png_index = 0
@@ -135,16 +145,72 @@ def evidence(notebook, preview=None, send_images=False, *, priority=(), extra_te
                     texts.append(text if len(text)<=limit else text[:limit-360]+"\n[excerpt clipped]\n"+text[-330:])
                 else:
                     texts.append(text[:450])
-            if (send_images and data.get("image/png") and len(images) < 4):
+            if send_images and data.get("image/png"):
                 png_index += 1
-                raw = base64.b64decode(lines(data["image/png"]))
-                # The selected thumbnail often reappears as the first saved output.
-                if raw != preview:
-                    rendered = thumbnail(raw)
-                    if rendered not in images:
-                        images.append(rendered)
-                        locators.append(label(raw,f"cell {index}, saved PNG output {png_index}"))
+                # Decode lazily as the selection walks cells. Scanning metadata
+                # first keeps the usual review and its prompts at the same cap.
+                candidates.append((index, png_index, data["image/png"]))
         rows.append({"cell": index, "type": cell["cell_type"], "source": lines(cell.get("source")), "outputs": texts})
+
+    if image_groups and candidates:
+        # Prefer one distinct exhibit for each prior visual finding before
+        # allowing an early cell with several figures to consume the budget.
+        # Re-review bytes have already passed the elapsed-run validation.
+        verified_candidates = []
+        cells_by_digest = {}
+        for index, ordinal, encoded in candidates:
+            raw = base64.b64decode(lines(encoded))
+            digest = records.digest(raw)
+            cells_by_digest.setdefault(digest, set()).add(index)
+            if digest == preview_digest:
+                covered_cells.add(index)
+            verified_candidates.append((index, ordinal, raw, digest))
+        groups = tuple(frozenset(group) for group in image_groups)
+        cited = frozenset().union(*groups)
+        remaining = sorted(verified_candidates, key=lambda item: (
+            item[0] not in cited, item[3] not in asset_labels, item[0], item[1]))
+
+        def attach(item):
+            index, ordinal, raw, digest = item
+            before = len(images)
+            add(raw, digest, f"cell {index}, saved PNG output {ordinal}")
+            covered_cells.update(cells_by_digest[digest])
+            return len(images) > before
+
+        for group in groups:
+            if len(images) == 4:
+                break
+            if not group & covered_cells:
+                for item in remaining:
+                    if item[0] in group and item[3] not in selected and attach(item):
+                        break
+        for named in (True, False):
+            # Several figures can address the same finding. Give later output
+            # cells a chance before using a second slot for an earlier cell.
+            for distinct_cell in (True, False):
+                for item in remaining:
+                    if len(images) == 4:
+                        break
+                    index, _, _, digest = item
+                    if index in cited and (digest in asset_labels) == named and digest not in selected \
+                            and (not distinct_cell or index not in covered_cells):
+                        attach(item)
+        for item in remaining:
+            if len(images) == 4:
+                break
+            if item[3] not in selected:
+                attach(item)
+        if inventory is not None:
+            inventory["omitted_saved_png_cells"] = sorted({
+                index for index, _, _, digest in verified_candidates if digest not in selected})
+    else:
+        for index, ordinal, encoded in candidates:
+            if len(images) == 4:
+                break
+            raw = base64.b64decode(lines(encoded))
+            digest = records.digest(raw)
+            if digest not in selected:
+                add(raw, digest, f"cell {index}, saved PNG output {ordinal}")
     return rows, images, locators
 
 
@@ -189,7 +255,8 @@ input vs annotations vs predictions), visualization (units, labels, comparisons,
 training (split/seed/iterations/metrics/baseline against declared scope). Distinguish execution_check,
 partial_reproduction and performance_reproduction. Few iterations can pass a disclosed smoke test, not a paper
 performance claim. Unavailable paper passages, missing evidence, absent image bytes and clipped evidence are
-not proof of correctness. Use insufficient_evidence when material. Never invent links or claims, use zero-based
+not proof of correctness. A saved PNG explicitly listed as omitted was present in the notebook
+but not attached; distinguish this from a missing output. Use insufficient_evidence when material. Never invent links or claims, use zero-based
 cell numbers and cite provided paper section labels. Return only JSON with exactly decision (pass|revise|
 insufficient_evidence), scope (execution_check|partial_reproduction|performance_reproduction|unknown),
 summary, axes (execution, images, visualization, training each pass|revise|insufficient_evidence|not_applicable),
@@ -209,12 +276,17 @@ def review(args, entry, original, preview):
         raise ValueError("Candidate must differ from the original")
     verified = getattr(args,"verified_execution",None)
     priority = {i for finding in previous["result"]["findings"] for i in finding["cells"]} if verified and previous else set()
+    image_groups = [finding["cells"] for finding in previous["result"]["findings"]
+                    if finding["axis"] in {"images", "visualization"}] if verified and previous else ()
+    visual_inventory = {}
     cells, images, locators = evidence(notebook, preview, args.send_public_images, priority=priority,
-        extra_text=11000 if verified else 0,asset_labels=getattr(args,"asset_labels",None))
+        extra_text=11000 if verified else 0, asset_labels=getattr(args,"asset_labels",None),
+        image_groups=image_groups, inventory=visual_inventory)
     paper = args.public_evidence.read_text(encoding="utf-8") if args.public_evidence else None
     packet = {"published_scope": entry["demonstration"], "paper_title": entry["title"], "paper_doi": entry.get("doi"),
               "paper_evidence_with_locators": paper, "images_in_attachment_order": locators, "notebook": cells,
               "previous_findings": previous["result"]["findings"] if previous else None}
+    packet.update(visual_inventory)
     if verified:
         packet["verified_execution_receipt"] = verified
     prompt = RUBRIC_PROMPT + "\n" + json.dumps(packet, ensure_ascii=False)

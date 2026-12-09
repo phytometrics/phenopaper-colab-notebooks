@@ -69,6 +69,37 @@ class IndependentQualityTest(unittest.TestCase):
         self.assertEqual(rows[1]["cell"], 1)
         self.assertEqual(quality.evidence(nb(thumbnail=saved), saved, False)[1], [])
 
+    def test_verified_rereview_covers_later_visual_findings_at_same_budget(self):
+        import base64
+        overview, detail, raw_only, rss, family = map(png, ("red", "green", "blue", "grey", "purple"))
+        def cell(*raws):
+            return {"cell_type": "code", "outputs": [
+                {"data": {"image/png": base64.b64encode(raw).decode()}} for raw in raws]}
+        notebook = json.dumps({"nbformat": 4, "cells": [
+            cell(raw_only), cell(overview, detail), cell(rss), cell(family),
+        ]})
+        _, before, _ = quality.evidence(notebook, overview, True)
+        self.assertNotIn(quality.thumbnail(family), before)
+        inventory = {}
+        _, after, locators = quality.evidence(notebook, overview, True,
+            image_groups=([0, 1], [3], [2]), inventory=inventory,
+            asset_labels={records.digest(raw): name for raw, name in [
+                (overview, "comparison.png"), (detail, "detail.png"),
+                (rss, "fit.png"), (family, "family.png"),
+            ]})
+        self.assertEqual(after, [quality.thumbnail(raw) for raw in (overview, family, rss, detail)])
+        self.assertEqual(locators, ["GitHub thumbnail — comparison.png",
+            "cell 3, saved PNG output 1 — family.png", "cell 2, saved PNG output 1 — fit.png",
+            "cell 1, saved PNG output 2 — detail.png"])
+        self.assertEqual(inventory, {"omitted_saved_png_cells": [0]})
+        # The original failure without named images also occurred when the
+        # late figure shared a finding with the earlier diagnostic plot.
+        _, distinct, _ = quality.evidence(notebook, overview, True, image_groups=([0, 1], [2, 3]))
+        self.assertEqual(distinct, [quality.thumbnail(raw) for raw in (overview, rss, raw_only, family)])
+        private = {}
+        self.assertEqual(quality.evidence(notebook, overview, False, image_groups=([3],), inventory=private)[1:], ([], []))
+        self.assertEqual(private, {})
+
     def test_schema_rejects_unfounded_findings_and_private_text(self):
         value = result(True)
         value["findings"][0]["cells"] = [9]

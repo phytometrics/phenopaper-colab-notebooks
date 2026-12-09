@@ -89,7 +89,7 @@ def verified_png_labels(output,preview,preview_cell):
             text=quality.lines(out.get("text") or (out.get("data") or {}).get("text/plain"))
             for filename,hash_ in re.findall(r"(?m)^PHENOPAPER_SAVED_PNG ([A-Za-z0-9_-]+\.png) ([0-9a-f]{64})\s*$",text):
                 if hash_ in present:
-                    role="publication thumbnail, also the separately saved exact overview" if hash_==val.sha(preview) else "separate PNG; not the publication thumbnail"
+                    role="publication thumbnail, byte-identical to the saved PNG" if hash_==val.sha(preview) else "separate PNG; not the publication thumbnail"
                     roles[hash_]=f"emitted directly from {filename} ({role})"
     return roles
 
