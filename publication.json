@@ -21147,6 +21147,41 @@
         "alt": "Programmed BenthicLighter PWM values for the Bastos and Serôdio S5 and S6 sketches (CC BY 4.0), rendered on an assumed row-major grid; not a measurement.",
         "caption": "Programmed BenthicLighter PWM values for the Bastos and Serôdio S5 and S6 sketches (CC BY 4.0), rendered on an assumed row-major grid; not a measurement."
       }
+    },
+    {
+      "public_id": "p-6697ecf881ffe89553da8def0ea4aab1",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Pre-season bare-soil spectral proxies complement pod-filling canopy indices for field-scale soybean-yield prediction from UAV imagery.",
+      "journal": "iScience",
+      "authors": [
+        "Zhao Y, Tian Z, Ma R, Liang Y."
+      ],
+      "doi": "10.1016/j.isci.2026.118045",
+      "compute": "CPU",
+      "validated_on": "2026-12-09",
+      "demonstration": "Adapted CPU reproduction of the VSI-only vs VSI+SSI nested random-forest outer-test comparison using the authors' verbatim R pipeline on the deposited sample-level data, with random (not slope-stratified) splits and window-mean-band indices because the deposit lacks sample IDs.",
+      "semantic_tags": [
+        "crop:soybean",
+        "environment:aerial",
+        "environment:field",
+        "modality:spectral",
+        "organ:whole_plant",
+        "task:yield_biomass",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Paired per-repeat outer-test differences (VSI+SSI minus VSI-only) for predictive R2 and RMSE across 10 random 80:20 splits in the adapted run.",
+        "caption": "Paired per-repeat outer-test differences (VSI+SSI minus VSI-only) for predictive R2 and RMSE across 10 random 80:20 splits in the adapted run."
+      }
     }
   ]
 }
