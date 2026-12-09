@@ -21391,6 +21391,43 @@
         "alt": "Raw compression record of fruit 1 (force vs deformation) with the author-detected bioyield force F_Y = 73.3 N marked",
         "caption": "Raw compression record of fruit 1 (force vs deformation) with the author-detected bioyield force F_Y = 73.3 N marked"
       }
+    },
+    {
+      "public_id": "p-1159103c81e0f81ba279849afd06315b",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "MorphoDeep enables fast 3D cell instance segmentation by learning cell interfaces and junctions",
+      "journal": "bioRxiv",
+      "authors": [
+        "David, G.",
+        "Biasuz, K.",
+        "Gallean, B.",
+        "Falcioni, L.",
+        "Lemaire, P.",
+        "Faure, E."
+      ],
+      "doi": "10.64898/2026.10.16.759622",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-10",
+      "demonstration": "Pretrained morphodeep-3d-128 patch-mode inference via the author CLI on one published C. elegans benchmark volume (AP@0.5 0.980 vs the author reference mask); single-example demonstration, not the 226-image benchmark.",
+      "semantic_tags": [
+        "organ:cell",
+        "task:object_detection",
+        "task:reconstruction",
+        "task:segmentation"
+      ],
+      "preview": {
+        "alt": "Mid-plane slices of the C. elegans benchmark membrane volume and the authors' reference instance mask (Figshare 34481211.v2, sample WT_Sample1_090)",
+        "caption": "Mid-plane slices of the C. elegans benchmark membrane volume and the authors' reference instance mask (Figshare 34481211.v2, sample WT_Sample1_090)"
+      }
     }
   ]
 }
