@@ -21358,6 +21358,39 @@
         "alt": "Author example stack MIP with the reproduced semi-automatic result: dendrite shaft (blue), candidate spine components (yellow), restored necks (red).",
         "caption": "Author example stack MIP with the reproduced semi-automatic result: dendrite shaft (blue), candidate spine components (yellow), restored necks (red)."
       }
+    },
+    {
+      "public_id": "p-d880eeaab7103b33192853e0429a5996",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Predicting Tomato Bioyield Force Using Compression Stiffness and Complementary Fruit Properties for Robotic Grip Force Planning",
+      "journal": "AgriEngineering",
+      "authors": [
+        "Giryeon Kim",
+        "Kenichi Tokuda",
+        "Ryo Arai",
+        "Wataru Iijima"
+      ],
+      "doi": "10.3390/agriengineering8110455",
+      "compute": "CPU",
+      "validated_on": "2026-12-10",
+      "demonstration": "Reproduces Results 4.2 post-test LOOCV of tomato bioyield force over the 30 absolute-force stiffness intervals on the authors' shipped frozen 87-fruit cohort (AI-translated from MATLAB); Sections 4.1/4.3/4.4 and Jeffreys re-fitting are out of scope.",
+      "semantic_tags": [
+        "crop:tomato",
+        "organ:fruit"
+      ],
+      "preview": {
+        "alt": "Raw compression record of fruit 1 (force vs deformation) with the author-detected bioyield force F_Y = 73.3 N marked",
+        "caption": "Raw compression record of fruit 1 (force vs deformation) with the author-detected bioyield force F_Y = 73.3 N marked"
+      }
     }
   ]
 }
