@@ -21284,6 +21284,40 @@
         "alt": "Tray layout of the 126 Col x Kas RILs colored by log(leaf holes + 1) - the actual flea-beetle herbivory input parsed by the authors' R code",
         "caption": "Tray layout of the 126 Col x Kas RILs colored by log(leaf holes + 1) - the actual flea-beetle herbivory input parsed by the authors' R code"
       }
+    },
+    {
+      "public_id": "p-9c74d8b1d07c5f907b26b00e1f7df5e6",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Label-efficient seedling perception via semi-supervised learning and counterfactual spatiotemporal feature rectification.",
+      "journal": "Plant phenomics (Washington, D.C.)",
+      "authors": [
+        "Nie Y, Ma H, Wang X, Zhang P, Wu Y, Li X, Gu L."
+      ],
+      "doi": "10.1016/j.plaphe.2026.100278",
+      "compute": "CPU",
+      "validated_on": "2026-12-10",
+      "demonstration": "Released YOLO12-S DART+MTI checkpoint inference on one real UAV-WheatSeedling temporal group (4 history + 1 current frame, author padding rule) on CPU; ground-truth test labels are unreachable inside the 74.3 GiB released archive, so no benchmark metrics are computed.",
+      "semantic_tags": [
+        "crop:wheat",
+        "environment:aerial",
+        "organ:whole_plant",
+        "task:counting",
+        "task:object_detection",
+        "task:tracking"
+      ],
+      "preview": {
+        "alt": "MODEL PREDICTIONS (conf 0.25 or higher) from the released yolo12-ours checkpoint on a real UAV-WheatSeedling frame (sequence DJI_0357, frame 4476); no reference labels available in this demo.",
+        "caption": "MODEL PREDICTIONS (conf 0.25 or higher) from the released yolo12-ours checkpoint on a real UAV-WheatSeedling frame (sequence DJI_0357, frame 4476); no reference labels available in this demo."
+      }
     }
   ]
 }
