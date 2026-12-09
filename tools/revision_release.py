@@ -157,10 +157,12 @@ def checked_bundle(folder):
     return pid,entry,report,runs[hardware][0],output,index,after
 
 
-def prepare(folder,run_dir,caption,summary,clearance):
+def prepare(folder,run_dir,caption,summary,clearance,*,demonstration=None):
     if not clearance:
         raise ValueError("Check the original notebook and both previews for redistribution before archive clearance")
     pid,entry,report,primary,output,index,after=checked_bundle(folder)
+    scope = entry["demonstration"] if demonstration is None else demonstration
+    pub.clean_text(scope,"demonstration")
     if not run_dir.is_dir() or any(run_dir.iterdir()):
         raise ValueError("Use a fresh empty private run directory outside the checkout")
     if pub.REPO in run_dir.resolve().parents or pub.REPO==run_dir.resolve():
@@ -175,7 +177,7 @@ def prepare(folder,run_dir,caption,summary,clearance):
     output_path=primary/"candidate_output.ipynb"
     pub.publish(SimpleNamespace(public_id=pid,run_dir=run_dir,executed_output=output_path,cli_log=primary/"exec.log",
         compute=entry["compute"],validated_on=datetime.fromisoformat(report["finished_at"]).date().isoformat(),
-        demonstration=entry["demonstration"],preview_index=index,preview_caption=caption,replace=True,
+        demonstration=scope,preview_index=index,preview_caption=caption,replace=True,
         before_review=folder/"before.json",after_review=folder/"after.json",archive_cleared=True,revision_summary=summary))
 
 
@@ -185,6 +187,7 @@ def main():
     p.add_argument("--run-dir",type=Path)
     p.add_argument("--caption")
     p.add_argument("--summary")
+    p.add_argument("--demonstration",help="Public scope supported by this executed, reviewed replacement")
     p.add_argument("--archive-cleared",action="store_true")
     p.add_argument("--open-pr",action="store_true",help="Push the reviewed replacement branch and open its PR from the publication workstation")
     args=p.parse_args()
@@ -196,7 +199,7 @@ def main():
         return
     if not args.caption or not args.summary:
         p.error("A verified preview caption and revision summary are required for publication.")
-    prepare(args.bundle,args.run_dir,args.caption,args.summary,args.archive_cleared)
+    prepare(args.bundle,args.run_dir,args.caption,args.summary,args.archive_cleared,demonstration=args.demonstration)
     if args.open_pr:
         branch = pub.git("branch","--show-current")
         pid = load(args.bundle/"release.json")["public_id"]

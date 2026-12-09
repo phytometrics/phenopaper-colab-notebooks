@@ -60,6 +60,23 @@ class RevisionRelease(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"every original runtime"):
                 release.evidence(folder,report,{"compute":"CPU + T4 GPU"},draft)
 
+    def test_release_uses_only_the_requested_scope_override(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            entry={"title":"Example study","compute":"CPU","demonstration":"Previous description"}
+            result={"result":{"summary":"Independent pass"}}
+            verified=(PID,entry,{"finished_at":"2026-12-09T00:00:00+00:00"},root,b"exact reviewed bytes",2,result)
+            for override, expected in ((None, "Previous description"), ("Fixed-scope revision", "Fixed-scope revision")):
+                run=root/("old" if override is None else "new")
+                run.mkdir()
+                with patch.object(release,"checked_bundle",return_value=verified) as checked, patch.object(release.pub,"publish") as publish:
+                    release.prepare(root,run,"Matched preview","Revision notes",True,demonstration=override)
+                checked.assert_called_once_with(root)
+                args=publish.call_args.args[0]
+                self.assertEqual(args.demonstration,expected)
+                self.assertEqual(args.after_review,root/"after.json")
+                self.assertEqual((run/"deliverables"/f"{PID}.ipynb").read_bytes(),verified[4])
+
     def test_revision_stages_claim_without_leasing_extra_reviews(self):
         now=1796769990
         with TemporaryDirectory() as tmp:
