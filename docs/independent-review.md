@@ -118,3 +118,12 @@ versioned service files into `~/.config/systemd/user/`, run `systemctl --user da
 and resume the required services. The Atlas `colab-admission` scope must already
 be deployed before enabling validation. Keep other producers and any existing
 manual pauses intact.
+
+On the current DGX rollout the review and revision units use the sibling
+`~/phenopaper-colab-rereview` checkout through their `50-reviewed-evidence.conf`
+drop-ins. The validation unit stays on `~/phenopaper-colab-review` so a live
+Colab execution is not interrupted. Check `WorkingDirectory`, `ExecStart`,
+and `DropInPaths` before every update. On the next coordinated drain, switch
+both checkouts to the approved compatible release or remove just these two
+overrides after updating the shared checkout. Do not remove the alternate
+checkout while either service refers to it.
