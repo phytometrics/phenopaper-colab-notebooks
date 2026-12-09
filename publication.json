@@ -21182,6 +21182,46 @@
         "alt": "Paired per-repeat outer-test differences (VSI+SSI minus VSI-only) for predictive R2 and RMSE across 10 random 80:20 splits in the adapted run.",
         "caption": "Paired per-repeat outer-test differences (VSI+SSI minus VSI-only) for predictive R2 and RMSE across 10 random 80:20 splits in the adapted run."
       }
+    },
+    {
+      "public_id": "p-d551d22a44bb10683614f4c55701f221",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Assessing the Spectral Sufficiency of Wheat Rust Classification: Views and Band Budgets from a UAV Hyperspectral Acquisition",
+      "journal": null,
+      "authors": [
+        "Aryal SK, Uprety A, Adhikari A."
+      ],
+      "doi": "10.20944/preprints202610.2550.v1",
+      "compute": "CPU",
+      "validated_on": "2026-12-09",
+      "demonstration": "Rebuilds every number, table, and figure of the paper from the authors' shipped per-fold results via their own reproduce.sh path inside Colab; all 19 regenerated .tex files are byte-identical to the shipped reference and the authors' statement checker passes, but no image data or retraining is performed.",
+      "semantic_tags": [
+        "crop:wheat",
+        "environment:aerial",
+        "environment:field",
+        "modality:rgb",
+        "modality:spectral",
+        "organ:seed",
+        "organ:whole_plant",
+        "task:classification",
+        "task:morphology",
+        "task:stress_disease",
+        "trait:disease_symptoms",
+        "trait:pigment_color"
+      ],
+      "preview": {
+        "alt": "Regenerated Figure 3: macro-F1 of the spectral views and representations, rebuilt from the authors' shipped per-fold results",
+        "caption": "Regenerated Figure 3: macro-F1 of the spectral views and representations, rebuilt from the authors' shipped per-fold results"
+      }
     }
   ]
 }
