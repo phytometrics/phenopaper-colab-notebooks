@@ -21318,6 +21318,46 @@
         "alt": "MODEL PREDICTIONS (conf 0.25 or higher) from the released yolo12-ours checkpoint on a real UAV-WheatSeedling frame (sequence DJI_0357, frame 4476); no reference labels available in this demo.",
         "caption": "MODEL PREDICTIONS (conf 0.25 or higher) from the released yolo12-ours checkpoint on a real UAV-WheatSeedling frame (sequence DJI_0357, frame 4476); no reference labels available in this demo."
       }
+    },
+    {
+      "public_id": "p-25696f7100ee52f34d8903b862872240",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "SpineTool 2.0: A Deep Learning Platform with an Interactive User Interface for Dendritic Spine Segmentation and Morphological Analysis",
+      "journal": "Springer Science and Business Media LLC",
+      "authors": [
+        "Daria Antonova",
+        "Sofia Gurenko",
+        "Margarita Pegova",
+        "Anita Ustinova",
+        "Georgiy Shteynberg",
+        "Vyacheslav Chukanov",
+        "Ekaterina Pchitskaya"
+      ],
+      "doi": "10.21203/rs.3.rs-10996498/v1",
+      "compute": "CPU",
+      "validated_on": "2026-12-09",
+      "demonstration": "Headless CPU reproduction of the SpineTool 2.0 semi-automatic voxel workflow (binarization, automatic spine/shaft pairing, A* neck reconstruction) on the authors' bundled example stack; AI cascade and CGAL mesh stage omitted.",
+      "semantic_tags": [
+        "modality:microscopy",
+        "task:morphology",
+        "task:reconstruction",
+        "task:segmentation",
+        "task:visualization",
+        "trait:architecture"
+      ],
+      "preview": {
+        "alt": "Author example stack MIP with the reproduced semi-automatic result: dendrite shaft (blue), candidate spine components (yellow), restored necks (red).",
+        "caption": "Author example stack MIP with the reproduced semi-automatic result: dendrite shaft (blue), candidate spine components (yellow), restored necks (red)."
+      }
     }
   ]
 }
