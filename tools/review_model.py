@@ -239,7 +239,12 @@ def relay(model, generate):
             self.send_header("Content-Type", "text/event-stream")
             self.send_header("Content-Length", str(len(raw)))
             self.end_headers()
-            self.wfile.write(raw)
+            try:
+                self.wfile.write(raw)
+            except (BrokenPipeError, ConnectionResetError):
+                # The relay has the authenticated provider response even if
+                # its local CLI consumer disconnected first.
+                pass
 
     server = HTTPServer(("127.0.0.1", 0), Handler)
     worker = threading.Thread(target=server.serve_forever, daemon=True)
@@ -278,7 +283,18 @@ def revision_json(delivered):
     return value
 
 
+def review_json(delivered):
+    delivered = delivered.strip()
+    if delivered.startswith("```json\n") and delivered.endswith("\n```"):
+        delivered = delivered[8:-4].strip()
+    value = json.loads(delivered)
+    if not isinstance(value, dict):
+        raise ValueError("Model result must be a JSON object")
+    return value
+
+
 def opencode(opencode_path, model, generate, *, timeout=145, output_limit=MAX_OUTPUT, revision=False):
+    local_timeout = None
     with tempfile.TemporaryDirectory(prefix="phenopaper-review-") as name, relay(model, generate) as (url, token, outcome):
         root = Path(name)
         config = {
@@ -303,27 +319,33 @@ def opencode(opencode_path, model, generate, *, timeout=145, output_limit=MAX_OU
                                      "--title", "PhenoPaper independent notebook quality",
                                      "--model", f"review-local/{model}", "Request the prepared review result."],
                                     cwd=name, env=env, capture_output=True, timeout=timeout, check=False)
-        except (OSError, subprocess.TimeoutExpired):
+        except subprocess.TimeoutExpired as exc:
+            if revision:
+                raise RevisionUnavailable("GLM OpenCode relay could not complete") from None
+            local_timeout = exc
+        except OSError:
             if revision:
                 raise RevisionUnavailable("GLM OpenCode relay could not complete") from None
             raise
-        try:
-            events = [json.loads(line) for line in result.stdout.splitlines() if line.startswith(b"{")]
-        except (ValueError, UnicodeError):
-            events = []
-        delivered = "".join(e.get("part", {}).get("text", "") for e in events if e.get("type") == "text")
-        if result.returncode or outcome["error"] or not delivered or delivered.strip() != (outcome["answer"] or "").strip():
-            if revision:
-                if outcome["revision_error"] is not None:
-                    raise outcome["revision_error"]
-                raise RevisionUnavailable("GLM OpenCode relay could not deliver a verified response")
-            raise ValueError("OpenCode review did not complete: " + (outcome["error"] or "check isolated provider setup"))
-        delivered = delivered.strip()
-        if revision:
-            return revision_json(delivered)
-        if delivered.startswith("```json\n") and delivered.endswith("\n```"):
-            delivered = delivered[8:-4].strip()
-        value = json.loads(delivered)
-        if not isinstance(value, dict):
-            raise ValueError("Model result must be a JSON object")
+        else:
+            try:
+                events = [json.loads(line) for line in result.stdout.splitlines() if line.startswith(b"{")]
+            except (ValueError, UnicodeError):
+                events = []
+            delivered = "".join(e.get("part", {}).get("text", "") for e in events if e.get("type") == "text")
+            if result.returncode or outcome["error"] or not delivered or delivered.strip() != (outcome["answer"] or "").strip():
+                if revision:
+                    if outcome["revision_error"] is not None:
+                        raise outcome["revision_error"]
+                    raise RevisionUnavailable("GLM OpenCode relay could not deliver a verified response")
+                raise ValueError("OpenCode review did not complete: " + (outcome["error"] or "check isolated provider setup"))
+            return revision_json(delivered.strip()) if revision else review_json(delivered)
+
+    # Exiting the relay joins its request handler. Recover only a complete
+    # answer already returned by the one authenticated provider request.
+    # Do not parse partial CLI stdout, resend, or infer an unknown outcome.
+    if outcome["used"] and outcome["answer"] and not outcome["error"]:
+        value = review_json(outcome["answer"])
+        print("Recovered the completed Console review after the local relay timed out.", file=sys.stderr, flush=True)
         return value
+    raise local_timeout
