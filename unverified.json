@@ -555,22 +555,6 @@
       "notebook_sha256": "a09c7d9265868c75709bee3e9b897762450c1e0adad9ae0d84746f7c44e08d77",
       "source_sha256": "06bf0ee826b0ab7c988a980481fa38a35e4503366d8ddb4657c57a2b48fa7d4c",
       "code_cells": 12
-    },
-    {
-      "public_id": "p-89f614f4a29ef7d07f0ce0b5b88f3d72",
-      "title": "Neighbor QTL: an interval mapping method for quantitative trait loci underlying plant neighborhood effects.",
-      "journal": "G3 (Bethesda, Md.)",
-      "authors": [
-        "Sato Y, Takeda K, Nagano AJ."
-      ],
-      "investigation_run_id": "p-89f614f4a29ef7d07f0ce0b5b88f3d72-20261209T095838Z-1076769",
-      "status": "failed",
-      "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-12-09T10:57:05.105Z] ✗ cd /home/phyto/phenotyping-colab/runs/p-89f614f4a29ef7d07f0ce0b5b88f3d72-20261209T101557Z-306d7e03/logs && mv ../deliverables/p-89f614f4a29ef7d07f0ce0b5b88f3d72_output.ipynb diag1_failed_output.ipynb && cp diag_ | [2026-12-09T10:57:05.106Z] Error: The user rejected permission to use this specific tool call. | [2026-12-09T10:57:06.472Z] Archiving the failed diagnostic output, then re-running the repaired notebook in the same diagnostic session (packages already installed there, so this validates all repaired stages quickly). | Required queue-result.json is unavailable or invalid: FileNotFoundError",
-      "created_on": "2026-12-09",
-      "notebook_path": "notebooks/unverified/p-89f614f4a29ef7d07f0ce0b5b88f3d72.ipynb",
-      "notebook_sha256": "4e6229ba4874ee453d5c79c3090bbe4f8ec1189cfdf4474ea4ba88da5c389a3e",
-      "source_sha256": "0059bbf5928d5ab734dc26a37885e125c7db9a08fe18c0522532690d24049861",
-      "code_cells": 12
     }
   ]
 }

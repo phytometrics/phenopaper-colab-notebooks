@@ -21253,6 +21253,37 @@
         "alt": "Author-annotated branch landmarks (main and side branches colored) of the four bundled edamame shoot samples, y-axis flipped as in the author code",
         "caption": "Author-annotated branch landmarks (main and side branches colored) of the four bundled edamame shoot samples, y-axis flipped as in the author code"
       }
+    },
+    {
+      "public_id": "p-89f614f4a29ef7d07f0ce0b5b88f3d72",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Neighbor QTL: an interval mapping method for quantitative trait loci underlying plant neighborhood effects.",
+      "journal": "G3 (Bethesda, Md.)",
+      "authors": [
+        "Sato Y, Takeda K, Nagano AJ."
+      ],
+      "doi": "10.1093/g3journal/jkab017",
+      "compute": "CPU",
+      "validated_on": "2026-12-09",
+      "demonstration": "Runs the authors' pinned R package rNeighborQTL 1.1.2 on the paper's real Col x Kas RIL leaf-hole data: PVE-based spatial-scale selection, neighbor/self QTL genome scans, and a scanone cross-check; 3 (not 999) permutations.",
+      "semantic_tags": [
+        "crop:arabidopsis",
+        "organ:whole_plant",
+        "trait:stress_response"
+      ],
+      "preview": {
+        "alt": "Tray layout of the 126 Col x Kas RILs colored by log(leaf holes + 1) - the actual flea-beetle herbivory input parsed by the authors' R code",
+        "caption": "Tray layout of the 126 Col x Kas RILs colored by log(leaf holes + 1) - the actual flea-beetle herbivory input parsed by the authors' R code"
+      }
     }
   ]
 }
