@@ -4,6 +4,8 @@ import json
 from decimal import Decimal
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from contextlib import contextmanager
+import subprocess
 import unittest
 from unittest.mock import patch
 from urllib import request, error
@@ -123,6 +125,32 @@ class IndependentQualityTest(unittest.TestCase):
         value["axes"]["visualization"] = "insufficient_evidence"
         with self.assertRaises(ValueError):
             records.review_result(value, 2)
+
+    def test_reviews_recover_only_the_completed_provider_answer_after_local_timeout(self):
+        @contextmanager
+        def relay_with_late_answer(_model, _generate):
+            receipt = {"used": True, "answer": None, "error": None}
+            yield "http://127.0.0.1:9/v1", "fixture", receipt
+            receipt["answer"] = '{"decision":"pass"}'
+
+        def setup_relay(answer, error):
+            @contextmanager
+            def fake_relay(_model, _generate):
+                yield "http://127.0.0.1:9/v1", "fixture", {
+                    "used": True, "answer": answer, "error": error}
+            return fake_relay
+
+        timeout = subprocess.TimeoutExpired(["opencode"], timeout=145, output=b'{"decision":"untrusted"}')
+        with patch.object(model.subprocess, "run", side_effect=timeout) as run:
+            with patch.object(model, "relay", relay_with_late_answer):
+                self.assertEqual(model.opencode("opencode", VERSION, lambda: None), {"decision": "pass"})
+                self.assertEqual(run.call_count, 1)
+                with self.assertRaises(model.RevisionUnavailable):
+                    model.opencode("opencode", VERSION, lambda: None, revision=True)
+            for answer, error in [(None, None), (None, "provider timed out"), ('{"decision":"pass"}', "provider failed")]:
+                with patch.object(model, "relay", setup_relay(answer, error)):
+                    with self.assertRaises(subprocess.TimeoutExpired):
+                        model.opencode("opencode", VERSION, lambda: None)
 
     def test_revision_is_source_only_and_cannot_invent_a_download_url(self):
         notebook = nb()

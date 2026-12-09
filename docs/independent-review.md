@@ -134,3 +134,11 @@ and `DropInPaths` before every update. On the next coordinated drain, switch
 both checkouts to the approved compatible release or remove just these two
 overrides after updating the shared checkout. Do not remove the alternate
 checkout while either service refers to it.
+
+### Local relay interruption
+
+If the local OpenCode connection times out after the authenticated Console
+request completes, the review worker can validate and store that same complete
+response. It does not retry the request, infer a result from partial output,
+or change failed GLM revision handling. Without a complete provider response,
+the review remains in attention and the existing publication is untouched.
