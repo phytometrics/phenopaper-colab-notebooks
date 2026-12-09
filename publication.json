@@ -21428,6 +21428,41 @@
         "alt": "Mid-plane slices of the C. elegans benchmark membrane volume and the authors' reference instance mask (Figshare 34481211.v2, sample WT_Sample1_090)",
         "caption": "Mid-plane slices of the C. elegans benchmark membrane volume and the authors' reference instance mask (Figshare 34481211.v2, sample WT_Sample1_090)"
       }
+    },
+    {
+      "public_id": "p-ffadfbc9e157b8c303c5fee068f2378d",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Scanning the rice Global MAGIC population for dynamic genetic control of seed traits under vegetative drought",
+      "journal": "bioRxiv (Cold Spring Harbor Laboratory)",
+      "authors": [
+        "Annarita Marrano",
+        "Brook T. Moyers"
+      ],
+      "doi": "10.1101/2020.12.07.414474",
+      "compute": "CPU",
+      "validated_on": "2026-12-10",
+      "demonstration": "Executes the authors' pinned PlantCV 3.6.2 seed-scan pipeline (white balance, LAB threshold, ROI seed detection, per-seed size/shape traits with 300-dpi px-to-mm conversion) on two deposited rice MAGIC tray scans; only 2 of 644 deposited scans and no downstream statistical genetics are covered.",
+      "semantic_tags": [
+        "crop:rice",
+        "organ:seed",
+        "task:morphology",
+        "trait:reproductive_traits",
+        "trait:stress_response",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Per-seed colored overlay of deposited scan 01-13-2020_EpsonV600_001.jpg produced by the authors' PlantCV pipeline (one random color per detected seed) with a zoomed crop of the seed ROI.",
+        "caption": "Per-seed colored overlay of deposited scan 01-13-2020_EpsonV600_001.jpg produced by the authors' PlantCV pipeline (one random color per detected seed) with a zoomed crop of the seed ROI."
+      }
     }
   ]
 }
