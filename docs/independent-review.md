@@ -108,7 +108,9 @@ runtimes and the exact independent pass. After inspecting the original and selec
 previews for redistribution, run it again with `--run-dir EMPTY_PRIVATE_DIR
 --caption "..." --summary "..." --archive-cleared`. The publisher preserves
 authoring provenance, the first notebook/preview and the review records in one
-local commit. Fetch only that branch to the Mac over SSH, inspect its diff, and
+local commit. If the old catalog description no longer matches the reviewed
+notebook, set `--demonstration` to a concise description of the executed scope.
+This does not change the required runtimes or the independently reviewed bytes. Fetch only that branch to the Mac over SSH, inspect its diff, and
 publish through a GitHub PR from the Mac. Do not transfer the dossier or use a
 DGX credential to push these revisions. Check the PR head and current source before
 merging.
