@@ -21222,6 +21222,37 @@
         "alt": "Three oat panicle scans beside the corresponding numbered prediction overlays. The overlay and count for each scan come from the same run.",
         "caption": "Three oat panicle scans beside the corresponding numbered prediction overlays. The overlay and count for each scan come from the same run."
       }
+    },
+    {
+      "public_id": "p-9c71307e0c154ea2cd1a7b470752a91c",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Analysis of Shoot Architecture Traits in Edamame Reveals Potential Strategies to Improve Harvest Efficiency.",
+      "journal": "Frontiers in plant science",
+      "authors": [
+        "Dhakal K, Zhu Q, Zhang B, Li M, Li S."
+      ],
+      "doi": "10.3389/fpls.2021.614926",
+      "compute": "CPU",
+      "validated_on": "2026-12-09",
+      "demonstration": "AI-assisted Python port of the authors' MATLAB branching-feature extraction (geodesic geometry + persistence barcodes + Geometry.txt) on the four bundled edamame landmark samples; bottleneck-distance and population-level steps are out of scope (inputs not archived).",
+      "semantic_tags": [
+        "crop:soybean",
+        "task:morphology",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Author-annotated branch landmarks (main and side branches colored) of the four bundled edamame shoot samples, y-axis flipped as in the author code",
+        "caption": "Author-annotated branch landmarks (main and side branches colored) of the four bundled edamame shoot samples, y-axis flipped as in the author code"
+      }
     }
   ]
 }
