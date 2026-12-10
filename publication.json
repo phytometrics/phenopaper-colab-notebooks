@@ -21901,6 +21901,39 @@
         "alt": "Spectrally predicted net biodiversity effect on stem biomass versus field-measured NBE (2014 and 2015), computed from the authors' released DRUM data and PLSR coefficients; notebook-added rendering of the paper's Figs 3-4 relationship.",
         "caption": "Spectrally predicted net biodiversity effect on stem biomass versus field-measured NBE (2014 and 2015), computed from the authors' released DRUM data and PLSR coefficients; notebook-added rendering of the paper's Figs 3-4 relationship."
       }
+    },
+    {
+      "public_id": "p-ac708a663c94982675f9b7b5aa9c1282",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Plant cell wall enzymatic hydrolysis: Predicting yield dynamics from autofluorescence and morphological temporal changes.",
+      "journal": "Bioresource technology",
+      "authors": [
+        "Hossein Khani S, Ould Amer K, Shiasi Ghalemaleki F, Corré M, Remy N, Habrant A, Lebas B, Massah J, Faraj A, Paës G, Refahi Y."
+      ],
+      "doi": "10.1016/j.biortech.2025.133642",
+      "compute": "CPU",
+      "validated_on": "2026-12-11",
+      "demonstration": "Executes the authors' pinned AIMTrack registration, convex-hull+watershed segmentation and per-wall autofluorescence trajectories on one real spruce hydrolysis time-lapse (t0h-t3h of 25 acquisitions); the full 24 h pipeline and the yield-correlation subsection are out of scope.",
+      "semantic_tags": [
+        "environment:laboratory",
+        "modality:fluorescence",
+        "organ:cell",
+        "task:morphology",
+        "task:time_series"
+      ],
+      "preview": {
+        "alt": "t0h autofluorescence stack of Hydrolysis_15FPU dataset_1: maximum-intensity projection (left) and mid-stack slice with the author-provided cell-wall segmentation boundaries (right).",
+        "caption": "t0h autofluorescence stack of Hydrolysis_15FPU dataset_1: maximum-intensity projection (left) and mid-stack slice with the author-provided cell-wall segmentation boundaries (right)."
+      }
     }
   ]
 }
