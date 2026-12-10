@@ -21733,6 +21733,68 @@
         "alt": "Six sample field photos with the authors' pixel labels overlaid (soil=maroon, plant=green, residue=yellow)",
         "caption": "Six sample field photos with the authors' pixel labels overlaid (soil=maroon, plant=green, residue=yellow)"
       }
+    },
+    {
+      "public_id": "p-4f6790541459c0a5a9f94f1f4e097108",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "A data‐driven image extraction and analysis pipeline for plant phenotyping in controlled environments",
+      "journal": "The Plant Phenome Journal",
+      "authors": [
+        "Fahimeh Orvati Nia",
+        "Joshua Peeples",
+        "Seth C. Murray",
+        "Andrew J. McFarland",
+        "Troy Vann",
+        "Shima Salehi",
+        "Robert G. Hardin",
+        "David D. Baltensperger",
+        "Amir M. H. Ibrahim",
+        "J. Alex Thomasson",
+        "Henry Y. Fadamiro",
+        "Nithya K. Subramanian",
+        "Suresh D. Pillai",
+        "Rebecca Roston",
+        "Joslin Ishimwe",
+        "Diptadeep Basak",
+        "Nazar Oladepo",
+        "Uday Santhosh Raju Vysyaraju"
+      ],
+      "doi": "10.1002/ppj2.70116",
+      "compute": "CPU",
+      "validated_on": "2026-12-10",
+      "demonstration": "Partial reproduction: the authors' pinned preprocessor, 48 vegetation indices and spectral/PCA features on the repo's embedded multispectral example, compared with the authors' embedded reference outputs; segmentation-dependent layers are omitted because RMBG-2.0/SAM3 weights are Hugging Face-gated.",
+      "semantic_tags": [
+        "crop:cotton",
+        "crop:maize",
+        "crop:rice",
+        "crop:sorghum",
+        "environment:field",
+        "environment:greenhouse",
+        "environment:growth_chamber",
+        "modality:spectral",
+        "organ:whole_plant",
+        "task:morphology",
+        "task:object_detection",
+        "task:segmentation",
+        "task:time_series",
+        "trait:architecture",
+        "trait:growth_development",
+        "trait:pigment_color",
+        "trait:stress_response"
+      ],
+      "preview": {
+        "alt": "Embedded example multispectral plant: our pseudo-RGB composite and full-frame NDVI (author pinned code) vs the authors' reference outputs at the pinned commit.",
+        "caption": "Embedded example multispectral plant: our pseudo-RGB composite and full-frame NDVI (author pinned code) vs the authors' reference outputs at the pinned commit."
+      }
     }
   ]
 }
