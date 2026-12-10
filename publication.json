@@ -21533,6 +21533,58 @@
         "alt": "Held-out AM test root with the released expert tile annotations overlaid (input + ground truth)",
         "caption": "Held-out AM test root with the released expert tile annotations overlaid (input + ground truth)"
       }
+    },
+    {
+      "public_id": "p-9154d64cad079a6c42617f4bee2a403d",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "UAV-Based Digital Phenotyping for Quantification of Cotton Jassid (Amrasca biguttula) Injury and Identification of Putatively Resistant Cotton Lines",
+      "journal": "Agriculture",
+      "authors": [
+        "Matthew C. Bauer",
+        "Rui-Feng Wang",
+        "Iago Beffart Schardong",
+        "Rama Vamsi Somala",
+        "Mingrui Xu",
+        "Samantha Jo Wan",
+        "Kangning Cui",
+        "B. Todd Campbell",
+        "Sarah K. Holladay",
+        "Andrew H. Paterson",
+        "Phillip M. Roberts",
+        "Changying Li",
+        "Isaac L. Esquivel",
+        "Sally V. Taylor",
+        "Don C. Jones",
+        "Peng Wah Chee"
+      ],
+      "doi": "10.3390/agriculture16212315",
+      "compute": "CPU",
+      "validated_on": "2026-12-10",
+      "demonstration": "Runs the authors' own R analysis script from Zenodo record 21842999 on their processed vegetation-index datasets in Colab, reproducing Sections 3.3-3.5 (correlations n=2189, quadratic fixed-effects model R2=0.5622, REML mixed model R2m=0.453/R2c=0.572) within rounding; image segmentation pipelines and Section 3.7 nomination are out of scope.",
+      "semantic_tags": [
+        "crop:cotton",
+        "environment:aerial",
+        "environment:field",
+        "organ:root",
+        "organ:whole_plant",
+        "task:segmentation",
+        "task:stress_disease",
+        "trait:disease_symptoms",
+        "trait:stress_response"
+      ],
+      "preview": {
+        "alt": "Fitted vs observed cotton jassid injury ratings from the authors' mixed-effects model (n=2161, r=0.818); visualization created for this notebook.",
+        "caption": "Fitted vs observed cotton jassid injury ratings from the authors' mixed-effects model (n=2161, r=0.818); visualization created for this notebook."
+      }
     }
   ]
 }
