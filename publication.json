@@ -21660,6 +21660,44 @@
         "alt": "Predictive ability of the CV berry-image trait: ST-CV1 vs MT-CV2 with green-berries auxiliary trait (5 CV repetitions, mean 0.249 to 0.466)",
         "caption": "Predictive ability of the CV berry-image trait: ST-CV1 vs MT-CV2 with green-berries auxiliary trait (5 CV repetitions, mean 0.249 to 0.466)"
       }
+    },
+    {
+      "public_id": "p-04ca851111a51eb295bbbbc1d7977147",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Elapsed irrigation time improves morpho-kinematic classification of lettuce irrigation-stress histories",
+      "journal": "Frontiers in Plant Physiology",
+      "authors": [
+        "Walter Polilli",
+        "Cristiano Platani",
+        "Maria Assunta Dattoli",
+        "Fabio Stagnari",
+        "Angelica Galieni"
+      ],
+      "doi": "10.3389/fphgy.2026.1937739",
+      "compute": "CPU",
+      "validated_on": "2026-12-10",
+      "demonstration": "Reruns the authors' archived Zenodo pipeline (standard profile, audit+refit+report) on the 140-observation lettuce MK dataset in Colab, reproducing the primary M0→MT Δt contrast (0.0425, 95% CI 0.0034-0.0807) exactly; secondary validation/permutation/RDA stages and raw-image MK extraction are out of scope.",
+      "semantic_tags": [
+        "crop:lettuce",
+        "environment:growth_chamber",
+        "organ:whole_plant",
+        "task:classification",
+        "trait:stress_response",
+        "trait:water_status"
+      ],
+      "preview": {
+        "alt": "Primary Task-H log-loss contrasts from the authors' pipeline rerun in Colab: adding elapsed irrigation time Δt (M0→MT) improves prediction, the nominal schedule alone (M0→MS) does not (95% cluster-bootstrap CIs)",
+        "caption": "Primary Task-H log-loss contrasts from the authors' pipeline rerun in Colab: adding elapsed irrigation time Δt (M0→MT) improves prediction, the nominal schedule alone (M0→MS) does not (95% cluster-bootstrap CIs)"
+      }
     }
   ]
 }
