@@ -21795,6 +21795,45 @@
         "alt": "Embedded example multispectral plant: our pseudo-RGB composite and full-frame NDVI (author pinned code) vs the authors' reference outputs at the pinned commit.",
         "caption": "Embedded example multispectral plant: our pseudo-RGB composite and full-frame NDVI (author pinned code) vs the authors' reference outputs at the pinned commit."
       }
+    },
+    {
+      "public_id": "p-d3ac3c7834dce065ee6538496ed6d368",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Non-Destructive Detection of Early Drought Stress via Spectral Submanifold Analysis",
+      "journal": "arXiv",
+      "authors": [
+        "Sunghwan Jung",
+        "Isabella Thiel",
+        "Jisoo Yuk",
+        "George Haller"
+      ],
+      "doi": "10.48550/arxiv.2610.30287",
+      "compute": "CPU",
+      "validated_on": "2026-12-10",
+      "demonstration": "Reproduces the authors' Fig. 3 panels (delay embeddings, damping backbones, nonlinear term, kappa vs Day) from their deposited Colab notebook and OSF data on CPU; the SSMLearn reduction itself (MATLAB) is not rerun, so deposited coefficients are treated as published results.",
+      "semantic_tags": [
+        "crop:soybean",
+        "organ:leaf",
+        "organ:stem",
+        "organ:whole_plant",
+        "task:object_detection",
+        "task:stress_disease",
+        "trait:stress_response",
+        "trait:water_status"
+      ],
+      "preview": {
+        "alt": "Dimensionless damping ratio kappa=(beta/alpha)L^2 vs Day for Pots 9/6/8 — deposited SSM coefficients show the drought-linked sign reversal (redrawn Fig. 3k)",
+        "caption": "Dimensionless damping ratio kappa=(beta/alpha)L^2 vs Day for Pots 9/6/8 — deposited SSM coefficients show the drought-linked sign reversal (redrawn Fig. 3k)"
+      }
     }
   ]
 }
