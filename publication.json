@@ -21866,6 +21866,41 @@
         "alt": "Posterior native vs exotic first-leaf DOY latitude slopes with 95% credible bands (notebook-generated visualization from the reproduction's MCMC draws; not a paper figure)",
         "caption": "Posterior native vs exotic first-leaf DOY latitude slopes with 95% credible bands (notebook-generated visualization from the reproduction's MCMC draws; not a paper figure)"
       }
+    },
+    {
+      "public_id": "p-2e0352c31f54f78d817fa6d90b4e45a6",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Remote spectral detection of biodiversity effects on forest biomass.",
+      "journal": "Nature ecology & evolution",
+      "authors": [
+        "Williams LJ, Cavender-Bares J, Townsend PA, Couture JJ, Wang Z, Stefanski A, Messier C, Reich PB."
+      ],
+      "doi": "10.1038/s41559-020-01329-4",
+      "compute": "CPU",
+      "validated_on": "2026-12-10",
+      "demonstration": "Runs the authors' released DRUM R example verbatim: applies the published PLSR biomass coefficients to 2014/2015 plot spectra and SimT/SimL simulations, and compares spectral sNBE/sDE/sPE with field-measured NBE; PLSR fitting, canopy-N mapping and raw imagery are out of scope.",
+      "semantic_tags": [
+        "environment:aerial",
+        "environment:field",
+        "modality:spectral",
+        "organ:stem",
+        "organ:whole_plant",
+        "task:yield_biomass",
+        "trait:biomass"
+      ],
+      "preview": {
+        "alt": "Spectrally predicted net biodiversity effect on stem biomass versus field-measured NBE (2014 and 2015), computed from the authors' released DRUM data and PLSR coefficients; notebook-added rendering of the paper's Figs 3-4 relationship.",
+        "caption": "Spectrally predicted net biodiversity effect on stem biomass versus field-measured NBE (2014 and 2015), computed from the authors' released DRUM data and PLSR coefficients; notebook-added rendering of the paper's Figs 3-4 relationship."
+      }
     }
   ]
 }
