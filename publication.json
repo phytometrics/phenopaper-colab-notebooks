@@ -21585,6 +21585,43 @@
         "alt": "Fitted vs observed cotton jassid injury ratings from the authors' mixed-effects model (n=2161, r=0.818); visualization created for this notebook.",
         "caption": "Fitted vs observed cotton jassid injury ratings from the authors' mixed-effects model (n=2161, r=0.818); visualization created for this notebook."
       }
+    },
+    {
+      "public_id": "p-bf4c108fe71fa2bb0e132acdf4deed7c",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Comparative evaluation of machine learning algorithms for Maize Lethal Necrosis Disease detection under class imbalance.",
+      "journal": "PloS one",
+      "authors": [
+        "Wanyonyi M."
+      ],
+      "doi": "10.1371/journal.pone.0349738",
+      "compute": "CPU",
+      "validated_on": "2026-12-10",
+      "demonstration": "Retrained the paper's nine class-weighted, SMOTE-based classifiers on the released MLND feature table and reproduced performance, ROC/PR, calibration (Platt) and XGBoost SHAP analyses on one seeded split, plus a released-checkpoint evaluation; significance tests and LOCO-CV are out of scope.",
+      "semantic_tags": [
+        "crop:maize",
+        "environment:field",
+        "organ:leaf",
+        "organ:whole_plant",
+        "task:classification",
+        "task:object_detection",
+        "task:preprocessing",
+        "task:stress_disease",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "ROC curves of the nine retrained classifiers on the held-out test split (seed 42)",
+        "caption": "ROC curves of the nine retrained classifiers on the held-out test split (seed 42)"
+      }
     }
   ]
 }
