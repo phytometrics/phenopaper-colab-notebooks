@@ -21500,6 +21500,39 @@
         "alt": "Reproduced Fig. 6A biplot: enzyme PCA of Désirée IR treatments (Control/BABA/phosphite) at NaPPI, with 20 enzyme loading arrows (author script output)",
         "caption": "Reproduced Fig. 6A biplot: enzyme PCA of Désirée IR treatments (Control/BABA/phosphite) at NaPPI, with 20 enzyme loading arrows (author script output)"
       }
+    },
+    {
+      "public_id": "p-ca22053a7b40fa642c93aeb0910383dc",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "MycorrhizaFinder: a user-friendly machine-learning tool to quantify endomycorrhizal colonisation of nursery and field roots.",
+      "journal": "Mycorrhiza",
+      "authors": [
+        "Kowal J, Buckley S, Upham R, Kiani A, Rickards M, Serpell E, Bidartondo MI, Evangelisti E, Schornack S, Sibbit J, Treder KP, Weidinger S, Suz LM."
+      ],
+      "doi": "10.1007/s00572-026-01323-x",
+      "compute": "CPU",
+      "validated_on": "2026-12-10",
+      "demonstration": "Loads the released MycorrhizaFinder v5.0.0 AM EfficientNetB5 network (from the Zenodo executables) with the authors' own pipeline and runs contextual inference on one held-out test root from am.zip, comparing per-tile predictions and the authors' colonisation-percentage formula against the released expert annotations; single-root demonstration, not the paper's 37-section dataset-level result.",
+      "semantic_tags": [
+        "environment:field",
+        "modality:microscopy",
+        "organ:root",
+        "organ:whole_plant",
+        "task:segmentation"
+      ],
+      "preview": {
+        "alt": "Held-out AM test root with the released expert tile annotations overlaid (input + ground truth)",
+        "caption": "Held-out AM test root with the released expert tile annotations overlaid (input + ground truth)"
+      }
     }
   ]
 }
