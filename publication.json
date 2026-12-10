@@ -21463,6 +21463,43 @@
         "alt": "Per-seed colored overlay of deposited scan 01-13-2020_EpsonV600_001.jpg produced by the authors' PlantCV pipeline (one random color per detected seed) with a zoomed crop of the seed ROI.",
         "caption": "Per-seed colored overlay of deposited scan 01-13-2020_EpsonV600_001.jpg produced by the authors' PlantCV pipeline (one random color per detected seed) with a zoomed crop of the seed ROI."
       }
+    },
+    {
+      "public_id": "p-9b3af8b665b138e156322fa4a9f2de85",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Multi-facility, high-temporal-resolution phenomics of growth-defence allocation responses in potato.",
+      "journal": "Plant phenomics (Washington, D.C.)",
+      "authors": [
+        "Poque S, Sandroni MA, Garcia-Caparros P, Westergaard JC, Mouhu K, Mohsina Ferdous ME, Andreasson E, Grenville-Briggs LJ, Lankinen Å, Roitsch T, Himanen KIH, Alexandersson E."
+      ],
+      "doi": "10.1016/j.plaphe.2026.100297",
+      "compute": "CPU",
+      "validated_on": "2026-12-10",
+      "demonstration": "Runs the authors' unmodified Zenodo enzyme-analysis scripts (03_Enzyme_Analysis) on their bundled raw data, reproducing the PCA biplots (Fig. 6A/6B, Fig. S2), the 10.9% median replicate CV, and the 64/80 significant BH-corrected ANOVA tests of Table S1; the R-based outlier-detection and GAMM subsections are out of scope.",
+      "semantic_tags": [
+        "crop:potato",
+        "organ:whole_plant",
+        "task:morphology",
+        "task:physiology",
+        "task:time_series",
+        "trait:architecture",
+        "trait:pigment_color",
+        "trait:plant_height",
+        "trait:stress_response"
+      ],
+      "preview": {
+        "alt": "Reproduced Fig. 6A biplot: enzyme PCA of Désirée IR treatments (Control/BABA/phosphite) at NaPPI, with 20 enzyme loading arrows (author script output)",
+        "caption": "Reproduced Fig. 6A biplot: enzyme PCA of Désirée IR treatments (Control/BABA/phosphite) at NaPPI, with 20 enzyme loading arrows (author script output)"
+      }
     }
   ]
 }
