@@ -21622,6 +21622,44 @@
         "alt": "ROC curves of the nine retrained classifiers on the held-out test split (seed 42)",
         "caption": "ROC curves of the nine retrained classifiers on the held-out test split (seed 42)"
       }
+    },
+    {
+      "public_id": "p-e5d901aa4f6d919c4401b900b48e2657",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Computer vision associated with multivariate genomic selection methods increases yield prediction accuracy in blueberry",
+      "journal": "The Plant Phenome Journal",
+      "authors": [
+        "Matheus Massariol Suela",
+        "Luís Felipe V. Ferrão",
+        "Paul Adunola",
+        "Camila Ferreira Azevedo",
+        "Bruno C. C. Leme",
+        "Patricio Muńoz"
+      ],
+      "doi": "10.1002/ppj2.70119",
+      "compute": "CPU",
+      "validated_on": "2026-12-10",
+      "demonstration": "Runs the author's ST-CV1 and MT-CV2 RKHS genomic prediction of the CV berry-image trait on 259 blueberry genotypes (5 CV repetitions, additive model); YOLOv8 detection and the paper's full 50-repetition/AD-model analyses are out of scope.",
+      "semantic_tags": [
+        "crop:blueberry",
+        "organ:fruit",
+        "task:object_detection",
+        "task:yield_biomass",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Predictive ability of the CV berry-image trait: ST-CV1 vs MT-CV2 with green-berries auxiliary trait (5 CV repetitions, mean 0.249 to 0.466)",
+        "caption": "Predictive ability of the CV berry-image trait: ST-CV1 vs MT-CV2 with green-berries auxiliary trait (5 CV repetitions, mean 0.249 to 0.466)"
+      }
     }
   ]
 }
