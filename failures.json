@@ -2100,6 +2100,27 @@
       "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-12-09T10:57:05.105Z] ✗ cd /home/phyto/phenotyping-colab/runs/p-89f614f4a29ef7d07f0ce0b5b88f3d72-20261209T101557Z-306d7e03/logs && mv ../deliverables/p-89f614f4a29ef7d07f0ce0b5b88f3d72_output.ipynb diag1_failed_output.ipynb && cp diag_ | [2026-12-09T10:57:05.106Z] Error: The user rejected permission to use this specific tool call. | [2026-12-09T10:57:06.472Z] Archiving the failed diagnostic output, then re-running the repaired notebook in the same diagnostic session (packages already installed there, so this validates all repaired stages quickly). | Required queue-result.json is unavailable or invalid: FileNotFoundError",
       "created_on": "2026-12-09",
       "notebook_path": "notebooks/unverified/p-89f614f4a29ef7d07f0ce0b5b88f3d72.ipynb"
+    },
+    {
+      "public_id": "p-510adfb937cc881bec27ef12fd7304bf",
+      "title": "A 3D grain-level phenotypic extraction framework for rice using contour-guided NeRF reconstruction and mamba-based point cloud segmentation",
+      "journal": "Plant Methods",
+      "authors": [
+        "Fang Qu",
+        "He Huang",
+        "Wentao Song",
+        "Wei Zhang",
+        "Lifang Wu",
+        "Caiguo Tang",
+        "Junqing Zhang",
+        "Youqiang Sun"
+      ],
+      "investigation_run_id": "p-510adfb937cc881bec27ef12fd7304bf-20261209T222143Z-1809669",
+      "run_id": "p-510adfb937cc881bec27ef12fd7304bf-20261210T041215Z-1000",
+      "status": "failed",
+      "reason": "PRSNet grain instance segmentation: the authors' released checkpoint/config/tools/test.py run end to end on Colab T4, but the top-level model glue (InstancePointTransformer, WheelSegDataset, utils.py, MaskDataCriterion, NormalizePointsColor1, LoadBox3D) is unpublished and the AI reconstruction does not reproduce the author reference metrics (best attempt all_ap 0.0125 vs result.log 0.9038; two coordinate conventions tested: 0.0125 / 0.0009). The corrected final notebook (v3, with the pscan_chunked append fix) could not be fully executed on a fresh runtime because the 3-session budget was spent; the v2 fresh run covered env setup, pinned code assembly, data download/conversion and the input preview, and its later cells failed only on the now-fixed patch. Delivered as an UNVERIFIED/INCOMPLETE reference per operator policy; execution-verified publisher not invoked.",
+      "created_on": "2026-12-10",
+      "notebook_path": "notebooks/unverified/p-510adfb937cc881bec27ef12fd7304bf.ipynb"
     }
   ]
 }
