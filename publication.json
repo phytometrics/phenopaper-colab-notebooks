@@ -21698,6 +21698,41 @@
         "alt": "Primary Task-H log-loss contrasts from the authors' pipeline rerun in Colab: adding elapsed irrigation time Δt (M0→MT) improves prediction, the nominal schedule alone (M0→MS) does not (95% cluster-bootstrap CIs)",
         "caption": "Primary Task-H log-loss contrasts from the authors' pipeline rerun in Colab: adding elapsed irrigation time Δt (M0→MT) improves prediction, the nominal schedule alone (M0→MS) does not (95% cluster-bootstrap CIs)"
       }
+    },
+    {
+      "public_id": "p-c12c5a29bcc1480ee857d9bdc1043da9",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Segmenting Crop Residue, Canopy, and Soil in Field Images: An Open Dataset and the Stover Tool",
+      "journal": "Wiley",
+      "authors": [
+        "Andres Patrignani",
+        "Mohammad Bisheh",
+        "Dishan Nahitiya"
+      ],
+      "doi": "10.22541/essoar.15010651/v1",
+      "compute": "CPU",
+      "validated_on": "2026-12-10",
+      "demonstration": "Runs the authors' released Stover U-Net (model_v1.0.onnx) on six labeled sample field photos using their own web-app preprocessing, computing residue/canopy/soil cover fractions and comparing against author pixel labels; a released-model inference demo, not the paper's test-set evaluation.",
+      "semantic_tags": [
+        "environment:field",
+        "modality:rgb",
+        "organ:whole_plant",
+        "task:classification",
+        "task:segmentation"
+      ],
+      "preview": {
+        "alt": "Six sample field photos with the authors' pixel labels overlaid (soil=maroon, plant=green, residue=yellow)",
+        "caption": "Six sample field photos with the authors' pixel labels overlaid (soil=maroon, plant=green, residue=yellow)"
+      }
     }
   ]
 }
