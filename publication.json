@@ -22080,6 +22080,42 @@
         "alt": "Tomato test images with true class labels versus the released MambaSeed checkpoint's predictions (green = correct, red = wrong).",
         "caption": "Tomato test images with true class labels versus the released MambaSeed checkpoint's predictions (green = correct, red = wrong)."
       }
+    },
+    {
+      "public_id": "p-c73291c23c20651dc3a0ca9e5ddda135",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Manual Labelling Artificially Inflates Deep Learning‐Based Segmentation Performance on RGB Images of Closed Canopy: Validation Using Terrestrial Laser Scanning",
+      "journal": "Remote Sensing in Ecology and Conservation",
+      "authors": [
+        "M. J. Allen",
+        "H. J. F. Owen",
+        "S. W. D. Grieve",
+        "E. R. Lines"
+      ],
+      "doi": "10.1002/rse2.70106",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-11",
+      "demonstration": "Single-plot SPA36 TLS-validated evaluation: pretrained DeepForest and Detectree2 were run on the plot orthomosaic and scored against TLS crown annotations with the authors' AP50/AP75/F1 procedure (reduced grid; canopy height subset omitted because the public annotations carry no tree heights).",
+      "semantic_tags": [
+        "environment:aerial",
+        "modality:point_cloud",
+        "modality:rgb",
+        "organ:whole_plant",
+        "task:segmentation"
+      ],
+      "preview": {
+        "alt": "SPA36 drone orthomosaic with the 37 TLS-derived reference crown polygons (green) used as independent validation labels.",
+        "caption": "SPA36 drone orthomosaic with the 37 TLS-derived reference crown polygons (green) used as independent validation labels."
+      }
     }
   ]
 }
