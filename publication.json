@@ -22046,6 +22046,40 @@
         "alt": "Test-split inputs with the authors' ground-truth YOLO annotations (green: healthy, red: unhealthy), repo commit 4bf440bc",
         "caption": "Test-split inputs with the authors' ground-truth YOLO annotations (green: healthy, red: unhealthy), repo commit 4bf440bc"
       }
+    },
+    {
+      "public_id": "p-e1e0b0f29a7d5145bc53c276d3251b77",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "MambaSeed: A lightweight Mamba-based hybrid vision network for tomato leaf disease recognition.",
+      "journal": "PloS one",
+      "authors": [
+        "Wang X, Zhang H, Chen Y, Li Y, Qin Y, Lv Z, Liu X."
+      ],
+      "doi": "10.1371/journal.pone.0359350",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-11",
+      "demonstration": "Loads the three released MambaSeed-224 tomato checkpoints and evaluates the released 2,000-image test split with the author's pipeline (mean accuracy 0.9892 vs the reported 0.9897); inference-only, other paper analyses are out of scope.",
+      "semantic_tags": [
+        "crop:maize",
+        "crop:potato",
+        "crop:tomato",
+        "organ:leaf",
+        "task:classification",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "Tomato test images with true class labels versus the released MambaSeed checkpoint's predictions (green = correct, red = wrong).",
+        "caption": "Tomato test images with true class labels versus the released MambaSeed checkpoint's predictions (green = correct, red = wrong)."
+      }
     }
   ]
 }
