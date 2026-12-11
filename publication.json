@@ -22009,6 +22009,43 @@
         "alt": "Test-split RGB inputs with the authors' binary canopy masks (green) and the 1080x1080 centroid crop box (red), one plant per cultivar",
         "caption": "Test-split RGB inputs with the authors' binary canopy masks (green) and the 1080x1080 centroid crop box (red), one plant per cultivar"
       }
+    },
+    {
+      "public_id": "p-d37f3dc6434f51dd37c4a1e6f990c442",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "An Efficient Approach to Beetle Damage Detection of Banana Using Deep Learning",
+      "journal": "arXiv",
+      "authors": [
+        "Md. Mehedi Hasan Naeem",
+        "Ishtiyak Ahmmad Araf",
+        "Md. Arefin Haque Mahir",
+        "Tushar Kanti Saha"
+      ],
+      "doi": "10.48550/arxiv.2610.23661",
+      "compute": "CPU + T4 GPU",
+      "validated_on": "2026-12-11",
+      "demonstration": "Re-evaluated the authors' released YOLOv8n checkpoint on the 491-image test split with their own evaluate.py, reproducing the published metrics (mAP@50 87.04%, max diff 0.003 pp on CPU and T4); scores are not group-independent because the released split contains train/test duplicate image groups.",
+      "semantic_tags": [
+        "crop:banana",
+        "organ:fruit",
+        "task:classification",
+        "task:object_detection",
+        "task:stress_disease",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "Test-split inputs with the authors' ground-truth YOLO annotations (green: healthy, red: unhealthy), repo commit 4bf440bc",
+        "caption": "Test-split inputs with the authors' ground-truth YOLO annotations (green: healthy, red: unhealthy), repo commit 4bf440bc"
+      }
     }
   ]
 }
