@@ -21934,6 +21934,39 @@
         "alt": "t0h autofluorescence stack of Hydrolysis_15FPU dataset_1: maximum-intensity projection (left) and mid-stack slice with the author-provided cell-wall segmentation boundaries (right).",
         "caption": "t0h autofluorescence stack of Hydrolysis_15FPU dataset_1: maximum-intensity projection (left) and mid-stack slice with the author-provided cell-wall segmentation boundaries (right)."
       }
+    },
+    {
+      "public_id": "p-30feda0d40195a0da7834533345f6dd7",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Loss of conductance between mesophyll symplasm and intercellular air spaces explains nonstomatal control of transpiration.",
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "authors": [
+        "Jain P, Sen S, Rockwell FE, Twohey RJ, Huber AE, Desai SA, Wu IF, De Swaef T, Ilman MM, Studer AJ, Holbrook NM, Stroock AD."
+      ],
+      "doi": "10.1073/pnas.2504862122",
+      "compute": "CPU",
+      "validated_on": "2026-12-11",
+      "demonstration": "Headless Octave rerun of the authors' pinned SI S10 two-compartment model (main-text Fig. 4C-H content) on Colab CPU: 2700 fsolve solves reproduce measured h_ssc^apo undersaturation and the ~25-fold g_oxz decline; measurements, alternative hypotheses and raw Fig. 2 recomputation are out of scope.",
+      "semantic_tags": [
+        "crop:maize",
+        "organ:cell",
+        "organ:leaf",
+        "task:physiology",
+        "trait:water_status"
+      ],
+      "preview": {
+        "alt": "Experiment vs model: substomatal-cavity humidity h_ssc^apo per xylem water-potential bin (measured Fig. 2c means vs the rerun model mean with parameter-set uncertainty interval)",
+        "caption": "Experiment vs model: substomatal-cavity humidity h_ssc^apo per xylem water-potential bin (measured Fig. 2c means vs the rerun model mean with parameter-set uncertainty interval)"
+      }
     }
   ]
 }
