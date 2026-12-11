@@ -578,6 +578,24 @@
       "notebook_sha256": "6e35edd98777401f073376f692c9ff7c6bdd7af6c469c63e428a50cc8ed63524",
       "source_sha256": "70ff5fd69e392e9b7fe5851e9cc119e2767b1579fe09baca57151b549370153d",
       "code_cells": 12
+    },
+    {
+      "public_id": "p-5a787fc70a002e4c51df90ae35ab06ee",
+      "title": "Evaluating Hyperspectral Reconstruction for Downstream Analysis: Wheat-Yield Prediction as a Case Study",
+      "journal": "Remote Sensing",
+      "authors": [
+        "Jiangsan Zhao",
+        "Krzysztof Kusnierek",
+        "Jakob Geipel"
+      ],
+      "investigation_run_id": "p-5a787fc70a002e4c51df90ae35ab06ee-20261211T170142Z-348110",
+      "status": "blocked",
+      "reason": "Code-only/not-executed: the HSIwheat dataset is published only at conservancy.umn.edu (DOI 10.13020/0ch0-vb18), which serves an Azure WAF JavaScript challenge (HTTP 403) to every automated client, verified live from both the DGX client and a Google Colab CPU runtime (record API, landing, OAI, export, sitemap all challenged; only robots.txt served). No authorized public mirror exists (DataCite metadata only; Zenodo/HuggingFace/Kaggle/GitHub/Wayback checked; paper data statement cites only this DOI). The complete, source-faithful reduced-scale notebook (authors' pinned commit 680f68e, 30-plot subset pipeline) is delivered under deliverables/ with a RuntimeError guard; remove the guard only after dataset access is verified or the operator provides a permitted copy.",
+      "created_on": "2026-12-12",
+      "notebook_path": "notebooks/unverified/p-5a787fc70a002e4c51df90ae35ab06ee.ipynb",
+      "notebook_sha256": "4c7ca804b9964e526740c5c9c3b5389fc07a49163f5cd3904d78a635bc9ba420",
+      "source_sha256": "180f8d9ddeebd7b83bd32d3707d1d7e82beff965a512c0894138f217a337e94f",
+      "code_cells": 27
     }
   ]
 }
