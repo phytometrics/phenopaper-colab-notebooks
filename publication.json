@@ -21967,6 +21967,48 @@
         "alt": "Experiment vs model: substomatal-cavity humidity h_ssc^apo per xylem water-potential bin (measured Fig. 2c means vs the rerun model mean with parameter-set uncertainty interval)",
         "caption": "Experiment vs model: substomatal-cavity humidity h_ssc^apo per xylem water-potential bin (measured Fig. 2c means vs the rerun model mean with parameter-set uncertainty interval)"
       }
+    },
+    {
+      "public_id": "p-cbac0922e967c5822efd5f9d37432180",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Varietal classification and morphological traits prediction of lettuce cultivar (Lactuca sativa L.) based on RGB-images and convolutional neural network",
+      "journal": "Scientific Reports",
+      "authors": [
+        "Qian Gong",
+        "Yan Zhang",
+        "Muhammad Allam Daffa Alhaqi",
+        "Wahyu Nurkholis Hadi Syahputra",
+        "Heon‐Ho Jeong"
+      ],
+      "doi": "10.1038/s41598-026-74684-0",
+      "compute": "CPU",
+      "validated_on": "2026-12-11",
+      "demonstration": "Evaluates the authors' released SimpleCNN RGB checkpoint on their 58-image lettuce test split, reproducing paper Table 7 metrics (R2 within 0.001); inference-only, classification excluded because the segmented training images are not published.",
+      "semantic_tags": [
+        "crop:lettuce",
+        "modality:rgb",
+        "organ:leaf",
+        "organ:whole_plant",
+        "task:classification",
+        "task:morphology",
+        "task:yield_biomass",
+        "trait:architecture",
+        "trait:biomass",
+        "trait:leaf_traits"
+      ],
+      "preview": {
+        "alt": "Test-split RGB inputs with the authors' binary canopy masks (green) and the 1080x1080 centroid crop box (red), one plant per cultivar",
+        "caption": "Test-split RGB inputs with the authors' binary canopy masks (green) and the 1080x1080 centroid crop box (red), one plant per cultivar"
+      }
     }
   ]
 }
