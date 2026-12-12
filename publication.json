@@ -22184,6 +22184,36 @@
         "alt": "Author four-panel figure reproduced from the pinned simulation script: regime tree, Cab traitgram, per-tip spectral deviations from the ancestor, and OUM Akaike weight per wavelength.",
         "caption": "Author four-panel figure reproduced from the pinned simulation script: regime tree, Cab traitgram, per-tip spectral deviations from the ancestor, and OUM Akaike weight per wavelength."
       }
+    },
+    {
+      "public_id": "p-92e75a02073cb98d65045da6e5587cec",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "CHR: An Integrated Software Tool for chilling requirements",
+      "journal": null,
+      "authors": [
+        "Chen C, Xu W, Gou N, Bai L, Wang L, Wuyun T."
+      ],
+      "doi": "10.21203/rs.3.rs-34169/v1",
+      "compute": "CPU",
+      "validated_on": "2026-12-12",
+      "demonstration": "Reproduces the closed-source CHR tool's documented computation on its released 11-day example: data preparation verified against the tool's own output and the four chill/heat metrics computed via chillR and a cross-validated Python port; CHR's Windows GUI itself is not executable here.",
+      "semantic_tags": [
+        "organ:fruit",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "Cumulative chilling (Chilling Hours, Utah units), Chill Portions (Dynamic Model) and Growing Degree Hours accumulated over the released CHR example, 2020-01-01 to 2020-01-11",
+        "caption": "Cumulative chilling (Chilling Hours, Utah units), Chill Portions (Dynamic Model) and Growing Degree Hours accumulated over the released CHR example, 2020-01-01 to 2020-01-11"
+      }
     }
   ]
 }
