@@ -1,14 +1,14 @@
 # PhenoPaper Colab notebooks
 
 <!-- publication-summary:start -->
-<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 604 AI-verified notebooks" /></a></p>
+<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 605 AI-verified notebooks" /></a></p>
 <!-- publication-summary:end -->
 
 AI-verified Google Colab demonstrations for selected plant phenotyping papers. Each notebook runs a small, documented part of a paper’s workflow; it does not establish paper-wide performance or reproduce every experiment.
 
 公開論文の解析手順を小さな例で実行できる Colab ノートブックです。
 
-[Independent reviews](reviews/index.md) · [Initial notebook versions](archive/README.md)
+[Review status / レビュー状況](#review-status) · [Review records / レビュー記録](reviews/index.md) · [Revision history / 改訂履歴](archive/README.md)
 
 ## About PhenoPaper / PhenoPaperについて
 
@@ -25,6 +25,7 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 <!-- notebook-index:start -->
 ## Contents
 
+- [Review status / レビュー状況](#review-status)
 - [Notebook index](#notebook-index)
 - [Failed attempts](FAILED.md)
 - [Unverified and incomplete notebooks](UNVERIFIED.md)
@@ -32,14 +33,25 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 - [Maintainers](#maintainers)
 - [Sources and rights](#sources-and-rights)
 
+### Review status
+
+| Current notebook status / 公開版のレビュー状態 | Count / 件数 |
+| --- | ---: |
+| 未レビュー / Not yet reviewed | 580 |
+| レビュー通過 / Review passed | 0 |
+| レビュー後改訂 / Revised after review | 2 |
+| 要改訂 / Revision requested | 23 |
+| 根拠不足 / Insufficient evidence | 0 |
+
+Each status refers to the current public version. **Revised after review** opens the revision notes and the passed re-review.
+**レビュー後改訂**から、公開版の変更内容と再レビュー結果を確認できます。
+
 ### Notebook index
 
-Review status applies to the version currently published. **Not yet reviewed** means no public review matches that version. **Revised after review** links to the changes and the passed re-review.
-
-レビュー状態は現在の公開版に対応します。**未レビュー**は、その版に対応する公開レビュー記録がない状態です。**レビュー後改訂**から変更内容と再レビューの結果を確認できます。
+No matching public review is recorded for notebooks labeled **Not yet reviewed**. **未レビュー**は、公開中の版に対応するレビュー記録がない状態です。
 
 <details>
-<summary>Browse all 604 AI-verified notebooks alphabetically</summary>
+<summary>Browse all 605 AI-verified notebooks alphabetically</summary>
 
 - [3D fruit orchard reconstruction and geometric parameter estimation using LiDAR-based SLAM systems](notebooks/p-a9033d538e3dfdc0c43a119e64732590.ipynb) · [Open in Colab](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-a9033d538e3dfdc0c43a119e64732590.ipynb) · 未レビュー / Not yet reviewed<br><sub><b>Journal:</b> Remote Sensing for Agriculture, Ecosystems, and Hydrology XXVII<br><b>Authors:</b> Eduard Gregorio · Marc Felip-Pomés · José A. Martínez-Casasnovas · Jordi Llorens-Calveras · Ricardo Sanz-Cortiella · José M. Plata-Moreno · Jaume Lordan · Alexandre Escolà · Jordi Gené-Mola</sub>
 - [3D plant phenotyping from a single image: learning fine-scale organ morphology with monocular depth estimation](notebooks/p-0ab7fba09c2a46cd0cec4ef8db687835.ipynb) · [Open in Colab](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-0ab7fba09c2a46cd0cec4ef8db687835.ipynb) · 未レビュー / Not yet reviewed<br><sub><b>Journal:</b> Computers and Electronics in Agriculture<br><b>Authors:</b> Yue Zhuo · Fengqi You</sub>
@@ -364,6 +376,7 @@ Review status applies to the version currently published. **Not yet reviewed** m
 - [LCE-Net: A Lightweight Attention-Enhanced EfficientNet for Potato Leaf Disease Classification](notebooks/p-b07795c4bf5a22ada2f6d43951659cd7.ipynb) · [Open in Colab](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-b07795c4bf5a22ada2f6d43951659cd7.ipynb) · 未レビュー / Not yet reviewed<br><sub><b>Journal:</b> Potato research<br><b>Authors:</b> Li S, Mou F, Teng L.</sub>
 - [Leaf hyperspectral reflectance detects pre‐visual stress to Fusarium wilt in strawberries](notebooks/p-e52631a9ae3fc7c0ee275c8d6d5a2c5a.ipynb) · [Open in Colab](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-e52631a9ae3fc7c0ee275c8d6d5a2c5a.ipynb) · 未レビュー / Not yet reviewed<br><sub><b>Journal:</b> The Plant Phenome Journal<br><b>Authors:</b> Jessie Au · Christopher Y. S. Wong · Dominique D. A. Pincot · Frank N. Martin · Rishav Ray · J. Mason Earles · Troy S. Magney</sub>
 - [Leaf only SAM: A segment anything pipeline for zero-shot automated leaf segmentation](notebooks/p-c6af16665dcb52b411df4d86a9bb7ce1.ipynb) · [Open in Colab](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-c6af16665dcb52b411df4d86a9bb7ce1.ipynb) · 未レビュー / Not yet reviewed<br><sub><b>Journal:</b> Smart Agricultural Technology<br><b>Authors:</b> Dominic Williams · Fraser Macfarlane · Avril Britten</sub>
+- [Leaf reflectance spectra capture the evolutionary history of seed plants.](notebooks/p-0500b4b40d2980642430ba850645e8ba.ipynb) · [Open in Colab](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-0500b4b40d2980642430ba850645e8ba.ipynb) · 未レビュー / Not yet reviewed<br><sub><b>Journal:</b> The New phytologist<br><b>Authors:</b> Meireles JE, Cavender-Bares J, Townsend PA, Ustin S, Gamon JA, Schweiger AK, Schaepman ME, Asner GP, Martin RE, Singh A, Schrodt F, Chlus A, O&#x27;Meara BC.</sub>
 - [LeafArea Package: A Tool for Estimating Leaf Area in Andean Fruit Species](notebooks/p-733c8706d8b237503cb84a1dea7532f4.ipynb) · [Open in Colab](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-733c8706d8b237503cb84a1dea7532f4.ipynb) · 未レビュー / Not yet reviewed<br><sub><b>Journal:</b> International Journal of Plant Biology<br><b>Authors:</b> Pedro Alexander Velasquez-Vasconez · Danita Andrade Díaz</sub>
 - [LeafContourEFD: a reproducible workflow for elliptic Fourier analysis with orientation normalization and lateral asymmetry](notebooks/p-4c443930b9a6c1cd7cc4e3252c96a71b.ipynb) · [Open in Colab](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-4c443930b9a6c1cd7cc4e3252c96a71b.ipynb) · 未レビュー / Not yet reviewed<br><sub><b>Journal:</b> Journal not supplied<br><b>Authors:</b> Konrai K, Ito R, Sunayama S, Omura K, Isagi Y, Kitajima K, Onoda Y.</sub>
 - [LeafGen: Structure-aware Leaf Image Generation for Annotation-free Leaf Instance Segmentation.](notebooks/p-07c9da3eccfa6f320360b76303c5390b.ipynb) · [Open in Colab](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-07c9da3eccfa6f320360b76303c5390b.ipynb) · 未レビュー / Not yet reviewed<br><sub><b>Journal:</b> Plant phenomics (Washington, D.C.)<br><b>Authors:</b> Asada N, Liu X, Xu K, Miyakawa R, Yang Y, Santo H, Toda Y, Okura F.</sub>
@@ -662,7 +675,7 @@ Review status applies to the version currently published. **Not yet reviewed** m
 - [Page 10: notebooks 451–500](catalog/page-010.md)
 - [Page 11: notebooks 501–550](catalog/page-011.md)
 - [Page 12: notebooks 551–600](catalog/page-012.md)
-- [Page 13: notebooks 601–604](catalog/page-013.md)
+- [Page 13: notebooks 601–605](catalog/page-013.md)
 
 <!-- notebook-index:end -->
 
@@ -678,12 +691,12 @@ Review status applies to the version currently published. **Not yet reviewed** m
 
 <!-- publication-table:start -->
 
-Showing the 2 most recently published notebooks of 604.
+Showing the 2 most recently published notebooks of 605.
 
 | Paper and run details | Preview |
 | --- | --- |
-| **SCD-YOLO: a lightweight cotton leaf disease detector with a class-adaptive localization loss.**<br><sub><b>Journal:</b> Frontiers in Plant Science<br><b>Authors:</b> Yichen Wang · Shuangyuan Li · Ji Ge · Yuli He</sub><br><sub>public_id: <code>p-2bb1af556e6fd1d84d9a58f15005c14c</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-2bb1af556e6fd1d84d9a58f15005c14c) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.3389/fpls.2026.2003471) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-2bb1af556e6fd1d84d9a58f15005c14c.ipynb) [![Compute: T4 GPU](https://img.shields.io/badge/compute-T4%20GPU-blue?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-2bb1af556e6fd1d84d9a58f15005c14c.ipynb) ![Validated 2026-12-12](https://img.shields.io/badge/validated-2026--12--12-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Evaluates the released SCD-YOLO and YOLOv13n seed-0 checkpoints with the authors&#x27; protocol on the 418-image independent cotton test split, reproducing the paper&#x27;s Table 5 metrics within seed variation; training and ablations are out of scope.</sub><br><br><sub><b>Semantic tags:</b> crop:cotton, environment:field, organ:leaf, task:object_detection, trait:disease_symptoms</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-2bb1af556e6fd1d84d9a58f15005c14c.ipynb"><img src="assets/previews/p-2bb1af556e6fd1d84d9a58f15005c14c.png" width="400" alt="Deterministic test image from the authors&#x27; Zenodo dataset with their ground-truth disease annotations (first test file, name-sorted)." /></a><br><sub>Deterministic test image from the authors&#x27; Zenodo dataset with their ground-truth disease annotations (first test file, name-sorted).</sub> |
-| **Manual Labelling Artificially Inflates Deep Learning‐Based Segmentation Performance on RGB Images of Closed Canopy: Validation Using Terrestrial Laser Scanning**<br><sub><b>Journal:</b> Remote Sensing in Ecology and Conservation<br><b>Authors:</b> M. J. Allen · H. J. F. Owen · S. W. D. Grieve · E. R. Lines</sub><br><sub>public_id: <code>p-c73291c23c20651dc3a0ca9e5ddda135</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-c73291c23c20651dc3a0ca9e5ddda135) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1002/rse2.70106) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-c73291c23c20651dc3a0ca9e5ddda135.ipynb) [![Compute: T4 GPU](https://img.shields.io/badge/compute-T4%20GPU-blue?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-c73291c23c20651dc3a0ca9e5ddda135.ipynb) ![Validated 2026-12-11](https://img.shields.io/badge/validated-2026--12--11-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Single-plot SPA36 TLS-validated evaluation: pretrained DeepForest and Detectree2 were run on the plot orthomosaic and scored against TLS crown annotations with the authors&#x27; AP50/AP75/F1 procedure (reduced grid; canopy height subset omitted because the public annotations carry no tree heights).</sub><br><br><sub><b>Semantic tags:</b> environment:aerial, modality:point_cloud, modality:rgb, organ:whole_plant, task:segmentation</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-c73291c23c20651dc3a0ca9e5ddda135.ipynb"><img src="assets/previews/p-c73291c23c20651dc3a0ca9e5ddda135.png" width="400" alt="SPA36 drone orthomosaic with the 37 TLS-derived reference crown polygons (green) used as independent validation labels." /></a><br><sub>SPA36 drone orthomosaic with the 37 TLS-derived reference crown polygons (green) used as independent validation labels.</sub> |
+| **Leaf reflectance spectra capture the evolutionary history of seed plants.**<br><sub><b>Journal:</b> The New phytologist<br><b>Authors:</b> Meireles JE, Cavender-Bares J, Townsend PA, Ustin S, Gamon JA, Schweiger AK, Schaepman ME, Asner GP, Martin RE, Singh A, Schrodt F, Chlus A, O&#x27;Meara BC.</sub><br><sub>public_id: <code>p-0500b4b40d2980642430ba850645e8ba</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-0500b4b40d2980642430ba850645e8ba) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1111/nph.16771) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-0500b4b40d2980642430ba850645e8ba.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-0500b4b40d2980642430ba850645e8ba.ipynb) ![Validated 2026-12-12](https://img.shields.io/badge/validated-2026--12--12-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Executed the authors&#x27; pinned R simulation (OUM trait evolution, PROSPECT-5 spectra, per-wavelength BM1/BMM/OU1/OUM AIC weights) on one seeded 50-tip example; OUM is preferred in the visible band - a partial demonstration, not the paper&#x27;s empirical analyses.</sub><br><sub><b>Review:</b> 未レビュー / Not yet reviewed</sub><br><br><sub><b>Semantic tags:</b> modality:spectral, organ:leaf, task:classification, trait:leaf_traits</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-0500b4b40d2980642430ba850645e8ba.ipynb"><img src="assets/previews/p-0500b4b40d2980642430ba850645e8ba.png" width="400" alt="Author four-panel figure reproduced from the pinned simulation script: regime tree, Cab traitgram, per-tip spectral deviations from the ancestor, and OUM Akaike weight per wavelength." /></a><br><sub>Author four-panel figure reproduced from the pinned simulation script: regime tree, Cab traitgram, per-tip spectral deviations from the ancestor, and OUM Akaike weight per wavelength.</sub> |
+| **SCD-YOLO: a lightweight cotton leaf disease detector with a class-adaptive localization loss.**<br><sub><b>Journal:</b> Frontiers in Plant Science<br><b>Authors:</b> Yichen Wang · Shuangyuan Li · Ji Ge · Yuli He</sub><br><sub>public_id: <code>p-2bb1af556e6fd1d84d9a58f15005c14c</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-2bb1af556e6fd1d84d9a58f15005c14c) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.3389/fpls.2026.2003471) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-2bb1af556e6fd1d84d9a58f15005c14c.ipynb) [![Compute: T4 GPU](https://img.shields.io/badge/compute-T4%20GPU-blue?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-2bb1af556e6fd1d84d9a58f15005c14c.ipynb) ![Validated 2026-12-12](https://img.shields.io/badge/validated-2026--12--12-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Evaluates the released SCD-YOLO and YOLOv13n seed-0 checkpoints with the authors&#x27; protocol on the 418-image independent cotton test split, reproducing the paper&#x27;s Table 5 metrics within seed variation; training and ablations are out of scope.</sub><br><sub><b>Review:</b> 未レビュー / Not yet reviewed</sub><br><br><sub><b>Semantic tags:</b> crop:cotton, environment:field, organ:leaf, task:object_detection, trait:disease_symptoms</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-2bb1af556e6fd1d84d9a58f15005c14c.ipynb"><img src="assets/previews/p-2bb1af556e6fd1d84d9a58f15005c14c.png" width="400" alt="Deterministic test image from the authors&#x27; Zenodo dataset with their ground-truth disease annotations (first test file, name-sorted)." /></a><br><sub>Deterministic test image from the authors&#x27; Zenodo dataset with their ground-truth disease annotations (first test file, name-sorted).</sub> |
 
 <!-- publication-table:end -->
 

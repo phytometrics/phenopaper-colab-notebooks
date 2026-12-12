@@ -27,8 +27,9 @@ Notebook publication does not approve a Paper, Tool, or Repository for the Pheno
 
 Follow [the DGX independent review workflow](docs/independent-review.md). Reviewed replacements preserve the first notebook, its preview and a revision summary in `archive/`. Prepare them as one commit on a task branch and publish through a PR.
 
-The alphabetical README index shows the independent review status of each current
-publication. It matches public review records to the notebook and preview hashes.
+The README shows a review-status tally, plus the independent review status of each
+current publication in the alphabetical index and recent notebook rows. It
+matches public review records to the notebook and preview hashes.
 Reviewed revisions link to the matching archive section with the changes and
 passed re-review. Include the generated README when committing public records from
 `quality_review.py stage-reviews`. The notebook publisher also refreshes the index
@@ -62,6 +63,8 @@ and execution previews. `publication.json` remains the source of truth.
 `python3 tools/publication.py render` regenerates these files, and `render --check`
 checks page membership and contents as well as README and images. The publish
 transaction stages catalog pages along with README so the next worker publication
-retains pagination. Do not manually append full tables back into README.
+retains pagination. Run the byte-for-byte montage check in the publishing
+environment with the same fonts and PNG encoder. Do not manually append full
+tables back into README.
 
 Limit documentation: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
