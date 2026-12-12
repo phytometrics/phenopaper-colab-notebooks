@@ -22275,6 +22275,33 @@
         "alt": "PCA of the multiscale venation phenotype space (author Fig. 4 reproduction), coloured by minimum vein scale r_min, regenerated from the ORA data deposit.",
         "caption": "PCA of the multiscale venation phenotype space (author Fig. 4 reproduction), coloured by minimum vein scale r_min, regenerated from the ORA data deposit."
       }
+    },
+    {
+      "public_id": "p-fec530bf63b57f94fb6a0ca71ea4c814",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "MarrowQuant Across Aging and Aplasia: A Digital Pathology Workflow for Quantification of Bone Marrow Compartments in Histological Sections.",
+      "journal": "Frontiers in endocrinology",
+      "authors": [
+        "Tratwal J, Bekri D, Boussema C, Sarkis R, Kunz N, Koliqi T, Rojas-Sutterlin S, Schyrr F, Tavakol DN, Campos V, Scheller EL, Sarro R, Bárcena C, Bisig B, Nardi V, de Leval L, Burri O, Naveiras O."
+      ],
+      "doi": "10.3389/fendo.2020.00480",
+      "compute": "CPU",
+      "validated_on": "2026-12-12",
+      "demonstration": "Runs the authors' MarrowQuant QuPath pipeline headlessly on one 8-week mouse femur H&E section from IDR idr0096 and exports the paper's compartment areas, cellularity, adiposity and adipocyte counts; annotations are computed automatically instead of hand-drawn, so absolute values are demonstration-grade only.",
+      "semantic_tags": [],
+      "preview": {
+        "alt": "F8wk RF 6 femur H&E section (IDR idr0096 img 13461721) with the MarrowQuant compartment detections (Bone, Adipocytes, IMV, HematoCells) produced by the authors' pipeline in this run",
+        "caption": "F8wk RF 6 femur H&E section (IDR idr0096 img 13461721) with the MarrowQuant compartment detections (Bone, Adipocytes, IMV, HematoCells) produced by the authors' pipeline in this run"
+      }
     }
   ]
 }
