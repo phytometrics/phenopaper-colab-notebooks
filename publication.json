@@ -22244,6 +22244,37 @@
         "alt": "Original herbarium specimen scan (B100206980) with the authors' intact-leaf PASCAL VOC annotations drawn as green boxes",
         "caption": "Original herbarium specimen scan (B100206980) with the authors' intact-leaf PASCAL VOC annotations drawn as green boxes"
       }
+    },
+    {
+      "public_id": "p-a844b697fd04eef9d7c99abe4b59046a",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Linking functional traits to multiscale statistics of leaf venation networks.",
+      "journal": "The New phytologist",
+      "authors": [
+        "Blonder B, Both S, Jodra M, Xu H, Fricker M, Matos IS, Majalap N, Burslem DFRP, Teh YA, Malhi Y."
+      ],
+      "doi": "10.1111/nph.16830",
+      "compute": "CPU",
+      "validated_on": "2026-12-12",
+      "demonstration": "Re-runs the authors' deposited R script (borneo_v4_analyze.R, ORA ODC-BY deposits) end-to-end on the full deposited dataset in Colab to regenerate main-text Figure 3 (multiscale venation statistics), the site table, Figure 4 (PCA, PC1 67.2%), Figure 5 (PLS) and Figure 7 (Blomberg's K); supplementary figures and the upstream CNN segmentation are out of scope.",
+      "semantic_tags": [
+        "organ:leaf",
+        "task:morphology",
+        "trait:leaf_traits"
+      ],
+      "preview": {
+        "alt": "PCA of the multiscale venation phenotype space (author Fig. 4 reproduction), coloured by minimum vein scale r_min, regenerated from the ORA data deposit.",
+        "caption": "PCA of the multiscale venation phenotype space (author Fig. 4 reproduction), coloured by minimum vein scale r_min, regenerated from the ORA data deposit."
+      }
     }
   ]
 }
