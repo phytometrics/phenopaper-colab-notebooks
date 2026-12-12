@@ -7,6 +7,7 @@ Only notebook JSON and its saved PNG outputs are read. Notebook code is never ru
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import generation
 import base64
 import binascii
@@ -133,7 +134,7 @@ def bibliography(entry: dict) -> str:
     return f"<sub><b>Journal:</b> {journal}<br><b>Authors:</b> {authors}</sub>"
 
 
-def row(entry: dict) -> str:
+def row(entry: dict, review_status: str = "") -> str:
     public_id = entry["public_id"]
     colab = f"https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/{public_id}.ipynb"
     paper = f"https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/{public_id}"
@@ -150,6 +151,8 @@ def row(entry: dict) -> str:
     details += f"![Validated {entry['validated_on']}](https://img.shields.io/badge/validated-{date_badge}-6c757d?style=flat-square) "
     details += "<br><sub><b>Generated with:</b> " + html.escape(generation.summary(entry.get("generation"))) + "</sub>"
     details += f"<br><sub><b>Demonstration:</b> {html.escape(entry['demonstration'])}</sub>"
+    if review_status:
+        details += f"<br><sub><b>Review:</b> {review_status}</sub>"
     if entry["semantic_tags"]:
         details += f"<br><br><sub><b>Semantic tags:</b> {', '.join(entry['semantic_tags'])}</sub>"
     preview = entry.get("preview")
@@ -404,15 +407,34 @@ def sync_catalog(data: dict, check: bool = False) -> None:
         (directory / name).unlink()
 
 
-def render_notebook_index(data: dict) -> str:
+REVIEW_LABELS = {
+    "unreviewed": "未レビュー / Not yet reviewed",
+    "pass": "レビュー通過 / Review passed",
+    "revised": "レビュー後改訂 / Revised after review",
+    "revise": "要改訂 / Revision requested",
+    "insufficient_evidence": "根拠不足 / Insufficient evidence",
+}
+
+
+def review_label(review: tuple[str, str] | None) -> str:
+    if review is None:
+        return REVIEW_LABELS["unreviewed"]
+    status, detail = review
+    return f"[{REVIEW_LABELS[status]}]({detail})"
+
+
+def render_notebook_index(data: dict, reviews: dict[str, tuple[str, str]]) -> str:
     entries = sorted(data["notebooks"], key=lambda entry: (entry["title"].casefold(), entry["public_id"]))
+    counts = Counter(status for status, _ in reviews.values())
+    counts["unreviewed"] = len(entries) - len(reviews)
     items = []
     for entry in entries:
         public_id = entry["public_id"]
         title = html.escape(entry["title"]).replace(chr(92), chr(92) * 2).replace("[", chr(92) + "[").replace("]", chr(92) + "]")
         notebook = f"notebooks/{public_id}.ipynb"
         colab = f"https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/{notebook}"
-        items.append(f"- [{title}]({notebook}) · [Open in Colab]({colab})<br>{bibliography(entry)}")
+        status = review_label(reviews.get(public_id))
+        items.append(f"- [{title}]({notebook}) · [Open in Colab]({colab}) · {status}<br>{bibliography(entry)}")
     catalog_links = [
         f"- [Page {number}: notebooks {start + 1}–{start + len(page)}](catalog/page-{number:03d}.md)"
         for number, start, page in catalog_groups(data)
@@ -421,12 +443,13 @@ def render_notebook_index(data: dict) -> str:
         items.append("- No AI-verified notebooks have been published yet.")
 
     links = [
+        "- [Review status / レビュー状況](#review-status)",
         "- [Notebook index](#notebook-index)",
         "- [Failed attempts](FAILED.md)",
         "- [Unverified and incomplete notebooks](UNVERIFIED.md)",
     ]
     if (REPO / "PARTIALLY_VERIFIED.md").is_file():
-        links.insert(2, "- [Partially AI-verified notebooks](PARTIALLY_VERIFIED.md)")
+        links.insert(3, "- [Partially AI-verified notebooks](PARTIALLY_VERIFIED.md)")
     links.extend([
         "- [Validation and limitations](#validation-and-limitations)",
         "- [Maintainers](#maintainers)",
@@ -438,7 +461,19 @@ def render_notebook_index(data: dict) -> str:
         "",
         *links,
         "",
+        "### Review status",
+        "",
+        "| Current notebook status / 公開版のレビュー状態 | Count / 件数 |",
+        "| --- | ---: |",
+        *(f"| {label} | {counts[status]:,} |" for status, label in REVIEW_LABELS.items()),
+        "",
+        "Each status refers to the current public version. **Revised after review** opens the revision notes and the passed re-review.",
+        "**レビュー後改訂**から、公開版の変更内容と再レビュー結果を確認できます。",
+        "",
         "### Notebook index",
+        "",
+        "No matching public review is recorded for notebooks labeled **Not yet reviewed**. "
+        "**未レビュー**は、公開中の版に対応するレビュー記録がない状態です。",
         "",
         "<details>",
         f"<summary>Browse all {count} AI-verified notebooks alphabetically</summary>",
@@ -470,12 +505,15 @@ def render(data: dict) -> str:
     current = before_summary + SUMMARY_START + "\n" + card + "\n" + SUMMARY_END + after_summary
     before, rest = current.split(INDEX_START, 1)
     _, after = rest.split(INDEX_END, 1)
-    index = render_notebook_index(data)
+    reviews = review_records.current_reviews(REPO, {entry["public_id"] for entry in data["notebooks"]})
+    index = render_notebook_index(data, reviews)
     current = before + INDEX_START + "\n" + index + "\n" + INDEX_END + after
     recent = list(reversed(data["notebooks"]))[:2]
     table = f"Showing the {len(recent)} most recently published notebooks of {count}."
     if recent:
-        table += "\n\n" + TABLE_HEADER + "\n" + "\n".join(row(entry) for entry in recent)
+        table += "\n\n" + TABLE_HEADER + "\n" + "\n".join(
+            row(entry, review_label(reviews.get(entry["public_id"]))) for entry in recent
+        )
     before, rest = current.split(START, 1)
     _, after = rest.split(END, 1)
     result = before + START + "\n\n" + table + "\n\n" + END + after

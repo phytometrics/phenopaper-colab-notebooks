@@ -27,6 +27,14 @@ Notebook publication does not approve a Paper, Tool, or Repository for the Pheno
 
 Follow [the DGX independent review workflow](docs/independent-review.md). Reviewed replacements preserve the first notebook, its preview and a revision summary in `archive/`. Prepare them as one commit on a task branch and publish through a PR.
 
+The README shows a review-status tally, plus the independent review status of each
+current publication in the alphabetical index and recent notebook rows. It
+matches public review records to the notebook and preview hashes.
+Reviewed revisions link to the matching archive section with the changes and
+passed re-review. Include the generated README when committing public records from
+`quality_review.py stage-reviews`. The notebook publisher also refreshes the index
+when publishing new or revised notebooks.
+
 ## Unverified references
 
 The operator authorizes automatic publication of partial/incomplete notebooks using `python3 tools/publish_unverified.py publish --public-id PUBLIC_ID --run-dir RUN_DIR --status failed --reason REASON`. This only reads notebook JSON and never executes scientific code. It clears outputs in the published draft, adds an opening notice, preserves the original DGX run, and updates `unverified.json` and `UNVERIFIED.md`. It does not update `publication.json` or the AI-verified SVG count. No manual login validation is performed. Papers with no authored code get an attempt reason in PhenoPaper but no placeholder notebook. Every failed queue outcome is also added to [`FAILED.md`](FAILED.md), with the recorded reason and a PhenoPaper link; a draft link appears only when a notebook exists. `failures.json` is the source for that page and is updated by the queue publisher. Only a later fresh AI-verified execution can promote a notebook into the AI-verified manifest; historical draft files remain reference artifacts.
@@ -55,6 +63,8 @@ and execution previews. `publication.json` remains the source of truth.
 `python3 tools/publication.py render` regenerates these files, and `render --check`
 checks page membership and contents as well as README and images. The publish
 transaction stages catalog pages along with README so the next worker publication
-retains pagination. Do not manually append full tables back into README.
+retains pagination. Run the byte-for-byte montage check in the publishing
+environment with the same fonts and PNG encoder. Do not manually append full
+tables back into README.
 
 Limit documentation: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes

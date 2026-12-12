@@ -17,6 +17,7 @@ import sys
 import tempfile
 
 from PIL import Image
+import publication
 import review_model
 import review_records as records
 
@@ -498,7 +499,8 @@ def stage_reviews(paths):
     for record in checked:
         records.save_record(REPO, record)
     records.update_reviews(REPO)
-    print("Prepared reviews/index.md and records. Inspect and commit them on this branch.")
+    publication.README.write_text(publication.render(publication.load_manifest()), encoding="utf-8")
+    print("Prepared README.md, reviews/index.md and records. Inspect and commit them on this branch.")
 
 
 def revise(args, original):

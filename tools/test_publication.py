@@ -1,8 +1,11 @@
+import io
 import json
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+
+from PIL import Image
 
 import publication
 
@@ -24,11 +27,24 @@ class PublicationTests(unittest.TestCase):
         data = publication.load_manifest()
         self.assertGreater(len(data["notebooks"]), 0)
         self.assertEqual(publication.render(data), publication.README.read_text(encoding="utf-8"))
-        self.assertEqual(publication.render_montage(data), publication.MONTAGE.read_bytes())
+        self.assertEqual(publication.render_summary(data), publication.SUMMARY.read_text(encoding="utf-8"))
+
+    def test_montage_png_is_readable_at_the_documented_size(self):
+        data = publication.load_manifest()
+        sample = publication.select_montage_entries(data["notebooks"], limit=1)
+        self.assertEqual(len(sample), 1)
+        # Exact image bytes depend on the fonts and PNG encoder on the host.
+        with Image.open(io.BytesIO(publication.render_montage({"notebooks": sample}))) as rendered:
+            self.assertEqual((rendered.format, rendered.size), ("PNG", (1200, 630)))
+            rendered.verify()
+        with Image.open(publication.MONTAGE) as saved:
+            self.assertEqual((saved.format, saved.size), ("PNG", (1200, 630)))
+            saved.verify()
 
     def test_readme_index_links_every_notebook_directly(self):
         data = publication.load_manifest()
-        index = publication.render_notebook_index(data)
+        reviews = publication.review_records.current_reviews(publication.REPO, {entry["public_id"] for entry in data["notebooks"]})
+        index = publication.render_notebook_index(data, reviews)
         found = __import__('re').findall(r'\]\(notebooks/(p-[0-9a-f]+)\.ipynb\)', index)
         expected = [e["public_id"] for e in sorted(data["notebooks"], key=lambda e: (e["title"].casefold(), e["public_id"]))]
         self.assertEqual(found, expected)
@@ -37,6 +53,29 @@ class PublicationTests(unittest.TestCase):
         self.assertNotIn("<details open", index)
         for public_id in expected:
             self.assertIn(f"blob/main/notebooks/{public_id}.ipynb", index)
+        notebook_rows = [line for line in index.splitlines() if "Open in Colab" in line]
+        self.assertEqual(len(notebook_rows), len(expected))
+        for row in notebook_rows:
+            self.assertEqual(sum(label in row for label in publication.REVIEW_LABELS.values()), 1)
+
+    def test_readme_links_to_the_exact_review_or_revision_details(self):
+        entry = publication.load_manifest()["notebooks"][0]
+        paper = entry["public_id"]
+        for status, label, target in (
+            ("pass", "レビュー通過 / Review passed", f"reviews/records/{paper}/pass.json"),
+            ("revised", "レビュー後改訂 / Revised after review", f"archive/{paper}/README.md#revision-123456abcdef"),
+            ("revise", "要改訂 / Revision requested", f"reviews/records/{paper}/revise.json"),
+            ("insufficient_evidence", "根拠不足 / Insufficient evidence", f"reviews/records/{paper}/evidence.json"),
+        ):
+            with self.subTest(status=status):
+                reviews = {paper: (status, target)}
+                output = publication.render_notebook_index({"notebooks": [entry]}, reviews)
+                self.assertIn(f"[{label}]({target})", output)
+                self.assertIn(f"| {label} | 1 |", output)
+                self.assertIn("| 未レビュー / Not yet reviewed | 0 |", output)
+                with patch.object(publication.review_records, "current_reviews", return_value=reviews):
+                    full_readme = publication.render({"notebooks": [entry]})
+                self.assertIn(f"<b>Review:</b> [{label}]({target})", full_readme)
 
     def test_paginated_catalog_preserves_every_notebook_and_preview(self):
         data = publication.load_manifest()

@@ -260,6 +260,69 @@ class IndependentQualityTest(unittest.TestCase):
             self.assertEqual((repo/"archive"/"README.md").read_text().count(PID), 2)
             self.assertFalse((repo/"notebooks").exists())
 
+    def test_public_review_status_matches_current_notebook_and_preview(self):
+        with TemporaryDirectory() as folder:
+            repo = Path(folder)
+            old, new = nb(), nb("print(2)")
+            old_preview, new_preview = png("red"), png("blue")
+            notebook = repo / "notebooks" / f"{PID}.ipynb"
+            preview = repo / "assets" / "previews" / f"{PID}.png"
+            notebook.parent.mkdir()
+            preview.parent.mkdir(parents=True)
+            notebook.write_bytes(old)
+            preview.write_bytes(old_preview)
+            self.assertEqual(records.current_reviews(repo, {PID}), {})
+
+            passed = record(old, old_preview)
+            records.save_record(repo, passed)
+            self.assertEqual(records.current_reviews(repo, {PID})[PID],
+                             ("pass", records.record_path(repo, passed).relative_to(repo).as_posix()))
+            preview.write_bytes(new_preview)
+            self.assertEqual(records.current_reviews(repo, {PID}), {})
+
+            before, after = record(old, old_preview, True), record(new, new_preview, parent=old)
+            notebook.write_bytes(new)
+            records.save_record(repo, after)
+            self.assertEqual(records.current_reviews(repo, {PID}), {})
+
+            entry = {"title": "Example", "validated_on": "2026-12-08"}
+            records.archive_revision(repo, entry, old, old_preview, new, before, after, SHA, "Corrected calculation")
+            short_sha = records.digest(new)[:12]
+            self.assertEqual(records.current_reviews(repo, {PID})[PID],
+                             ("revised", f"archive/{PID}/README.md#revision-{short_sha}"))
+            notebook.write_bytes(old)
+            preview.write_bytes(old_preview)
+            self.assertEqual(records.current_reviews(repo, {PID})[PID][0], "revise")
+
+    def test_stage_reviews_refreshes_readme_from_the_public_record(self):
+        with TemporaryDirectory() as folder:
+            repo = Path(folder)
+            notebook = nb()
+            published = repo / "notebooks" / f"{PID}.ipynb"
+            published.parent.mkdir()
+            published.write_bytes(notebook)
+            candidate = repo / "checked-review.json"
+            checked = record(notebook, None)
+            records.dump(candidate, checked)
+
+            publisher = quality.publication
+            readme = repo / "README.md"
+            readme.write_bytes(publisher.README.read_bytes())
+            entry = dict(publisher.load_manifest()["notebooks"][0], public_id=PID, preview=None)
+            with (patch.object(quality, "REPO", repo),
+                  patch.object(quality, "git", side_effect=[b"codex/fixture", SHA.encode()]),
+                  patch.object(quality, "source", return_value=(entry, notebook, None)),
+                  patch.object(quality, "blob", return_value=notebook),
+                  patch.object(publisher, "REPO", repo),
+                  patch.object(publisher, "README", readme),
+                  patch.object(publisher, "load_manifest", return_value={"notebooks": [entry]})):
+                quality.stage_reviews([candidate])
+
+            detail = records.record_path(repo, checked).relative_to(repo).as_posix()
+            self.assertIn(f"[レビュー通過 / Review passed]({detail})", readme.read_text())
+            self.assertIn("| レビュー通過 / Review passed | 1 |", readme.read_text())
+            self.assertIn(detail.removeprefix("reviews/"), (repo / "reviews" / "index.md").read_text())
+
     def test_stale_notebook_and_wrong_candidate_refuse_before_writing_archive(self):
         with TemporaryDirectory() as folder:
             repo = Path(folder)
