@@ -22152,6 +22152,38 @@
         "alt": "Deterministic test image from the authors' Zenodo dataset with their ground-truth disease annotations (first test file, name-sorted).",
         "caption": "Deterministic test image from the authors' Zenodo dataset with their ground-truth disease annotations (first test file, name-sorted)."
       }
+    },
+    {
+      "public_id": "p-0500b4b40d2980642430ba850645e8ba",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Leaf reflectance spectra capture the evolutionary history of seed plants.",
+      "journal": "The New phytologist",
+      "authors": [
+        "Meireles JE, Cavender-Bares J, Townsend PA, Ustin S, Gamon JA, Schweiger AK, Schaepman ME, Asner GP, Martin RE, Singh A, Schrodt F, Chlus A, O'Meara BC."
+      ],
+      "doi": "10.1111/nph.16771",
+      "compute": "CPU",
+      "validated_on": "2026-12-12",
+      "demonstration": "Executed the authors' pinned R simulation (OUM trait evolution, PROSPECT-5 spectra, per-wavelength BM1/BMM/OU1/OUM AIC weights) on one seeded 50-tip example; OUM is preferred in the visible band - a partial demonstration, not the paper's empirical analyses.",
+      "semantic_tags": [
+        "modality:spectral",
+        "organ:leaf",
+        "task:classification",
+        "trait:leaf_traits"
+      ],
+      "preview": {
+        "alt": "Author four-panel figure reproduced from the pinned simulation script: regime tree, Cab traitgram, per-tip spectral deviations from the ancestor, and OUM Akaike weight per wavelength.",
+        "caption": "Author four-panel figure reproduced from the pinned simulation script: regime tree, Cab traitgram, per-tip spectral deviations from the ancestor, and OUM Akaike weight per wavelength."
+      }
     }
   ]
 }
