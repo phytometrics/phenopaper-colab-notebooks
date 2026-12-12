@@ -22302,6 +22302,38 @@
         "alt": "F8wk RF 6 femur H&E section (IDR idr0096 img 13461721) with the MarrowQuant compartment detections (Bone, Adipocytes, IMV, HematoCells) produced by the authors' pipeline in this run",
         "caption": "F8wk RF 6 femur H&E section (IDR idr0096 img 13461721) with the MarrowQuant compartment detections (Bone, Adipocytes, IMV, HematoCells) produced by the authors' pipeline in this run"
       }
+    },
+    {
+      "public_id": "p-400bd0af32a61ebc129ff7a7bb18d3f8",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Modeling winter survival in cereals: An interactive tool",
+      "journal": "Crop Science.",
+      "authors": [
+        "Byrns BM, Greer KJ, Fowler DB."
+      ],
+      "doi": "10.1002/csc2.20246",
+      "compute": "CPU",
+      "validated_on": "2026-12-13",
+      "demonstration": "Headless single-cultivar (Norstar) WCSM winter-survival simulation for the bundled 1990-91 Prague-area example site-year using the authors' pinned R model code; Shiny GUI interactions are not reproduced.",
+      "semantic_tags": [
+        "task:stress_disease",
+        "trait:growth_development",
+        "trait:stress_response",
+        "trait:temperature"
+      ],
+      "preview": {
+        "alt": "WCSM results plot for the bundled example: measured crown temperature (blue) versus predicted LT50 acclimating to the Norstar limit of -24 C (dashed orange), with photoperiod/vernalization saturation markers.",
+        "caption": "WCSM results plot for the bundled example: measured crown temperature (blue) versus predicted LT50 acclimating to the Norstar limit of -24 C (dashed orange), with photoperiod/vernalization saturation markers."
+      }
     }
   ]
 }
