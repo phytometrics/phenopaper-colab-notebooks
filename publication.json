@@ -22214,6 +22214,36 @@
         "alt": "Cumulative chilling (Chilling Hours, Utah units), Chill Portions (Dynamic Model) and Growing Degree Hours accumulated over the released CHR example, 2020-01-01 to 2020-01-11",
         "caption": "Cumulative chilling (Chilling Hours, Utah units), Chill Portions (Dynamic Model) and Growing Degree Hours accumulated over the released CHR example, 2020-01-01 to 2020-01-11"
       }
+    },
+    {
+      "public_id": "p-ba6b55e4ecbe727780bfa2338ab602ef",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "GinJinn: An object-detection pipeline for automated feature extraction from herbarium specimens.",
+      "journal": "Applications in plant sciences",
+      "authors": [
+        "Ott T, Palm C, Vogt R, Oberprieler C."
+      ],
+      "doi": "10.1002/aps3.11351",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-12",
+      "demonstration": "Runs the authors' pinned GinJinn pipeline (Faster R-CNN Inception-ResNet v2, COCO init) end-to-end on the released Leucanthemum herbarium dataset, with the training schedule reduced from 12000 to 500 iterations to fit Colab, so paper-level mAP is not reproduced.",
+      "semantic_tags": [
+        "organ:leaf",
+        "task:object_detection"
+      ],
+      "preview": {
+        "alt": "Original herbarium specimen scan (B100206980) with the authors' intact-leaf PASCAL VOC annotations drawn as green boxes",
+        "caption": "Original herbarium specimen scan (B100206980) with the authors' intact-leaf PASCAL VOC annotations drawn as green boxes"
+      }
     }
   ]
 }
