@@ -37,6 +37,21 @@ class PublicationTests(unittest.TestCase):
         self.assertNotIn("<details open", index)
         for public_id in expected:
             self.assertIn(f"blob/main/notebooks/{public_id}.ipynb", index)
+        self.assertEqual(index.count(" / Not yet reviewed") + index.count(" / Review passed")
+                         + index.count(" / Revised after review") + index.count(" / Revision requested")
+                         + index.count(" / Insufficient evidence"), len(expected))
+
+    def test_readme_links_to_the_exact_review_or_revision_details(self):
+        entry = publication.load_manifest()["notebooks"][0]
+        paper = entry["public_id"]
+        for status, label, target in (
+            ("pass", "レビュー通過 / Review passed", f"reviews/records/{paper}/pass.json"),
+            ("revised", "レビュー後改訂 / Revised after review", f"archive/{paper}/README.md#revision-123456abcdef"),
+            ("revise", "要改訂 / Revision requested", f"reviews/records/{paper}/revise.json"),
+            ("insufficient_evidence", "根拠不足 / Insufficient evidence", f"reviews/records/{paper}/evidence.json"),
+        ):
+            with self.subTest(status=status), patch.object(publication.review_records, "current_reviews", return_value={paper: (status, target)}):
+                self.assertIn(f"[{label}]({target})", publication.render_notebook_index({"notebooks": [entry]}))
 
     def test_paginated_catalog_preserves_every_notebook_and_preview(self):
         data = publication.load_manifest()

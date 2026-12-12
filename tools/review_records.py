@@ -111,18 +111,59 @@ def save_record(repo, record, *, cache=False):
         dump(path, record)
 
 
-def update_reviews(repo):
-    root = repo / "reviews"
-    root.mkdir(exist_ok=True)
-    lines = ["# Independent notebook reviews", "", "Reviews describe a specific notebook version. They do not approve a PhenoPaper Catalog entry.",
-             "", "[Initial versions and revision notes](../archive/README.md)", "", "| Notebook | Version | Decision | Review |", "|---|---|---|---|"]
-    for path in sorted((root / "records").glob("*/*.json")):
+def public_records(repo):
+    for path in sorted((repo / "reviews" / "records").glob("*/*.json")):
         row = json.loads(path.read_bytes())
         pid, sha = path.parent.name, row["notebook_sha256"]
         if (not ID.fullmatch(pid) or not DIGEST.fullmatch(sha)
                 or row["public_id"] != pid or record_path(repo, row) != path
                 or row.get("result", {}).get("decision") not in {"pass", "revise", "insufficient_evidence"}):
             raise ValueError("Invalid stored review index row")
+        yield path, row
+
+
+def current_reviews(repo, public_ids) -> dict[str, tuple[str, str]]:
+    """Return status and repo-relative detail links for the published versions."""
+    candidates = {}
+    for path, record in public_records(repo):
+        pid = record["public_id"]
+        if pid in public_ids:
+            candidates.setdefault(pid, []).append((path, record))
+
+    statuses = {}
+    priority = {"revise": 0, "insufficient_evidence": 1, "revised": 2, "pass": 3}
+    for pid, reviews in candidates.items():
+        notebook_sha = digest((repo / "notebooks" / f"{pid}.ipynb").read_bytes())
+        preview = repo / "assets" / "previews" / f"{pid}.png"
+        preview_sha = digest(preview.read_bytes()) if preview.is_file() else None
+        matches = []
+        for path, record in reviews:
+            if record["notebook_sha256"] != notebook_sha or record["preview_sha256"] != preview_sha:
+                continue
+            decision = record["result"]["decision"]
+            detail = path.relative_to(repo).as_posix()
+            if record["parent_sha256"] is not None:
+                archive = f"archive/{pid}/README.md"
+                archive_path = repo / archive
+                heading = f"## Revision `{notebook_sha[:12]}`"
+                history = archive_path.read_text(encoding="utf-8") if archive_path.is_file() else ""
+                revision = history.partition(f"\n{heading}\n")[2].split("\n## ", 1)[0]
+                if decision != "pass" or f"](../../{detail})" not in revision:
+                    continue
+                decision, detail = "revised", f"{archive}#revision-{notebook_sha[:12]}"
+            matches.append((decision, detail))
+        if matches:
+            statuses[pid] = min(matches, key=lambda match: (priority[match[0]], match[1]))
+    return statuses
+
+
+def update_reviews(repo):
+    root = repo / "reviews"
+    root.mkdir(exist_ok=True)
+    lines = ["# Independent notebook reviews", "", "Reviews describe a specific notebook version. They do not approve a PhenoPaper Catalog entry.",
+             "", "[Initial versions and revision notes](../archive/README.md)", "", "| Notebook | Version | Decision | Review |", "|---|---|---|---|"]
+    for path, row in public_records(repo):
+        pid, sha = row["public_id"], row["notebook_sha256"]
         lines.append(f"| [{pid}](../notebooks/{pid}.ipynb) | `{sha[:12]}` | {row['result']['decision']} | [Record](records/{pid}/{path.name}) |")
     (root / "index.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

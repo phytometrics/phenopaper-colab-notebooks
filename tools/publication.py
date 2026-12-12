@@ -406,13 +406,22 @@ def sync_catalog(data: dict, check: bool = False) -> None:
 
 def render_notebook_index(data: dict) -> str:
     entries = sorted(data["notebooks"], key=lambda entry: (entry["title"].casefold(), entry["public_id"]))
+    reviews = review_records.current_reviews(REPO, {entry["public_id"] for entry in entries})
+    labels = {
+        "pass": "レビュー通過 / Review passed",
+        "revised": "レビュー後改訂 / Revised after review",
+        "revise": "要改訂 / Revision requested",
+        "insufficient_evidence": "根拠不足 / Insufficient evidence",
+    }
     items = []
     for entry in entries:
         public_id = entry["public_id"]
         title = html.escape(entry["title"]).replace(chr(92), chr(92) * 2).replace("[", chr(92) + "[").replace("]", chr(92) + "]")
         notebook = f"notebooks/{public_id}.ipynb"
         colab = f"https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/{notebook}"
-        items.append(f"- [{title}]({notebook}) · [Open in Colab]({colab})<br>{bibliography(entry)}")
+        review = reviews.get(public_id)
+        status = f"[{labels[review[0]]}]({review[1]})" if review else "未レビュー / Not yet reviewed"
+        items.append(f"- [{title}]({notebook}) · [Open in Colab]({colab}) · {status}<br>{bibliography(entry)}")
     catalog_links = [
         f"- [Page {number}: notebooks {start + 1}–{start + len(page)}](catalog/page-{number:03d}.md)"
         for number, start, page in catalog_groups(data)
@@ -439,6 +448,12 @@ def render_notebook_index(data: dict) -> str:
         *links,
         "",
         "### Notebook index",
+        "",
+        "Review status applies to the version currently published. **Not yet reviewed** means no public review matches that version. "
+        "**Revised after review** links to the changes and the passed re-review.",
+        "",
+        "レビュー状態は現在の公開版に対応します。**未レビュー**は、その版に対応する公開レビュー記録がない状態です。"
+        "**レビュー後改訂**から変更内容と再レビューの結果を確認できます。",
         "",
         "<details>",
         f"<summary>Browse all {count} AI-verified notebooks alphabetically</summary>",
