@@ -22116,6 +22116,42 @@
         "alt": "SPA36 drone orthomosaic with the 37 TLS-derived reference crown polygons (green) used as independent validation labels.",
         "caption": "SPA36 drone orthomosaic with the 37 TLS-derived reference crown polygons (green) used as independent validation labels."
       }
+    },
+    {
+      "public_id": "p-2bb1af556e6fd1d84d9a58f15005c14c",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "SCD-YOLO: a lightweight cotton leaf disease detector with a class-adaptive localization loss.",
+      "journal": "Frontiers in Plant Science",
+      "authors": [
+        "Yichen Wang",
+        "Shuangyuan Li",
+        "Ji Ge",
+        "Yuli He"
+      ],
+      "doi": "10.3389/fpls.2026.2003471",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-12",
+      "demonstration": "Evaluates the released SCD-YOLO and YOLOv13n seed-0 checkpoints with the authors' protocol on the 418-image independent cotton test split, reproducing the paper's Table 5 metrics within seed variation; training and ablations are out of scope.",
+      "semantic_tags": [
+        "crop:cotton",
+        "environment:field",
+        "organ:leaf",
+        "task:object_detection",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "Deterministic test image from the authors' Zenodo dataset with their ground-truth disease annotations (first test file, name-sorted).",
+        "caption": "Deterministic test image from the authors' Zenodo dataset with their ground-truth disease annotations (first test file, name-sorted)."
+      }
     }
   ]
 }
