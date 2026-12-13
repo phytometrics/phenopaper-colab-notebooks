@@ -234,6 +234,8 @@ class IndependentQualityTest(unittest.TestCase):
         prompt = quality.revision_prompt(cells,findings)
         self.assertIn('"editable_cells": [1]',prompt)
         self.assertIn(r'"numbered_source": "1: print(1)\n2: print(1)\n3: print(3)"',prompt)
+        self.assertIn('{"cell": 1, "start_line": 1, "end_line": 1,',prompt)
+        self.assertNotIn('"old": "original text"',prompt)
 
     def test_local_patch_never_applies_ambiguous_overlapping_or_unsafe_edits(self):
         source = nb('x = 1\ny = 1\nprint(x)\nload("https://example.org/known")')
