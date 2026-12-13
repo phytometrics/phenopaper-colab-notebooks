@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-e8142f6e0df1ab90d09ef95bfa02a47e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "8c0429fbe588ca7d2f8821270ba47740cad93ab941fdd4ef1079e86e41d55d71",
+  "preview_sha256": "c7ffa04ce847bf3af410a0f9975981d03bdf45cf20534aac21fe7f5dc1c345a5",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved run shows a hash-verified download, mesh parsing, and a fitted RBF SVM whose predictions agree with the notebook's reference labels on 742 of 867 cells (85.6%). This is single-specimen label agreement, not independent performance reproduction. The reference-label identity and the main Fig 4H visual comparison remain unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          7,
+          8,
+          18,
+          22,
+          28
+        ],
+        "evidence": "The raw-stack preview and author-labeled scatterplot are attached. The meaningful thumbnail shows the Fig 4E heat map, but the inline Fig 4E and Fig 4H outputs are represented only by figure summaries; those do not establish that the saved PNGs were present or explicitly omitted. Fig 4H image bytes are not available to inspect. The raw stack is a provenance preview, not an input to the classifier.",
+        "change": "Attach the inline Fig 4E and Fig 4H renders and label the raw stack as context, the released mesh and measures as analysis inputs, the hand labels as training annotations, and the SVM output as predictions.",
+        "acceptance": "Inspectable saved images show the same specimen and clearly distinguish released inputs, author labels, and new predictions. The thumbnail remains representative of the analysis."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          0,
+          19,
+          20,
+          21,
+          22,
+          28
+        ],
+        "evidence": "Fig 4F displays two discrete classes on a continuous colorbar and does not show the author labels or spatial disagreements. Its prose says x-coordinate while the code uses YCoord. Fig 4G plots all three classes despite describing a valve-tissue comparison. The paper passage cited in cell 0 as Methods, Data analysis, Arabidopsis gynoecium (Figure 4E–H) was not supplied, so exact panel correspondence cannot be verified.",
+        "change": "Use a discrete Fig 4F legend, show the reference labels or a disagreement map, and reconcile the coordinate terminology. Label Fig 4G as an all-class adaptation, or support and show the claimed valve-tissue comparison. Provide the cited passage if claiming exact panel correspondence.",
+        "acceptance": "Saved plots have readable units and class labels, distinguish fitted classifications from author references, and make any departures from the paper explicit."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          6,
+          23,
+          24,
+          25,
+          26,
+          31
+        ],
+        "evidence": "The SVC fits 115 hand-labeled cells with a fixed seed, but the headline agreement includes those cells and scaling uses all 867 cells. The run reports per-class agreement and a confusion matrix, but no non-training-only comparison or baseline. It scores Parent without checking the claimed identity with cellTypesSVM.csv. Solver convergence is not shown, and the claim that augmentation and normalization explain most disagreements is not tested.",
+        "change": "Verify the reference labels by a one-to-one join on cell ID. Report agreement separately for the 115 training and 752 non-training cells, with a majority-class baseline on the same evaluation cells. Disclose full-specimen scaling, report a train-only scaling sensitivity check and solver convergence, and qualify the proposed causes of disagreement.",
+        "acceptance": "Saved outputs verify reference-label identity or quantify mismatches, give split counts and comparable metrics against a baseline, and show solver status. The 85.6% result is labeled as full-specimen agreement with the reference, not held-out biological accuracy."
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-e8142f6e0df1ab90d09ef95bfa02a47e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "687d73cbd54c642683b37de4815ae21170cd08a5f8aea622d4b91210a27aec00",
+  "preview_sha256": "c7ffa04ce847bf3af410a0f9975981d03bdf45cf20534aac21fe7f5dc1c345a5",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "8c0429fbe588ca7d2f8821270ba47740cad93ab941fdd4ef1079e86e41d55d71",
+  "images_inspected": 4,
+  "evidence_sha256": "121df867cef8cd51b6dceb986eb5e9f8f57f026d014db41334d7aeef3168baed",
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The CPU run uses the intended measure export and regenerates the comparisons. The attached plots distinguish author references from new predictions and document adaptations to Figure 4E–H. SVM agreement is 85.6 percent across 867 cells and 83.8 percent on non-training cells, versus a 39.5 percent baseline. This is single-specimen reference agreement, not paper performance or held-out biological accuracy.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "pass"
+    },
+    "findings": []
+  }
+}
