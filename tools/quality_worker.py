@@ -112,6 +112,7 @@ def sync(db, versions, commit, now, baseline=None):
                           VALUES(?,?,?,?,?,1,?,?,?)
                           ON CONFLICT(id) DO UPDATE SET active=1""",
                        (key(pid,n,p),pid,commit,n,p,fresh,now,day))
+        db.execute("INSERT OR REPLACE INTO meta VALUES('queue-source',?)",(commit,))
 
 
 def import_reviews(db, root, commit, paths):
@@ -147,13 +148,40 @@ def import_reviews(db, root, commit, paths):
                 continue
 
 
-def refresh(db, root):
-    # One read-only Git fetch per polling interval. No D1 or registry polling.
+def fetch_main():
     if quality.git("remote","get-url","origin").decode().strip() != quality.ORIGIN:
         raise ValueError("Unexpected source origin")
     subprocess.run(["git","-C",str(quality.REPO),"-c","credential.helper=","fetch","--no-tags","--quiet",
                     "origin","refs/heads/main:refs/remotes/origin/main"],timeout=60,check=True,
                     env={**os.environ,"GIT_TERMINAL_PROMPT":"0"})
+
+
+def source_is_published(commit):
+    return subprocess.run(["git","-C",str(quality.REPO),"merge-base","--is-ancestor",commit,"origin/main"],
+                          stderr=subprocess.DEVNULL,timeout=30).returncode == 0
+
+
+def queue_source(db):
+    return db.execute("SELECT value FROM meta WHERE key IN ('queue-source','commit') ORDER BY key DESC LIMIT 1").fetchone()
+
+
+def follow_queue_source(db, last):
+    row = queue_source(db)
+    if not row or row[0] == last:
+        return last
+    commit = row[0]
+    if not records.SHA.fullmatch(commit):
+        raise ValueError("Invalid published queue commit")
+    if not source_is_published(commit):
+        fetch_main()
+        if not source_is_published(commit):
+            raise ValueError("Published queue commit is unavailable from origin/main")
+    return commit
+
+
+def refresh(db, root):
+    # One read-only Git fetch per polling interval. No D1 or registry polling.
+    fetch_main()
     commit = quality.git("rev-parse","origin/main").decode().strip()
     current = db.execute("SELECT value FROM meta WHERE key='commit'").fetchone()
     if current and current[0] == commit:
@@ -224,9 +252,13 @@ def settle_for(root):
     return settle
 
 
-def claim(db, role, now):
+def claim(db, role, now, *, queue_commit=None):
     with db:
         db.execute("BEGIN IMMEDIATE")
+        if role != "review" and queue_commit is not None:
+            current = queue_source(db)
+            if not current or current[0] != queue_commit:
+                return None
         hold = db.execute("SELECT value FROM meta WHERE key=?", (role+"-hold-until",)).fetchone()
         if hold and int(hold[0]) > now:
             return None
@@ -672,8 +704,11 @@ def status(db):
     summary = {k:dict(Counter(row[0] for row in db.execute(f"SELECT {k} FROM versions WHERE active=1")))
                for k in ("review","revision")}
     day, month = utc_periods(int(time.time()))
-    summary["budget_reserved_usd"] = {name:db.execute("SELECT COALESCE(SUM(micros),0) FROM reservations WHERE at>=?",(start,)).fetchone()[0]/1e6
-                                     for name,start in (("utc_day",day),("utc_month",month))}
+    daily, monthly, backfill_used = db.execute("""SELECT
+        COALESCE(SUM(CASE WHEN at>=? THEN micros END),0), COALESCE(SUM(micros),0),
+        COALESCE(SUM(CASE WHEN at>=? AND backfill=1 THEN micros END),0)
+        FROM reservations WHERE at>=?""",(day,day,month)).fetchone()
+    summary["budget_reserved_usd"] = {"utc_day":daily/1e6,"utc_month":monthly/1e6,"utc_backfill_day":backfill_used/1e6}
     summary["attention"] = [dict(row) for row in db.execute("""SELECT pid,review,revision,message FROM versions
                             WHERE active=1 AND (review='attention' OR revision='attention') ORDER BY seen DESC LIMIT 10""")]
     summary["workers"] = dict(db.execute("SELECT key,value FROM meta WHERE key LIKE 'worker-%' OR key='commit'"))
@@ -741,6 +776,7 @@ def main():
         else:
             recover(db,root,args.role)
         next_fetch = 0
+        queue_commit = None
         while not STOP.is_set():
             now = int(time.time())
             with db:
@@ -753,7 +789,14 @@ def main():
                     STOP.wait(60)
                     continue
                 next_fetch = now+180
-            row = claim(db,args.role,now)
+            if args.role != "review":
+                try:
+                    queue_commit = follow_queue_source(db,queue_commit)
+                except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                    print("Published queue source unavailable:",type(exc).__name__,flush=True)
+                    STOP.wait(60)
+                    continue
+            row = claim(db,args.role,now,queue_commit=queue_commit)
             if not row:
                 if args.once:
                     break
