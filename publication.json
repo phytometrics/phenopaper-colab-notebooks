@@ -20460,7 +20460,12 @@
         "caption": "Original 405 nm fluorescence input channel (left) with the U-Net^2 tissue-zone prediction overlay (EEZ yellow, LEZ orange, MZ red, root tissue green) for test image Image 100."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-7b03975bc3df314efe0028f75329b1fa/521af90bfda36d30452ab69a6af5c9f5d79bef7d16f47d4392908d984b4d3b43-c258abb3af7aabc1908d0d002792ef08b798b91583b8be8514af7ea951634ab5.json",
+        "notebook_sha256": "521af90bfda36d30452ab69a6af5c9f5d79bef7d16f47d4392908d984b4d3b43",
+        "preview_sha256": "a1f8af4616cbf1995e78ae2c8289df6c0ebfe964ae5fea9c9b18cd4777928513"
+      }
     },
     {
       "public_id": "p-918533d0f7ed411af366075038a27dce",
