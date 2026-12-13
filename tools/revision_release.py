@@ -4,10 +4,12 @@ from __future__ import annotations
 import argparse
 from datetime import datetime
 import json
+import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
+import tempfile
 from types import SimpleNamespace
 
 import colab_validation as val
@@ -157,6 +159,38 @@ def checked_bundle(folder):
     return pid,entry,report,runs[hardware][0],output,index,after
 
 
+def clearance_identity(folder):
+    return {name: val.sha(val.read(folder/name,60_000)) for name in ("release.json","before.json","after.json")}
+
+
+def checked_clearance(folder):
+    path = folder/"clearance.json"
+    if path.is_symlink() or path.stat().st_uid != os.getuid() or path.stat().st_mode & 0o077:
+        raise ValueError("Release clearance must be an owner-only local file")
+    note = load(path,10_000)
+    if (not isinstance(note,dict) or set(note) != {"files","caption","summary","demonstration"}
+            or note["files"] != clearance_identity(folder)):
+        raise ValueError("Release clearance does not match the verified dossier")
+    return note
+
+
+def record_clearance(folder,caption,summary,demonstration):
+    identity = clearance_identity(folder)
+    checked_bundle(folder)
+    if clearance_identity(folder) != identity:
+        raise ValueError("Release dossier changed during clearance")
+    note = {"files":identity,"caption":pub.clean_text(caption,"preview_caption"),
+            "summary":records.plain(summary,1000),"demonstration":demonstration}
+    if demonstration is not None:
+        note["demonstration"] = pub.clean_text(demonstration,"demonstration")
+    with tempfile.NamedTemporaryFile(mode="w",encoding="utf-8",dir=folder,delete=False) as stream:
+        json.dump(note,stream,ensure_ascii=False)
+        stream.write("\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(stream.name,folder/"clearance.json")
+
+
 def prepare(folder,run_dir,caption,summary,clearance,*,demonstration=None):
     if not clearance:
         raise ValueError("Check the original notebook and both previews for redistribution before archive clearance")
@@ -189,8 +223,25 @@ def main():
     p.add_argument("--summary")
     p.add_argument("--demonstration",help="Public scope supported by this executed, reviewed replacement")
     p.add_argument("--archive-cleared",action="store_true")
+    p.add_argument("--record-clearance",action="store_true",help="Approve this exact dossier for scheduled release handoff")
+    p.add_argument("--use-clearance",action="store_true",help="Prepare a release using the previously recorded clearance")
     p.add_argument("--open-pr",action="store_true",help="Push the reviewed replacement branch and open its PR from the publication workstation")
     args=p.parse_args()
+    if args.use_clearance:
+        if (not args.run_dir or args.archive_cleared or args.record_clearance or args.open_pr
+                or any(x is not None for x in (args.caption,args.summary,args.demonstration))):
+            p.error("Use recorded clearance with only the bundle and a fresh run directory")
+        note=checked_clearance(args.bundle)
+        prepare(args.bundle,args.run_dir,note["caption"],note["summary"],True,demonstration=note["demonstration"])
+        if checked_clearance(args.bundle)!=note:
+            raise ValueError("Release clearance changed while preparing the publication")
+        return
+    if args.record_clearance:
+        if not args.archive_cleared or not args.caption or not args.summary or args.run_dir or args.open_pr:
+            p.error("Recording clearance requires archive clearance, caption, and summary")
+        record_clearance(args.bundle,args.caption,args.summary,args.demonstration)
+        print("Recorded redistribution clearance for the exact reviewed artifacts")
+        return
     if args.run_dir is None:
         if args.open_pr:
             p.error("--open-pr requires a new local release commit")

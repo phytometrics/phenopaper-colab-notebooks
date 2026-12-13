@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import shlex
+import sqlite3
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -20,6 +21,8 @@ import review_records as records
 REPO = "phytometrics/phenopaper-colab-notebooks"
 BRANCH_PREFIX = "codex/colab-review-export-"
 BRANCH = re.compile(re.escape(BRANCH_PREFIX) + r"[a-f0-9]{16}\Z")
+RELEASE_PREFIX = "codex/colab-release-export-"
+RELEASE_BRANCH = re.compile(re.escape(RELEASE_PREFIX) + r"[a-f0-9]{16}\Z")
 RECORD = re.compile(r"reviews/records/(p-[a-f0-9]{32})/[a-f0-9]{64}-[a-f0-9]{64}\.json\Z")
 GENERATED = re.compile(r"(?:README\.md|publication\.json|reviews/index\.md|catalog/(?:README|page-[0-9]+)\.md)\Z")
 FETCH_MAIN = ("fetch", "--no-tags", "origin", "refs/heads/main:refs/remotes/origin/main")
@@ -116,26 +119,148 @@ def verify(base, commit, count):
         raise ValueError("First-review export changed notebook membership or order")
 
 
+def stage_release(base, branch, state):
+    from quality_worker import candidate_path
+    from revision_release import checked_clearance, load
+    from colab_validation import RuntimeProblem
+
+    require_origin()
+    git("-c", "credential.helper=", *FETCH_MAIN, timeout=120)
+    if git("rev-parse", "origin/main") != base:
+        raise ValueError("GitHub main moved. Retry from the new publication tip.")
+    state = state.resolve(strict=True)
+    with sqlite3.connect((state/"queue.sqlite3").as_uri()+"?mode=ro", uri=True) as db:
+        db.row_factory = sqlite3.Row
+        ready = db.execute("SELECT * FROM versions WHERE active=1 AND revision='release_ready' ORDER BY pid").fetchall()
+    problems = []
+    for row in ready:
+        pid = row["pid"]
+        folder = candidate_path(state,row).parent/"release"
+        if not (folder/"clearance.json").is_file():
+            continue
+        try:
+            checked_clearance(folder)
+            dossier = load(folder/"release.json")
+            parent = load(folder/"before.json")
+            _, old, preview = quality.source(base,pid,published=False)
+        except (OSError, ValueError, RuntimeProblem, KeyError, subprocess.SubprocessError):
+            problems.append(pid)
+            continue
+        if dossier["public_id"] != pid or parent["notebook_sha256"] != records.digest(old) or (
+                parent["preview_sha256"] != (records.digest(preview) if preview is not None else None)):
+            continue  # Published source moved before this approved release could be offered.
+        with TemporaryDirectory(prefix="colab-release-export-") as scratch:
+            worktree = Path(scratch)/"checkout"
+            run_dir = Path(scratch)/"run"
+            run_dir.mkdir(mode=0o700)
+            git("worktree", "add", "-b", branch, str(worktree), base, timeout=360)
+            committed = False
+            try:
+                run(sys.executable, "tools/revision_release.py", "--bundle", str(folder),
+                    "--run-dir", str(run_dir), "--use-clearance", cwd=worktree, timeout=360)
+                run(sys.executable, "tools/publication.py", "render", "--metadata-only", "--check", cwd=worktree, timeout=180)
+                commit = git("rev-parse", "HEAD", cwd=worktree)
+                verify_release(base,commit,pid)
+                committed = True
+                return {"public_id":pid,"commit":commit,"clearance_attention":problems}
+            finally:
+                if not committed:
+                    git("reset", "--hard", base, cwd=worktree)
+                    git("clean", "-fd", cwd=worktree)
+                git("worktree", "remove", str(worktree))
+                if not committed:
+                    git("update-ref", "-d", "refs/heads/"+branch, base)
+    return {"public_id":None,"clearance_attention":problems}
+
+
+def verify_release(base, commit, pid):
+    if not records.ID.fullmatch(pid) or git("rev-list", "--parents", "-n", "1", commit) != f"{commit} {base}":
+        raise ValueError("Expected one reviewed release commit at the pinned GitHub base")
+    archive = f"archive/{pid}/"
+    restored = {archive+name for name in ("initial.ipynb", "initial-preview.png", "original.json")}
+    files = {f"notebooks/{pid}.ipynb", f"assets/previews/{pid}.png", archive+"README.md",
+             "archive/README.md", "assets/notebook-montage.png", "assets/notebook-summary.svg"}
+    paths = {}
+    for line in git("diff", "--name-status", "--no-renames",base,commit).splitlines():
+        status, _, path = line.partition("\t")
+        if status not in {"A","M"} or (path not in files and path not in restored and not GENERATED.fullmatch(path)
+                and not (status == "A" and RECORD.fullmatch(path) and path.startswith(f"reviews/records/{pid}/"))):
+            raise ValueError("Unexpected file in reviewed release export")
+        if path in restored and status != "A":
+            raise ValueError("A reviewed release cannot edit an existing initial archive")
+        paths[path] = status
+    if paths.get(f"notebooks/{pid}.ipynb") != "M" or paths.get("publication.json") != "M":
+        raise ValueError("The notebook and publication manifest must change together")
+    git("diff", "--check",base,commit)
+    previous, old, old_preview = quality.source(base,pid,published=False)
+    current, notebook, preview = quality.source(commit,pid,published=False)
+    before, after = (json.loads(quality.blob(ref,"publication.json")) for ref in (base,commit))
+    for doc in (before,after):
+        doc["notebooks"] = [entry for entry in doc["notebooks"] if entry["public_id"] != pid]
+    if before != after:
+        raise ValueError("Reviewed release changed another manifest entry")
+    allowed_updates = {"validated_on","demonstration","preview","notebook_version","review"}
+    if {k:v for k,v in current.items() if k not in allowed_updates} != {
+            k:v for k,v in previous.items() if k not in allowed_updates}:
+        raise ValueError("Reviewed release changed paper metadata or compute requirements")
+    review = current["review"]
+    sha = records.digest(notebook)
+    if (current["notebook_version"] != previous["notebook_version"] + 1 or review["status"] != "revised"
+            or preview is None or review["notebook_sha256"] != sha or review["preview_sha256"] != records.digest(preview)
+            or current["generation"] != previous["generation"] or current["compute"] != previous["compute"]
+            or review["initial_notebook_path"] != archive+"initial.ipynb"
+            or review["revision_notes"] != archive+"README.md#revision-"+sha[:12]):
+        raise ValueError("Notebook version, preview, and revision links must agree")
+    path = review["record_path"]
+    if not RECORD.fullmatch(path) or not path.startswith(f"reviews/records/{pid}/") or path not in paths:
+        raise ValueError("The independent pass must be a new public review record for this paper")
+    with TemporaryDirectory(prefix="colab-release-inspect-") as scratch:
+        target = Path(scratch)/"review.json"
+        target.write_bytes(quality.blob(commit,path))
+        checked = records.load_record(target,pid,notebook)
+    if (path != records.record_path(quality.REPO,checked).relative_to(quality.REPO).as_posix()
+            or checked["result"]["decision"] != "pass" or checked["parent_sha256"] != records.digest(old)
+            or checked["preview_sha256"] != review["preview_sha256"] or checked["images_inspected"] < 1):
+        raise ValueError("Current notebook and preview do not match an independent re-review pass")
+    _, pinned, pinned_preview = quality.source(checked["source_commit"],pid)
+    if pinned != old or pinned_preview != old_preview:
+        raise ValueError("The independent review was not for the pinned base assets")
+    for name, expected in (("initial.ipynb",old),("initial-preview.png",old_preview)):
+        if previous["notebook_version"] > 1:
+            expected = quality.blob(base,archive+name,optional=True)
+        if quality.blob(commit,archive+name,optional=True) != expected:
+            raise ValueError("Initial archive bytes do not match the previous publication")
+    if previous["notebook_version"] == 1 and archive+"original.json" not in paths:
+        raise ValueError("Reviewed release omitted the initial archive receipt")
+    history = quality.blob(commit,archive+"README.md").decode("utf-8")
+    if f"## Revision `{sha[:12]}`" not in history or f"](../../{path})" not in history:
+        raise ValueError("Revision notes are missing the passed re-review link")
+
+
 def handoff(args):
     require_origin()
+    reviewed = args.reviewed_releases
     if not args.prepare_only:
         prs = json.loads(run("gh", "pr", "list", "--repo", REPO, "--base", "main",
                              "--state", "open", "--limit", "100", "--json", "headRefName,url"))
-        existing = next((pr for pr in prs if BRANCH.fullmatch(pr["headRefName"])), None)
+        existing = next((pr for pr in prs if BRANCH.fullmatch(pr["headRefName"])
+                         or RELEASE_BRANCH.fullmatch(pr["headRefName"])), None)
         if existing:
-            print("Review export already awaiting approval", existing["url"])
-            return
+            print("A Colab publication export already awaits approval", existing["url"])
+            return True
     git(*FETCH_MAIN, timeout=120)
     base = git("rev-parse", "origin/main")
-    branch = BRANCH_PREFIX + uuid4().hex[:16]
+    branch = (RELEASE_PREFIX if reviewed else BRANCH_PREFIX) + uuid4().hex[:16]
     def remote(*command, timeout=90):
         return run("ssh", "-oBatchMode=yes", "-oConnectTimeout=15", args.host, shlex.join(command), timeout=timeout)
     script = str(Path(args.dgx_checkout)/"tools/review_handoff.py")
-    result = json.loads(remote(args.dgx_python, script, "stage", "--state", args.dgx_state, "--base", base,
-                               "--branch", branch, "--limit", str(args.limit), timeout=780))
+    command = "stage-release" if reviewed else "stage"
+    options = [] if reviewed else ["--limit",str(args.limit)]
+    result = json.loads(remote(args.dgx_python, script, command, "--state", args.dgx_state, "--base", base,
+                               "--branch", branch, *options, timeout=980))
     print(json.dumps(result), flush=True)
-    if not result["staged_reviews"]:
-        return
+    if not result.get("public_id" if reviewed else "staged_reviews"):
+        return False
     commit = result["commit"]
     if not records.SHA.fullmatch(commit):
         raise ValueError("Invalid export commit")
@@ -143,20 +268,26 @@ def handoff(args):
     git("fetch", "--no-tags", f"{args.host}:{args.dgx_checkout}", f"{ref}:{ref}", timeout=260)
     if git("rev-parse", ref) != commit:
         raise ValueError("Export branch changed before Mac verification")
-    verify(base, commit, result["staged_reviews"])
+    if reviewed:
+        pid = result["public_id"]
+        verify_release(base,commit,pid)
+        title = f"Publish independently reviewed Colab revision {pid}"
+        body = "The exact notebook and thumbnail passed fresh execution and independent review. The release includes versioned metadata and the initial archive."
+    else:
+        verify(base,commit,result["staged_reviews"])
+        title = f"Publish {result['staged_reviews']} checked Colab first reviews"
+        body = "Each exported review matches the current notebook and thumbnail at the pinned base. The generated catalog and publication manifest are updated together."
     remote(args.dgx_python, script, "drop", "--branch", branch, "--base", commit)
     if args.prepare_only:
         print("Verified only", branch)
-        return
+        return True
     git(*FETCH_MAIN, timeout=120)
     if git("rev-parse", "origin/main") != base:
         raise ValueError("GitHub main moved. Retry from the new publication tip.")
     git("push", "origin", f"{ref}:{ref}", timeout=180)
-    count = result["staged_reviews"]
     print(run("gh", "pr", "create", "--repo", REPO, "--base", "main", "--head", branch,
-              "--title", f"Publish {count} checked Colab first reviews",
-              "--body", "Each exported review matches the current notebook and thumbnail at the pinned base. "
-                        "The generated catalog and publication manifest are updated together."))
+              "--title", title, "--body", body))
+    return True
 
 
 def main():
@@ -169,12 +300,16 @@ def main():
     local.add_argument("--dgx-python", default="/usr/bin/python3")
     local.add_argument("--limit", type=int, default=100)
     local.add_argument("--prepare-only", action="store_true")
-    for command in ("stage", "drop"):
+    modes = local.add_mutually_exclusive_group()
+    modes.add_argument("--reviewed-releases", action="store_true", help="Offer reviewed replacements with recorded redistribution clearance")
+    modes.add_argument("--include-reviewed-releases", action="store_true", help="Offer a cleared replacement before exporting first reviews")
+    for command in ("stage", "stage-release", "drop"):
         options = commands.add_parser(command)
         options.add_argument("--base", required=True)
         options.add_argument("--branch", required=True)
-        if command == "stage":
+        if command != "drop":
             options.add_argument("--state", required=True, type=Path)
+        if command == "stage":
             options.add_argument("--limit", required=True, type=int)
     args = parser.parse_args()
     if args.command == "handoff":
@@ -184,12 +319,21 @@ def main():
             parser.error("Use an absolute DGX checkout path")
         with (Path(git("rev-parse", "--path-format=absolute", "--git-common-dir"))/"review-handoff.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if args.include_reviewed_releases:
+                args.reviewed_releases = True
+                if handoff(args):
+                    return
+                args.reviewed_releases = False
             handoff(args)
         return
-    if not BRANCH.fullmatch(args.branch) or not records.SHA.fullmatch(args.base):
+    accepted = (BRANCH.fullmatch(args.branch) and args.command != "stage-release"
+                or RELEASE_BRANCH.fullmatch(args.branch) and args.command != "stage")
+    if not accepted or not records.SHA.fullmatch(args.base):
         parser.error("Use a handoff branch and full commit ID")
     if args.command == "stage":
         print(json.dumps(stage(args.base, args.branch, args.state, args.limit)))
+    elif args.command == "stage-release":
+        print(json.dumps(stage_release(args.base,args.branch,args.state)))
     else:
         git("update-ref", "-d", "refs/heads/" + args.branch, args.base)
 
