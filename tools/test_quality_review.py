@@ -316,6 +316,14 @@ class IndependentQualityTest(unittest.TestCase):
         with patch.object(model, "upstream", side_effect=TimeoutError("private details")):
             with self.assertRaisesRegex(model.RevisionUnavailable, "^GLM request timed out$"):
                 model.complete_glm("fixture", "prompt")
+        refused = model.error.URLError(ConnectionRefusedError("private details"))
+        with patch.object(model, "upstream", side_effect=refused):
+            with self.assertRaisesRegex(model.RevisionConnectionRefused, "^GLM connection refused before submission$"):
+                model.complete_glm("fixture", "prompt")
+        with patch.object(model, "upstream", side_effect=ValueError("Model gateway HTTP 500")):
+            with self.assertRaises(model.RevisionUnavailable) as exc:
+                model.complete_glm("fixture", "prompt")
+            self.assertNotIsInstance(exc.exception, model.RevisionConnectionRefused)
 
     def test_candidate_file_is_complete_and_never_overwritten(self):
         with TemporaryDirectory() as folder:

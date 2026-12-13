@@ -298,6 +298,19 @@ def candidate_path(root, row):
     return parent/"draft.ipynb"
 
 
+def defer_disconnected_revision(db, row, reason, now):
+    pending = row["revision"]
+    running = "repair_running" if pending == "repair_queued" else "running"
+    with db:
+        db.execute("""INSERT INTO meta VALUES('revision-hold-until',?)
+            ON CONFLICT(key) DO UPDATE SET value=excluded.value
+            WHERE CAST(meta.value AS INTEGER)<CAST(excluded.value AS INTEGER)""",
+            (str(now+REVISION_GATE_SECONDS),))
+        db.execute("""UPDATE versions SET revision=?, message=?
+            WHERE id=? AND active=1 AND review='revise' AND revision=?""",
+            (pending, reason, row["id"], running))
+
+
 def recover(db, root, role):
     # A crash does not implicitly authorize a second charged request. Preserve
     # any durable candidate and require reconciliation for uncertain attempts.
@@ -859,6 +872,9 @@ def main():
                 else:
                     (review_one if args.role=="review" else revise_one)(db,root,row,args)
                     print(args.role,row["pid"],"finished",flush=True)
+            except quality.review_model.RevisionConnectionRefused as exc:
+                defer_disconnected_revision(db,row,str(exc),int(time.time()))
+                print(args.role,row["pid"],str(exc),flush=True)
             except Exception as exc:
                 if args.role == "validation":
                     print("validation",row["pid"],type(exc).__name__,"; stopping to reconcile",flush=True)
