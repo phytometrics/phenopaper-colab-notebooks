@@ -112,7 +112,7 @@ def thumbnail(raw):
 
 
 def evidence(notebook, preview=None, send_images=False, *, priority=(), extra_text=0,
-             asset_labels=None, image_groups=(), inventory=None):
+             asset_labels=None, image_groups=(), preferred_image_cells=(), inventory=None):
     doc = json.loads(notebook)
     if doc.get("nbformat") != 4 or not isinstance(doc.get("cells"), list):
         raise ValueError("Not an nbformat 4 notebook")
@@ -168,8 +168,9 @@ def evidence(notebook, preview=None, send_images=False, *, priority=(), extra_te
             verified_candidates.append((index, ordinal, raw, digest))
         groups = tuple(frozenset(group) for group in image_groups)
         cited = frozenset().union(*groups)
+        preferred = frozenset(preferred_image_cells) & cited
         remaining = sorted(verified_candidates, key=lambda item: (
-            item[0] not in cited, item[3] not in asset_labels, item[0], item[1]))
+            item[0] not in preferred, item[0] not in cited, item[3] not in asset_labels, item[0], item[1]))
 
         def attach(item):
             index, ordinal, raw, digest = item
@@ -178,6 +179,13 @@ def evidence(notebook, preview=None, send_images=False, *, priority=(), extra_te
             covered_cells.update(cells_by_digest[digest])
             return len(images) > before
 
+        # A reviewer who names an omitted saved PNG needs that output even
+        # when an already attached image covers another cell in the finding.
+        for item in remaining:
+            if len(images) == 4 or item[0] not in preferred:
+                break
+            if item[0] not in covered_cells and item[3] not in selected:
+                attach(item)
         for group in groups:
             if len(images) == 4:
                 break
@@ -276,17 +284,27 @@ def review(args, entry, original, preview):
     if args.candidate and notebook == original:
         raise ValueError("Candidate must differ from the original")
     verified = getattr(args,"verified_execution",None)
-    priority = {i for finding in previous["result"]["findings"] for i in finding["cells"]} if verified and previous else set()
-    image_groups = [finding["cells"] for finding in previous["result"]["findings"]
-                    if finding["axis"] in {"images", "visualization"}] if verified and previous else ()
+    original_findings = previous["result"]["findings"] if previous else []
+    repair_findings = getattr(args, "repair_findings", None) or []
+    findings = original_findings + repair_findings if verified else []
+    priority = {i for finding in findings for i in finding["cells"]}
+    visual_findings = [finding for finding in findings if finding["axis"] in {"images", "visualization"}]
+    image_groups = [finding["cells"] for finding in visual_findings]
+    preferred_image_cells = {
+        cell for finding in visual_findings
+        for match in re.findall(r"\bcell\s+(\d+)\b", " ".join(finding[key] for key in ("evidence", "change", "acceptance")), re.I)
+        if (cell := int(match)) in finding["cells"]
+    }
     visual_inventory = {}
     cells, images, locators = evidence(notebook, preview, args.send_public_images, priority=priority,
         extra_text=11000 if verified else 0, asset_labels=getattr(args,"asset_labels",None),
-        image_groups=image_groups, inventory=visual_inventory)
+        image_groups=image_groups, preferred_image_cells=preferred_image_cells, inventory=visual_inventory)
     paper = args.public_evidence.read_text(encoding="utf-8") if args.public_evidence else None
     packet = {"published_scope": entry["demonstration"], "paper_title": entry["title"], "paper_doi": entry.get("doi"),
               "paper_evidence_with_locators": paper, "images_in_attachment_order": locators, "notebook": cells,
-              "previous_findings": previous["result"]["findings"] if previous else None}
+              "previous_findings": original_findings if previous else None}
+    if repair_findings:
+        packet["repair_findings"] = repair_findings
     packet.update(visual_inventory)
     if verified:
         packet["verified_execution_receipt"] = verified

@@ -50,6 +50,21 @@ To change limits, use a user systemd drop-in to replace the review service's `Ex
 with the same command and add the `--day`, `--month` and `--backfill` values in
 millionths of a US dollar. No key is written into either unit.
 
+The live DGX review service uses `60-review-budget.conf` as of 2026-12-13.
+It sets `--day 2000000 --month 15000000 --backfill 350000` ($2 per UTC day,
+$15 per UTC month, and $0.35 per UTC day for historical first reviews).
+The daily allowance resets at 09:00 JST. The worker reserves a maximum
+before each request and reconciles successful Sol responses against their
+token receipts. A conservative reservation can defer the next request
+before the recorded usage reaches the limit.
+
+Drain the review worker before changing its service arguments. An existing
+budget deferral is stored in the local queue and survives a restart. On a
+cap increase, verify the exact budget reason and available daily and monthly
+headroom before reopening a deferred review. Keep prior reservations and any
+provider or credential holds. Re-reviews of executed revisions have priority
+and use the shared daily and monthly allowance.
+
 One revision process consumes actionable reviews in severity order. It uses one
 of the existing Colab GLM admissions only while editing. It never reserves idle
 GLM capacity or expands the common three-session limit. GLM proposes short exact
@@ -89,7 +104,10 @@ of their budget reservation. Unknown outcomes remain fully reserved.
 Re-review sees the checked fresh-run receipt, saved preview locator, and longer
 bounded excerpts from the cells cited by reviewers. The four-image limit stays
 the same. Attach the selected preview and cover the previous visual findings
-before including extra figures from an earlier cell. Preserve any proven filenames
+before including extra figures from an earlier cell. For a repaired candidate,
+carry forward actionable findings from its prior independent re-review and
+prioritize saved PNGs from cells explicitly named in visual findings.
+Preserve any proven filenames
 and report cells containing saved PNGs omitted by the attachment limit. For imaging
 reproductions, prefer a single matched input/prediction panel with scan IDs and
 counts from the measured run over unrelated raw and prediction galleries.
