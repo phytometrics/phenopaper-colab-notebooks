@@ -98,7 +98,9 @@ of being executed unattended.
 The worker stores a per-draft `validation.json`, CLI logs, the executed notebook and
 cell history under the same private candidate directory. It checks the actual
 hardware, all code cell sources and execution events, and error outputs, even
-when the CLI exits zero. It stops only its own named runtime, never blindly
+when the CLI exits zero. The local execution wrapper exits promptly on a
+verified kernel disconnect even if the Python client's threads remain active.
+The worker exports available history. It stops only its own named runtime, never blindly
 resubmits interrupted code, and keeps the published notebook and initial archive
 unchanged. A confirmed code-cell exception can trigger one evidence-led repair in
 a new draft directory, then another complete run. An uncertain transport outcome,

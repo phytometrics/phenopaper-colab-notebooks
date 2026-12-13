@@ -13,6 +13,7 @@ from string import Formatter
 import subprocess
 import uuid
 
+from colab_cli_entrypoint import CONNECTION_LOST_EXIT
 import quality_review as quality
 
 RUNTIMES = {"CPU": ("CPU",), "T4 GPU": ("T4",), "CPU + T4 GPU": ("CPU", "T4")}
@@ -248,10 +249,29 @@ def verify_output(draft, output, history, hardware, exit_code):
     return {"executed_code_cells": len(executed), "outputs": counts, "executed_sha256": sha(output)}
 
 
+def _console_script_interpreter(cli):
+    try:
+        with Path(cli).open("rb") as script:
+            shebang = script.readline(512).rstrip(b"\r\n")
+            header = script.read(512)
+    except OSError:
+        return None
+    match = re.fullmatch(rb"#!(/[^\s]*/python(?:\d+(?:\.\d+)?)?)", shebang)
+    if match and b"from colab_cli.cli import main" in header.splitlines():
+        return os.fsdecode(match[1])
+    return None
+
+
 def cli_run(cli, arguments, log, env, timeout):
+    command = [str(cli), *arguments]
+    if arguments and arguments[0] == "exec":
+        interpreter = _console_script_interpreter(cli)
+        if interpreter:
+            wrapper = Path(__file__).with_name("colab_cli_entrypoint.py")
+            command = [interpreter, str(wrapper), *command]
     with log.open("ab") as stream:
         try:
-            return subprocess.run([str(cli), *arguments], stdin=subprocess.DEVNULL, stdout=stream,
+            return subprocess.run(command, stdin=subprocess.DEVNULL, stdout=stream,
                                   stderr=subprocess.STDOUT, env=env, timeout=timeout, check=False).returncode
         except subprocess.TimeoutExpired:
             return None
@@ -323,6 +343,8 @@ def run_runtime(cli, hardware, draft, folder, admission, before_allocate, curren
         log_code = cli_run(cli, ["log","-s",session,"-o",str(folder/"cells.jsonl")],folder/"history.log",env,90)
         if code is None:
             raise RuntimeProblem("Colab execution timed out; not retried automatically")
+        if code == CONNECTION_LOST_EXIT:
+            raise RuntimeProblem("Colab kernel connection was lost during execution; not retried automatically")
         if log_code != 0:
             raise RuntimeProblem("Colab cell history could not be exported")
         executed = folder/"candidate_output.ipynb"
