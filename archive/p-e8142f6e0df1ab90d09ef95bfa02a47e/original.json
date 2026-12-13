@@ -1,0 +1,7 @@
+{
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "8c0429fbe588ca7d2f8821270ba47740cad93ab941fdd4ef1079e86e41d55d71",
+  "preview_sha256": "c7ffa04ce847bf3af410a0f9975981d03bdf45cf20534aac21fe7f5dc1c345a5",
+  "validated_on": "2026-12-05",
+  "preview_caption": "Fig 4E data: the authors' segmented gynoecium surface mesh (parsed from MGXM 2.0) colored by their exported cell minor-axis-length heat values"
+}
