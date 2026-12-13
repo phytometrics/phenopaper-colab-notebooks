@@ -1,0 +1,63 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-eda9fc02d8009d4d148f9d991a6522a5",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "589c0ef4868d1305bc41200e966f554b4c8998080dc99ae84437c8205e097e81",
+  "preview_sha256": "ca95d214806b15dd03c7cb3179ced3c39877e60264105b2bdefb9ed1365e90c8",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs support a computed single-recording terminal velocity matching the stated README reference, not paper-level performance. Calibration evidence is clipped, and both attached figures show inconsistencies that need reconciliation. The saved cell 17 PNG was omitted after decode preflight and was not inspected.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          22
+        ],
+        "evidence": "The pinned download and computed velocity are evidenced, but cell 13 cuts off during the x fit. Neither the claimed R-squared nor completion of the y and z refits is visible. Section 3.1 is cited by the notebook but was not supplied.",
+        "change": "Save a compact CPU run summary for all three calibration refits, including formulas, sample counts, fit metrics and the basis for any claimed agreement.",
+        "acceptance": "Saved output confirms all three refits completed and supports each calibration claim against an identified reference where agreement is asserted."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          10,
+          11,
+          16,
+          17
+        ],
+        "evidence": "The input is a derived ImageJ table, not a raw frame or ground-truth annotation. The cell 17 PNG was present as a saved output but omitted after decode preflight. The attached GitHub thumbnail does not establish that it matches that saved output.",
+        "change": "Re-export and attach a decodable cell 17 figure from the recorded run, and identify which marks are reconstructed observations and which are model predictions.",
+        "acceptance": "The saved figure is inspectable and traceable to the single declared recording. Its caption distinguishes processed input, reconstructed observations and fitted predictions without implying dataset representativeness."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          17,
+          18,
+          19,
+          21,
+          22
+        ],
+        "evidence": "Cell 17 plots x and y against z but labels the axes the other way around, as in the thumbnail. In cell 19, the attached velocity differences are below one thousandth of a meter per second, while the printed minimum exceeds one hundredth. The Section 3.2 passage was not supplied.",
+        "change": "Correct the projection axes and regenerate the thumbnail. Reconcile the diagnostic plot and summary by documenting any distinct series or transformations, and label the bundled diagnostic object separately from the fresh fit.",
+        "acceptance": "The regenerated figure and thumbnail agree with the plotted variables and units. Diagnostic values are traceable to their source and agree with the summary, or any distinct quantities are explicitly labeled and numerically explained."
+      }
+    ]
+  }
+}
