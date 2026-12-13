@@ -1,0 +1,54 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-345f92cc65cfd4961920472e9b4c6563",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "febca1f8c3c0abf6acfc004b98cf8137f071ec5ffd0289156dcd0f298cc5bc26",
+  "preview_sha256": "780c39f06129a050c1d4f75e801e1389d9fe503fa9eb69b146dba3dfc3cef113",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook reports running selected author R blocks on released US summaries. Gap checks show exact agreement, but the CHM checks do not prove fresh writes. The figures distinguish released data from recomputed results, but the thumbnail interpretation and claimed paper agreement need correction.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          7,
+          12,
+          13,
+          15,
+          18,
+          19,
+          22
+        ],
+        "evidence": "Checksummed downloads and an R subprocess are shown, but both CHM target CSVs already exist in the working copy, so exact matches can pass without fresh writes. All twenty-four gap comparisons match in the saved run, but the assertion accepts an empty check list. The promised swapped rank comparison is absent.",
+        "change": "Stage only analysis inputs in a clean workspace, require fresh outputs, and assert complete and unique gap comparison keys. Remove the swapped rank comparison promise or report it separately as stochastic.",
+        "acceptance": "A clean runtime shows both CHM CSVs absent before analysis and newly written afterward, exact parsed table equality, and all twenty-four distinct expected gap values matching. The stochastic check is either shown with its limits or explicitly excluded."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          16,
+          17,
+          20,
+          21,
+          22
+        ],
+        "evidence": "The thumbnail has metre units and a zero line but omits the density pair. Lower signed mean error does not imply less bias, and the thumbnail shows pitfree with lower median RMSE than highest. The heatmap uses dark text on dark tiles. Paper Sections 3.1 and 3.2 and Figures 2 and 3 were not supplied.",
+        "change": "Put the density pair and site count on the thumbnail, explain signed bias separately from RMSE, and tie rankings to the specific plotted statistic. Improve heatmap text contrast and supply the cited paper evidence or remove the agreement claim.",
+        "acceptance": "The standalone thumbnail identifies the density comparison and site count, the caption interprets bias by distance from zero, heatmap values are readable, and any claimed paper agreement is traceable to supplied passages."
+      }
+    ]
+  }
+}
