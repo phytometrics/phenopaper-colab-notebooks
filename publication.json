@@ -22365,6 +22365,40 @@
         "alt": "Static 3D view of the authors' example plastid mesh (Chl1, green) and mitochondrion mesh (M1, red) with the eight measured closest surface pairs (orange, exact distances 99-179 nm); AI-added render, computations by the unmodified author scripts.",
         "caption": "Static 3D view of the authors' example plastid mesh (Chl1, green) and mitochondrion mesh (M1, red) with the eight measured closest surface pairs (orange, exact distances 99-179 nm); AI-added render, computations by the unmodified author scripts."
       }
+    },
+    {
+      "public_id": "p-752130dd7a813812957b13c271b6b4fc",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Genetic architecture of photosynthesis energy partitioning as revealed by a genome-wide association approach.",
+      "journal": "Photosynthesis research",
+      "authors": [
+        "Quero G, Bonnecarrère V, Simondi S, Santos J, Fernández S, Gutierrez L, Garaycochea S, Borsani O."
+      ],
+      "doi": "10.1007/s11120-020-00721-2",
+      "compute": "CPU",
+      "validated_on": "2026-12-13",
+      "demonstration": "Executes the first author's pinned R workflow (spectr @ da37c120) to compute the paper's QI = Ee/PPFD index for bandwidths D1-D6, PAR and total from one bundled measured lamp spectrum on a Colab CPU runtime; the paper's GWAS/PAM phenotyping phases have no public code or data and are not reproduced.",
+      "semantic_tags": [
+        "crop:rice",
+        "modality:fluorescence",
+        "organ:leaf",
+        "trait:growth_development",
+        "trait:photosynthesis",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Author sample 'lampara_hpit': raw Ocean Optics USB2+ irradiance scan with the paper's D1-D6 analysis bandwidths overlaid (notebook-generated preview of the downloaded input).",
+        "caption": "Author sample 'lampara_hpit': raw Ocean Optics USB2+ irradiance scan with the paper's D1-D6 analysis bandwidths overlaid (notebook-generated preview of the downloaded input)."
+      }
     }
   ]
 }
