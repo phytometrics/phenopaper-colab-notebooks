@@ -20534,7 +20534,12 @@
         "caption": "Reconstructed vertical falling trajectory of one Agrimonia eupatoria seed (points) with the fitted physical free-fall model (red), plus x-z and y-z path projections; notebook-added visualization from the executed run."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-eda9fc02d8009d4d148f9d991a6522a5/589c0ef4868d1305bc41200e966f554b4c8998080dc99ae84437c8205e097e81-95257fab578a7eae1eec7b7f218fbdd716a70d2696d4b0896ef10d6ea4947bd7.json",
+        "notebook_sha256": "589c0ef4868d1305bc41200e966f554b4c8998080dc99ae84437c8205e097e81",
+        "preview_sha256": "ca95d214806b15dd03c7cb3179ced3c39877e60264105b2bdefb9ed1365e90c8"
+      }
     },
     {
       "public_id": "p-4a9bbcfc3bb95febba45547774acf3e9",
