@@ -104,7 +104,10 @@ of their budget reservation. Unknown outcomes remain fully reserved.
 Re-review sees the checked fresh-run receipt, saved preview locator, and longer
 bounded excerpts from the cells cited by reviewers. The four-image limit stays
 the same. Attach the selected preview and cover the previous visual findings
-before including extra figures from an earlier cell. Preserve any proven filenames
+before including extra figures from an earlier cell. For a repaired candidate,
+carry forward actionable findings from its prior independent re-review and
+prioritize saved PNGs from cells explicitly named in visual findings.
+Preserve any proven filenames
 and report cells containing saved PNGs omitted by the attachment limit. For imaging
 reproductions, prefer a single matched input/prediction panel with scan IDs and
 counts from the measured run over unrelated raw and prediction galleries.

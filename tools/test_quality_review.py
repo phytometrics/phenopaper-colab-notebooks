@@ -102,6 +102,22 @@ class IndependentQualityTest(unittest.TestCase):
         self.assertEqual(quality.evidence(notebook, overview, False, image_groups=([3],), inventory=private)[1:], ([], []))
         self.assertEqual(private, {})
 
+    def test_repair_can_prioritize_a_png_omitted_from_a_prior_review(self):
+        import base64
+        figures = [png(color) for color in ("red", "blue", "green", "orange", "purple")]
+        notebook = json.dumps({"nbformat": 4, "cells": [
+            {"cell_type": "code", "outputs": [{"data": {"image/png": base64.b64encode(raw).decode()}}]}
+            for raw in figures
+        ]})
+        cited_cells = ([0, 1, 2, 3, 4],)
+        _, before, _ = quality.evidence(notebook, figures[0], True, image_groups=cited_cells)
+        self.assertNotIn(quality.thumbnail(figures[4]), before)
+        _, after, locators = quality.evidence(notebook, figures[0], True, image_groups=cited_cells,
+                                               preferred_image_cells={4})
+        self.assertEqual(len(after), 4)
+        self.assertEqual(locators[1], "cell 4, saved PNG output 1")
+        self.assertIn(quality.thumbnail(figures[4]), after)
+
     def test_schema_rejects_unfounded_findings_and_private_text(self):
         value = result(True)
         value["findings"][0]["cells"] = [9]

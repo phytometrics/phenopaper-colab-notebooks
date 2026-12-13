@@ -502,6 +502,23 @@ def validation_one(db, root, row, args):
     return state
 
 
+def prior_candidate_findings(folder, pid, entry, original, old_preview, before):
+    report = release.load(folder/"validation.json")
+    if report.get("status") != "validation_passed":
+        return []
+    commit = before["source_commit"]
+    _,_,_,_,output,_,_,_ = release.gather(folder,pid,entry,original,old_preview,before,commit)
+    cache = folder/"rereview-v2"
+    if not cache.is_dir():
+        cache = folder/"rereview"
+    path = records.record_path(cache,{"public_id":pid,"notebook_sha256":val_digest(output)},cache=True)
+    prior = records.load_record(path,pid,output)
+    if (prior["source_commit"] != commit or prior["parent_sha256"] != val_digest(original)
+            or prior["model"] != before["model"] or prior["result"]["decision"] != "revise"):
+        raise ValueError("Prior re-review does not match the source of this repair")
+    return prior["result"]["findings"]
+
+
 def rereview_one(db,root,row,args):
     target = candidate_path(root,row)
     folder = target.parent
@@ -513,6 +530,7 @@ def rereview_one(db,root,row,args):
     draft,report,hw,runs,output,index,preview,cell = release.gather(folder,row["pid"],entry,original,old_preview,before,commit)
     if report.get("version") != row["id"] or metadata["draft_sha256"] != val_digest(draft):
         raise ValueError("The executed draft is not the current queued version")
+    repair_findings = prior_candidate_findings(folder.parent,row["pid"],entry,original,old_preview,before) if folder.name=="repair" else []
     cache = folder/"rereview-v2"
     cache.mkdir(mode=0o700,exist_ok=True)
     preview_file = cache/"preview.png"
@@ -533,6 +551,7 @@ def rereview_one(db,root,row,args):
         before_review=before_path,candidate_preview=preview_file,send_public_images=True,public_evidence=None,
         output_root=cache,opencode=args.opencode,model=quality.CONSOLE_MODEL,input_usd=Decimal(2),
         output_usd=Decimal(10),reserve_call=take_budget,settle_call=settle_for(root),verified_execution=receipt,
+        repair_findings=repair_findings,
         asset_labels=release.verified_png_labels(output,preview,cell)),entry,original,old_preview)
     path = records.record_path(cache,{"public_id":row["pid"],"notebook_sha256":val_digest(output)},cache=True)
     after = records.load_record(path,row["pid"],output)
@@ -564,12 +583,7 @@ def repair_one(db,root,row,args):
     detail = report.get("notebook_error")
     if report.get("status")=="validation_passed":
         entry,_,old_preview = quality.source(before["source_commit"],row["pid"])
-        _,_,_,_,output,_,_,_ = release.gather(target.parent,row["pid"],entry,original,old_preview,before,before["source_commit"])
-        cache = target.parent/"rereview-v2"
-        if not cache.is_dir():
-            cache = target.parent/"rereview"
-        path = records.record_path(cache,{"public_id":row["pid"],"notebook_sha256":val_digest(output)},cache=True)
-        additional = records.load_record(path,row["pid"],output)["result"]["findings"]
+        additional = prior_candidate_findings(target.parent,row["pid"],entry,original,old_preview,before)
         if not additional:
             raise ValueError("No actionable re-review finding")
     else:
