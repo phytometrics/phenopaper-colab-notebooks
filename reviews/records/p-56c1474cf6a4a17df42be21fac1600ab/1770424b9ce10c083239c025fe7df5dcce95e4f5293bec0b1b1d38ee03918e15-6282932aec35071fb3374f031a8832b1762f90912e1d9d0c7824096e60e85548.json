@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-56c1474cf6a4a17df42be21fac1600ab",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1770424b9ce10c083239c025fe7df5dcce95e4f5293bec0b1b1d38ee03918e15",
+  "preview_sha256": "fa0c7f54b1f5fa944e6273fe9561806e55dee859838d34ee6c7f96f7412635bd",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes canopy attributes from the bundled chestnut image rather than substituting reference values. It demonstrates the pipeline, not paper-level performance. The fresh install is not pinned, and the supplied evidence does not establish the full claimed README agreement.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          2,
+          3
+        ],
+        "evidence": "The fallback installs the latest mirror release and checks the exact package version only afterward. The saved log shows a successful install in the recorded environment, not that the fallback will keep selecting that release.",
+        "change": "Install the exact release from a fixed source or dated snapshot and record the resolved dependency versions.",
+        "acceptance": "A clean CPU runtime installs the intended release and runs all cells through to fresh CSV exports."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          11,
+          12,
+          13,
+          16,
+          17,
+          19,
+          20
+        ],
+        "evidence": "The Otsu check is visible, but the gap and canopy logs are clipped. The final CSV display corroborates canopy values, not the ring checks. The code allows wider tolerances than the prose reports. No README excerpt or runnable azimuth diagnostic substantiates the full match claim.",
+        "change": "Supply the versioned README excerpt and compact comparison logs with observed differences and enforced tolerances. Narrow the match claim to verified quantities or include the sector mapping diagnostic. Qualify the dependency drift explanation unless tested.",
+        "acceptance": "Unclipped outputs show all claimed checks passing against traceable reference values at the stated tolerances. Any retained sector mapping or dependency drift claim is supported by a runnable comparison."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19
+        ],
+        "evidence": "The thumbnail meaningfully shows the circular mask. Attached plots distinguish the input, classification and bin overlay, but coordinate and intensity units are not explicit and comparison tables lack metric units. Cells 9 and 15 record PNG outputs, but their bytes were not attached and were not inspected.",
+        "change": "Label image coordinates and intensity scales. State the units or dimensionless status of the comparison metrics, and supply safely decodable copies of the omitted plots.",
+        "acceptance": "Plot captions and comparison tables make units and image roles explicit, and the import mask and five-ring overlay can be inspected."
+      }
+    ]
+  }
+}
