@@ -1,0 +1,72 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-8a582d76cb6b31dcae2015ace5015f3e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2809c221927217e066b7bcfa782fe9e0a89fe6bca84f31f7762f79b0aebf783d",
+  "preview_sha256": "bef10631c1812b7f2aa4aa85f9257e0e26cd3aa9fac9453f0ec940977cc26733",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a genuine tabular rerun on deposited samples, with a different leading model. It does not establish paper-level performance: the paper references, full run records, and key visuals are not available for verification.",
+    "axes": {
+      "execution": "revise",
+      "images": "not_applicable",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          7,
+          9,
+          19,
+          21,
+          23,
+          29,
+          31
+        ],
+        "evidence": "Hash-checked downloads and a real subprocess feed spreadsheet-derived results, not hardcoded rerun scores. The logs omit prediction-file verification and subprocess completion. The artifact lookup can also select an existing run folder.",
+        "change": "Save a compact completion record and tie the spreadsheets and figures to the current subprocess rather than selecting the latest folder.",
+        "acceptance": "A clean run shows all eight download checks, successful exit, elapsed time, and the expected artifacts from that run."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          26,
+          27
+        ],
+        "evidence": "The visible histogram labels the observed sample rates as fractions and compares dates, not predictions. The saved comparison PNG was present but omitted after preflight could not safely decode it. The thumbnail was also unavailable; neither was inspected.",
+        "change": "Attach a safely decodable comparison PNG and a legible thumbnail that identifies the sample rerun.",
+        "acceptance": "The comparison visibly distinguishes observed from out-of-fold predicted rates, labels units, models and dates, and shows the equality line. The thumbnail conveys the notebook's main result at display size."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          15,
+          18,
+          19,
+          22,
+          23,
+          25,
+          28,
+          29,
+          32
+        ],
+        "evidence": "The loader shows accession groups, but the evidence does not establish the training folds, seeds, or iteration budgets actually used, and the metric and prediction tables are clipped. Section 2.7, Table 3 and Section 3.4 are cited but not supplied. The inversion is disclosed as using a last-fold fit, not a full-data refit.",
+        "change": "Provide the cited excerpts and compact run diagnostics covering folds, preprocessing, seeds, iteration budgets, a fold-trained mean baseline, complete metrics and all prediction dates. Label inversion as a sample demonstration using the last-fold fit.",
+        "acceptance": "Saved outputs verify disjoint accession folds, training-only preprocessing, seed handling, iteration budgets, complete out-of-fold metrics and baseline, and prediction coverage by date. Metric definitions and units are checked against Table 3, and the inversion is clearly distinguished from Section 3.4."
+      }
+    ]
+  }
+}

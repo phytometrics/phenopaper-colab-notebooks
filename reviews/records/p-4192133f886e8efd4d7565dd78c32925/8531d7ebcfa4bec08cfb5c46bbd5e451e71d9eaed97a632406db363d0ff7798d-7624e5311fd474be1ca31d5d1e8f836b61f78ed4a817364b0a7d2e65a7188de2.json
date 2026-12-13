@@ -1,0 +1,53 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4192133f886e8efd4d7565dd78c32925",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "8531d7ebcfa4bec08cfb5c46bbd5e451e71d9eaed97a632406db363d0ff7798d",
+  "preview_sha256": "080f2891a6086531c69d3477ef941cefab3fbacd02017bb45134b149a2b55a0d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes LAI from pinned inputs and visualizes the clumped-scene overestimate, but clipped run logs and unavailable paper passages prevent verification of the full five-scene claim. Overlapping result labels also obscure individual errors. This is not a reproduction of the paper's benchmark.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          9,
+          10,
+          14,
+          16,
+          17,
+          18
+        ],
+        "evidence": "The code downloads and hashes inputs and computes estimates rather than hardcoding them. The download log shows only three samples, the polarity log is clipped, and the result table ends in its first row. The export message is not the CSV. Paper Eqs. 1 through 19, Table 8, and Section 4.1.1 were not supplied for comparison.",
+        "change": "Attach a complete clean CPU run log and exported table, including row exclusions by reason. Supply the cited paper passages and runnable evidence for the adaptive and synthetic checks, or remove unsupported claims. Separate this implementation's crown-scene error from any limitation documented in the paper.",
+        "acceptance": "A clean run verifies all five downloads and reports estimates, signed relative differences, gap fractions, and accounting for every row. Supplied paper passages support the equation mapping and stated comparisons, or those claims are narrowed to what the notebook demonstrates."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          8,
+          12,
+          16
+        ],
+        "evidence": "The thumbnail meaningfully shows the five binary inputs. The gap-fraction plot labels the measured input signal, but the result plot's annotations overlap for the low-LAI scenes, obscuring which signed relative difference belongs to each estimate.",
+        "change": "Use a zoomed inset, nonoverlapping labels, or a companion table. Keep the full-range reference line and state the LAI units and whether relative difference is signed.",
+        "acceptance": "The rendered output identifies all five scenes and makes each reference LAI, estimated LAI, and signed percent difference readable while retaining the full-range comparison."
+      }
+    ]
+  }
+}

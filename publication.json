@@ -20732,7 +20732,12 @@
         "caption": "Author-provided binary DCP samples (true LAI 0.78-3.11, FD_LAI commit 1443b87b) with verified gap-pixel value; the actual inputs processed by this reproduction."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-4192133f886e8efd4d7565dd78c32925/8531d7ebcfa4bec08cfb5c46bbd5e451e71d9eaed97a632406db363d0ff7798d-7624e5311fd474be1ca31d5d1e8f836b61f78ed4a817364b0a7d2e65a7188de2.json",
+        "notebook_sha256": "8531d7ebcfa4bec08cfb5c46bbd5e451e71d9eaed97a632406db363d0ff7798d",
+        "preview_sha256": "080f2891a6086531c69d3477ef941cefab3fbacd02017bb45134b149a2b55a0d"
+      }
     },
     {
       "public_id": "p-10233519f38d43e832a4f8657edbc2cd",
@@ -22121,7 +22126,12 @@
         "caption": "Reproduced ten-model comparison chart (author main.py output): predicted vs observed defoliation rate (%) under accession-grouped 10-fold CV on the deposited sample tables, colored by observation date."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-8a582d76cb6b31dcae2015ace5015f3e/2809c221927217e066b7bcfa782fe9e0a89fe6bca84f31f7762f79b0aebf783d-cc332ad08aecda614b727201b3abdeea864c6a9e8305490d4d1d2e2ae4e53124.json",
+        "notebook_sha256": "2809c221927217e066b7bcfa782fe9e0a89fe6bca84f31f7762f79b0aebf783d",
+        "preview_sha256": "bef10631c1812b7f2aa4aa85f9257e0e26cd3aa9fac9453f0ec940977cc26733"
+      }
     },
     {
       "public_id": "p-f44e9ea0db5c6f79131d28db83d37de4",
@@ -22374,7 +22384,12 @@
         "caption": "Input flatbed scan with the authors' reference lesion-mask annotation (red) for one rust and one leaf-spot leaf"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-da4247e87f71bf79eb6d760b2a465a00/4c0c5e7bb893bc2f44b1a935852ba08a7f489974ee2b4883258fec549a3cbbe6-5d610ab86ce54d0efdfb3fe382591cfe6e5ca1c53e55196e24096df2b7cb9845.json",
+        "notebook_sha256": "4c0c5e7bb893bc2f44b1a935852ba08a7f489974ee2b4883258fec549a3cbbe6",
+        "preview_sha256": "b4b33c939b8dbda10efefc2638e6043b2852e3b4d5d3a762284abbf859e606a2"
+      }
     },
     {
       "public_id": "p-19ea9f7fc6f7525caa9fbe89c35b9e52",
