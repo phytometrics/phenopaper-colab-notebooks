@@ -148,6 +148,16 @@ new tip. If an open PR conflicts with a newer publication, inspect and close the
 conflicting export so the next run can rebuild it. Use the release dossier steps
 below for publishing revised notebooks and previews.
 
+After verifying redistribution conditions, record clearance on DGX with
+`python3 tools/revision_release.py --bundle PRIVATE_RELEASE --archive-cleared
+--record-clearance --caption "..." --summary "..."`. Add `--demonstration` if the
+public scope needs updating. Clearance applies to the dossier and its two exact
+review records. `handoff --include-reviewed-releases` offers a cleared replacement
+before exporting first reviews. `handoff --reviewed-releases` runs the replacement
+check separately. The Mac validates the commit, exact notebook and preview hashes,
+incremented manifest version, and links before opening a PR. The signed-off dossier
+and local clearance remain on DGX. Merge the PR after reviewing the public changes.
+
 The Mac LaunchAgent `com.phenopaper.colab-review-handoff` runs the export every
 20 minutes in the login session. Inspect its last exit code with
 `launchctl print "gui/$(id -u)/com.phenopaper.colab-review-handoff"`.

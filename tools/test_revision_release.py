@@ -1,5 +1,7 @@
 import base64
+import json
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -7,6 +9,8 @@ from unittest.mock import patch
 import colab_validation as val
 import quality_worker as worker
 import revision_release as release
+import review_handoff as handoff
+import review_records as records
 from test_colab_validation import events, nb
 from test_quality_review import PID, SHA, png, record
 import quality_review
@@ -54,6 +58,13 @@ class RevisionRelease(unittest.TestCase):
                            preview=preview,cell=cell,before_path=folder/"before.json",after_path=folder/"after.json")
             with patch.object(release.quality,"source",return_value=(entry,original,None)):
                 self.assertEqual(release.checked_bundle(out)[4],output)
+                release.record_clearance(out,"Reviewed preview","Verified revision",None)
+                self.assertEqual(release.checked_clearance(out)["summary"],"Verified revision")
+                reviewed = (out/"after.json").read_bytes()
+                (out/"after.json").write_bytes(reviewed + b"\n")
+                with self.assertRaisesRegex(ValueError,"does not match the verified dossier"):
+                    release.checked_clearance(out)
+                (out/"after.json").write_bytes(reviewed)
                 (out/"preview.png").write_bytes(png("red"))
                 with self.assertRaisesRegex(ValueError,"independent pass"):
                     release.checked_bundle(out)
@@ -76,6 +87,55 @@ class RevisionRelease(unittest.TestCase):
                 self.assertEqual(args.demonstration,expected)
                 self.assertEqual(args.after_review,root/"after.json")
                 self.assertEqual((run/"deliverables"/f"{PID}.ipynb").read_bytes(),verified[4])
+
+    def test_release_handoff_checks_the_next_version_and_current_assets(self):
+        initial, revised = nb(["print(1)"]), nb(["print(2)"])
+        old_png, new_png = png("red"), png("green")
+        with TemporaryDirectory() as tmp:
+            repo=Path(tmp)
+            def git(*args,**_):
+                return subprocess.check_output(["git","-C",str(repo),*args],text=True).strip()
+            def write(path,data):
+                target=repo/path
+                target.parent.mkdir(parents=True,exist_ok=True)
+                target.write_bytes(data)
+            def manifest(entry):
+                write("publication.json",json.dumps({"schema_version":1,"notebooks":[entry]}).encode())
+            ipynb,preview=f"notebooks/{PID}.ipynb",f"assets/previews/{PID}.png"
+            entry={"public_id":PID,"title":"Example study","validated_on":"2026-12-09",
+                   "compute":"CPU","generation":None,"notebook_version":1}
+            git("init","-q","-b","main")
+            git("config","user.name","Fixture")
+            git("config","user.email","fixture@example.org")
+            git("remote","add","origin",quality_review.ORIGIN)
+            write(ipynb,initial)
+            write(preview,old_png)
+            manifest(entry)
+            git("add",".")
+            git("commit","-qm","Initial notebook")
+            base=git("rev-parse","HEAD")
+            git("update-ref","refs/remotes/origin/main",base)
+            before,after=record(initial,old_png,True),record(revised,new_png,False,initial)
+            before["source_commit"]=after["source_commit"]=base
+            before["result"]["findings"][0]["cells"]=[0]
+            records.archive_revision(repo,entry,initial,old_png,revised,before,after,base,"Verified revision")
+            path=records.record_path(repo,after).relative_to(repo).as_posix()
+            version={**entry,"notebook_version":2,"review":{"status":"revised","record_path":path,
+                "notebook_sha256":val.sha(revised),"preview_sha256":val.sha(new_png),
+                "initial_notebook_path":f"archive/{PID}/initial.ipynb",
+                "revision_notes":f"archive/{PID}/README.md#revision-{val.sha(revised)[:12]}"}}
+            write(ipynb,revised)
+            write(preview,new_png)
+            manifest(version)
+            git("add",".")
+            git("commit","-qm","Reviewed replacement")
+            with patch.object(quality_review,"REPO",repo),patch.object(handoff,"git",side_effect=git):
+                handoff.verify_release(base,git("rev-parse","HEAD"),PID)
+                write(preview,png("blue"))
+                git("add",preview)
+                git("commit","--amend","--no-edit","-q")
+                with self.assertRaisesRegex(ValueError,"preview.*agree"):
+                    handoff.verify_release(base,git("rev-parse","HEAD"),PID)
 
     def test_revision_stages_claim_without_leasing_extra_reviews(self):
         now=1796769990
