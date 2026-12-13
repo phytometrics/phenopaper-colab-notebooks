@@ -33,6 +33,7 @@ REVISION_GATE_SECONDS = 600
 VALIDATION_WAIT_SECONDS = 1800
 MAX_VALIDATION_PROVIDER_REFUSALS = 3
 LEGACY_ALLOCATION_FAILURE = "Colab runtime creation failed; see new.log"
+OPERATOR_503_BACKFILL = "operator-colab-503-backfill-1797186771"
 STOP = threading.Event()
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS versions(
@@ -452,17 +453,27 @@ def recover_legacy_unavailable_allocations(db, root):
             continue
         with db:
             db.execute("BEGIN IMMEDIATE")
-            if db.execute("SELECT 1 FROM meta WHERE key=?", (marker,)).fetchone():
+            recovered = db.execute("SELECT value FROM meta WHERE key=?", (marker,)).fetchone()
+            if recovered and recovered[0] != OPERATOR_503_BACKFILL:
                 continue
             carried = db.execute("SELECT value FROM meta WHERE key=?", (key,)).fetchone()
-            count += int(carried[0]) if carried else 0
+            previous = int(carried[0]) if carried else 0
+            if recovered:
+                # This backfill populated the ledger from these same saved
+                # attempts. Recover only when a subsequent 503 adds evidence.
+                if not carried or count <= previous:
+                    continue
+            else:
+                count += previous
             if count >= MAX_VALIDATION_PROVIDER_REFUSALS:
                 continue
             changed = db.execute("""UPDATE versions SET revision='awaiting_validation',defer_until=0,message=?
                 WHERE id=? AND active=1 AND review='revise' AND revision='validation_attention' AND message=?""",
                 (validation.PROVIDER_UNAVAILABLE, row["id"], LEGACY_ALLOCATION_FAILURE)).rowcount
             if changed:
-                db.executemany("INSERT OR REPLACE INTO meta VALUES(?,?)", ((key, str(count)), (marker, "1")))
+                db.execute("INSERT OR REPLACE INTO meta VALUES(?,?)", (key, str(count)))
+                if not recovered:
+                    db.execute("INSERT INTO meta VALUES(?,?)", (marker, "1"))
 
 
 def recover_known_file_failure(db,root):

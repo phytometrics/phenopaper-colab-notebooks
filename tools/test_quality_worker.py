@@ -188,6 +188,33 @@ class WorkerQueueTest(unittest.TestCase):
         self.assertIsNone(worker.claim(self.db,"validation",self.now))
         self.assertEqual(worker.claim(self.db,"validation",self.now+90)["id"],row["id"])
 
+    def test_legacy_unavailable_recovery_reconciles_operator_attempts_once(self):
+        worker.sync(self.db,self.baseline,"x"*40,self.now,self.baseline)
+        row = self.row(self.old)
+        key = "validation-provider-refusals:"+row["id"]
+        marker = "validation-legacy-unavailable-recovered:"+row["id"]
+        with self.db:
+            self.db.execute("UPDATE versions SET review='revise',revision='validation_attention',message=?",
+                            (worker.LEGACY_ALLOCATION_FAILURE,))
+            self.db.executemany("INSERT INTO meta VALUES(?,?)", ((key,"1"), (marker,worker.OPERATOR_503_BACKFILL)))
+        with patch.object(worker,"legacy_unavailable_attempts",return_value=1):
+            worker.recover_legacy_unavailable_allocations(self.db,self.root)
+        self.assertEqual(self.row(self.old)["revision"],"validation_attention")
+        with patch.object(worker,"legacy_unavailable_attempts",return_value=2):
+            worker.recover_legacy_unavailable_allocations(self.db,self.root)
+        self.assertEqual(self.row(self.old)["revision"],"awaiting_validation")
+        self.assertEqual(self.db.execute("SELECT value FROM meta WHERE key=?",(key,)).fetchone()[0],"2")
+        self.assertEqual(self.db.execute("SELECT value FROM meta WHERE key=?",(marker,)).fetchone()[0],
+                         worker.OPERATOR_503_BACKFILL)
+
+        with self.db:
+            self.db.execute("UPDATE versions SET revision='validation_attention',message=?",
+                            (worker.LEGACY_ALLOCATION_FAILURE,))
+        for count in (2,3):
+            with patch.object(worker,"legacy_unavailable_attempts",return_value=count):
+                worker.recover_legacy_unavailable_allocations(self.db,self.root)
+            self.assertEqual(self.row(self.old)["revision"],"validation_attention")
+
 
 if __name__ == "__main__":
     unittest.main()
