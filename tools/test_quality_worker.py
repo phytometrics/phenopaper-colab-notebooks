@@ -142,6 +142,52 @@ class WorkerQueueTest(unittest.TestCase):
         self.assertEqual(worker.status(self.db)["revision_hold_until"],self.now+10)
         self.assertEqual(worker.claim(self.db,"revision",self.now+10)["pid"],self.old)
 
+    def test_legacy_unavailable_recovery_requires_proof_and_keeps_existing_limit(self):
+        worker.sync(self.db,self.baseline,"x"*40,self.now,self.baseline)
+        row = self.row(self.old)
+        key = "validation-provider-refusals:"+row["id"]
+        folder = worker.candidate_path(self.root,row).parent
+        attempt_folder = folder/("colab-"+"a"*24)
+        attempt_folder.mkdir(parents=True)
+        draft = b"unchanged candidate"
+        (folder/"draft.ipynb").write_bytes(draft)
+        digest = worker.validation.sha(draft)
+        session = "ppq-"+"a"*24
+        report = {"version":row["id"], "public_id":row["pid"], "draft_sha256":digest,
+                  "status":"validation_attention","reason":worker.LEGACY_ALLOCATION_FAILURE,
+                  "required_runtimes":["CPU"],"finished_at":"2026-12-08T04:00:03+00:00"}
+        attempt = {"session":session,"runtime":"CPU","phase":"finished","draft_sha256":digest,
+                   "failure":"RuntimeProblem","started_at":"2026-12-08T04:00:01+00:00",
+                   "finished_at":"2026-12-08T04:00:02+00:00"}
+        (folder/"validation.json").write_text(json.dumps(report))
+        (attempt_folder/"attempt.json").write_text(json.dumps(attempt))
+        (attempt_folder/"new.log").write_text(
+            "ColabRequestError: Failed to issue request POST https://example.invalid: Service Unavailable\n")
+        with self.db:
+            self.db.execute("UPDATE versions SET review='revise',revision='validation_attention',message=?",
+                            (worker.LEGACY_ALLOCATION_FAILURE,))
+            self.db.execute("INSERT INTO meta VALUES(?,?)", ("validation-hold-until",str(self.now+90)))
+        worker.recover_legacy_unavailable_allocations(self.db,self.root)
+        self.assertEqual(self.row(self.old)["revision"],"validation_attention")
+        (attempt_folder/"stop.log").write_text(f"Session '{session}' not found.\n")
+        executed = attempt_folder/"exec.log"
+        executed.touch()
+        worker.recover_legacy_unavailable_allocations(self.db,self.root)
+        self.assertEqual(self.row(self.old)["revision"],"validation_attention")
+        executed.unlink()
+        with self.db:
+            self.db.execute("INSERT INTO meta VALUES(?,?)",(key,"2"))
+        worker.recover_legacy_unavailable_allocations(self.db,self.root)
+        self.assertEqual(self.row(self.old)["revision"],"validation_attention")
+        with self.db:
+            self.db.execute("UPDATE meta SET value='1' WHERE key=?",(key,))
+        worker.recover_legacy_unavailable_allocations(self.db,self.root)
+        worker.recover_legacy_unavailable_allocations(self.db,self.root)
+        self.assertEqual(self.row(self.old)["revision"],"awaiting_validation")
+        self.assertEqual(self.db.execute("SELECT value FROM meta WHERE key=?",(key,)).fetchone()[0],"2")
+        self.assertIsNone(worker.claim(self.db,"validation",self.now))
+        self.assertEqual(worker.claim(self.db,"validation",self.now+90)["id"],row["id"])
+
 
 if __name__ == "__main__":
     unittest.main()

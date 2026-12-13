@@ -205,6 +205,12 @@ The Atlas `colab-admission` scope must already
 be deployed before enabling validation. Keep other producers and any existing
 manual pauses intact.
 
+At startup, validation can recover a legacy provisioning failure when the
+latest attempt for the exact draft records a Colab 503, confirms cleanup of its
+owned session, and contains no execution evidence. Earlier 503s for that draft
+count toward the existing allocation limit. The recovery preserves validation
+holds and leaves the execution and cleanup logs available for inspection.
+
 Check `WorkingDirectory`, `ExecStart`, and `DropInPaths` before every update.
 Validation can stay on an earlier compatible worktree while review and revision
 are updated. Keep every worktree still used by a unit or the Mac handoff.

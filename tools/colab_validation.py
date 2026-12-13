@@ -290,8 +290,17 @@ def stop_owned(cli, session, folder, env):
     with log_path.open("rb") as stream:
         stream.seek(previous)
         log = stream.read().decode(errors="replace")
-    if "Session terminated." not in log and f"Session '{session}' not found." not in log:
+    if not stop_confirmed(log, session):
         raise RuntimeProblem("Owned Colab runtime cleanup could not be confirmed")
+
+
+def stop_confirmed(log, session):
+    return "Session terminated." in log or f"Session '{session}' not found." in log
+
+
+def provider_unavailable(log):
+    return bool(re.search(r"(?m)^ColabRequestError: Failed to issue request POST\b", log)
+                and log.rstrip().endswith(": Service Unavailable"))
 
 
 def environment(folder):
@@ -330,8 +339,7 @@ def run_runtime(cli, hardware, draft, folder, admission, before_allocate, curren
                 if "Allocation refused (precondition failed)" in log:
                     cleanup_needed = False  # The gateway explicitly rejected assignment.
                     raise AllocationWait(PROVIDER_REFUSED)
-                if (re.search(r"(?m)^ColabRequestError: Failed to issue request POST\b", log)
-                        and log.rstrip().endswith(": Service Unavailable")):
+                if provider_unavailable(log):
                     # A failed POST can still have allocated a runtime. The finally block must confirm cleanup.
                     raise AllocationWait(PROVIDER_UNAVAILABLE)
                 raise RuntimeProblem("Colab runtime creation failed; see new.log")

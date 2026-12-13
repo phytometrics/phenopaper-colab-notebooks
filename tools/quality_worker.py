@@ -31,6 +31,8 @@ BASELINE = "b7c3df9cd581e66b2266c1fa4be1a0fcf6f17bc8"
 DEFAULT_STATE = Path.home()/".local/state/phenopaper-colab-quality"
 REVISION_GATE_SECONDS = 600
 VALIDATION_WAIT_SECONDS = 1800
+MAX_VALIDATION_PROVIDER_REFUSALS = 3
+LEGACY_ALLOCATION_FAILURE = "Colab runtime creation failed; see new.log"
 STOP = threading.Event()
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS versions(
@@ -401,6 +403,68 @@ def remove_legacy_validation_gate(db):
             AND message IN ('Daily Colab allocation limit reached','Daily T4 allocation limit reached')""")
 
 
+def legacy_unavailable_attempts(folder, row):
+    report = release.load(folder/"validation.json")
+    digest = validation.sha(validation.read(folder/"draft.ipynb", quality.MAX_NOTEBOOK))
+    if (report.get("version") != row["id"] or report.get("public_id") != row["pid"]
+            or report.get("draft_sha256") != digest or report.get("status") != "validation_attention"
+            or report.get("reason") != LEGACY_ALLOCATION_FAILURE):
+        return 0
+    attempts = []
+    for path in folder.glob("colab-*/attempt.json"):
+        attempt = release.load(path, 16_000)
+        if attempt.get("draft_sha256") == digest:
+            attempts.append((path.parent, attempt))
+    if not attempts:
+        return 0
+    attempts.sort(key=lambda pair: pair[1]["started_at"])
+    if (attempts[-1][1]["finished_at"] > report["finished_at"]
+            or any(attempt.get("phase") != "finished" for _, attempt in attempts)):
+        return 0
+
+    unavailable = []
+    for path, attempt in attempts:
+        session = attempt.get("session", "")
+        unavailable.append(
+            attempt.get("failure") == "RuntimeProblem"
+            and attempt.get("runtime") in report["required_runtimes"]
+            and validation.SAFE_SESSION.fullmatch(session) is not None
+            and "cli_exit_code" not in attempt
+            and not any((path/name).exists() for name in
+                        ("status.log", "exec.log", "history.log", "cells.jsonl", "candidate_output.ipynb"))
+            and validation.provider_unavailable(validation.read(path/"new.log", 64_000).decode(errors="replace"))
+            and validation.stop_confirmed(validation.read(path/"stop.log", 64_000).decode(errors="replace"), session)
+        )
+    return sum(unavailable) if unavailable[-1] else 0
+
+
+def recover_legacy_unavailable_allocations(db, root):
+    rows = db.execute("""SELECT * FROM versions WHERE active=1 AND review='revise'
+                     AND revision='validation_attention' AND message=?""", (LEGACY_ALLOCATION_FAILURE,)).fetchall()
+    for row in rows:
+        marker = "validation-legacy-unavailable-recovered:"+row["id"]
+        key = "validation-provider-refusals:"+row["id"]
+        try:
+            count = legacy_unavailable_attempts(candidate_path(root, row).parent, row)
+        except (validation.RuntimeProblem, OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+        if not count:
+            continue
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            if db.execute("SELECT 1 FROM meta WHERE key=?", (marker,)).fetchone():
+                continue
+            carried = db.execute("SELECT value FROM meta WHERE key=?", (key,)).fetchone()
+            count += int(carried[0]) if carried else 0
+            if count >= MAX_VALIDATION_PROVIDER_REFUSALS:
+                continue
+            changed = db.execute("""UPDATE versions SET revision='awaiting_validation',defer_until=0,message=?
+                WHERE id=? AND active=1 AND review='revise' AND revision='validation_attention' AND message=?""",
+                (validation.PROVIDER_UNAVAILABLE, row["id"], LEGACY_ALLOCATION_FAILURE)).rowcount
+            if changed:
+                db.executemany("INSERT OR REPLACE INTO meta VALUES(?,?)", ((key, str(count)), (marker, "1")))
+
+
 def recover_known_file_failure(db,root):
     # Backfill one proven legacy failure using the original error output.
     pid = "p-6cd66ecb2c73a2bb32cdaff64b1a74d5"
@@ -484,7 +548,7 @@ def validation_one(db, root, row, args):
                 raise validation.ManualValidation("T4 execution is not enabled on this worker")
             key = "validation-provider-refusals:"+row["id"]
             rejected = db.execute("SELECT value FROM meta WHERE key=?",(key,)).fetchone()
-            if rejected and int(rejected[0]) >= 3:
+            if rejected and int(rejected[0]) >= MAX_VALIDATION_PROVIDER_REFUSALS:
                 raise validation.RuntimeProblem("Colab could not allocate a runtime for this draft after three attempts; evidence retained")
             folder = target.parent/("colab-"+uuid.uuid4().hex[:24])
             folder.mkdir(mode=0o700)
@@ -816,6 +880,7 @@ def main():
             recover_validation(db,root,args.colab)
             if not args.validation_daily:
                 remove_legacy_validation_gate(db)
+            recover_legacy_unavailable_allocations(db,root)
             recover_known_file_failure(db,root)
         else:
             recover(db,root,args.role)
