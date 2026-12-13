@@ -222,6 +222,19 @@ class IndependentQualityTest(unittest.TestCase):
         self.assertEqual(edited, [1])
         self.assertEqual(json.loads(source)["cells"][1]["execution_count"], 1)
 
+    def test_numbered_patch_changes_the_selected_repeated_line(self):
+        source = nb("print(1)\r\nprint(1)\r\nprint(3)")
+        findings = result(True)["findings"]
+        patch = {"cell":1,"start_line":2,"end_line":2,"new":"print(2)"}
+        draft, unresolved, edited = quality.patch_candidate(source,{"edits":[patch],"unresolved":[]},findings)
+        self.assertEqual(draft["cells"][1]["source"],"print(1)\r\nprint(2)\r\nprint(3)")
+        self.assertFalse(unresolved)
+        self.assertEqual(edited,[1])
+        cells, _, _ = quality.evidence(source)
+        prompt = quality.revision_prompt(cells,findings)
+        self.assertIn('"editable_cells": [1]',prompt)
+        self.assertIn(r'"numbered_source": "1: print(1)\n2: print(1)\n3: print(3)"',prompt)
+
     def test_local_patch_never_applies_ambiguous_overlapping_or_unsafe_edits(self):
         source = nb('x = 1\ny = 1\nprint(x)\nload("https://example.org/known")')
         findings = result(True)["findings"]
@@ -235,6 +248,11 @@ class IndependentQualityTest(unittest.TestCase):
             ([{"cell": 1, "old": "print(x)", "new": "print("}], "Python syntax"),
             ([{"cell": 1, "old": "known", "new": "invented"}], "URL"),
             ([{"cell": 1, "old": "print(x)", "new": "x = 'ghp_thisisafakecredential'"}], "credential"),
+            ([{"cell": 1, "start_line": 2, "end_line": 9, "new": "x = 2"}], "outside cell"),
+            ([{"cell": 1, "start_line": True, "end_line": 2, "new": "x = 2"}], "outside cell"),
+            ([{"cell": 1, "start_line": 1, "end_line": 2, "new": "x = 2"},
+              {"cell": 1, "old": "y = 1", "new": "y = 2"}], "overlap"),
+            ([{"cell": 1, "start_line": 4, "end_line": 4, "new": 'load("https://example.net/new")'}], "URL"),
         ]
         for edits, why in cases:
             with self.subTest(why=why), self.assertRaisesRegex(model.RevisionOutputError, why):
