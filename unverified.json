@@ -596,6 +596,22 @@
       "notebook_sha256": "4c7ca804b9964e526740c5c9c3b5389fc07a49163f5cd3904d78a635bc9ba420",
       "source_sha256": "180f8d9ddeebd7b83bd32d3707d1d7e82beff965a512c0894138f217a337e94f",
       "code_cells": 27
+    },
+    {
+      "public_id": "p-df702b34bddc0f00b126f83e19b72135",
+      "title": "Using computer vision on herbarium specimen images to discriminate among closely related horsetails ( Equisetum ).",
+      "journal": "Applications in plant sciences",
+      "authors": [
+        "Pryer KM, Tomasi C, Wang X, Meineke EK, Windham MD."
+      ],
+      "investigation_run_id": "p-df702b34bddc0f00b126f83e19b72135-20261213T031709Z-2141708",
+      "status": "failed",
+      "reason": "Reproduction pipeline executed end-to-end twice on fresh Colab T4 runtimes with error-free scientific cells; 5-NN on the paper's aH/aL features matched Table 4 exactly (27/30 = 90%). Two display-only string bugs in notebook-authored text required repairs; the 3-session budget was exhausted before the final corrected source (one print/title line, no scientific change) could be re-executed on a fresh runtime. Published nothing; corrected source with cleared outputs in deliverables/; resume instructions in notes/RESUME.md.",
+      "created_on": "2026-12-13",
+      "notebook_path": "notebooks/unverified/p-df702b34bddc0f00b126f83e19b72135.ipynb",
+      "notebook_sha256": "e0267eb303ae00f706da274a96c0892d645fcb20b60ad76fe0e0cdef1eee1201",
+      "source_sha256": "b5a287c01504bddb33b9a4f6a5f99707da0c0adfa8be5af2e77016eb4d588025",
+      "code_cells": 17
     }
   ]
 }
