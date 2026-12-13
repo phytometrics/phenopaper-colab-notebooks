@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-da4247e87f71bf79eb6d760b2a465a00",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "4c0c5e7bb893bc2f44b1a935852ba08a7f489974ee2b4883258fec549a3cbbe6",
+  "preview_sha256": "b4b33c939b8dbda10efefc2638e6043b2852e3b4d5d3a762284abbf859e606a2",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook runs released models on a public validation subset, not the paper test set. Saved outputs support real inference, but the table check can accept material mismatches and the qualitative figure shows predicted leaf tissue as lesions. No paper passages were supplied for independent protocol verification.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          7,
+          11,
+          17,
+          20,
+          22,
+          30
+        ],
+        "evidence": "The export reports 300 rows and the inference loop computes metrics from model outputs. The comparison does not enforce unique complete keys or matching IoU missingness, and its drift branch ignores reference and count discrepancies. Download and inference logs are clipped, and no controlled comparison establishes the cause of the drift.",
+        "change": "Pin data and model revisions, verify the evaluation code against the pinned author source, and enforce complete one-to-one coverage, matching missingness, exact reference values and explicit tolerances for every prediction metric. Report observed differences without attributing them to GPU or runtime drift unless tested.",
+        "acceptance": "An unclipped clean run records verified downloads, model providers and 300 unique expected results across six models. Every matched row satisfies the stated checks, and pinned source evidence supports the protocol claim."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          11,
+          14,
+          17,
+          28
+        ],
+        "evidence": "The thumbnail distinguishes scans from author annotations but samples only the first masked file per disease. Its overlay uses any nonzero mask value instead of the evaluation threshold and leaf restriction. The saved prediction figure paints most of each leaf red because it includes all foreground classes.",
+        "change": "Use the evaluation lesion definition for reference overlays and class two alone for predictions. Keep clean inputs alongside annotations and predictions, and add disclosed examples spanning healthy scans and available severity grades.",
+        "acceptance": "Saved panels identify scan IDs, selection rules and mask sources. Reference and prediction overlays match their evaluated lesion pixels, and examples are described as illustrative rather than representative of the full dataset."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          24,
+          25,
+          26,
+          28
+        ],
+        "evidence": "The thumbnail is meaningful and the quantitative figure labels IoU and severity units and includes an identity line. However, the IoU plot silently drops undefined values, the severity plot excludes healthy scans without saying so on the figure, and prediction labels misidentify foreground as lesions.",
+        "change": "Label each panel's inclusion rules, show group sample sizes and undefined IoU counts, and regenerate the qualitative comparison with lesion-only masks.",
+        "acceptance": "Saved figures make clear which scans contribute to each comparison, reconcile plotted counts with the exported table, and label only lesion pixels as predicted lesions."
+      }
+    ]
+  }
+}
