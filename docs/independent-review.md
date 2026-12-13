@@ -41,6 +41,9 @@ and preview Git objects and the rubric/model, imports already published reviews,
 and gives new or changed versions priority over historical backfill. A metadata-only
 commit or restart does not create duplicate work. Public notebook source and saved
 figures are the only paid model input. There is no D1 polling or write.
+Revision and execution validation confirm the active queue's source commit before
+leasing a job. A worker in another checkout fetches trusted GitHub main when its
+history is behind. A fetch outage leaves its jobs queued for the next poll.
 
 The default caps are $1 per UTC day, $15 per UTC calendar month, and at most $0.35 of
 the daily allowance for backfill. The rest is reserved for newly published or changed
@@ -50,9 +53,9 @@ To change limits, use a user systemd drop-in to replace the review service's `Ex
 with the same command and add the `--day`, `--month` and `--backfill` values in
 millionths of a US dollar. No key is written into either unit.
 
-The live DGX review service uses `60-review-budget.conf` as of 2026-12-13.
-It sets `--day 2000000 --month 15000000 --backfill 350000` ($2 per UTC day,
-$15 per UTC month, and $0.35 per UTC day for historical first reviews).
+The live DGX review service uses `80-review-publication.conf` as of 2026-12-13.
+It sets `--day 2000000 --month 15000000 --backfill 750000` ($2 per UTC day,
+$15 per UTC month, and $0.75 per UTC day for historical first reviews).
 The daily allowance resets at 09:00 JST. The worker reserves a maximum
 before each request and reconciles successful Sol responses against their
 token receipts. A conservative reservation can defer the next request
@@ -120,6 +123,18 @@ images or tables are flagged even when the code ran. New automatic
 review records stay separate from the live publication checkout, under
 `~/.local/state/phenopaper-colab-quality/review-runs/`; publish only sanitized
 records via `stage-reviews`. Neither daemon pushes public changes.
+
+On the Mac publication workstation, `tools/review_handoff.py handoff` can run
+periodically with the `dgx_spark` SSH alias, an absolute `--dgx-checkout` containing
+the checked-in tool, and the owner-only `--dgx-state` directory. Use a Python with
+the publisher requirements on both hosts. `--prepare-only` verifies the staged
+branch without sending it to GitHub. Each run stages a bounded batch in a separate
+DGX worktree, fetches only its checked commit to the Mac, and opens at most one
+review-export PR awaiting approval. Verify and merge that PR against the current
+public branch. If GitHub main moves during export, the next run stages from the
+new tip. If an open PR conflicts with a newer publication, inspect and close the
+conflicting export so the next run can rebuild it. Use the release dossier steps
+below for publishing revised notebooks and previews.
 
 Keep the `release/` dossier and raw Colab logs on DGX. From a clean, full
 publication worktree on a separate `codex/` branch at current origin/main, run

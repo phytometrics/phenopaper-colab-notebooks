@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import quality_worker as worker
 
@@ -49,6 +50,18 @@ class WorkerQueueTest(unittest.TestCase):
         worker.finish_review(self.db,row,self.root/"review.json",record)
         self.assertIsNone(worker.claim(self.db,"revision",self.now))
         self.assertEqual(self.row(self.old)["revision_rank"],32)
+
+    def test_lagging_worker_follows_public_source_before_claiming_a_new_revision(self):
+        old_commit, published_commit = "a"*40, "b"*40
+        worker.sync(self.db,self.baseline,published_commit,self.now,self.baseline)
+        row = self.row(self.old)
+        worker.finish_review(self.db,row,self.root/"review.json",{"result":{"decision":"revise","findings":[]}})
+        self.assertIsNone(worker.claim(self.db,"revision",self.now,queue_commit=old_commit))
+        with patch.object(worker,"source_is_published",side_effect=[False,True]), patch.object(worker,"fetch_main") as fetch:
+            verified = worker.follow_queue_source(self.db,old_commit)
+            fetch.assert_called_once_with()
+        self.assertEqual(verified,published_commit)
+        self.assertEqual(worker.claim(self.db,"revision",self.now,queue_commit=verified)["id"],row["id"])
 
     def test_crashed_review_is_never_charged_again_automatically(self):
         worker.sync(self.db,self.baseline,"x"*40,self.now,self.baseline)
