@@ -7,7 +7,7 @@ The existing production authoring queue continues to create new notebooks. Run q
 1. Fetch main from the public repo and pin its full SHA. Save the output of `python3 tools/quality_review.py pilot --commit COMMIT` to the operator's private run folder. Review only the entries from this list. Before sending any images or paper excerpts, check redistribution and external processing permissions. Only use published notebook content and permitted primary evidence with section/page labels. Keep all source payloads, samples and weights in Colab.
 2. On DGX, the reviewer reads the existing owner-only OpenCode **Console** (formerly Zen) API credential. It does not read the Go credential, require a separate OpenAI key, or expose the Console key to the isolated OpenCode subprocess. The default model is `gpt-6.2-sol`. Run `quality_review.py vision-canary --commit COMMIT --public-id p-ID` on an approved public preview first. Confirm the response describes the actual illustration and reports token usage before running the pilot.
 3. Review requests use Console's Responses endpoint. The worker reserves conservative text, image and completion estimates in the owner-only ledger at `~/.local/state/phenopaper-colab-review-budget` before each request. It stops at the cumulative $5 ceiling. Keep that ledger across the canary, pilot and re-reviews. Failed and ambiguous requests still reserve their allowance. The default Sol reserve uses the published rates within the capped input size ($2 input / $10 output per million); pass verified reserve rates explicitly for a different model. This is a local spending guard, not a provider billing cap.
-4. Review summaries are written to a private output root. The tool never sends the local environment to the agent, reads only the pinned public notebook and provided public evidence, disables model tools, and makes at most one upstream request per invocation. It never runs notebook code or publishes. Use `stage-reviews` on a separate `codex/` branch to render the public review list once an operator has checked what will be disclosed. Push the task branch and use a PR.
+4. Review summaries are written to a private output root. The tool never sends the local environment to the agent, reads only the pinned public notebook and provided public evidence, disables model tools, and makes at most one upstream request per invocation. It never runs notebook code or publishes. The batch option `stage-reviews --queue-state STATE_DIR --limit N` selects current completed first-review records from the read-only queue. Use a clean `codex/` branch at the latest GitHub main, inspect the generated diff, and publish through a PR. See [the public manifest contract](../PUBLISHING.md#reviewed-revisions).
 
 ```sh
 python3 tools/quality_review.py review --commit COMMIT --public-id p-ID \
@@ -111,6 +111,8 @@ Preserve any proven filenames
 and report cells containing saved PNGs omitted by the attachment limit. For imaging
 reproductions, prefer a single matched input/prediction panel with scan IDs and
 counts from the measured run over unrelated raw and prediction galleries.
+Oversized and undecodable PNGs are reported as unavailable. Review can continue
+with the other safely decoded figures and retains any actual lack of visual evidence.
 The full private logs are kept locally and are not sent to Console.
 A request for changes may use the same one-repair allowance.
 A pass writes a private, digest-verified `release/` dossier. Missing previously saved
@@ -160,3 +162,7 @@ request completes, the review worker can validate and store that same complete
 response. It does not retry the request, infer a result from partial output,
 or change failed GLM revision handling. Without a complete provider response,
 the review remains in attention and the existing publication is untouched.
+The review worker keeps a completed provider response and its exact input
+fingerprint in an owner-only folder before validating public text. The same
+authenticated result can be recovered without a second model request. The
+private receipt is never a public review record.

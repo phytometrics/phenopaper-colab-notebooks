@@ -30,10 +30,22 @@ Follow [the DGX independent review workflow](docs/independent-review.md). Review
 The README shows a review-status tally, plus the independent review status of each
 current publication in the alphabetical index and recent notebook rows. It
 matches public review records to the notebook and preview hashes.
-Reviewed revisions link to the matching archive section with the changes and
-passed re-review. Include the generated README when committing public records from
-`quality_review.py stage-reviews`. The notebook publisher also refreshes the index
-when publishing new or revised notebooks.
+The public manifest keeps its existing schema version and stable paper IDs.
+`notebook_version` is 1 for the initial publication, 2 for the first independently
+reviewed replacement, and increases with subsequent replacements. Its optional
+`review` object identifies the current review status, record path, notebook and
+preview hashes, and, for releases, the revision notes and initial notebook path.
+The notebook and thumbnail URLs keep pointing to the current reviewed bytes.
+
+Use `quality_review.py stage-reviews` to publish review records on a dedicated
+branch. For a batch, fetch GitHub main and pass `--queue-state STATE_DIR --limit N`
+from a clean branch at that commit. The queue is read-only. The tool stages
+only checked first-review records matching today's notebook and preview; it
+reports superseded, unavailable, or unexportable records for inspection. Commit
+`reviews/`, `publication.json`, `README.md`, and `catalog/` together. Open a PR from
+the Mac after checking the generated diff. The raw provider responses and Colab
+evidence stay on DGX. A successful revision publication updates these files and
+the notebook/thumbnail together.
 
 ## Unverified references
 
@@ -53,10 +65,12 @@ GitHub truncates repository README rendering after 500 KiB. On 2026-10-07, commi
 publications reached 519,567 bytes. GitHub cut a notebook row in the middle of a
 badge URL. The manifest and Markdown column delimiters remained valid.
 
-README.md shows an collapsible alphabetical notebook index with a direct GitHub
+README.md shows a collapsible alphabetical notebook index with a direct GitHub
 notebook link and Open in Colab link for every AI-verified notebook. It also links
 the detailed catalog in catalog/page-NNN.md and shows the two most recently
 published notebooks. The index is collapsed by default and regenerates from publication.json.
+If the inline index grows past the README budget, the complete index and review
+links remain available in the alphabetical catalog pages.
 Each catalog page has at most 50 entries and a 200,000-byte UTF-8 budget; README
 has a 400,000-byte guard. Pages preserve all generation conditions, Colab links,
 and execution previews. `publication.json` remains the source of truth.
@@ -64,7 +78,8 @@ and execution previews. `publication.json` remains the source of truth.
 checks page membership and contents as well as README and images. The publish
 transaction stages catalog pages along with README so the next worker publication
 retains pagination. Run the byte-for-byte montage check in the publishing
-environment with the same fonts and PNG encoder. Do not manually append full
+environment with the same fonts and PNG encoder. Use `render --metadata-only
+--check` for the manifest, README, and catalog checks on another host. Do not manually append full
 tables back into README.
 
 Limit documentation: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
