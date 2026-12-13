@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2a4a3a2582c1480b4b03d18a14691f17",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "0637e6f68861563993293b53419917c1c3d4ce4bce9433c15fb93badd959d85c",
+  "preview_sha256": "9f2d0222cfba4725d1870a97acd4cf9ebdded2d2dbd5d4c0b4a563dabf9c0d5a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows an offline PAMalysis run on one bundled example, not a reproduction of paper performance. Saved outputs support the reported table and plots, but clipped logs leave clean execution unverified, and the overlay misstates the number of contours drawn.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          7,
+          9,
+          15,
+          17,
+          24
+        ],
+        "evidence": "The code downloads and hashes pinned files, invokes the author script, and reads generated results rather than hardcoding them. Saved logs are clipped before full download verification and process exit. The output directory is reused, so the file listing alone does not establish a fresh run.",
+        "change": "Run in a fresh Colab session with an empty output directory and save a compact verification record.",
+        "acceptance": "Saved output confirms all pinned files passed verification, the author process exited successfully, and the fresh run generated masks and plots plus a table of 421 cells across 30 time points."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          11,
+          17,
+          19,
+          21,
+          24
+        ],
+        "evidence": "The input preview and generated masks are distinguishable, and the bundled stack is disclosed as a single example of undocumented upstream provenance. The binary mask has 422 external contours versus 421 CSV entries. The numbered mask title claims a CSV row match without checking it.",
+        "change": "Reconcile the mask contours with the exported cell IDs and distinguish generated detections from ground truth.",
+        "acceptance": "A saved check explains the count difference and verifies the mapping between mask labels and CSV cell IDs, or the notebook removes the unsupported mapping claim."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          17,
+          19,
+          21,
+          23
+        ],
+        "evidence": "The attached plots label time in minutes and Fv/Fm and distinguish individual traces from the population mean. The thumbnail meaningfully shows detections on the input, but its title uses the CSV row count while the drawing code uses all external contours.",
+        "change": "Generate the overlay and thumbnail caption from the contours actually drawn, or draw only contours verified to match exported cells.",
+        "acceptance": "The notebook overlay and thumbnail identify what is drawn and report a count that matches it."
+      }
+    ]
+  }
+}
