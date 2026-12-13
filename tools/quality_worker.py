@@ -19,6 +19,7 @@ import sys
 import threading
 import time
 from types import SimpleNamespace
+from urllib.parse import urlsplit
 import uuid
 
 import colab_validation as validation
@@ -540,15 +541,47 @@ def prior_candidate_findings(folder, pid, entry, original, old_preview, before):
         return []
     commit = before["source_commit"]
     _,_,_,_,output,_,_,_ = release.gather(folder,pid,entry,original,old_preview,before,commit)
-    cache = folder/"rereview-v2"
-    if not cache.is_dir():
-        cache = folder/"rereview"
-    path = records.record_path(cache,{"public_id":pid,"notebook_sha256":val_digest(output)},cache=True)
+    identity = {"public_id":pid,"notebook_sha256":val_digest(output)}
+    cache_marker = folder/"rereview-cache.json"
+    cache_name = release.load(cache_marker)["directory"] if cache_marker.is_file() else "rereview-v2"
+    if not re.fullmatch(r"rereview-v2(?:-[a-f0-9]{64})?", cache_name):
+        raise ValueError("Unexpected independent review cache")
+    path = records.record_path(folder/cache_name,identity,cache=True)
+    if not path.is_file() and not cache_marker.is_file():
+        path = records.record_path(folder/"rereview",identity,cache=True)
     prior = records.load_record(path,pid,output)
     if (prior["source_commit"] != commit or prior["parent_sha256"] != val_digest(original)
             or prior["model"] != before["model"] or prior["result"]["decision"] != "revise"):
         raise ValueError("Prior re-review does not match the source of this repair")
     return prior["result"]["findings"]
+
+
+def publication_evidence(root, row, entry, original):
+    """Read permitted, version-bound primary evidence prepared on the owner host."""
+    path = root/"paper-evidence"/row["pid"]/(row["id"]+".json")
+    if not path.exists():
+        return None
+    if path.is_symlink() or path.stat().st_uid != os.getuid() or path.stat().st_mode & 0o077:
+        raise ValueError("Primary evidence must be an owner-only local file")
+    packet = release.load(path, 16_000)
+    if (not isinstance(packet, dict) or set(packet) != {"public_id", "doi", "original_sha256", "items"}
+            or packet["public_id"] != row["pid"] or not entry.get("doi")
+            or packet["doi"] != entry["doi"] or packet["original_sha256"] != records.digest(original)):
+        raise ValueError("Primary evidence belongs to a different published version")
+    items = packet["items"]
+    if not isinstance(items, list) or not 1 <= len(items) <= 12:
+        raise ValueError("Supply between one and twelve primary evidence locators")
+    for item in items:
+        if (not isinstance(item, dict) or set(item) != {"url", "locator", "permission", "summary"}
+                or any(not isinstance(v, str) or not v.strip() for v in item.values())):
+            raise ValueError("Primary evidence requires a URL, locator, permission, and summary")
+        url = urlsplit(item["url"])
+        if url.scheme != "https" or not url.hostname or url.username or url.password:
+            raise ValueError("Primary evidence requires a public HTTPS source")
+    evidence = json.dumps(items, ensure_ascii=False, sort_keys=True)
+    if quality.CREDENTIAL.search(evidence):
+        raise ValueError("Primary evidence contains possible credentials")
+    return evidence
 
 
 def rereview_one(db,root,row,args):
@@ -563,7 +596,8 @@ def rereview_one(db,root,row,args):
     if report.get("version") != row["id"] or metadata["draft_sha256"] != val_digest(draft):
         raise ValueError("The executed draft is not the current queued version")
     repair_findings = prior_candidate_findings(folder.parent,row["pid"],entry,original,old_preview,before) if folder.name=="repair" else []
-    cache = folder/"rereview-v2"
+    paper = publication_evidence(root,row,entry,original)
+    cache = folder/("rereview-v2-" + records.digest(paper.encode()) if paper else "rereview-v2")
     cache.mkdir(mode=0o700,exist_ok=True)
     preview_file = cache/"preview.png"
     preview_file.write_bytes(preview)
@@ -580,13 +614,14 @@ def rereview_one(db,root,row,args):
         "runtime_code_cell_counts":{key:report["runtimes"][key]["executed_code_cells"] for key in runs},
         "preview_saved_png_cell":cell,"preview_sha256":val_digest(preview)}
     quality.review(SimpleNamespace(commit=commit,public_id=row["pid"],candidate=runs[hw][0]/"candidate_output.ipynb",
-        before_review=before_path,candidate_preview=preview_file,send_public_images=True,public_evidence=None,
+        before_review=before_path,candidate_preview=preview_file,send_public_images=True,public_evidence=None,paper_evidence=paper,
         output_root=cache,opencode=args.opencode,model=quality.CONSOLE_MODEL,input_usd=Decimal(2),
         output_usd=Decimal(10),reserve_call=take_budget,settle_call=settle_for(root),verified_execution=receipt,
         repair_findings=repair_findings,durable_provider_response=True,
         asset_labels=release.verified_png_labels(output,preview,cell)),entry,original,old_preview)
     path = records.record_path(cache,{"public_id":row["pid"],"notebook_sha256":val_digest(output)},cache=True)
     after = records.load_record(path,row["pid"],output)
+    validation.durable_json(folder/"rereview-cache.json",{"directory":cache.name})
     if after["result"]["decision"]=="pass":
         release.bundle(folder/"release",pid=row["pid"],entry=entry,draft=draft,report=report,hardware=hw,
             runs=runs,output=output,index=index,preview=preview,cell=cell,before_path=before_path,after_path=path)
@@ -606,7 +641,7 @@ def repair_one(db,root,row,args):
         raise ValueError("Automatic repair already used")
     before_path = Path(row["record"])
     review = json.loads(before_path.read_bytes())
-    _,original,_ = quality.source(review["source_commit"],row["pid"])
+    entry,original,old_preview = quality.source(review["source_commit"],row["pid"])
     before = records.load_record(before_path,row["pid"],original)
     working = validation.read(target,quality.MAX_NOTEBOOK)
     report = release.load(target.parent/"validation.json")
@@ -614,7 +649,6 @@ def repair_one(db,root,row,args):
         raise ValueError("Repair evidence is not for this draft")
     detail = report.get("notebook_error")
     if report.get("status")=="validation_passed":
-        entry,_,old_preview = quality.source(before["source_commit"],row["pid"])
         additional = prior_candidate_findings(target.parent,row["pid"],entry,original,old_preview,before)
         if not additional:
             raise ValueError("No actionable re-review finding")
@@ -641,6 +675,7 @@ def repair_one(db,root,row,args):
     else:
         result = quality.revise(SimpleNamespace(public_id=row["pid"],commit=before["source_commit"],before_review=before_path,
             candidate=output,opencode=args.opencode,stop=STOP,working=working,repair_findings=additional,
+            paper_evidence=publication_evidence(root,row,entry,original),
             check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
     draft = validation.read(output,quality.MAX_NOTEBOOK)
     validation.eligible(original,draft)
@@ -688,10 +723,10 @@ def review_one(db, root, row, args):
 def revise_one(db, root, row, args):
     review = json.loads(Path(row["record"]).read_bytes())
     commit = review["source_commit"]
-    _, original, _ = quality.source(commit,row["pid"])
+    entry, original, _ = quality.source(commit,row["pid"])
     target = candidate_path(root,row)
     metadata = quality.revise(SimpleNamespace(public_id=row["pid"],commit=commit,before_review=Path(row["record"]),
-        candidate=target,opencode=args.opencode,stop=STOP,
+        candidate=target,opencode=args.opencode,stop=STOP,paper_evidence=publication_evidence(root,row,entry,original),
         check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
     records.dump(target.parent/"revision.json",{"public_id":row["pid"],"source_commit":commit,
         "original_sha256":records.digest(original),"draft_sha256":records.digest(target.read_bytes()),
