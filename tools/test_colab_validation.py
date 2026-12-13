@@ -191,5 +191,62 @@ class ColabValidationTest(unittest.TestCase):
             finally:
                 db.close()
 
+    def test_legacy_figure_failure_is_also_repaired_by_opencode(self):
+        pid = "p-6cd66ecb2c73a2bb32cdaff64b1a74d5"
+        commit = "a"*40
+        name = "family_archetype_proportions.png"
+        original_cells = ["print(1)"]*26
+        original_cells[23] = (
+            f'display(IPyImage(filename="/content/{name}"))\n'
+            'print("Family-plot denominators are the genotypes per family tabulated by the proportions cell '
+            '(partial demonstration, no statistical test).")'
+        )
+        original_cells[25] = f'r_script = \'png("/content/{name}")\''
+        original = nb(original_cells)
+        original_cells[0] = "print(2)"
+        draft = nb(original_cells)
+        original_cells[23] = "print('Preview follows the generating cell')"
+        proposal = nb(original_cells)
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            db = worker.connect(root)
+            try:
+                review = root/"review.json"
+                val.durable_json(review, {"source_commit":commit})
+                worker.sync(db,{pid:("1"*40,None,"2026-12-08")},commit,1796729800)
+                with db:
+                    db.execute("UPDATE versions SET review='revise', revision='repair_running', record=?",(str(review),))
+                row = db.execute("SELECT * FROM versions").fetchone()
+                target = worker.candidate_path(root,row)
+                target.parent.mkdir(parents=True)
+                target.write_bytes(draft)
+                val.durable_json(target.parent/"validation.json",{"version":row["id"],"status":"repair_queued",
+                    "draft_sha256":val.sha(draft),"notebook_error":{"cell":23,"type":"FileNotFoundError","file":name}})
+
+                def opencode_revision(args, pinned_original):
+                    self.assertEqual(args.opencode, Path("/fixture/opencode"))
+                    self.assertEqual(pinned_original, original)
+                    self.assertEqual(args.working, draft)
+                    self.assertEqual(args.repair_findings[0]["cells"],[23,25])
+                    self.assertIn(name,args.repair_findings[0]["evidence"])
+                    args.candidate.parent.mkdir()
+                    args.candidate.write_bytes(proposal)
+                    return {"patch_protocol":2}
+
+                with (
+                    patch.object(worker.quality,"source",return_value=({},original,None)),
+                    patch.object(worker.records,"load_record",return_value={"source_commit":commit}),
+                    patch.object(worker.quality,"revise",side_effect=opencode_revision) as revise,
+                ):
+                    worker.repair_one(db,root,row,SimpleNamespace(opencode=Path("/fixture/opencode")))
+                    revise.assert_called_once()
+                repair = target.parent/"repair"
+                self.assertEqual((repair/"draft.ipynb").read_bytes(),proposal)
+                self.assertEqual(json.loads((repair/"revision.json").read_text())["patch_protocol"],2)
+                self.assertEqual(db.execute("SELECT revision FROM versions").fetchone()[0],"awaiting_validation")
+            finally:
+                db.close()
+
+
 if __name__ == "__main__":
     unittest.main()

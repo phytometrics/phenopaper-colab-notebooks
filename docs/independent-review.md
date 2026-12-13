@@ -100,8 +100,8 @@ cell history under the same private candidate directory. It checks the actual
 hardware, all code cell sources and execution events, and error outputs, even
 when the CLI exits zero. It stops only its own named runtime, never blindly
 resubmits interrupted code, and keeps the published notebook and initial archive
-unchanged. A confirmed code-cell exception can trigger one evidence-led repair in
-a new draft directory, then another complete run. A confirmed Rscript failure
+unchanged. A confirmed code-cell exception can trigger one evidence-led OpenCode
+repair in a new draft directory, then another complete run. A confirmed Rscript failure
 where the fitted model lacks an `nobs` method uses this same repair allowance.
 The worker gives OpenCode a fixed summary of the error and the failed cell.
 At validation startup, older failures can use the allowance if the saved output

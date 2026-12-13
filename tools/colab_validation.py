@@ -222,27 +222,6 @@ def output_counts(doc):
     return {name: counts[name] for name in ("images", "text", "tables")}
 
 
-def fix_figure_order(draft, error):
-    """Repair the observed family-plot order bug, only on the known source shape."""
-    name = "family_archetype_proportions.png"
-    path = "/content/"+name
-    if error != {"cell":23,"type":"FileNotFoundError","file":name}:
-        return None
-    doc = notebook(draft)
-    src = cells(doc)
-    display = f'display(IPyImage(filename="{path}"))'
-    explanation = 'print("Family-plot denominators are the genotypes per family tabulated by the proportions cell (partial demonstration, no statistical test).")'
-    if (len(src)<=25 or src[23][0]!="code" or src[25][0]!="code"
-            or src[23][1].splitlines().count(display)!=1 or src[23][1].splitlines().count(explanation)!=1
-            or f'png("{path}"' not in src[25][1] or display in src[25][1]):
-        return None
-    consumer = "\n".join(line for line in src[23][1].splitlines() if line not in (display,explanation))
-    producer = src[25][1].rstrip()+"\n\nfrom pathlib import Path\n"
-    producer += f'if Path("{path}").is_file():\n    {display}\n    {explanation}\n'
-    producer += 'else:\n    print("No family proportions figure was generated for this subset.")\n'
-    return quality.apply_edits(draft,{"edits":[{"cell":23,"source":consumer},{"cell":25,"source":producer}]})
-
-
 def verify_output(draft, output, history, hardware, exit_code):
     planned, actual = notebook(draft), notebook(output)
     expected = [(i, text) for i,(kind,text) in enumerate(cells(planned)) if kind == "code"]

@@ -719,15 +719,10 @@ def repair_one(db,root,row,args):
     # revised draft is attempted and it must pass the same static checks.
     if STOP.is_set():
         raise ValueError("Stopped before starting GLM authoring")
-    fixed = validation.fix_figure_order(working,detail) if row["pid"]=="p-6cd66ecb2c73a2bb32cdaff64b1a74d5" else None
-    if fixed:
-        quality.save_candidate(output,fixed)
-        result = {"repair":"Move the optional family plot display after the confirmed generator"}
-    else:
-        result = quality.revise(SimpleNamespace(public_id=row["pid"],commit=before["source_commit"],before_review=before_path,
-            candidate=output,opencode=args.opencode,stop=STOP,working=working,repair_findings=additional,
-            paper_evidence=publication_evidence(root,row,entry,original),
-            check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
+    result = quality.revise(SimpleNamespace(public_id=row["pid"],commit=before["source_commit"],before_review=before_path,
+        candidate=output,opencode=args.opencode,stop=STOP,working=working,repair_findings=additional,
+        paper_evidence=publication_evidence(root,row,entry,original),
+        check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
     draft = validation.read(output,quality.MAX_NOTEBOOK)
     validation.eligible(original,draft)
     validation.durable_json(output.parent/"revision.json",{"public_id":row["pid"],"source_commit":before["source_commit"],
