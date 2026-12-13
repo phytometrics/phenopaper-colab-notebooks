@@ -485,14 +485,14 @@ def validation_one(db, root, row, args):
             key = "validation-provider-refusals:"+row["id"]
             rejected = db.execute("SELECT value FROM meta WHERE key=?",(key,)).fetchone()
             if rejected and int(rejected[0]) >= 3:
-                raise validation.RuntimeProblem("Colab capacity refused this draft three times; evidence retained")
+                raise validation.RuntimeProblem("Colab could not allocate a runtime for this draft after three attempts; evidence retained")
             folder = target.parent/("colab-"+uuid.uuid4().hex[:24])
             folder.mkdir(mode=0o700)
             try:
                 result = validation.run_runtime(args.colab,hardware,draft,folder,admission,
                     lambda hw: reserve_validation(db,args.validation_daily,hw,int(time.time())),current)
             except AllocationWait as exc:
-                if str(exc) == "Colab provider refused the requested runtime":
+                if str(exc) in (validation.PROVIDER_REFUSED, validation.PROVIDER_UNAVAILABLE):
                     with db:
                         db.execute("INSERT OR REPLACE INTO meta VALUES(?,?)",(key,str(1+(int(rejected[0]) if rejected else 0))))
                 # A capacity/budget wait leaves no evidence to inspect if no

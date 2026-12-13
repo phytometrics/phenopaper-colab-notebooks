@@ -20,6 +20,8 @@ RUNTIMES = {"CPU": ("CPU",), "T4 GPU": ("T4",), "CPU + T4 GPU": ("CPU", "T4")}
 MAX_ARTIFACT = 100_000_000
 MAX_CELL_SECONDS = 1800
 MAX_RUN_SECONDS = 4200
+PROVIDER_REFUSED = "Colab provider refused the requested runtime"
+PROVIDER_UNAVAILABLE = "Colab provider temporarily unavailable during allocation"
 SAFE_SESSION = re.compile(r"ppq-[a-f0-9]{24}\Z")
 PRIVATE = re.compile(r"\b(?:drive\s*\.\s*mount|auth\s*\.\s*authenticate_user|userdata|google\.auth\.default|getpass)\b")
 SENSITIVE = {"eval", "exec", "compile", "__import__", "system", "popen", "subprocess", "socket", "urlopen",
@@ -327,7 +329,11 @@ def run_runtime(cli, hardware, draft, folder, admission, before_allocate, curren
                 log = (folder/"new.log").read_text(errors="replace")
                 if "Allocation refused (precondition failed)" in log:
                     cleanup_needed = False  # The gateway explicitly rejected assignment.
-                    raise AllocationWait("Colab provider refused the requested runtime")
+                    raise AllocationWait(PROVIDER_REFUSED)
+                if (re.search(r"(?m)^ColabRequestError: Failed to issue request POST\b", log)
+                        and log.rstrip().endswith(": Service Unavailable")):
+                    # A failed POST can still have allocated a runtime. The finally block must confirm cleanup.
+                    raise AllocationWait(PROVIDER_UNAVAILABLE)
                 raise RuntimeProblem("Colab runtime creation failed; see new.log")
         if cli_run(cli, ["status","-s",session], folder/"status.log",env,35) != 0:
             raise RuntimeProblem("Colab runtime status could not be confirmed")

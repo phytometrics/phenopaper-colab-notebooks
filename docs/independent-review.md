@@ -91,7 +91,9 @@ DGX allocation guard as original authoring. It runs the exact draft in a new own
 session for every runtime in the original publication's compute field (CPU, T4,
 or both). The author and validator share at most two active Colab sessions. Validation
 has no default daily cap; the optional `--validation-daily` is independent of this
-shared limit. Temporary capacity refusals defer validation. New shell, dependency, dynamic
+shared limit. Temporary capacity refusals defer validation. A service-unavailable
+response during allocation also defers validation once cleanup is confirmed.
+Both responses count toward the existing three-refusal limit. New shell, dependency, dynamic
 execution or private access requirements are routed for manual inspection instead
 of being executed unattended.
 

@@ -143,6 +143,43 @@ class ColabValidationTest(unittest.TestCase):
                 self.assertTrue(all(a[2] == name for a in cli_calls))
                 self.assertEqual(json.loads((path/"attempt.json").read_text())["phase"],"finished")
 
+    def test_allocation_503_defers_only_after_confirming_cleanup(self):
+        module = ModuleType("colab_allocation")
+        module.AllocationWait, module.AllocationUncertain = AllocationWait, AllocationUncertain
+        cases = (
+            ("Service Unavailable", 0, AllocationWait, "finished"),
+            ("Service Unavailable", 1, val.RuntimeProblem, "cleanup_unconfirmed"),
+            ("Bad Gateway", 0, val.RuntimeProblem, "finished"),
+        )
+        for reason, stop_status, exception, phase in cases:
+            allocated = []
+            cli_calls = []
+
+            @contextmanager
+            def gate(_cli, **_opts):
+                def allocate(args, *, stdout, **_kwargs):
+                    allocated.append(args[2])
+                    stdout.write(f"ColabRequestError: Failed to issue request POST \n"
+                                 f"https://colab.example/assign: {reason}\n".encode())
+                    return SimpleNamespace(returncode=1)
+                yield [], allocate
+
+            def cli(_path, args, log, _env, _timeout):
+                cli_calls.append(args)
+                if stop_status == 0:
+                    log.write_text("Session terminated.")
+                return stop_status
+
+            with (
+                self.subTest(reason=reason, stop_status=stop_status), TemporaryDirectory() as folder,
+                patch.dict(sys.modules, {"colab_allocation":module}), patch.object(val, "cli_run", side_effect=cli),
+            ):
+                path = Path(folder)
+                with self.assertRaises(exception):
+                    val.run_runtime(Path("/cli"), "CPU", nb(["print(1)"]), path, gate, lambda _: None, lambda: True)
+                self.assertEqual(cli_calls, [["stop", "-s", allocated[0]]])
+                self.assertEqual(json.loads((path/"attempt.json").read_text())["phase"], phase)
+
     def test_validation_claim_does_not_take_other_work_and_budget_is_bounded(self):
         module = ModuleType("colab_allocation")
         module.AllocationWait = AllocationWait
