@@ -269,6 +269,21 @@ class IndependentQualityTest(unittest.TestCase):
             quality.propose_revision(nb(), findings, "prompt", generator)
         self.assertEqual(generator.call_count, 1)
 
+    def test_revision_corrects_an_ineligible_draft_before_colab_validation(self):
+        from unittest.mock import Mock
+        from quality_worker import verify_revision_draft
+        source = nb()
+        findings = result(True)["findings"]
+        unsafe = {"edits": [{"cell": 1, "old": "print(1)", "new": "subprocess.run(['pip', 'install', 'demo'])"}],
+                  "unresolved": []}
+        safe = {"edits": [{"cell": 1, "old": "print(1)", "new": "print(2)"}], "unresolved": []}
+        generator = Mock(side_effect=[unsafe, safe])
+        candidate, metadata = quality.propose_revision(source, findings, "prompt", generator,
+            check_candidate=lambda doc: verify_revision_draft(source, doc))
+        self.assertEqual(candidate["cells"][1]["source"], "print(2)")
+        self.assertEqual(metadata["attempts"], 2)
+        self.assertIn("Cell 1 changes shell, network, dynamic code or dependency setup", generator.call_args.args[0])
+
     def test_glm_distinguishes_length_empty_and_transport_failures(self):
         for reason, content, why in [("length", '{"edits":[]}', "token limit"), ("stop", None, "empty")]:
             with patch.object(model, "upstream", return_value={"choices": [

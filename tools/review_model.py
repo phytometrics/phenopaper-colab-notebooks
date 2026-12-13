@@ -22,6 +22,7 @@ MAX_OUTPUT = 4096
 GLM_MAX_OUTPUT = 6144
 GLM_HTTP_TIMEOUT = 360
 GLM_OPENCODE_TIMEOUT = 395
+CONSOLE_OPENCODE_TIMEOUT = 300
 MAX_RESPONSE = 1_000_000
 
 
@@ -293,7 +294,7 @@ def review_json(delivered):
     return value
 
 
-def opencode(opencode_path, model, generate, *, timeout=145, output_limit=MAX_OUTPUT, revision=False):
+def opencode(opencode_path, model, generate, *, timeout=CONSOLE_OPENCODE_TIMEOUT, output_limit=MAX_OUTPUT, revision=False):
     local_timeout = None
     with tempfile.TemporaryDirectory(prefix="phenopaper-review-") as name, relay(model, generate) as (url, token, outcome):
         root = Path(name)
@@ -339,7 +340,9 @@ def opencode(opencode_path, model, generate, *, timeout=145, output_limit=MAX_OU
                         raise outcome["revision_error"]
                     raise RevisionUnavailable("GLM OpenCode relay could not deliver a verified response")
                 raise ValueError("OpenCode review did not complete: " + (outcome["error"] or "check isolated provider setup"))
-            return revision_json(delivered.strip()) if revision else review_json(delivered)
+            payload = revision_json(delivered.strip()) if revision else review_json(delivered)
+            print(f"OpenCode delivered verified output: model={model}", file=sys.stderr, flush=True)
+            return payload
 
     # Exiting the relay joins its request handler. Recover only a complete
     # answer already returned by the one authenticated provider request.

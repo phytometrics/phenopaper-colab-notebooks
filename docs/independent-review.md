@@ -73,7 +73,8 @@ of the existing Colab GLM admissions only while editing. It never reserves idle
 GLM capacity or expands the common three-session limit. GLM proposes short exact
 source replacements in review-cited cells, not whole-cell rewrites. The worker
 rejects truncated or ambiguous JSON, overlapping or stale anchors, new URLs
-and new syntax errors in ordinary Python cells. It makes at most one targeted
+and new syntax errors in ordinary Python cells. It also checks Colab's unattended
+execution requirements while the proposal can still be corrected. It makes at most one targeted
 retry on an invalid patch, releases admission between requests, and leaves
 unsupported findings for manual work. A local relay or gateway outage leaves
 the affected job for inspection and pauses revision claims for ten minutes.
