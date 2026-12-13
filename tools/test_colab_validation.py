@@ -65,7 +65,42 @@ class ColabValidationTest(unittest.TestCase):
         self.assertEqual(val.eligible(before,fixed),[0])
         self.assertEqual(val.eligible(broken,fixed),[0])
 
-    def test_timeout_exports_history_and_stops_exact_owned_runtime_without_resubmitting(self):
+    def test_client_exception_exits_even_when_a_kernel_thread_remains(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder)
+            script = path / "colab"
+            script.write_text(
+                f"#!{sys.executable}\n"
+                "import sys\nfrom pathlib import Path\n"
+                "sys.path.insert(0, str(Path(__file__).parent))\n"
+                "from colab_cli.cli import main\nmain()\n"
+            )
+            script.chmod(0o755)
+            for package in ("colab_cli", "jupyter_kernel_client"):
+                (path / package).mkdir()
+                (path / package / "__init__.py").touch()
+            (path / "jupyter_kernel_client" / "wsclient.py").write_text(
+                'def execute_interactive():\n    raise RuntimeError("Connection was lost.")\n'
+            )
+            (path / "colab_cli" / "cli.py").write_text(
+                'import sys\nfrom threading import Event, Thread\n'
+                'from jupyter_kernel_client.wsclient import execute_interactive\n\n'
+                'def main():\n'
+                '    if sys.argv[-1] == "printed":\n'
+                '        print("RuntimeError: Connection was lost.")\n        return\n'
+                '    if sys.argv[-1] == "unrelated":\n'
+                '        raise RuntimeError("Connection was lost.")\n'
+                '    Thread(target=Event().wait).start()\n'
+                '    execute_interactive()\n'
+            )
+            log = path / "exec.log"
+            env = val.environment(path)
+            self.assertEqual(val.cli_run(script, ["exec", "printed"], log, env, 5), 0)
+            self.assertEqual(val.cli_run(script, ["exec", "unrelated"], log, env, 5), 1)
+            self.assertEqual(val.cli_run(script, ["exec", "disconnect"], log, env, 5),
+                             val.CONNECTION_LOST_EXIT)
+
+    def test_execution_failure_exports_history_and_stops_exact_owned_runtime_without_resubmitting(self):
         src = ["print(1)"]
         module = ModuleType("colab_allocation")
         module.AllocationWait, module.AllocationUncertain = AllocationWait, AllocationUncertain
@@ -84,22 +119,66 @@ class ColabValidationTest(unittest.TestCase):
             if args[0] == "status":
                 log.write_text(f"[{args[2]}] endpoint | Hardware: CPU | Shape: Standard | Variant: DEFAULT")
             if args[0] == "exec":
-                return None
+                return execution_status
             if args[0] == "stop":
                 log.write_text("[colab] Session terminated.")
             return 0
 
-        with TemporaryDirectory() as folder, patch.dict(sys.modules,{"colab_allocation":module}), patch.object(val,"cli_run",side_effect=cli):
-            path = Path(folder)
-            before = Mock()
-            with self.assertRaisesRegex(val.RuntimeProblem,"timed out"):
-                val.run_runtime(Path("/cli"),"CPU",nb(src),path,gate,before,lambda:True)
-            before.assert_called_once_with("CPU")
-            name = allocations[0][2]
-            self.assertRegex(name,val.SAFE_SESSION)
-            self.assertEqual([a[0] for a in cli_calls],["status","exec","log","stop"])
-            self.assertTrue(all(a[2] == name for a in cli_calls))
-            self.assertEqual(json.loads((path/"attempt.json").read_text())["phase"],"finished")
+        cases = ((None, "timed out"), (val.CONNECTION_LOST_EXIT, "connection was lost"))
+        for execution_status, reason in cases:
+            cli_calls.clear()
+            allocations.clear()
+            with (
+                self.subTest(execution_status=execution_status), TemporaryDirectory() as folder,
+                patch.dict(sys.modules,{"colab_allocation":module}), patch.object(val,"cli_run",side_effect=cli),
+            ):
+                path = Path(folder)
+                before = Mock()
+                with self.assertRaisesRegex(val.RuntimeProblem,reason):
+                    val.run_runtime(Path("/cli"),"CPU",nb(src),path,gate,before,lambda:True)
+                before.assert_called_once_with("CPU")
+                name = allocations[0][2]
+                self.assertRegex(name,val.SAFE_SESSION)
+                self.assertEqual([a[0] for a in cli_calls],["status","exec","log","stop"])
+                self.assertTrue(all(a[2] == name for a in cli_calls))
+                self.assertEqual(json.loads((path/"attempt.json").read_text())["phase"],"finished")
+
+    def test_allocation_503_defers_only_after_confirming_cleanup(self):
+        module = ModuleType("colab_allocation")
+        module.AllocationWait, module.AllocationUncertain = AllocationWait, AllocationUncertain
+        cases = (
+            ("Service Unavailable", 0, AllocationWait, "finished"),
+            ("Service Unavailable", 1, val.RuntimeProblem, "cleanup_unconfirmed"),
+            ("Bad Gateway", 0, val.RuntimeProblem, "finished"),
+        )
+        for reason, stop_status, exception, phase in cases:
+            allocated = []
+            cli_calls = []
+
+            @contextmanager
+            def gate(_cli, **_opts):
+                def allocate(args, *, stdout, **_kwargs):
+                    allocated.append(args[2])
+                    stdout.write(f"ColabRequestError: Failed to issue request POST \n"
+                                 f"https://colab.example/assign: {reason}\n".encode())
+                    return SimpleNamespace(returncode=1)
+                yield [], allocate
+
+            def cli(_path, args, log, _env, _timeout):
+                cli_calls.append(args)
+                if stop_status == 0:
+                    log.write_text("Session terminated.")
+                return stop_status
+
+            with (
+                self.subTest(reason=reason, stop_status=stop_status), TemporaryDirectory() as folder,
+                patch.dict(sys.modules, {"colab_allocation":module}), patch.object(val, "cli_run", side_effect=cli),
+            ):
+                path = Path(folder)
+                with self.assertRaises(exception):
+                    val.run_runtime(Path("/cli"), "CPU", nb(["print(1)"]), path, gate, lambda _: None, lambda: True)
+                self.assertEqual(cli_calls, [["stop", "-s", allocated[0]]])
+                self.assertEqual(json.loads((path/"attempt.json").read_text())["phase"], phase)
 
     def test_validation_claim_does_not_take_other_work_and_budget_is_bounded(self):
         module = ModuleType("colab_allocation")

@@ -13,12 +13,15 @@ from string import Formatter
 import subprocess
 import uuid
 
+from colab_cli_entrypoint import CONNECTION_LOST_EXIT
 import quality_review as quality
 
 RUNTIMES = {"CPU": ("CPU",), "T4 GPU": ("T4",), "CPU + T4 GPU": ("CPU", "T4")}
 MAX_ARTIFACT = 100_000_000
 MAX_CELL_SECONDS = 1800
 MAX_RUN_SECONDS = 4200
+PROVIDER_REFUSED = "Colab provider refused the requested runtime"
+PROVIDER_UNAVAILABLE = "Colab provider temporarily unavailable during allocation"
 SAFE_SESSION = re.compile(r"ppq-[a-f0-9]{24}\Z")
 PRIVATE = re.compile(r"\b(?:drive\s*\.\s*mount|auth\s*\.\s*authenticate_user|userdata|google\.auth\.default|getpass)\b")
 SENSITIVE = {"eval", "exec", "compile", "__import__", "system", "popen", "subprocess", "socket", "urlopen",
@@ -248,10 +251,29 @@ def verify_output(draft, output, history, hardware, exit_code):
     return {"executed_code_cells": len(executed), "outputs": counts, "executed_sha256": sha(output)}
 
 
+def _console_script_interpreter(cli):
+    try:
+        with Path(cli).open("rb") as script:
+            shebang = script.readline(512).rstrip(b"\r\n")
+            header = script.read(512)
+    except OSError:
+        return None
+    match = re.fullmatch(rb"#!(/[^\s]*/python(?:\d+(?:\.\d+)?)?)", shebang)
+    if match and b"from colab_cli.cli import main" in header.splitlines():
+        return os.fsdecode(match[1])
+    return None
+
+
 def cli_run(cli, arguments, log, env, timeout):
+    command = [str(cli), *arguments]
+    if arguments and arguments[0] == "exec":
+        interpreter = _console_script_interpreter(cli)
+        if interpreter:
+            wrapper = Path(__file__).with_name("colab_cli_entrypoint.py")
+            command = [interpreter, str(wrapper), *command]
     with log.open("ab") as stream:
         try:
-            return subprocess.run([str(cli), *arguments], stdin=subprocess.DEVNULL, stdout=stream,
+            return subprocess.run(command, stdin=subprocess.DEVNULL, stdout=stream,
                                   stderr=subprocess.STDOUT, env=env, timeout=timeout, check=False).returncode
         except subprocess.TimeoutExpired:
             return None
@@ -268,8 +290,17 @@ def stop_owned(cli, session, folder, env):
     with log_path.open("rb") as stream:
         stream.seek(previous)
         log = stream.read().decode(errors="replace")
-    if "Session terminated." not in log and f"Session '{session}' not found." not in log:
+    if not stop_confirmed(log, session):
         raise RuntimeProblem("Owned Colab runtime cleanup could not be confirmed")
+
+
+def stop_confirmed(log, session):
+    return "Session terminated." in log or f"Session '{session}' not found." in log
+
+
+def provider_unavailable(log):
+    return bool(re.search(r"(?m)^ColabRequestError: Failed to issue request POST\b", log)
+                and log.rstrip().endswith(": Service Unavailable"))
 
 
 def environment(folder):
@@ -307,7 +338,10 @@ def run_runtime(cli, hardware, draft, folder, admission, before_allocate, curren
                 log = (folder/"new.log").read_text(errors="replace")
                 if "Allocation refused (precondition failed)" in log:
                     cleanup_needed = False  # The gateway explicitly rejected assignment.
-                    raise AllocationWait("Colab provider refused the requested runtime")
+                    raise AllocationWait(PROVIDER_REFUSED)
+                if provider_unavailable(log):
+                    # A failed POST can still have allocated a runtime. The finally block must confirm cleanup.
+                    raise AllocationWait(PROVIDER_UNAVAILABLE)
                 raise RuntimeProblem("Colab runtime creation failed; see new.log")
         if cli_run(cli, ["status","-s",session], folder/"status.log",env,35) != 0:
             raise RuntimeProblem("Colab runtime status could not be confirmed")
@@ -323,6 +357,8 @@ def run_runtime(cli, hardware, draft, folder, admission, before_allocate, curren
         log_code = cli_run(cli, ["log","-s",session,"-o",str(folder/"cells.jsonl")],folder/"history.log",env,90)
         if code is None:
             raise RuntimeProblem("Colab execution timed out; not retried automatically")
+        if code == CONNECTION_LOST_EXIT:
+            raise RuntimeProblem("Colab kernel connection was lost during execution; not retried automatically")
         if log_code != 0:
             raise RuntimeProblem("Colab cell history could not be exported")
         executed = folder/"candidate_output.ipynb"

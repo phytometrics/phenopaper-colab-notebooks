@@ -91,14 +91,18 @@ DGX allocation guard as original authoring. It runs the exact draft in a new own
 session for every runtime in the original publication's compute field (CPU, T4,
 or both). The author and validator share at most two active Colab sessions. Validation
 has no default daily cap; the optional `--validation-daily` is independent of this
-shared limit. Temporary capacity refusals defer validation. New shell, dependency, dynamic
+shared limit. Temporary capacity refusals defer validation. A service-unavailable
+response during allocation also defers validation once cleanup is confirmed.
+Both responses count toward the existing three-refusal limit. New shell, dependency, dynamic
 execution or private access requirements are routed for manual inspection instead
 of being executed unattended.
 
 The worker stores a per-draft `validation.json`, CLI logs, the executed notebook and
 cell history under the same private candidate directory. It checks the actual
 hardware, all code cell sources and execution events, and error outputs, even
-when the CLI exits zero. It stops only its own named runtime, never blindly
+when the CLI exits zero. The local execution wrapper exits promptly on a
+verified kernel disconnect even if the Python client's threads remain active.
+The worker exports available history. It stops only its own named runtime, never blindly
 resubmits interrupted code, and keeps the published notebook and initial archive
 unchanged. A confirmed code-cell exception can trigger one evidence-led repair in
 a new draft directory, then another complete run. An uncertain transport outcome,
@@ -200,6 +204,14 @@ worktree, run `systemctl --user daemon-reload`, and resume the previously active
 The Atlas `colab-admission` scope must already
 be deployed before enabling validation. Keep other producers and any existing
 manual pauses intact.
+
+At startup, validation can recover a legacy provisioning failure when the
+latest attempt for the exact draft records a Colab 503, confirms cleanup of its
+owned session, and contains no execution evidence. Earlier 503s for that draft
+count toward the existing allocation limit. The initial operator backfill had
+already recorded those same attempts. For its candidates, recovery requires a
+newly confirmed 503 and counts each saved attempt once. The recovery preserves
+validation holds and leaves the execution and cleanup logs available for inspection.
 
 Check `WorkingDirectory`, `ExecStart`, and `DropInPaths` before every update.
 Validation can stay on an earlier compatible worktree while review and revision
