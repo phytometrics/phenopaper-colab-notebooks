@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-740b7651673adf7e91b552c243e869ea",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a4861250706401d67479986d6ad0c2bf51a0d1fd54dc2b3dc1ece0f80783b516",
+  "preview_sha256": "453babd3c576aaec5ae1cff2c348791bb249e47926c014c43c47d2ce1bc3cec7",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a substantive partial reproduction, not just a smoke test. The supplied plots show the declared pooled and twenty-four-hour scores, and the clustering output lists eighteen members in one cluster. Paper-level performance and tolerant-cluster identity are not established.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          10,
+          14,
+          16,
+          20,
+          26
+        ],
+        "evidence": "The input preview summarizes the full spectral panel. The pooled thumbnail and twenty-four-hour plot distinguish measured targets from predictions. The saved clustering PNG was omitted from the attachments and skipped at preflight, so its rendering was not inspected.",
+        "change": "Attach a safely decodable copy of the saved clustering figure.",
+        "acceptance": "The attached figure shows inertia across candidate cluster counts, the selected elbow, and the retained accessions plotted with their assigned clusters and centers."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          8,
+          9,
+          10,
+          14,
+          20
+        ],
+        "evidence": "The pooled thumbnail is meaningful and both prediction plots show an identity line, but neither labels MDA as being in source units not specified. Cell 9 describes time and condition curves, while cell 10 groups only by condition.",
+        "change": "Label measured and predicted MDA and RMSE with the verified unit or state that the source does not specify it. Align the preview caption with the grouping actually shown.",
+        "acceptance": "Both prediction figures state the unit or its unavailability, and the input preview caption accurately describes which samples are averaged together."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          8,
+          12,
+          14,
+          19,
+          20,
+          21,
+          22,
+          24,
+          29
+        ],
+        "evidence": "The seeded nested CV specifies one hundred repeats and tunes latent variables inside each outer split. The progress logs are clipped, and no fold-matched baseline is reported. Row splits may share accessions across folds. Results 2.1 and Results 2.2 were not supplied, so the cross-trait score range and the eighteen-member count do not establish matched performance or tolerant membership.",
+        "change": "Show complete final metrics and a training-fold mean baseline for both models. Check accession overlap and limit the generalization claim accordingly. Verify score direction and cluster membership against Results 2.2 or report the count without assigning tolerance. Remove the direct comparison to Results 2.1 unless the endpoint and evaluation match.",
+        "acceptance": "Saved outputs document completion and baseline metrics on the same splits, state whether accessions cross folds, and support any paper comparison or tolerance label with matching evidence. Unverified matches are explicitly identified as such."
+      }
+    ]
+  }
+}

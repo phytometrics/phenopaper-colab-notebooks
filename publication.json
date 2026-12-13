@@ -20419,7 +20419,12 @@
         "caption": "rdCV-PLSR out-of-fold predictions vs measured MDA for 218 rice-seed samples (mean of 100 repeats, pooled model; R2 0.54, RMSE 4.48)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-740b7651673adf7e91b552c243e869ea/a4861250706401d67479986d6ad0c2bf51a0d1fd54dc2b3dc1ece0f80783b516-14d02644cfe7b2684fec92c5282c82dce045179feec362c4402f6ae2965a0bb4.json",
+        "notebook_sha256": "a4861250706401d67479986d6ad0c2bf51a0d1fd54dc2b3dc1ece0f80783b516",
+        "preview_sha256": "453babd3c576aaec5ae1cff2c348791bb249e47926c014c43c47d2ce1bc3cec7"
+      }
     },
     {
       "public_id": "p-7b03975bc3df314efe0028f75329b1fa",
