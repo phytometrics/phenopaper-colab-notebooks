@@ -20134,7 +20134,12 @@
         "caption": "CHM deviation between 2 and 16 pulses/m2 by algorithm across nine US sites (authors' section-5.3 boxplot code)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-345f92cc65cfd4961920472e9b4c6563/febca1f8c3c0abf6acfc004b98cf8137f071ec5ffd0289156dcd0f298cc5bc26-54fec531f7783f32761696a9bab35bbdaf2f0989a1c605757979e72d1e5b98eb.json",
+        "notebook_sha256": "febca1f8c3c0abf6acfc004b98cf8137f071ec5ffd0289156dcd0f298cc5bc26",
+        "preview_sha256": "780c39f06129a050c1d4f75e801e1389d9fe503fa9eb69b146dba3dfc3cef113"
+      }
     },
     {
       "public_id": "p-bf553950a7e70c3f0bd584871d43a040",
