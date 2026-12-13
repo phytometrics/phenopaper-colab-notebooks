@@ -48,7 +48,7 @@ class RevisionRelease(unittest.TestCase):
             (run/"stop.log").write_text("[colab] Session terminated.")
             (run/"exec.log").write_text("local CLI output")
             report = {"status":"validation_passed","public_id":PID,"source_commit":SHA,"draft_sha256":val.sha(draft),
-                "runtimes":{"CPU":{"attempt":run.name,**e}}}
+                "review_record":str(folder/"before.json"),"runtimes":{"CPU":{"attempt":run.name,**e}}}
             val.durable_json(folder/"validation.json",report)
             entry = {"compute":"CPU"}
             summary=release.gather(folder,PID,entry,original,None,source,SHA)
@@ -58,6 +58,13 @@ class RevisionRelease(unittest.TestCase):
                            preview=preview,cell=cell,before_path=folder/"before.json",after_path=folder/"after.json")
             with patch.object(release.quality,"source",return_value=(entry,original,None)):
                 self.assertEqual(release.checked_bundle(out)[4],output)
+                release.record_validated_asset_clearance(folder,"Reviewed preview","Verified revision",None)
+                self.assertEqual(release.checked_clearance(out)["summary"],"Verified revision")
+                m=release.load(out/"release.json")
+                val.durable_json(out/"release.json",{**m,"preview_sha256":"0"*64})
+                with self.assertRaisesRegex(ValueError,"does not match the verified dossier"):
+                    release.checked_clearance(out)
+                val.durable_json(out/"release.json",m)
                 release.record_clearance(out,"Reviewed preview","Verified revision",None)
                 self.assertEqual(release.checked_clearance(out)["summary"],"Verified revision")
                 reviewed = (out/"after.json").read_bytes()

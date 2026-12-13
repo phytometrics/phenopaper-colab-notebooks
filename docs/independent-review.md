@@ -152,7 +152,11 @@ After verifying redistribution conditions, record clearance on DGX with
 `python3 tools/revision_release.py --bundle PRIVATE_RELEASE --archive-cleared
 --record-clearance --caption "..." --summary "..."`. Add `--demonstration` if the
 public scope needs updating. Clearance applies to the dossier and its two exact
-review records. `handoff --include-reviewed-releases` offers a cleared replacement
+review records. While a completed Colab run awaits re-review, the operator may
+use `--validated-candidate PRIVATE_CANDIDATE --archive-cleared --caption "..."
+--summary "..."` to approve redistribution of its exact original and executed
+notebook and preview. The approval applies only if those same bytes then pass
+independent re-review. `handoff --include-reviewed-releases` offers a cleared replacement
 before exporting first reviews. `handoff --reviewed-releases` runs the replacement
 check separately. The Mac validates the commit, exact notebook and preview hashes,
 incremented manifest version, and links before opening a PR. The signed-off dossier

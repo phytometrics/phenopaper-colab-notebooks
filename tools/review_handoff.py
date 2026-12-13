@@ -136,7 +136,7 @@ def stage_release(base, branch, state):
     for row in ready:
         pid = row["pid"]
         folder = candidate_path(state,row).parent/"release"
-        if not (folder/"clearance.json").is_file():
+        if not ((folder/"clearance.json").is_file() or (folder.parent/"validated-assets-clearance.json").is_file()):
             continue
         try:
             checked_clearance(folder)

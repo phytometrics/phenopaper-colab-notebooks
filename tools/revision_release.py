@@ -163,15 +163,41 @@ def clearance_identity(folder):
     return {name: val.sha(val.read(folder/name,60_000)) for name in ("release.json","before.json","after.json")}
 
 
+def asset_identity(before, output_sha, preview_sha):
+    return {"public_id":before["public_id"],"source_commit":before["source_commit"],
+            "original_notebook_sha256":before["notebook_sha256"],"original_preview_sha256":before["preview_sha256"],
+            "output_notebook_sha256":output_sha,"output_preview_sha256":preview_sha}
+
+
 def checked_clearance(folder):
     path = folder/"clearance.json"
+    if path.exists():
+        key, expected = "files", clearance_identity(folder)
+    else:
+        path = folder.parent/"validated-assets-clearance.json"
+        bundle = load(folder/"release.json")
+        before = load(folder/"before.json")
+        key, expected = "assets", asset_identity(before,bundle["output_sha256"],bundle["preview_sha256"])
     if path.is_symlink() or path.stat().st_uid != os.getuid() or path.stat().st_mode & 0o077:
         raise ValueError("Release clearance must be an owner-only local file")
     note = load(path,10_000)
-    if (not isinstance(note,dict) or set(note) != {"files","caption","summary","demonstration"}
-            or note["files"] != clearance_identity(folder)):
+    if (not isinstance(note,dict) or set(note) != {key,"caption","summary","demonstration"}
+            or note[key] != expected):
         raise ValueError("Release clearance does not match the verified dossier")
     return note
+
+
+def save_clearance(path, key, identity, caption, summary, demonstration):
+    note = {key:identity,"caption":pub.clean_text(caption,"preview_caption"),
+            "summary":records.plain(summary,1000),"demonstration":demonstration}
+    if demonstration is not None:
+        note["demonstration"] = pub.clean_text(demonstration,"demonstration")
+    with tempfile.NamedTemporaryFile(mode="w",encoding="utf-8",dir=path.parent,delete=False) as stream:
+        json.dump(note,stream,ensure_ascii=False)
+        stream.write("\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(stream.name,path)
 
 
 def record_clearance(folder,caption,summary,demonstration):
@@ -179,16 +205,20 @@ def record_clearance(folder,caption,summary,demonstration):
     checked_bundle(folder)
     if clearance_identity(folder) != identity:
         raise ValueError("Release dossier changed during clearance")
-    note = {"files":identity,"caption":pub.clean_text(caption,"preview_caption"),
-            "summary":records.plain(summary,1000),"demonstration":demonstration}
-    if demonstration is not None:
-        note["demonstration"] = pub.clean_text(demonstration,"demonstration")
-    with tempfile.NamedTemporaryFile(mode="w",encoding="utf-8",dir=folder,delete=False) as stream:
-        json.dump(note,stream,ensure_ascii=False)
-        stream.write("\n")
-        stream.flush()
-        os.fsync(stream.fileno())
-    os.replace(stream.name,folder/"clearance.json")
+    save_clearance(folder/"clearance.json","files",identity,caption,summary,demonstration)
+
+
+def record_validated_asset_clearance(folder, caption, summary, demonstration):
+    report = load(folder/"validation.json")
+    pid, commit = report["public_id"], report["source_commit"]
+    entry, original, old_preview = quality.source(commit,pid)
+    before = records.load_record(Path(report["review_record"]),pid,original)
+    if (before["source_commit"] != commit or before["result"]["decision"] != "revise"
+            or before["preview_sha256"] != (val.sha(old_preview) if old_preview is not None else None)):
+        raise ValueError("Validated assets have no matching source review")
+    _,_,_,_,output,_,preview,_ = gather(folder,pid,entry,original,old_preview,before,commit)
+    assets = asset_identity(before,val.sha(output),val.sha(preview))
+    save_clearance(folder/"validated-assets-clearance.json","assets",assets,caption,summary,demonstration)
 
 
 def prepare(folder,run_dir,caption,summary,clearance,*,demonstration=None):
@@ -217,7 +247,9 @@ def prepare(folder,run_dir,caption,summary,clearance,*,demonstration=None):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--bundle",type=Path,required=True)
+    source=p.add_mutually_exclusive_group(required=True)
+    source.add_argument("--bundle",type=Path)
+    source.add_argument("--validated-candidate",type=Path,help="Record redistribution clearance for exact Colab outputs before independent re-review")
     p.add_argument("--run-dir",type=Path)
     p.add_argument("--caption")
     p.add_argument("--summary")
@@ -227,6 +259,13 @@ def main():
     p.add_argument("--use-clearance",action="store_true",help="Prepare a release using the previously recorded clearance")
     p.add_argument("--open-pr",action="store_true",help="Push the reviewed replacement branch and open its PR from the publication workstation")
     args=p.parse_args()
+    if args.validated_candidate:
+        if (not args.archive_cleared or not args.caption or not args.summary or args.run_dir
+                or args.open_pr or args.record_clearance or args.use_clearance):
+            p.error("Validated candidate clearance requires archive clearance, caption, and summary")
+        record_validated_asset_clearance(args.validated_candidate,args.caption,args.summary,args.demonstration)
+        print("Recorded redistribution clearance for the exact initial and validated assets")
+        return
     if args.use_clearance:
         if (not args.run_dir or args.archive_cleared or args.record_clearance or args.open_pr
                 or any(x is not None for x in (args.caption,args.summary,args.demonstration))):
