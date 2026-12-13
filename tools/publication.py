@@ -44,6 +44,9 @@ PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 MAX_PREVIEW_BYTES = 8_000_000
 MAX_MONTAGE_TILES = 96
 MAX_MONTAGE_COLUMNS = 16
+# Match the bibliography limits in the PhenoPaper publication index reader.
+MAX_JOURNAL_LENGTH = 2_000
+MAX_AUTHOR_LENGTH = 1_000
 MUTATION_HEAD: str | None = None
 
 
@@ -67,9 +70,11 @@ def validate_entry(entry: dict) -> None:
         fail(f"Invalid public_id: {public_id!r}")
     for field in ("title", "compute", "validated_on", "demonstration"):
         clean_text(entry.get(field), field)
-    if entry.get("journal") is not None and not isinstance(entry["journal"], str):
+    if entry.get("journal") is not None and bounded_bibliography_text(entry["journal"], MAX_JOURNAL_LENGTH) is None:
         fail("Invalid journal")
-    if not isinstance(entry.get("authors", []), list) or not all(isinstance(a, str) for a in entry.get("authors", [])):
+    if not isinstance(entry.get("authors", []), list) or not all(
+        bounded_bibliography_text(author, MAX_AUTHOR_LENGTH) is not None for author in entry.get("authors", [])
+    ):
         fail("Invalid authors")
     dt.date.fromisoformat(entry["validated_on"])
     if entry["compute"] not in {"CPU", "T4 GPU", "CPU + T4 GPU"}:
@@ -149,6 +154,13 @@ def author_names(value) -> list[str]:
         if name:
             names.append(name)
     return names
+
+
+def bounded_bibliography_text(value: object, limit: int) -> str | None:
+    # JavaScript's string length counts UTF-16 code units.
+    if isinstance(value, str) and len(value.encode("utf-16-le", errors="surrogatepass")) <= 2 * limit:
+        return value
+    return None
 
 
 def bibliography(entry: dict) -> str:
@@ -741,8 +753,11 @@ def publish(args: argparse.Namespace) -> None:
         "public_id": args.public_id,
         "generation": generation.for_run(run_dir),
         "title": api.get("title"),
-        "journal": api.get("journal"),
-        "authors": author_names(api.get("authors") or api.get("authors_json") or []),
+        "journal": bounded_bibliography_text(api.get("journal"), MAX_JOURNAL_LENGTH),
+        "authors": [
+            name for name in author_names(api.get("authors") or api.get("authors_json") or [])
+            if bounded_bibliography_text(name, MAX_AUTHOR_LENGTH) is not None
+        ],
         "doi": api.get("doi"),
         "compute": args.compute,
         "validated_on": args.validated_on,

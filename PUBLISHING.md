@@ -23,6 +23,11 @@ python3 tools/publication.py publish \
 
 Notebook publication does not approve a Paper, Tool, or Repository for the PhenoPaper Catalog; catalog records are reviewed separately.
 
+The manifest uses one string per author. The publisher omits optional source
+bibliography that exceeds the PhenoPaper index limits of 1,000 UTF-16 code units
+per author and 2,000 per journal. For metadata corrections, preserve the names
+from the source and regenerate the catalog with `render --metadata-only`.
+
 ## Reviewed revisions
 
 Follow [the DGX independent review workflow](docs/independent-review.md). Reviewed replacements preserve the first notebook, its preview and a revision summary in `archive/`. Prepare them as one commit on a task branch and publish through a PR.

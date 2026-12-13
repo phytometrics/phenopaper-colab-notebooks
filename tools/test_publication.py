@@ -11,6 +11,17 @@ import publication
 
 
 class PublicationTests(unittest.TestCase):
+    def test_manifest_enforces_the_external_index_bibliography_limits(self):
+        entry = dict(publication.load_manifest()["notebooks"][0])
+        entry.update(journal="J" * 2000, authors=["A" * 1000])
+        publication.validate_entry(entry)
+        entry["authors"] = ["🧬" * 501]
+        with self.assertRaisesRegex(ValueError, "Invalid authors"):
+            publication.validate_entry(entry)
+        entry.update(journal="J" * 2001, authors=["Ada Lovelace"])
+        with self.assertRaisesRegex(ValueError, "Invalid journal"):
+            publication.validate_entry(entry)
+
     def test_bibliography_escapes_metadata_and_precedes_public_id(self):
         entry = dict(publication.load_manifest()["notebooks"][0])
         entry.update(journal="Journal | <test>", authors=["A <Author>"])
