@@ -28,6 +28,7 @@ SENSITIVE = {"eval", "exec", "compile", "__import__", "system", "popen", "subpro
 SAFE_ADDED_IMPORTS = {"collections", "copy", "dataclasses", "itertools", "json", "math", "operator", "pathlib",
                       "random", "statistics", "typing", "warnings", "numpy", "matplotlib", "pandas"}
 PYTHON_CELL_MAGICS = ("%capture", "%time", "%timeit")
+R_NOBS_DIAGNOSTIC = "Rscript reported that the fitted model has no nobs method."
 
 
 class ManualValidation(ValueError):
@@ -37,9 +38,16 @@ class ManualValidation(ValueError):
 class BadExecution(ValueError):
     """Evidence of an error in the attempted notebook execution."""
 
-    def __init__(self, message, *, cell=None, error=None, evidence=None):
+    def __init__(self, message, *, cell=None, error=None, evidence=None, diagnostic=None):
         super().__init__(message)
         self.cell, self.error, self.evidence = cell,error,evidence
+        self.diagnostic = diagnostic
+
+    def record(self):
+        result = {"cell": self.cell, "type": self.error, "file": self.evidence}
+        if self.diagnostic:
+            result["diagnostic"] = self.diagnostic
+        return result
 
 
 class RuntimeProblem(RuntimeError):
@@ -188,14 +196,25 @@ def eligible(original, draft):
 def output_counts(doc):
     counts = Counter()
     for i, cell in enumerate(doc["cells"]):
-        for out in cell.get("outputs", []):
+        outputs = cell.get("outputs", [])
+        for out in outputs:
             if out.get("output_type") == "error":
                 name = str(out.get("ename", "Error"))
                 safe = name if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,60}",name) else "Error"
+                message = str(out.get("evalue", ""))[:700]
                 files = re.findall(r"(?<![A-Za-z0-9_])[A-Za-z0-9_-]+\.(?:csv|txt|png|jpe?g|zip|json|tif|npy|npz|pth)(?![A-Za-z0-9_])",
-                                   str(out.get("evalue",""))[:700], re.I)
+                                   message, re.I)
                 file = files[-1] if files and safe == "FileNotFoundError" else None
-                raise BadExecution(f"Notebook cell {i}: {safe}",cell=i,error=safe,evidence=file)
+                diagnostic = None
+                if safe == "RuntimeError" and re.fullmatch(r"Rscript failed \(exit [1-9][0-9]{0,2}\); see stderr above\.", message):
+                    for stream in outputs:
+                        if stream.get("output_type") != "stream" or stream.get("name") != "stderr":
+                            continue
+                        stderr = quality.lines(stream.get("text"))[:32_768]
+                        if re.search(r"(?m)^Error in nobs\.default\([^\n]{1,120}\)\s*:\s*no 'nobs' method is available\s*$", stderr):
+                            diagnostic = R_NOBS_DIAGNOSTIC
+                            break
+                raise BadExecution(f"Notebook cell {i}: {safe}", cell=i, error=safe, evidence=file, diagnostic=diagnostic)
             data = out.get("data") or {}
             counts["images"] += int(any(kind.startswith("image/") for kind in data))
             counts["text"] += int(bool(out.get("text") or data.get("text/plain")))
