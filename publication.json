@@ -20301,7 +20301,12 @@
         "caption": "Manhattan plot (created for this notebook) of MTMC-SKAT per-window SKAT p-values across the authors' 200-genotype poplar chromosome-10 fixture"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-337b67a1b28bc14ca024ff63b2dc5b6c/0afeae98769b7047ffadbe9a5a341026800e4dc42ce7b5411dd74b82fac0e418-a74b965494650ca4016e31a82bdb867eb0da0aad2ad1c2d5a519cf5795e54197.json",
+        "notebook_sha256": "0afeae98769b7047ffadbe9a5a341026800e4dc42ce7b5411dd74b82fac0e418",
+        "preview_sha256": "825e52794b47f87df89308d748c1cf6bc60b6be81c52cc02c79906967532c168"
+      }
     },
     {
       "public_id": "p-d3395c0d7f496aed30afb199fc994c4c",
