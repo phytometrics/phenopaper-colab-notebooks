@@ -20862,7 +20862,12 @@
         "caption": "Imported chestnut fisheye image (blue channel) with the applied Coolpix4500+FC-E8 circular mask (hemispheR display output)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-56c1474cf6a4a17df42be21fac1600ab/1770424b9ce10c083239c025fe7df5dcce95e4f5293bec0b1b1d38ee03918e15-6282932aec35071fb3374f031a8832b1762f90912e1d9d0c7824096e60e85548.json",
+        "notebook_sha256": "1770424b9ce10c083239c025fe7df5dcce95e4f5293bec0b1b1d38ee03918e15",
+        "preview_sha256": "fa0c7f54b1f5fa944e6273fe9561806e55dee859838d34ee6c7f96f7412635bd"
+      }
     },
     {
       "public_id": "p-4a049de208a7ff6d15a2c51a7ce2fe71",
