@@ -22334,6 +22334,37 @@
         "alt": "Minor-axis length in micrometres on the released Arabidopsis gynoecium mesh from Strauss et al. (eLife 72601, Figure 4E data).",
         "caption": "Minor-axis length in micrometres on the released Arabidopsis gynoecium mesh from Strauss et al. (eLife 72601, Figure 4E data)."
       }
+    },
+    {
+      "public_id": "p-be1b73765b39b0d0b85b9a95067dfe22",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "In-cell quantitative structural imaging of phytoplankton using 3D electron microscopy",
+      "journal": null,
+      "authors": [
+        "Uwizeye C, Decelle J, Jouneau P, Gallet B, Keck J, Moriscot C, Chevalier F, Schieber NL, Templin R, Curien G, Schwab Y, Schoehn G, Zeeman SC, Falconet D, Finazzi G."
+      ],
+      "doi": "10.1101/2020.05.19.104166",
+      "compute": "CPU",
+      "validated_on": "2026-12-13",
+      "demonstration": "Runs the authors' pinned GitLab scripts (stl_statistics, mindist, minsurf in exact mode) on their bundled example plastid/mitochondrion STL meshes to compute surface/volume, closest-point proximity (min 99.3 nm) and contact-band surface fractions; the example meshes are not the paper's published samples and this pair shows no contact within the 30 nm band.",
+      "semantic_tags": [
+        "modality:microscopy",
+        "task:physiology",
+        "trait:biomass"
+      ],
+      "preview": {
+        "alt": "Static 3D view of the authors' example plastid mesh (Chl1, green) and mitochondrion mesh (M1, red) with the eight measured closest surface pairs (orange, exact distances 99-179 nm); AI-added render, computations by the unmodified author scripts.",
+        "caption": "Static 3D view of the authors' example plastid mesh (Chl1, green) and mitochondrion mesh (M1, red) with the eight measured closest surface pairs (orange, exact distances 99-179 nm); AI-added render, computations by the unmodified author scripts."
+      }
     }
   ]
 }
