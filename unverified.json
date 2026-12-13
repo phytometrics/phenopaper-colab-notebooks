@@ -612,6 +612,22 @@
       "notebook_sha256": "e0267eb303ae00f706da274a96c0892d645fcb20b60ad76fe0e0cdef1eee1201",
       "source_sha256": "b5a287c01504bddb33b9a4f6a5f99707da0c0adfa8be5af2e77016eb4d588025",
       "code_cells": 17
+    },
+    {
+      "public_id": "p-9411c460545ef2d8274df1d55e4b84e4",
+      "title": "Dynamic force measurements on swimming Chlamydomonas cells using micropipette force sensors.",
+      "journal": "Journal of the Royal Society, Interface",
+      "authors": [
+        "Böddeker TJ, Karpitschka S, Kreis CT, Magdelaine Q, Bäumchen O."
+      ],
+      "investigation_run_id": "p-9411c460545ef2d8274df1d55e4b84e4-20261213T144905Z-2786215",
+      "status": "failed",
+      "reason": "OpenCode/reporter exited with status 1; see run log p-9411c460545ef2d8274df1d55e4b84e4-20261213T151748Z.log.\n直近のツールエラー（最終原因との一致はログで確認）:\nNameError: name 'RUN' is not defined\nAttributeError: 'list' object has no attribute 'replace'\nError: Cannot connect to API: ECONNREFUSED: Unable to connect. Is the computer able to access the url?",
+      "created_on": "2026-12-14",
+      "notebook_path": "notebooks/unverified/p-9411c460545ef2d8274df1d55e4b84e4.ipynb",
+      "notebook_sha256": "fb37046149e117e93d50ef78ad12ff9bd2b711e45f89e99271f31a6a52782f25",
+      "source_sha256": "5b5803e3216ff7a105ef8f2968b0b73fffda4f4fabd70b06c3ebaece1b01e2e4",
+      "code_cells": 23
     }
   ]
 }
