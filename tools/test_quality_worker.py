@@ -71,6 +71,28 @@ class WorkerQueueTest(unittest.TestCase):
         self.assertEqual(self.row(self.old)["review"],"attention")
         self.assertIsNone(worker.claim(self.db,"review",self.now))
 
+    def test_refused_revision_returns_the_same_job_to_queue_and_preserves_any_longer_hold(self):
+        worker.sync(self.db,self.baseline,"x"*40,self.now,self.baseline)
+        row = self.row(self.old)
+        worker.finish_review(self.db,row,self.root/"review.json",{"result":{"decision":"revise","findings":[]}})
+        row = worker.claim(self.db,"revision",self.now)
+        reason = "GLM connection refused before submission"
+        worker.defer_disconnected_revision(self.db,row,reason,self.now)
+        self.assertEqual(self.row(self.old)["revision"],"queued")
+        self.assertIsNone(worker.claim(self.db,"revision",self.now))
+
+        after_hold = self.now+worker.REVISION_GATE_SECONDS
+        with self.db:
+            self.db.execute("UPDATE versions SET revision='repair_queued' WHERE id=?",(row["id"],))
+        repair = worker.claim(self.db,"revision",after_hold)
+        longer_hold = after_hold+2*worker.REVISION_GATE_SECONDS
+        with self.db:
+            self.db.execute("UPDATE meta SET value=? WHERE key='revision-hold-until'",(str(longer_hold),))
+        worker.defer_disconnected_revision(self.db,repair,reason,after_hold)
+        self.assertEqual(self.row(self.old)["revision"],"repair_queued")
+        self.assertIsNone(worker.claim(self.db,"revision",longer_hold-1))
+        self.assertEqual(worker.claim(self.db,"revision",longer_hold)["id"],row["id"])
+
     def test_primary_evidence_must_match_the_exact_published_notebook(self):
         worker.sync(self.db,self.baseline,"a"*40,self.now,self.baseline)
         row = self.row(self.old)

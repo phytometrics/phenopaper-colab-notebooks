@@ -80,6 +80,9 @@ format templates, including templates for embedded R scripts. It makes at most o
 retry on an invalid patch, releases admission between requests, and leaves
 unsupported findings for manual work. A local relay or gateway outage leaves
 the affected job for inspection and pauses revision claims for ten minutes.
+If the local gateway refuses the TCP connection before submission, the
+original revision or repair returns to its queue and waits through the same
+pause. A longer existing pause takes precedence.
 There is no repeat Console charge or D1 traffic from revision attempts. Each candidate is an
 unexecuted notebook under
 `~/.local/state/phenopaper-colab-quality/candidates/<public_id>/<version>/draft.ipynb`;
