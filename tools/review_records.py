@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+from dataclasses import dataclass
 from pathlib import Path
 import re
 
@@ -122,8 +123,18 @@ def public_records(repo):
         yield path, row
 
 
-def current_reviews(repo, public_ids) -> dict[str, tuple[str, str]]:
-    """Return status and repo-relative detail links for the published versions."""
+@dataclass(frozen=True)
+class PublicationReview:
+    status: str
+    detail: str
+    record_path: str
+    notebook_version: int
+    notebook_sha256: str
+    preview_sha256: str | None
+
+
+def current_publication_reviews(repo, public_ids) -> dict[str, PublicationReview]:
+    """Resolve public reviews against the published notebook and preview bytes."""
     candidates = {}
     for path, record in public_records(repo):
         pid = record["public_id"]
@@ -141,7 +152,9 @@ def current_reviews(repo, public_ids) -> dict[str, tuple[str, str]]:
             if record["notebook_sha256"] != notebook_sha or record["preview_sha256"] != preview_sha:
                 continue
             decision = record["result"]["decision"]
-            detail = path.relative_to(repo).as_posix()
+            record_link = path.relative_to(repo).as_posix()
+            detail = record_link
+            version = 1
             if record["parent_sha256"] is not None:
                 archive = f"archive/{pid}/README.md"
                 archive_path = repo / archive
@@ -150,11 +163,23 @@ def current_reviews(repo, public_ids) -> dict[str, tuple[str, str]]:
                 revision = history.partition(f"\n{heading}\n")[2].split("\n## ", 1)[0]
                 if decision != "pass" or f"](../../{detail})" not in revision:
                     continue
+                order = re.findall(r"(?m)^## Revision `([a-f0-9]{12})`$", history)
+                if order.count(notebook_sha[:12]) != 1:
+                    raise ValueError("Ambiguous public revision history")
+                version = order.index(notebook_sha[:12]) + 2
                 decision, detail = "revised", f"{archive}#revision-{notebook_sha[:12]}"
-            matches.append((decision, detail))
+            matches.append(PublicationReview(decision, detail, record_link, version, notebook_sha, preview_sha))
         if matches:
-            statuses[pid] = min(matches, key=lambda match: (priority[match[0]], match[1]))
+            # A recorded release establishes the artifact's version. A duplicate
+            # first-review result must not downgrade it to the initial version.
+            released = [match for match in matches if match.notebook_version > 1]
+            statuses[pid] = min(released or matches, key=lambda match: (priority[match.status], match.detail))
     return statuses
+
+
+def current_reviews(repo, public_ids) -> dict[str, tuple[str, str]]:
+    return {pid: (review.status, review.detail)
+            for pid, review in current_publication_reviews(repo, public_ids).items()}
 
 
 def update_reviews(repo):

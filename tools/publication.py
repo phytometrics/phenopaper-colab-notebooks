@@ -109,6 +109,31 @@ def load_manifest() -> dict:
     return data
 
 
+def refresh_manifest_reviews(data: dict) -> None:
+    """Keep machine-readable review and edition metadata in sync with public files."""
+    entries = data["notebooks"]
+    found = review_records.current_publication_reviews(REPO, {entry["public_id"] for entry in entries})
+    for entry in entries:
+        review = found.get(entry["public_id"])
+        entry["notebook_version"] = review.notebook_version if review else 1
+        if review is None:
+            entry["review"] = None
+            continue
+        entry["review"] = {
+            "status": review.status,
+            "record_path": review.record_path,
+            "notebook_sha256": review.notebook_sha256,
+            "preview_sha256": review.preview_sha256,
+        }
+        if review.notebook_version > 1:
+            entry["review"]["revision_notes"] = review.detail
+            entry["review"]["initial_notebook_path"] = f"archive/{entry['public_id']}/initial.ipynb"
+
+
+def write_manifest(data: dict) -> None:
+    MANIFEST.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def author_names(value) -> list[str]:
     if isinstance(value, str):
         try:
@@ -134,12 +159,14 @@ def bibliography(entry: dict) -> str:
     return f"<sub><b>Journal:</b> {journal}<br><b>Authors:</b> {authors}</sub>"
 
 
-def row(entry: dict, review_status: str = "") -> str:
+def row(entry: dict, review_status: str = "", *, catalog: bool = False) -> str:
     public_id = entry["public_id"]
     colab = f"https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/{public_id}.ipynb"
     paper = f"https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/{public_id}"
     title = html.escape(entry["title"]).replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
     details = f"**{title}**<br>{bibliography(entry)}<br><sub>public_id: <code>{public_id}</code></sub><br><br>"
+    if catalog:
+        details += f"[Notebook](../notebooks/{public_id}.ipynb) · "
     details += f"[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)]({paper}) "
     if entry.get("doi"):
         details += f"[![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/{quote(entry['doi'], safe='/')}) "
@@ -355,7 +382,7 @@ def catalog_groups(data: dict) -> list:
     entries = sorted(data["notebooks"], key=lambda e: (e["title"].casefold(), e["public_id"]))
     groups, page, size, start = [], [], 0, 0
     for entry in entries:
-        entry_size = len(row(entry).encode("utf-8")) + 1
+        entry_size = len(catalog_row(entry).encode("utf-8")) + 1
         if entry_size > CATALOG_PAGE_BYTE_LIMIT - 10_000:
             fail("Notebook metadata exceeds the catalog page size budget")
         if page and (len(page) >= 50 or size + entry_size > CATALOG_PAGE_BYTE_LIMIT - 10_000):
@@ -367,6 +394,22 @@ def catalog_groups(data: dict) -> list:
     if page:
         groups.append((len(groups) + 1, start, page))
     return groups
+
+
+def catalog_row(entry: dict) -> str:
+    review = entry.get("review")
+    label = REVIEW_LABELS["unreviewed"]
+    if review:
+        status = review["status"]
+        pid = entry["public_id"]
+        if status == "revised":
+            path = f"archive/{pid}/README.md#revision-{review['notebook_sha256'][:12]}"
+        else:
+            path = review["record_path"]
+            if not re.fullmatch(rf"reviews/records/{pid}/[a-f0-9]{{64}}-[a-f0-9]{{64}}\.json", path):
+                fail("Invalid public review record path")
+        label = review_label((status, "../" + path), entry.get("notebook_version", 1))
+    return row(entry, label, catalog=True).replace('src="assets/', 'src="../assets/')
 
 
 def render_catalog(data: dict) -> dict:
@@ -383,7 +426,7 @@ def render_catalog(data: dict) -> dict:
             " · ".join(navigation),
             f"Alphabetical entries {start + 1}–{start + len(entries)} of {len(data['notebooks'])}. "
             "Generated from publication.json; includes generation conditions and execution previews.",
-            TABLE_HEADER + "\n" + "\n".join(row(e).replace('src="assets/', 'src="../assets/') for e in entries),
+            TABLE_HEADER + "\n" + "\n".join(catalog_row(e) for e in entries),
             " · ".join(navigation),
         ]) + "\n"
         if len(text.encode("utf-8")) > CATALOG_PAGE_BYTE_LIMIT:
@@ -416,24 +459,25 @@ REVIEW_LABELS = {
 }
 
 
-def review_label(review: tuple[str, str] | None) -> str:
+def review_label(review: tuple[str, str] | None, version: int = 1) -> str:
     if review is None:
         return REVIEW_LABELS["unreviewed"]
     status, detail = review
-    return f"[{REVIEW_LABELS[status]}]({detail})"
+    label = REVIEW_LABELS[status]
+    return f"[{label}]({detail})" + (f" · v{version}" if version > 1 else "")
 
 
-def render_notebook_index(data: dict, reviews: dict[str, tuple[str, str]]) -> str:
+def render_notebook_index(data: dict, reviews: dict[str, tuple[str, str]], *, inline: bool = True) -> str:
     entries = sorted(data["notebooks"], key=lambda entry: (entry["title"].casefold(), entry["public_id"]))
     counts = Counter(status for status, _ in reviews.values())
     counts["unreviewed"] = len(entries) - len(reviews)
     items = []
-    for entry in entries:
+    for entry in entries if inline else ():
         public_id = entry["public_id"]
         title = html.escape(entry["title"]).replace(chr(92), chr(92) * 2).replace("[", chr(92) + "[").replace("]", chr(92) + "]")
         notebook = f"notebooks/{public_id}.ipynb"
         colab = f"https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/{notebook}"
-        status = review_label(reviews.get(public_id))
+        status = review_label(reviews.get(public_id), entry.get("notebook_version", 1))
         items.append(f"- [{title}]({notebook}) · [Open in Colab]({colab}) · {status}<br>{bibliography(entry)}")
     catalog_links = [
         f"- [Page {number}: notebooks {start + 1}–{start + len(page)}](catalog/page-{number:03d}.md)"
@@ -475,12 +519,12 @@ def render_notebook_index(data: dict, reviews: dict[str, tuple[str, str]]) -> st
         "No matching public review is recorded for notebooks labeled **Not yet reviewed**. "
         "**未レビュー**は、公開中の版に対応するレビュー記録がない状態です。",
         "",
-        "<details>",
+        *(["<details>",
         f"<summary>Browse all {count} AI-verified notebooks alphabetically</summary>",
         "",
         *items,
         "",
-        "</details>",
+        "</details>"] if inline else [f"Browse all {count} AI-verified notebooks in the alphabetical catalog pages below."]),
         "",
         "#### Detailed catalog with previews",
         "",
@@ -503,23 +547,43 @@ def render(data: dict) -> str:
     _, after_summary = summary_rest.split(SUMMARY_END, 1)
     card = f'<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — {count} AI-verified notebooks" /></a></p>'
     current = before_summary + SUMMARY_START + "\n" + card + "\n" + SUMMARY_END + after_summary
-    before, rest = current.split(INDEX_START, 1)
-    _, after = rest.split(INDEX_END, 1)
     reviews = review_records.current_reviews(REPO, {entry["public_id"] for entry in data["notebooks"]})
-    index = render_notebook_index(data, reviews)
-    current = before + INDEX_START + "\n" + index + "\n" + INDEX_END + after
     recent = list(reversed(data["notebooks"]))[:2]
     table = f"Showing the {len(recent)} most recently published notebooks of {count}."
     if recent:
         table += "\n\n" + TABLE_HEADER + "\n" + "\n".join(
-            row(entry, review_label(reviews.get(entry["public_id"]))) for entry in recent
+            row(entry, review_label(reviews.get(entry["public_id"]), entry.get("notebook_version", 1))) for entry in recent
         )
     before, rest = current.split(START, 1)
     _, after = rest.split(END, 1)
-    result = before + START + "\n\n" + table + "\n\n" + END + after
+    with_table = before + START + "\n\n" + table + "\n\n" + END + after
+    before, rest = with_table.split(INDEX_START, 1)
+    _, after = rest.split(INDEX_END, 1)
+    def assemble(inline):
+        index = render_notebook_index(data, reviews, inline=inline)
+        return before + INDEX_START + "\n" + index + "\n" + INDEX_END + after
+    result = assemble(True)
+    if len(result.encode("utf-8")) > MARKDOWN_BYTE_LIMIT:
+        result = assemble(False)
     if len(result.encode("utf-8")) > MARKDOWN_BYTE_LIMIT:
         fail("README exceeds its Markdown size budget")
     return result
+
+
+def sync_review_artifacts(data: dict, *, check: bool = False) -> None:
+    before = json.dumps(data)
+    refresh_manifest_reviews(data)
+    readme = render(data)
+    if check:
+        if before != json.dumps(data):
+            fail("publication.json review or version metadata is out of sync")
+        if README.read_text(encoding="utf-8") != readme:
+            fail("README is out of sync with publication.json")
+        sync_catalog(data, check=True)
+        return
+    write_manifest(data)
+    README.write_text(readme, encoding="utf-8")
+    sync_catalog(data)
 
 
 def check_notebook(path: Path) -> dict:
@@ -740,10 +804,8 @@ def publish(args: argparse.Namespace) -> None:
         data["notebooks"].append(entry)
         shutil.copyfile(notebook_path, target_notebook)
         target_preview.write_bytes(image)
-        MANIFEST.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        sync_review_artifacts(data)
         load_manifest()
-        README.write_text(render(data), encoding="utf-8")
-        sync_catalog(data)
         write_summary(data)
         write_montage(data)
         if (REPO / "unverified.json").exists():
@@ -774,6 +836,7 @@ def main() -> None:
     sub = parser.add_subparsers(dest="command", required=True)
     render_parser = sub.add_parser("render", help="Regenerate README images and index from publication.json")
     render_parser.add_argument("--check", action="store_true")
+    render_parser.add_argument("--metadata-only", action="store_true", help="Leave the montage and SVG assets in place")
     pub = sub.add_parser("publish", help="Publish an executed, validated notebook")
     pub.add_argument("--public-id", required=True)
     pub.add_argument("--run-dir", required=True, type=Path)
@@ -792,19 +855,16 @@ def main() -> None:
     args = parser.parse_args()
     if args.command == "render":
         data = load_manifest()
-        generated = render(data)
+        sync_review_artifacts(data, check=args.check)
+        if args.metadata_only:
+            return
         if args.check:
-            sync_catalog(data, check=True)
-            if README.read_text(encoding="utf-8") != generated:
-                fail("README is out of sync with publication.json")
             if not SUMMARY.is_file() or SUMMARY.read_text(encoding="utf-8") != render_summary(data):
                 fail("Summary card is out of sync with publication.json")
             if not MONTAGE.is_file() or MONTAGE.read_bytes() != render_montage(data):
                 fail("README montage is out of sync with publication.json previews")
             print(f"README and generated images match {len(data['notebooks'])} manifest entries")
         else:
-            README.write_text(generated, encoding="utf-8")
-            sync_catalog(data)
             write_summary(data)
             write_montage(data)
             print(f"Rendered {len(data['notebooks'])} entries")

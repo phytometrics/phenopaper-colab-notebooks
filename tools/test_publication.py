@@ -90,6 +90,20 @@ class PublicationTests(unittest.TestCase):
         publication.sync_catalog(data, check=True)
         self.assertLess(len(publication.render(data).encode("utf-8")), publication.MARKDOWN_BYTE_LIMIT)
 
+    def test_catalog_takes_over_when_review_links_fill_the_readme(self):
+        data = publication.load_manifest()
+        editions = [entry for entry in data["notebooks"] if entry["notebook_version"] == 2]
+        self.assertGreaterEqual(len(editions), 3)
+        entry = editions[0]
+        self.assertEqual(entry["review"]["status"], "revised")
+        self.assertIn(" · v2", publication.catalog_row(entry))
+        self.assertIn(f"../notebooks/{entry['public_id']}.ipynb", publication.catalog_row(entry))
+        with patch.object(publication, "MARKDOWN_BYTE_LIMIT", 80_000):
+            readme = publication.render(data)
+        self.assertIn("in the alphabetical catalog pages below", readme)
+        self.assertIn("### Review status", readme)
+        self.assertLess(len(readme.encode("utf-8")), 80_000)
+
     def test_large_catalog_is_split_by_utf8_bytes(self):
         entry = dict(publication.load_manifest()["notebooks"][0])
         entries = [dict(entry, public_id=f"p-{i:032x}", demonstration="あ" * 4000) for i in range(100)]

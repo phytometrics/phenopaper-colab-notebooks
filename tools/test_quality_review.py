@@ -4,6 +4,7 @@ import json
 from decimal import Decimal
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from contextlib import contextmanager
 import subprocess
 import unittest
@@ -117,6 +118,38 @@ class IndependentQualityTest(unittest.TestCase):
         self.assertEqual(len(after), 4)
         self.assertEqual(locators[1], "cell 4, saved PNG output 1")
         self.assertIn(quality.thumbnail(figures[4]), after)
+
+    def test_unsafe_png_does_not_drop_the_valid_review_figures(self):
+        import base64
+        preview, valid, unsafe = png("red"), png("green"), b"Unsafe PNG fixture"
+        doc = json.loads(nb())
+        doc["cells"][1]["outputs"] = [
+            {"data":{"image/png":base64.b64encode(item).decode()}} for item in (unsafe, valid)
+        ]
+        inventory = {}
+        _, images, locations = quality.evidence(json.dumps(doc), preview, True, inventory=inventory)
+        self.assertEqual(images, [quality.thumbnail(preview), quality.thumbnail(valid)])
+        self.assertEqual(locations, ["GitHub thumbnail", "cell 1, saved PNG output 2"])
+        self.assertEqual(inventory["unavailable_pngs"], ["cell 1, saved PNG output 1"])
+
+    def test_provider_receipt_recovers_same_input_without_model_call(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            args = SimpleNamespace(output_root=root, model=VERSION, opencode=Path("opencode"),
+                                   durable_provider_response=True)
+            payload = result()
+            payload["summary"] = "Checked data\non a fresh runtime"
+            with (patch.object(model, "console_key", return_value="fixture"),
+                  patch.object(model, "opencode", return_value=payload) as call):
+                result_one = quality.review_response(args, {"edition":2}, "prompt", [])
+                result_two = quality.review_response(args, {"edition":2}, "prompt", [])
+                self.assertEqual(call.call_count, 1)
+                self.assertEqual(result_one, result_two)
+                with self.assertRaisesRegex(ValueError, "different review input"):
+                    quality.review_response(args, {"edition":2}, "different prompt", [])
+            self.assertEqual((root/"provider-receipt.json").stat().st_mode & 0o777, 0o600)
+            self.assertEqual(quality.normalize_review_lines(result_two)["summary"], "Checked data on a fresh runtime")
+            self.assertEqual(json.loads((root/"provider-receipt.json").read_text())["result"]["summary"], payload["summary"])
 
     def test_schema_rejects_unfounded_findings_and_private_text(self):
         value = result(True)
@@ -331,6 +364,7 @@ class IndependentQualityTest(unittest.TestCase):
                   patch.object(quality, "blob", return_value=notebook),
                   patch.object(publisher, "REPO", repo),
                   patch.object(publisher, "README", readme),
+                  patch.object(publisher, "MANIFEST", repo / "publication.json"),
                   patch.object(publisher, "load_manifest", return_value={"notebooks": [entry]})):
                 quality.stage_reviews([candidate])
 
@@ -338,6 +372,11 @@ class IndependentQualityTest(unittest.TestCase):
             self.assertIn(f"[レビュー通過 / Review passed]({detail})", readme.read_text())
             self.assertIn("| レビュー通過 / Review passed | 1 |", readme.read_text())
             self.assertIn(detail.removeprefix("reviews/"), (repo / "reviews" / "index.md").read_text())
+            manifest, = json.loads((repo / "publication.json").read_text())["notebooks"]
+            self.assertEqual(manifest["notebook_version"], 1)
+            self.assertEqual(manifest["review"]["record_path"], detail)
+            self.assertEqual(manifest["review"]["notebook_sha256"], records.digest(notebook))
+            self.assertIn(f"../{detail}", (repo / "catalog" / "page-001.md").read_text())
 
     def test_stale_notebook_and_wrong_candidate_refuse_before_writing_archive(self):
         with TemporaryDirectory() as folder:

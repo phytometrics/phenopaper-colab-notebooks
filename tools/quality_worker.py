@@ -551,7 +551,7 @@ def rereview_one(db,root,row,args):
         before_review=before_path,candidate_preview=preview_file,send_public_images=True,public_evidence=None,
         output_root=cache,opencode=args.opencode,model=quality.CONSOLE_MODEL,input_usd=Decimal(2),
         output_usd=Decimal(10),reserve_call=take_budget,settle_call=settle_for(root),verified_execution=receipt,
-        repair_findings=repair_findings,
+        repair_findings=repair_findings,durable_provider_response=True,
         asset_labels=release.verified_png_labels(output,preview,cell)),entry,original,old_preview)
     path = records.record_path(cache,{"public_id":row["pid"],"notebook_sha256":val_digest(output)},cache=True)
     after = records.load_record(path,row["pid"],output)
@@ -636,7 +636,7 @@ def review_one(db, root, row, args):
     clean = SimpleNamespace(commit=row["commit_sha"],public_id=row["pid"],candidate=None,before_review=None,
                             candidate_preview=None,send_public_images=True,public_evidence=None,
                             output_root=out,opencode=args.opencode,model=quality.CONSOLE_MODEL,
-                            input_usd=Decimal(2),output_usd=Decimal(10))
+                            input_usd=Decimal(2),output_usd=Decimal(10),durable_provider_response=True)
     # The relay executes on its own thread, so open a short-lived budget connection.
     def take_budget(amount):
         other = connect(root)
