@@ -33,8 +33,8 @@ Reference: [OpenCode Console models and pricing](https://opencode.ai/docs/consol
 
 The user services `phenopaper-colab-quality-review.service`,
 `phenopaper-colab-quality-revision.service` and
-`phenopaper-colab-quality-validation.service` run from the separate public checkout
-`~/phenopaper-colab-review`; do not install them into the existing authoring service.
+`phenopaper-colab-quality-validation.service` use versioned public repository worktrees
+under `~/src/` on DGX, independently of the production authoring service.
 The review worker fetches GitHub main once per three minutes while running. Only
 manifest-listed notebooks enter the queue. It identifies each version by notebook
 and preview Git objects and the rubric/model, imports already published reviews,
@@ -53,8 +53,7 @@ To change limits, use a user systemd drop-in to replace the review service's `Ex
 with the same command and add the `--day`, `--month` and `--backfill` values in
 millionths of a US dollar. No key is written into either unit.
 
-The live DGX review service uses `80-review-publication.conf` as of 2026-12-13.
-It sets `--day 2000000 --month 15000000 --backfill 750000` ($2 per UTC day,
+The live DGX review service sets `--day 2000000 --month 15000000 --backfill 750000` as of 2026-12-13 ($2 per UTC day,
 $15 per UTC month, and $0.75 per UTC day for historical first reviews).
 The daily allowance resets at 09:00 JST. The worker reserves a maximum
 before each request and reconciles successful Sol responses against their
@@ -137,6 +136,11 @@ new tip. If an open PR conflicts with a newer publication, inspect and close the
 conflicting export so the next run can rebuild it. Use the release dossier steps
 below for publishing revised notebooks and previews.
 
+The Mac LaunchAgent `com.phenopaper.colab-review-handoff` runs the export every
+20 minutes in the login session. Inspect its last exit code with
+`launchctl print "gui/$(id -u)/com.phenopaper.colab-review-handoff"`.
+Its output and error logs live in `~/.local/share/phenopaper-colab-review-handoff/`.
+
 Keep the `release/` dossier and raw Colab logs on DGX. From a clean, full
 publication worktree on a separate `codex/` branch at current origin/main, run
 `python3 tools/revision_release.py --bundle PRIVATE_RELEASE` to reverify all
@@ -151,25 +155,27 @@ publish through a GitHub PR from the Mac. Do not transfer the dossier or use a
 DGX credential to push these revisions. Check the PR head and current source before
 merging.
 
-Read current counts, budget reservations and pending items on DGX with
-`python3 ~/phenopaper-colab-review/tools/quality_worker.py status`; logs are available
-through `journalctl --user -u phenopaper-colab-quality-review -u phenopaper-colab-quality-revision -u phenopaper-colab-quality-validation`.
+Read current counts, budget reservations and pending items from the review unit's
+current worktree on DGX.
+
+```sh
+review_root=$(systemctl --user show -P WorkingDirectory phenopaper-colab-quality-review.service)
+python3 "$review_root/tools/quality_worker.py" status
+journalctl --user -u phenopaper-colab-quality-review -u phenopaper-colab-quality-revision -u phenopaper-colab-quality-validation
+```
+
 Before updating this dedicated runtime, send SIGUSR1 to its main processes via the
 local service manager and wait for them to finish the current job and exit successfully.
-Only then fetch and switch this checkout to the reviewed merge SHA, install the
-versioned service files into `~/.config/systemd/user/`, run `systemctl --user daemon-reload`,
-and resume the required services. The Atlas `colab-admission` scope must already
+Prepare a separate worktree at the reviewed merge SHA and verify its origin.
+After the affected units drain, point their user systemd drop-ins to the approved
+worktree, run `systemctl --user daemon-reload`, and resume the previously active units.
+The Atlas `colab-admission` scope must already
 be deployed before enabling validation. Keep other producers and any existing
 manual pauses intact.
 
-On the current DGX rollout the review and revision units use the sibling
-`~/phenopaper-colab-rereview` checkout through their `50-reviewed-evidence.conf`
-drop-ins. The validation unit stays on `~/phenopaper-colab-review` so a live
-Colab execution is not interrupted. Check `WorkingDirectory`, `ExecStart`,
-and `DropInPaths` before every update. On the next coordinated drain, switch
-both checkouts to the approved compatible release or remove just these two
-overrides after updating the shared checkout. Do not remove the alternate
-checkout while either service refers to it.
+Check `WorkingDirectory`, `ExecStart`, and `DropInPaths` before every update.
+Validation can stay on an earlier compatible worktree while review and revision
+are updated. Keep every worktree still used by a unit or the Mac handoff.
 
 ### Local relay interruption
 
