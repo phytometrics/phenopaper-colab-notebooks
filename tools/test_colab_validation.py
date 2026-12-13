@@ -56,6 +56,15 @@ class ColabValidationTest(unittest.TestCase):
             val.verify_output(nb(src),nb(src,outputs=[[{"output_type":"error","ename":"NameError"}],[]]),
                               events(src),"CPU",0)
 
+    def test_rejects_unescaped_r_braces_in_a_python_format_template_before_allocation(self):
+        before = nb(["script = 'repo <- {codename}; cat(p)'.format(codename='noble')"])
+        broken = nb(["script = 'repo <- {codename}; for (p in pkgs) {cat(p)}'.format(codename='noble')"])
+        fixed = nb(["script = 'repo <- {codename}; for (p in pkgs) {{cat(p)}}'.format(codename='noble')"])
+        with self.assertRaisesRegex(val.ManualValidation,"Cell 0.*literal format string"):
+            val.eligible(before,broken)
+        self.assertEqual(val.eligible(before,fixed),[0])
+        self.assertEqual(val.eligible(broken,fixed),[0])
+
     def test_timeout_exports_history_and_stops_exact_owned_runtime_without_resubmitting(self):
         src = ["print(1)"]
         module = ModuleType("colab_allocation")
