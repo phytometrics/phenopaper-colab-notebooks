@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import re
+from string import Formatter
 import subprocess
 import uuid
 
@@ -110,6 +111,7 @@ def capabilities(text):
         raise ManualValidation("Changed code could not be safely inspected as Python") from None
     imports = set()
     calls = Counter()
+    format_issues = Counter()
     aliases = {}
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
@@ -122,6 +124,21 @@ def capabilities(text):
                 aliases[member.asname or member.name] = (node.module or "")+"."+member.name
     for node in ast.walk(tree):
         if isinstance(node, ast.Call):
+            # Literal keyword formatting often wraps embedded R or shell text.
+            # A newly introduced unescaped brace can fail before that script starts.
+            func = node.func
+            if (isinstance(func, ast.Attribute) and func.attr == "format"
+                    and isinstance(func.value, ast.Constant) and isinstance(func.value.value, str)
+                    and not node.args and all(kw.arg is not None for kw in node.keywords)):
+                try:
+                    fields = {re.split(r"[.\[]", field, 1)[0]
+                              for _, field, _, _ in Formatter().parse(func.value.value) if field is not None}
+                except ValueError:
+                    format_issues[("unescaped brace",)] += 1
+                else:
+                    missing = fields - {kw.arg for kw in node.keywords}
+                    if missing:
+                        format_issues[tuple(sorted(missing))] += 1
             key = dotted(node.func)
             first, dot, rest = key.partition(".")
             expanded = aliases.get(first, first) + dot + rest
@@ -130,7 +147,7 @@ def capabilities(text):
                 calls[ast.dump(node, include_attributes=False)] += 1
         elif isinstance(node, ast.Name) and node.id.startswith("__") and node.id not in {"__name__", "__file__"}:
             calls[node.id] += 1
-    return shells, imports, calls
+    return shells, imports, calls, format_issues
 
 
 def eligible(original, draft):
@@ -154,11 +171,13 @@ def eligible(original, draft):
             if PRIVATE.search(current) or quality.CREDENTIAL.search(current):
                 raise ManualValidation(f"Cell {i} may require private Colab credentials or Drive")
             if previous != current:
-                old_shell, old_import, old_calls = capabilities(previous)
-                shell, imports, calls = capabilities(current)
+                old_shell, old_import, old_calls, old_formats = capabilities(previous)
+                shell, imports, calls, formats = capabilities(current)
                 if shell - old_shell or calls - old_calls or any(
                         mod.split(".")[0] not in SAFE_ADDED_IMPORTS for mod in imports - old_import):
                     raise ManualValidation(f"Cell {i} changes shell, network, dynamic code or dependency setup")
+                if formats - old_formats:
+                    raise ManualValidation(f"Cell {i} introduces unescaped braces or missing arguments in a literal format string")
         if previous != current:
             changed.append(i)
     if not any(kind == "code" and text.strip() for kind,text in b):

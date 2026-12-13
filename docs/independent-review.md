@@ -74,7 +74,9 @@ source replacements in review-cited cells, not whole-cell rewrites. The worker
 accepts inclusive line ranges in explicitly listed editable cells or exact text
 anchors. It rejects truncated or ambiguous JSON, overlapping or stale edits, new URLs
 and new syntax errors in ordinary Python cells. It also checks Colab's unattended
-execution requirements while the proposal can still be corrected. It makes at most one targeted
+execution requirements while the proposal can still be corrected. The preflight
+also catches new unescaped braces or missing keyword arguments in literal Python
+format templates, including templates for embedded R scripts. It makes at most one targeted
 retry on an invalid patch, releases admission between requests, and leaves
 unsupported findings for manual work. A local relay or gateway outage leaves
 the affected job for inspection and pauses revision claims for ten minutes.
