@@ -209,5 +209,123 @@ class ColabValidationTest(unittest.TestCase):
                 db.close()
 
 
+    def test_rscript_diagnostic_requires_matching_stderr_in_the_failed_cell(self):
+        error = {"output_type":"error", "ename":"RuntimeError",
+                 "evalue":"Rscript failed (exit 1); see stderr above."}
+        stderr = {"output_type":"stream", "name":"stderr",
+                  "text":["Error in nobs.default(m) : no 'nobs' method is available\n",
+                          "Execution halted\n"]}
+        for outputs, expected in (([stderr,error],val.R_NOBS_DIAGNOSTIC), ([error],None),
+                                  ([{**stderr,"name":"stdout"},error],None),
+                                  ([stderr,{**error,"evalue":"GPU ran out of memory"}],None)):
+            with self.subTest(outputs=outputs):
+                with self.assertRaises(val.BadExecution) as failure:
+                    val.output_counts(val.notebook(nb(["print(1)"], outputs=[outputs])))
+                self.assertEqual(failure.exception.diagnostic, expected)
+
+    def test_legacy_rscript_failure_recovers_only_the_matching_finished_run(self):
+        pid = "p-" + "a"*32
+        source = ["print(1)"]
+        draft = nb(source)
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            db = worker.connect(root)
+            try:
+                worker.sync(db,{pid:("1"*40,None,"2026-12-08")},"a"*40,1796729800)
+                with db:
+                    db.execute("""UPDATE versions SET review='revise', record='review.json',
+                        revision='validation_failed', message='Notebook cell 0: RuntimeError'""")
+                row = db.execute("SELECT * FROM versions").fetchone()
+                target = worker.candidate_path(root,row)
+                run = target.parent/"colab-owned"
+                run.mkdir(parents=True)
+                target.write_bytes(draft)
+                report_path = target.parent/"validation.json"
+                val.durable_json(report_path,{"version":row["id"],"public_id":pid,"status":"validation_failed",
+                    "draft_sha256":val.sha(draft),"notebook_error":{"cell":0,"type":"RuntimeError","file":None},
+                    "started_at":"2026-12-13T19:22:52+00:00","finished_at":"2026-12-13T19:23:14+00:00"})
+                attempt = {"phase":"finished","failure":"BadExecution","draft_sha256":val.sha(draft),
+                           "runtime":"CPU","cli_exit_code":0,"finished_at":"2026-12-13T19:23:13+00:00"}
+                outputs = [[{"output_type":"stream","name":"stderr",
+                             "text":"Error in nobs.default(m) : no 'nobs' method is available\nExecution halted\n"},
+                            {"output_type":"error","ename":"RuntimeError",
+                             "evalue":"Rscript failed (exit 1); see stderr above."}]]
+                (run/"cells.jsonl").write_bytes(events(source))
+                for rejected, output in (
+                    ({**attempt,"phase":"cleanup_unconfirmed"},nb(source,outputs=outputs)),
+                    ({**attempt,"finished_at":"2026-12-13T19:21:00+00:00"},nb(source,outputs=outputs)),
+                    (attempt,nb(["print(2)"],outputs=outputs)),
+                ):
+                    val.durable_json(run/"attempt.json",rejected)
+                    (run/"candidate_output.ipynb").write_bytes(output)
+                    worker.recover_rscript_failures(db, root)
+                    self.assertEqual(db.execute("SELECT revision FROM versions").fetchone()[0],"validation_failed")
+                val.durable_json(run/"attempt.json",attempt)
+                (run/"candidate_output.ipynb").write_bytes(nb(source,outputs=outputs))
+                worker.recover_rscript_failures(db, root)
+                worker.recover_rscript_failures(db, root)
+                self.assertEqual(db.execute("SELECT revision FROM versions").fetchone()[0],"repair_queued")
+                self.assertEqual(json.loads(report_path.read_text())["notebook_error"]["diagnostic"],
+                                 val.R_NOBS_DIAGNOSTIC)
+            finally:
+                db.close()
+
+    def test_legacy_figure_failure_is_also_repaired_by_opencode(self):
+        pid = "p-6cd66ecb2c73a2bb32cdaff64b1a74d5"
+        commit = "a"*40
+        name = "family_archetype_proportions.png"
+        original_cells = ["print(1)"]*26
+        original_cells[23] = (
+            f'display(IPyImage(filename="/content/{name}"))\n'
+            'print("Family-plot denominators are the genotypes per family tabulated by the proportions cell '
+            '(partial demonstration, no statistical test).")'
+        )
+        original_cells[25] = f'r_script = \'png("/content/{name}")\''
+        original = nb(original_cells)
+        original_cells[0] = "print(2)"
+        draft = nb(original_cells)
+        original_cells[23] = "print('Preview follows the generating cell')"
+        proposal = nb(original_cells)
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            db = worker.connect(root)
+            try:
+                review = root/"review.json"
+                val.durable_json(review, {"source_commit":commit})
+                worker.sync(db,{pid:("1"*40,None,"2026-12-08")},commit,1796729800)
+                with db:
+                    db.execute("UPDATE versions SET review='revise', revision='repair_running', record=?",(str(review),))
+                row = db.execute("SELECT * FROM versions").fetchone()
+                target = worker.candidate_path(root,row)
+                target.parent.mkdir(parents=True)
+                target.write_bytes(draft)
+                val.durable_json(target.parent/"validation.json",{"version":row["id"],"status":"repair_queued",
+                    "draft_sha256":val.sha(draft),"notebook_error":{"cell":23,"type":"FileNotFoundError","file":name}})
+
+                def opencode_revision(args, pinned_original):
+                    self.assertEqual(args.opencode, Path("/fixture/opencode"))
+                    self.assertEqual(pinned_original, original)
+                    self.assertEqual(args.working, draft)
+                    self.assertEqual(args.repair_findings[0]["cells"],[23,25])
+                    self.assertIn(name,args.repair_findings[0]["evidence"])
+                    args.candidate.parent.mkdir()
+                    args.candidate.write_bytes(proposal)
+                    return {"patch_protocol":2}
+
+                with (
+                    patch.object(worker.quality,"source",return_value=({},original,None)),
+                    patch.object(worker.records,"load_record",return_value={"source_commit":commit}),
+                    patch.object(worker.quality,"revise",side_effect=opencode_revision) as revise,
+                ):
+                    worker.repair_one(db,root,row,SimpleNamespace(opencode=Path("/fixture/opencode")))
+                    revise.assert_called_once()
+                repair = target.parent/"repair"
+                self.assertEqual((repair/"draft.ipynb").read_bytes(),proposal)
+                self.assertEqual(json.loads((repair/"revision.json").read_text())["patch_protocol"],2)
+                self.assertEqual(db.execute("SELECT revision FROM versions").fetchone()[0],"awaiting_validation")
+            finally:
+                db.close()
+
+
 if __name__ == "__main__":
     unittest.main()

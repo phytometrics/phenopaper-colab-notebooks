@@ -107,8 +107,13 @@ when the CLI exits zero. The local execution wrapper exits promptly on a
 verified kernel disconnect even if the Python client's threads remain active.
 The worker exports available history. It stops only its own named runtime, never blindly
 resubmits interrupted code, and keeps the published notebook and initial archive
-unchanged. A confirmed code-cell exception can trigger one evidence-led repair in
-a new draft directory, then another complete run. An uncertain transport outcome,
+unchanged. A confirmed code-cell exception can trigger one evidence-led OpenCode
+repair in a new draft directory, then another complete run. A confirmed Rscript failure
+where the fitted model lacks an `nobs` method uses this same repair allowance.
+The worker gives OpenCode a fixed summary of the error and the failed cell.
+At validation startup, older failures can use the allowance if the saved output
+matches the current candidate and its Colab attempt finished with cleanup
+confirmed. An uncertain transport outcome,
 unconfirmed cleanup, or unsupported execution setup does not submit more code.
 An execution result is not a scientific pass. The reviewer prioritizes exact
 executed candidates under the existing daily/monthly Console budget and checks

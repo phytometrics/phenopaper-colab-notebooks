@@ -515,6 +515,53 @@ def recover_known_file_failure(db,root):
             return
 
 
+def recover_rscript_failures(db, root):
+    """Recover the one repair allowance for confirmed legacy nobs failures."""
+    rows = db.execute("""SELECT * FROM versions
+        WHERE active=1 AND review='revise' AND record IS NOT NULL
+        AND revision='validation_failed' AND message LIKE 'Notebook cell %: RuntimeError'""").fetchall()
+    for row in rows:
+        target = candidate_path(root, row)
+        if target.parent.name == "repair" or (target.parent/"repair").exists():
+            continue
+        try:
+            path = target.parent/"validation.json"
+            report = release.load(path)
+            draft = validation.read(target, quality.MAX_NOTEBOOK)
+            if (not isinstance(report, dict) or report.get("version") != row["id"] or report.get("public_id") != row["pid"]
+                    or report.get("status") != "validation_failed" or report.get("draft_sha256") != val_digest(draft)):
+                continue
+            recorded = report.get("notebook_error")
+            if not isinstance(recorded, dict):
+                continue
+            for evidence in target.parent.glob("colab-*/attempt.json"):
+                try:
+                    attempt = release.load(evidence)
+                    if (not isinstance(attempt, dict) or attempt.get("phase") != "finished" or attempt.get("failure") != "BadExecution"
+                            or attempt.get("draft_sha256") != report["draft_sha256"]
+                            or not report["started_at"] <= attempt["finished_at"] <= report["finished_at"]
+                            or attempt.get("runtime") not in {"CPU", "T4"}
+                            or type(attempt.get("cli_exit_code")) is not int):
+                        continue
+                    output = validation.read(evidence.parent/"candidate_output.ipynb")
+                    history = validation.read(evidence.parent/"cells.jsonl")
+                    validation.verify_output(draft, output, history, attempt["runtime"], attempt["cli_exit_code"])
+                except validation.BadExecution as exc:
+                    if (exc.diagnostic != validation.R_NOBS_DIAGNOSTIC
+                            or recorded.get("cell") != exc.cell or recorded.get("type") != exc.error):
+                        continue
+                    report["notebook_error"] = exc.record()
+                    validation.durable_json(path, report)
+                    with db:
+                        db.execute("""UPDATE versions SET revision='repair_queued', defer_until=0, message=?
+                            WHERE id=? AND active=1 AND revision='validation_failed'""", (exc.diagnostic, row["id"]))
+                    break
+                except (OSError, ValueError, KeyError, TypeError, validation.RuntimeProblem):
+                    continue
+        except (OSError, ValueError, TypeError, validation.RuntimeProblem):
+            continue
+
+
 def validation_one(db, root, row, args):
     from colab_allocation import AllocationUncertain, AllocationWait, admission
     target = candidate_path(root,row)
@@ -604,9 +651,10 @@ def validation_one(db, root, row, args):
     except validation.ManualValidation as exc:
         state,reason = "validation_blocked",str(exc)
     except validation.BadExecution as exc:
-        report["notebook_error"] = {"cell":exc.cell,"type":exc.error,"file":exc.evidence}
-        repairable = exc.cell is not None and exc.error in {"FileNotFoundError","NameError","KeyError","TypeError",
-            "AttributeError","ValueError","IndexError","AssertionError","UnboundLocalError","ZeroDivisionError"}
+        report["notebook_error"] = exc.record()
+        repairable = exc.cell is not None and (exc.diagnostic == validation.R_NOBS_DIAGNOSTIC or exc.error in {
+            "FileNotFoundError","NameError","KeyError","TypeError","AttributeError","ValueError","IndexError",
+            "AssertionError","UnboundLocalError","ZeroDivisionError"})
         state,reason = ("repair_queued" if target.parent.name!="repair" and repairable else "validation_failed"),str(exc)
     except (validation.RuntimeProblem,AllocationUncertain) as exc:
         state,reason = "validation_attention",str(exc)
@@ -747,8 +795,11 @@ def repair_one(db,root,row,args):
         cells = validation.cells(validation.notebook(working))
         file = detail.get("file")
         located = [i for i,(kind,text) in enumerate(cells) if file and kind=="code" and file in text]
+        evidence = f"A clean Colab run raised {detail['type']} in cell {cell}"+(f" for {file}." if file else ".")
+        if detail.get("diagnostic") == validation.R_NOBS_DIAGNOSTIC:
+            evidence += " " + validation.R_NOBS_DIAGNOSTIC
         additional = [{"axis":"execution","priority":"critical","cells":sorted(set([cell,*located]))[:12],
-            "evidence":f"A clean Colab run raised {detail['type']} in cell {cell}"+(f" for {file}." if file else "."),
+            "evidence":evidence,
             "change":"Fix the observed error at its cause. Preserve the requested outputs. A generated file must not be read before its producing cell succeeds.",
             "acceptance":"A new full run produces its required outputs with no exceptions or use of old runtime state."}]
     output = target.parent/"repair"/"draft.ipynb"
@@ -756,15 +807,10 @@ def repair_one(db,root,row,args):
     # revised draft is attempted and it must pass the same static checks.
     if STOP.is_set():
         raise ValueError("Stopped before starting GLM authoring")
-    fixed = validation.fix_figure_order(working,detail) if row["pid"]=="p-6cd66ecb2c73a2bb32cdaff64b1a74d5" else None
-    if fixed:
-        quality.save_candidate(output,fixed)
-        result = {"repair":"Move the optional family plot display after the confirmed generator"}
-    else:
-        result = quality.revise(SimpleNamespace(public_id=row["pid"],commit=before["source_commit"],before_review=before_path,
-            candidate=output,opencode=args.opencode,stop=STOP,working=working,repair_findings=additional,
-            paper_evidence=publication_evidence(root,row,entry,original),
-            check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
+    result = quality.revise(SimpleNamespace(public_id=row["pid"],commit=before["source_commit"],before_review=before_path,
+        candidate=output,opencode=args.opencode,stop=STOP,working=working,repair_findings=additional,
+        paper_evidence=publication_evidence(root,row,entry,original),
+        check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
     draft = validation.read(output,quality.MAX_NOTEBOOK)
     validation.eligible(original,draft)
     validation.durable_json(output.parent/"revision.json",{"public_id":row["pid"],"source_commit":before["source_commit"],
@@ -906,6 +952,7 @@ def main():
                 remove_legacy_validation_gate(db)
             recover_legacy_unavailable_allocations(db,root)
             recover_known_file_failure(db,root)
+            recover_rscript_failures(db, root)
         else:
             recover(db,root,args.role)
         next_fetch = 0
