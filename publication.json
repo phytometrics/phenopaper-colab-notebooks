@@ -20661,7 +20661,12 @@
         "caption": "Panel A from the authors' Validation.R: predicted vs hand-labeled validation leaf areas (log-log) for the select training set; reproduced RMSE 2.0356 cm^2."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-b359a9e485ec64acfdb3f7a456a3206c/a704c8273ffea06dcb20dfff0ede1be6155fc02562fa4d15285e99318e4237ff-a4d9672b191771bc01828aa96548b29a803f2e1f5cdd8e81b4e60f37cac398ee.json",
+        "notebook_sha256": "a704c8273ffea06dcb20dfff0ede1be6155fc02562fa4d15285e99318e4237ff",
+        "preview_sha256": "80f20796ab8d8bfb3f3896b6c0e3fec1f171fb6b8c14abd1b57d3cbea826f642"
+      }
     },
     {
       "public_id": "p-134a2a17f364d3b553b26b4318f859de",
