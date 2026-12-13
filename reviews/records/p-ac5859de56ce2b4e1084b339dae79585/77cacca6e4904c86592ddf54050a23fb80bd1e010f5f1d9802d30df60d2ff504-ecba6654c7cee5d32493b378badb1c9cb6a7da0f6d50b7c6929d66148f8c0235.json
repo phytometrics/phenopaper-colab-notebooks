@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ac5859de56ce2b4e1084b339dae79585",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "77cacca6e4904c86592ddf54050a23fb80bd1e010f5f1d9802d30df60d2ff504",
+  "preview_sha256": "bf93ef4cdeffc6c8295d3fa78d1b6af912a7fab5bd402a893706ce9e2ec7b5aa",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs show a weighted PCA fit on 25,750 example records and same-input SVD reprojection agreement to 3.14e-13. This is a partial workflow reproduction, not a reproduction of the paper's full-data results. The hourly summary log conflicts with the reported number of matched timestamps, and the figures need clearer labels and less clipping.",
+    "axes": {
+      "execution": "revise",
+      "images": "not_applicable",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          20,
+          21,
+          37,
+          41
+        ],
+        "evidence": "Cell 20 describes a duplicate concentration timestamp, but cell 21 reports 104 rows and 104 unique dates. Cells 37 and 41 report 192 hourly groups from the matched timestamps saved in cell 21. Rounding at most 104 distinct timestamps cannot produce 192 distinct hourly groups in the shown pipeline.",
+        "change": "Reconcile the timestamp and join logic with the documentation and regenerate the saved outputs in one clean CPU run.",
+        "acceptance": "A clean run reports the concentration duplicate count, matched row and distinct timestamp counts, and resulting hourly group count. The exported summary has one row per distinct rounded timestamp and matches the final report."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          17,
+          19,
+          23,
+          25,
+          27,
+          29,
+          33,
+          35
+        ],
+        "evidence": "The thumbnail meaningfully shows the morphospace, but its subtitle is clipped, as are text lines in the attached plots. The input preview labels area and axis lengths with the same pixel unit. The correlation plot has overlapping labels, lacks a reference circle, and calls a selection by squared correlation 'contributions.' Cell 35's scatter PNG was saved and displayed in the notebook but omitted from the attachments; the thumbnail is visible separately.",
+        "change": "Use verified per-feature units, shorten or wrap plot text, and label the variable plot as correlations with selection by squared correlation. Add a unit circle or rename the plot, and reduce label overlap. Make all four plots available at readable size.",
+        "acceptance": "The rendered figures and thumbnail have readable, unclipped text; area and lengths have correct separate units; the scree comparison is fully visible; and the variable plot accurately labels its axes, selection and geometry."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          14,
+          20,
+          21,
+          26,
+          31,
+          41,
+          42
+        ],
+        "evidence": "The saved eigenspectrum and same-input coordinate check support the example fit and projection arithmetic. They do not establish that the weights match paper Eq. 1 or that the example PCs recover the interpretations attributed to Fig. 5. No paper passages were supplied, and the displayed variable plot does not test PC3 or PC4. A held-out split, seed and iteration budget are not required for this fixed-input PCA check.",
+        "change": "Provide the relevant paper passages or narrow the claims to the pinned-code adaptation. Report the example's feature correlations for any component interpretations retained, and keep the paper variance shares separate from the numerical acceptance test.",
+        "acceptance": "The scope distinguishes the example fit, the same-input reprojection check and the untested full-data claims. Each retained claim about Eq. 1 or Fig. 5 is supported by a located passage and corresponding notebook evidence."
+      }
+    ]
+  }
+}

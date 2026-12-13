@@ -1,0 +1,72 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-e5d901aa4f6d919c4401b900b48e2657",
+  "source_commit": "93d1f1f88324256a6a26e8d0d67e4f499d586ee4",
+  "notebook_sha256": "8b5b8750ec8b240278e1af0a7e862d850e59d470a6e3a9802635e93a5a80fcc2",
+  "preview_sha256": "04fe2c7a1e51407397d583a0a7c052d425e2dd7d99fb4da3242553a122d6e32e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook presents a five-repetition additive-model comparison on 259 genotypes, with mean predictive ability of 0.249 for ST-CV1 and 0.466 for MT-CV2. This is a partial reproduction, not verification of the paper's performance. The run record is clipped, and several labels misstate the analysis settings or input scale.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          7,
+          15,
+          17,
+          19
+        ],
+        "evidence": "The pinned downloads report successful size and hash checks. Real fitting code writes the result CSVs, and cell 19 computes notebook metrics from them rather than hardcoding those metrics. However, the supplied install and fit logs are clipped before package versions and fit completion, so the record does not establish a fresh end-to-end run.",
+        "change": "Save a clean-runtime Run All record with compact completion checks and regenerated result CSVs.",
+        "acceptance": "Saved outputs show installed package versions, verified downloads, successful completion of both fits with five finite PA and RMSE rows each, and a final summary computed from the newly generated files."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          10,
+          11,
+          19,
+          21
+        ],
+        "evidence": "The attached input plot uses the downloaded phenotype BLUEs directly, not the standardized values used for fitting, but labels them 'Scaled BLUEs.' The meaningful results thumbnail incorrectly says 'reduced MCMC.' The standalone results PNG was listed as omitted from the attachments, not missing from the notebook. The results table does not identify RMSE as being on the standardized target scale.",
+        "change": "Correct the input and results labels, state the RMSE scale, and regenerate the figures and thumbnail.",
+        "acceptance": "The input plot identifies the values as author-supplied BLUEs before notebook standardization. The saved results plot and thumbnail agree that CV repetitions, not chain length, were reduced. PA is labeled as a correlation and RMSE as measured on the standardized Berries scale."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          22
+        ],
+        "evidence": "The code uses five shared, seeded masks of 129 genotypes, leaves the auxiliary trait observed in MT-CV2, and compares held-out correlation and RMSE against the matched ST-CV1 baseline. The code sets 30,000 total iterations and 3,000 burn-in, but notes variously claim shortened chains, 4,000/500, or 30,000 iterations after burn-in. The paper reference column juxtaposes additive ST and AD MT values attributed to RESULTS, 'MT genomic prediction'; that passage was not supplied, and the AD value is not a like-for-like benchmark.",
+        "change": "Reconcile the settings throughout, report paired per-repetition PA and RMSE, and separate the within-notebook additive comparison from any paper reference.",
+        "acceptance": "All notes agree on five shared seeded masks and 30,000 total iterations including 3,000 burn-in. Paired outputs identify each repetition and report both metrics for both models. Paper values are either omitted or supported by the cited passage and clearly distinguished by model and protocol, without claiming performance reproduction."
+      }
+    ]
+  }
+}

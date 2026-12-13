@@ -1,0 +1,75 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-0b5b411af73a01072c2f7309d614a82d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "4dbc05aa2273472ff4ea135994555c04900e4d3820c8eef5fe734ee7fb4a9f88",
+  "preview_sha256": "8b471c2fcd6e70bd6cfb74a28bc087a30e68192e45d5aa2da86bcc1b25aae241",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook contains real download, calibration, and fitting code for a scoped reproduction, not just a smoke test. The supplied record does not verify end-to-end execution of the exact source or agreement with the paper. The posterior predictive check and age-effect plot also need correction.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          7,
+          9,
+          25,
+          27,
+          29,
+          31,
+          37,
+          45
+        ],
+        "evidence": "The download cell reports successful pinned-file integrity checks. Cell 37 computes the fitted slope separately from the hardcoded paper reference. But the saved source-length output in cell 25 does not match the displayed Stan strings, and the clipped build and sampling logs do not establish that both fits completed from this exact source. The timing summary does not resolve that mismatch.",
+        "change": "Clear stale outputs and rerun the exact published notebook in a fresh CPU runtime with pinned toolchain versions.",
+        "acceptance": "One fresh run retains matching Stan source lengths or hashes, successful download checks, complete compile and chain-completion records, and downstream summaries generated from those fits."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          34,
+          35,
+          36,
+          37
+        ],
+        "evidence": "The Results 3.2 analog compares observed counts with per-trial posterior means, which suppress predictive variation. Counting means below 0.5 does not estimate the number of zero-germination trials. The Fig. 3b analog standardizes age on the plotting grid rather than using each draw's fitted trial-age mean and SD, changing the prediction scale.",
+        "change": "Compare observed counts and zero totals with their distributions across replicated datasets. Use each draw's fitted trial-age centering and scaling for the depth curve, then regenerate the thumbnail.",
+        "acceptance": "The rendered predictive check shows observed statistics against labeled replicate distributions or intervals, with zeros counted directly in each replicate. The curve uses fitted age standardization, identifies its reference covariates, and matches the updated thumbnail."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          16,
+          19,
+          23,
+          24,
+          25,
+          28,
+          29,
+          31,
+          33,
+          36,
+          37,
+          39
+        ],
+        "evidence": "The source specifies seeds, three chains, 2,000 warmup and 8,000 sampling iterations per chain, and thinning by three. Fitting the full dataset is appropriate for this posterior comparison; WAIC is not a held-out test. The supplied evidence lacks complete diagnostics for both models and independent excerpts or reference outputs for Methods 2.5 and Results 3.2–3.3. The displayed slope agreement alone does not establish sampler parity, convergence, or reproduction of the published result.",
+        "change": "Provide the relevant paper passages and pinned author-code comparisons, reference outputs for calibration and the age slope, and complete diagnostics for both fits. Report the paired WAIC difference with uncertainty rather than treating its sign as evidence of superiority.",
+        "acceptance": "The candidate outputs verify calibration and sampler settings against the cited references, show retained draws, divergences, treedepth hits, R-hat, and effective sample sizes for both models, and compare the computed slope and interval with the cited result under a stated Monte Carlo tolerance. The WAIC claim remains limited to Models 3 and 4."
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-92e75a02073cb98d65045da6e5587cec",
+  "source_commit": "9e4ade2926ff4630cc82b50ee0613bf78fa665c1",
+  "notebook_sha256": "ba15f2814d5e594d8daeeabc5224af9fb83deec9127dce95d61dbe283935f615",
+  "preview_sha256": "abaf42753e5ca4a83ba5bca5ae5cb063b63363580298f4ff7b83b94171a51473",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs show a real computation on the released 11-day sample: all 264 hourly means match the released hourly table, and Python and chillR agree on four totals. This establishes agreement between those implementations on this sample, not agreement with CHR itself. No paper passages or same-sample CHR metric outputs were supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          6,
+          14,
+          17,
+          18,
+          19,
+          20,
+          22,
+          28,
+          33
+        ],
+        "evidence": "The cross-check tests Python against chillR, not CHR. The released drawing outputs cover a different period. The notebook cites Acknowledgements for the CHR–chillR relationship, but that passage and the paper's model specifications were not supplied. The installer uses a moving repository snapshot, and its clipped log does not show the installed version.",
+        "change": "Record and pin the chillR version used in a fresh run. Supply the cited Acknowledgements and relevant model passages, or narrow the claim to matching the released hourly table and reproducing chillR totals in Python.",
+        "acceptance": "A fresh run identifies the reference version, compares all 264 hourly timestamps and values, and passes the four-metric cross-check. The write-up distinguishes paper-supported model correspondence from numerical equivalence to CHR; any claim of numerical equivalence requires same-sample CHR outputs."
+      }
+    ]
+  }
+}

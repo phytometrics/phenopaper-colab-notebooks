@@ -1,0 +1,54 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a37fb864fddc6dddfd0c8b689478feb2",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "09304c095f653b51933e69ff772a7332a0af9ff630773fafe27d60e8061f0aa1",
+  "preview_sha256": "a6a2df86fc09b8283e23b9120f5f8fd900d931a88d2bd22e021bf26c1aa9f32b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs support an adapted Octave run that detected two SPB candidates on one author sample. They do not establish a verbatim run, fidelity to paper Section 2.2, or a reproduced spindle-line failure. This is not a performance reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          23
+        ],
+        "evidence": "The pinned checkout, detector call, and downstream MAT-file read support computed rather than hardcoded results. But the notebook writes an adapted driver without fetching the original demo script, edits the extracted methods, and substitutes numerical helpers. Shim self-tests do not establish MATLAB parity, and no paper Section 2.2 passage was supplied.",
+        "change": "Describe the run as an Octave adaptation. If retaining claims about unchanged demo parameters or parity, show the original driver and a pinned comparison. Supply the relevant Section 2.2 passage or mark the paper-stage correspondence as unverified.",
+        "acceptance": "The published scope and notebook distinguish what ran from what was verified. Any retained claim of unchanged parameters, MATLAB parity, or Section 2.2 fidelity is backed by the corresponding source comparison or reference output."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          19,
+          20,
+          23
+        ],
+        "evidence": "Cell 20 prints source excerpts but does not invoke the spindle demo. The saved output has no runtime error or stack trace, and the README excerpt is clipped before the claimed status is visible. This does not establish that the failure is intrinsic to the pinned author code rather than specific to the Octave adaptation.",
+        "change": "Include the exact attempted invocation, parameters, and complete error output, or describe the spindle demo as out of scope and the failure diagnosis as unverified.",
+        "acceptance": "Any retained failure claim is supported by a runnable invocation and an unclipped diagnostic tied to the pinned source. Conclusions are limited to the tested runtime unless MATLAB evidence is supplied."
+      }
+    ]
+  }
+}

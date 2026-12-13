@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-9154d64cad079a6c42617f4bee2a403d",
+  "source_commit": "ebb49dbec0bb6a7335fcf7ebd02bdee1437bfff5",
+  "notebook_sha256": "323e2a44100bbcf421a4a5239b551fa1e97822c22fd7b6aced9b63ab49e40efa",
+  "preview_sha256": "5df31dd1ff5f8f1c87dff35ef4aee88a282582d53e59c9a54e60edccfd1f80f6",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real run of the R analysis on processed tables and agreement with several stated reference values. The scope is reproduction of correlations and model fits, not held-out predictive performance. The supplied evidence does not independently establish the full Sections 3.3–3.5 claim.",
+    "axes": {
+      "execution": "revise",
+      "images": "not_applicable",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          7,
+          17,
+          24,
+          25
+        ],
+        "evidence": "The R run reports exit code zero but has 580 stderr lines that are not shown on success. The optional Section 3.6 narrative says 52 datasets, the inventory lists 62 input CSVs, and the parser reports 65 console matches without checking unique dataset IDs or restricting parsing to the prediction loop.",
+        "change": "Summarize material warnings and either remove the optional Section 3.6 claim or reconcile prediction records with the input inventory.",
+        "acceptance": "A fresh run reports any warnings that affect the in-scope results. If Section 3.6 is retained, an auditable dataset-ID comparison explains all duplicate, missing, or extra records and supports the stated count."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          22,
+          23
+        ],
+        "evidence": "The attached thumbnail is a meaningful fitted-versus-observed plot with a 0–5 observed scale and a 1:1 line, but its title says n=2165 while the notebook text says n=2161. The cell supplies only a text render marker, so the exact saved PNG cannot be compared directly with the thumbnail.",
+        "change": "Report the number of plotted complete pairs from the prediction export and regenerate the plot and thumbnail from the same run.",
+        "acceptance": "The attached plot, thumbnail, and caption agree on the plotted sample size and clearly identify the values as in-sample mixed-model fits."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          11,
+          15,
+          17,
+          18,
+          19,
+          20,
+          21,
+          26
+        ],
+        "evidence": "The Section 3.3 ranking counts the injury rating's self-correlation as a predictor, yielding 242 rows rather than 241 predictors. The script and model comparison outputs are clipped, and no paper passages were supplied to verify the reference values or the claim that every reported metric was reproduced. The 0.002 check also exceeds published rounding precision for some metrics.",
+        "change": "Exclude the response from predictor counts and rankings, supply complete computed comparisons and source excerpts for Sections 3.3–3.5, and document the fitting sample and evaluation basis. Separate agreement at published precision from any wider tolerance.",
+        "acceptance": "Outputs show 241 predictors and n=2189 for Section 3.3, document the fitted model specifications and analysis samples for Sections 3.4–3.5, and compare each claimed result with a verifiable paper value. In-sample metrics are clearly labeled, and any differences beyond rounding are disclosed."
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a844b697fd04eef9d7c99abe4b59046a",
+  "source_commit": "cbb31891bf0843b0dbefe2605daeb0f0497374f1",
+  "notebook_sha256": "bbec2f1fb4254bda45747a3b5998db461ee9b75f04b039b81e9c50dc75f1d3a8",
+  "preview_sha256": "216aa7f8b4e9fb7168e7f7d3dc3f0ccc3fe2fdd5a2d697a791fa0841f9cb009d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook supplies real R analysis code and data-derived plots for a bounded reproduction. The PCA thumbnail reports 67.21% for PC1, but the evidence does not establish a clean end-to-end rerun or agreement with all claimed paper results. Upstream CNN segmentation is out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          14,
+          16,
+          20,
+          21
+        ],
+        "evidence": "The notebook downloads the deposited R script but executes embedded adaptations without a source diff. The visible schema preview does not establish that all columns required by stage 1 are present. Logs are clipped before completion checks; signatures are printed rather than enforced, and the stage 1 figure assertion only tests nonempty path strings.",
+        "change": "Supply a diff against the deposited script, reconcile the input schema, enforce download signature and fresh artifact checks, and publish a compact completion record from a clean Colab run.",
+        "acceptance": "The record shows completed setup and all four downloads, required columns or explicit mappings, both stage exit codes, and newly generated nonempty figures and tables. The diff accounts for all changes to the executed code."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          8,
+          12,
+          14,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The PCA thumbnail is meaningful and shows labeled axes and a scale in mm. The Figure 4 PNG was present as a saved notebook output but omitted from the attachments, so that output cannot be inspected directly. Figure 5 labels predictor colors as response variables. The check attributed to Results (PCA paragraph) accepts any PC1 value below 80%, and the check attributed to Results (K analysis) reports overall means, not a scale comparison.",
+        "change": "Attach the cell 12 Figure 4 PNG, correct the Figure 5 legend, and compare the regenerated figures and site table with supplied paper excerpts. Use a two-sided PCA tolerance and an actual K-versus-scale comparison.",
+        "acceptance": "All four notebook PNGs are inspectable, labels match their encodings, and the output reports observed and reference values with justified tolerances or clearly states where reference evidence is unavailable."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          16,
+          17,
+          19,
+          20,
+          21
+        ],
+        "evidence": "The in-scope PLS uses cross-validation, but the notebook does not report the fold configuration, seed, baseline, or precise R² estimator; the K permutation count and seed are also unreported. The visible PLS output ranks force to punch highest at 0.10376, above tannins at 0.08550, contradicting cell 21 and exceeding the stated under-10% threshold. The 0.11 cutoff does not establish agreement with Discussion (Functional linkages).",
+        "change": "Document the PLS evaluation and K permutation settings, correct the PLS ranking and threshold claims, and provide the relevant paper passage before asserting agreement.",
+        "acceptance": "A rerun reports fold construction and sample counts, random seeds, component count, the R² estimator and baseline, K permutation count, and per-trait metrics. The interpretation matches the generated results and distinguishes observed discrepancies from verified paper agreement."
+      }
+    ]
+  }
+}

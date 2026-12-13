@@ -1,0 +1,57 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4f6790541459c0a5a9f94f1f4e097108",
+  "source_commit": "c3e27cb27596873a74f2181d336bea602b2ab287",
+  "notebook_sha256": "9244fc7ed72de24f6d0adc08fe2d79fcff79a2fca9c6624f14f4627f1282edd3",
+  "preview_sha256": "f438f86309758576936303b8b383d4bee57a06909142292ce80b623dad5faf04",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real single-example run of the pinned preprocessing and feature code. The comparison covers only the composite and NDVI, and the composite differs visibly from the reference. This is not a performance reproduction. No paper passages were supplied, so alignment with the paper's methods was not independently verified.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          8,
+          13,
+          14,
+          18,
+          19,
+          20,
+          25
+        ],
+        "evidence": "The code computes 48 indices, not the roughly 33 described in cell 13. The PCA output is clipped before the explained-variance result. Cell 20 compares only the composite and NDVI, not the 48-index statistics or spectral/PCA features. The computed composite is nearly grayscale while the reference is visibly colored; the reported mean absolute difference of 8.27 does not explain that discrepancy.",
+        "change": "Correct the index count, show an unclipped PCA result, and investigate the composite channel mapping and rendering against the pinned reference. State exactly which computed outputs have comparable author references.",
+        "acceptance": "A clean run shows 48 indices and the full PCA explained-variance summary. It documents the composite discrepancy or shows a verified correction, and either compares the in-scope features against like-for-like references or explicitly limits the comparison claim to the outputs actually checked."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          9,
+          10,
+          15,
+          16,
+          19,
+          20
+        ],
+        "evidence": "The attached thumbnail meaningfully shows computed and reference outputs, but the computed NDVI panel has no visible scale and is not directly comparable with the masked author rendering. The input band panels name wavelengths but independently autoscale intensity without saying so. The standalone NDVI and NDRE panels show numeric scales without identifying the indices as dimensionless.",
+        "change": "Label band intensities as uncalibrated values and disclose independent scaling or use a shared scale. Add dimensionless index scale labels and mark the NDVI comparison as qualitative, with the full-frame versus masked distinction visible in the figure.",
+        "acceptance": "The saved figures and thumbnail make the input and output roles, intensity scaling, and limits of the NDVI comparison clear without implying quantitative agreement."
+      }
+    ]
+  }
+}

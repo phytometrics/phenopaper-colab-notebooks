@@ -1,0 +1,72 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6e9015161e5c813022a7831f254a31fb",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "6c30339f8487f2ce30702913b84530f8ba966b22b9a695be8eede9654138563a",
+  "preview_sha256": "8e6cd792e84ddd86f584c9875e645e88c3297535d2e8c20539aaa8afeeb398df",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook runs two forward-model examples and reports a maximum normalized difference of 1.49e-16 across seven Example 1 fields. Example 2 uses a disclosed syntax patch, and its exact numerical match comes from a separate run with archived inputs, not the plotted script run. This is a partial reproduction of repository examples, not a reproduction of paper performance.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          9,
+          13,
+          19,
+          23,
+          24,
+          25,
+          28
+        ],
+        "evidence": "The notebook calls both runs unmodified despite patching Example 2. The Example 2 comparison reports Ku2 values of 2e9 and 2e10 and reruns the model with archived inputs; it does not validate the script-run outputs against the reference. The code does not establish that Ku2 is the only input difference or that the archive predates the script. The download log is clipped, and the launchers do not clear existing result directories.",
+        "change": "Describe Example 1 as unmodified and Example 2 as syntax-patched. Separate script execution from archived-input validation, remove unsupported claims about artifact history or other inputs, and capture a clean CPU run.",
+        "acceptance": "A complete saved run shows all 16 hash checks, fresh artifacts from both launchers, and the seven-field comparison results for Example 1 and the separate archived-input Example 2 run. The scope and conclusion identify exactly what was compared, distinguish the observed Example 1 error from the looser 1e-6 assertion, and do not claim paper-level validation without evidence."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          16,
+          17,
+          20,
+          21
+        ],
+        "evidence": "The attached Example 1 reference and Example 2 script figure are identified as simulation outputs, not experimental inputs or annotations. The thumbnail resembles the static result, but its source is not stated. Cell 15 contains a display record, but its generated PNG bytes were not supplied, so the primary Example 1 figure and its visual agreement with the reference cannot be checked.",
+        "change": "Attach the generated Example 1 PNG and identify the thumbnail's source. Keep reference and freshly generated figures explicitly labeled.",
+        "acceptance": "The generated Example 1 figure, committed reference, and generated Example 2 figure are inspectable and traceable to their respective runs or artifacts. Captions identify the panels as model predictions and state which configuration each figure represents."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          14,
+          16,
+          17,
+          20,
+          21,
+          24
+        ],
+        "evidence": "The thumbnail and attached Example 2 figure clip the left-side panel labels and units. The dynamic figure uses the script configuration, not the archived-input configuration that produced the numerical match.",
+        "change": "Export figures with enough margin for every axis label and unit. Use a readable thumbnail that highlights a result, and label the configurations wherever plots are compared.",
+        "acceptance": "Full-size figures have legible, unclipped labels and units, the thumbnail communicates a result at preview size, and captions make clear which comparisons use matched inputs."
+      }
+    ]
+  }
+}

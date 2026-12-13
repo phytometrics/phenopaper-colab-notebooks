@@ -1,0 +1,37 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-827cceb232407d37f04127a021a206e2",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "8285abe589ee39f395f79f5a86fd269ee1ac186fdcfb4529a82281e99bae0d96",
+  "preview_sha256": "d341651eca99d473ecb9debe7af8ae81f1d77bf3d7c5db3199ff4660197454fe",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows six passing unit tests, a computed scale of 2.3286 (0.84% above the recorded value), and traits computed on the already-metric 150,000-point sample. This is a one-scene reproduction of downstream processing, not a reconstruction or paper-performance reproduction. Clipped logs and the undisclosed grid default leave parts of the declared run unverified.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          14,
+          16,
+          18
+        ],
+        "evidence": "Cell 6 shows six of seven file verifications and omits the final success line. Cell 14 reports six passing tests but does not independently establish that the test file passed the pinned hash check. Cell 16 shows the computed comparison, but its final status line is clipped. Cell 18 calls the pinned trait function without an explicit grid size or visible evidence of its default. No paper section evidence was supplied to resolve the grid setting.",
+        "change": "Provide complete outputs from a clean CPU run and make the effective trait grid size explicit, either through supported function arguments or evidence from the verified implementation.",
+        "acceptance": "The outputs show all seven pinned files verified, six tests passing, the completed scale comparison and plausibility check, and the reported traits generated with a verified 1 mm grid on the 150,000-point metric input."
+      }
+    ]
+  }
+}

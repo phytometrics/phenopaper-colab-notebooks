@@ -1,0 +1,69 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4a049de208a7ff6d15a2c51a7ce2fe71",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "5f9d4d3f0edb3c3902ac63594557161b733bfd7e7773fec938e1c0dec253cd24",
+  "preview_sha256": "cb327cd80c7f7ba4a957136d78abd91d63a4e8509b90b38a01cced910319aca2",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook provides evidence of running a deterministic subset of GliaMorph on the three author-supplied stacks, not of reproducing paper-level performance. The visible profile comparisons contradict the declared exact match. No paper passages were supplied for independent verification.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          29,
+          30,
+          36,
+          37
+        ],
+        "evidence": "For e1 and e2, the generated profiles have 2066 samples versus 2065 in the references, with maximum absolute differences of 4 and 5 over the compared prefixes. The e3 result is clipped. The export joins keys such as e1.tif to e1, leaving agreement metrics blank in the visible rows.",
+        "change": "Fix the join and compare complete profiles without truncation. Either resolve the discrepancies or revise the published scope and conclusions to describe approximate agreement.",
+        "acceptance": "Show complete comparisons for all three stacks and a populated export. If exact reproduction remains claimed, all three profiles must have equal lengths and identical values at corresponding sample positions."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          8,
+          22,
+          24,
+          26,
+          28,
+          38
+        ],
+        "evidence": "Fiji is fetched from a moving latest endpoint but checked against a fixed digest. The runner can accept nonzero exits based only on nonempty files, including stale outputs on reruns. The supplied stage logs are clipped before completion; the timing record and e1 pixel match do not establish all claimed intermediate matches.",
+        "change": "Use a version-specific Fiji archive, isolate newly generated outputs, and distinguish macro completion from process failure. Save compact, unclipped stage and comparison summaries.",
+        "acceptance": "A clean runtime retrieves the pinned bytes and generates fresh products for all three stages. Visible records show completion and the actual ROI-length and channel-pixel comparisons for every sample covered by the claims."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          37
+        ],
+        "evidence": "The attached map comparison renders the author references as nearly unreadable thin strips without a shared intensity key. Cell 34's saved profile PNG is listed as omitted from the attachments, not missing from the notebook. Its code plots only generated profiles and labels the values normalized intensity without specifying the normalization.",
+        "change": "Render both map columns at a readable height with verified LUT handling and a shared intensity key. Attach a profile figure with generated and reference traces and a residual view that exposes length and value differences. Label position and intensity according to the actual data and transformations.",
+        "acceptance": "The attached figures show legible comparisons for e1–e3, identify the apical and basal ends and the plotted units or display normalization, and make the observed discrepancies visible without implying exact map or profile agreement."
+      }
+    ]
+  }
+}

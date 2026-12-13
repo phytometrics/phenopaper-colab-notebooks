@@ -1,0 +1,62 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c4c8014e32b0c1d4a02efd0b7025bbeb",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "d6f2f6b843a778c9a9b9ab7b26155389bdc57e5d14668d5d4d9f4b5afea615ad",
+  "preview_sha256": "b0eec9a562670d5316fd4553646310d84cd1d311b441a3c4ed9c5f1a343a6bd8",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs show both pretrained models producing input-dependent predictions on two PlantVillage examples. MobileNetV2 disagrees with one folder reference; EfficientNetB0 agrees with both. This is a limited inference reproduction, not a training run or a verification of paper accuracy. No paper passages or section labels were supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          7,
+          13
+        ],
+        "evidence": "Both download loops skip hash verification for same-size cached files. Cell 7 still reports that the blob hash was verified, so a rerun can silently use different model, label, or image bytes.",
+        "change": "Verify size and blob hash for cached and freshly downloaded files before use. Reject or replace a mismatched cache entry.",
+        "acceptance": "Saved outputs show a clean CPU run and a rerun that rejects or replaces a same-size cache entry with the wrong hash."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          16,
+          17,
+          22,
+          23,
+          24,
+          25,
+          28
+        ],
+        "evidence": "The notebook cites backend files, but no pinned source excerpts are supplied to verify exact preprocessing parity. Cell 22 also describes an order check that cell 23 does not perform: it checks set membership and decodes predictions in the JSON file's order.",
+        "change": "Provide the relevant pinned backend excerpts or a parity check against the pinned implementation. Describe label membership validation separately from using the artifact's label order.",
+        "acceptance": "The supplied evidence verifies preprocessing and index-to-label decoding for both branches, and the text accurately describes the checks performed."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          21
+        ],
+        "evidence": "The attached input preview has overlapping headings. The GitHub thumbnail shows the two MobileNetV2 examples and labeled score axes, but its reference and prediction text is tiny at thumbnail size. Cell 21 records saving a PNG; the thumbnail is visible, but the standalone cell 21 PNG is not separately attached.",
+        "change": "Reserve space for the preview heading and use shorter, larger reference and prediction labels in the thumbnail.",
+        "acceptance": "The regenerated preview has no overlapping text, and the thumbnail clearly distinguishes reference from prediction and makes the early-blight mismatch readable at its displayed size."
+      }
+    ]
+  }
+}

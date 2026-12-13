@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-bf4c108fe71fa2bb0e132acdf4deed7c",
+  "source_commit": "9a6b831159135ac49d002ccae3f3d775d459ddea",
+  "notebook_sha256": "91722e5eb4f6e918a9a066555a81d704d84718d1c810cd7c6f99d8833bb038ed",
+  "preview_sha256": "b9437864486b961be36b83682c79cfeeb8dcfca56f494a17cc2e8ea64b172d0c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "The notebook shows substantial single-split retraining on the released feature table, not just a smoke test. The evidence supports partial reproduction, but test-set selection biases the calibration comparison, and the supplied outputs do not establish the declared paper-performance match.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          19,
+          25,
+          27,
+          29,
+          31
+        ],
+        "evidence": "The ROC thumbnail is meaningful and labeled. The attached PR plot compares all nine models but lacks a prevalence reference. The full-size ROC, calibration and SHAP PNGs are recorded as saved but were not attached; they are not missing notebook outputs. The Platt comparison is numeric only, and the SHAP ranking output stops at its heading.",
+        "change": "Add the positive-class prevalence reference to PR, show reliability before and after Platt calibration on the same axes, and attach the saved plots with the SHAP output scale labeled.",
+        "acceptance": "Full-size plots are inspectable, with readable labels, the PR prevalence reference, directly comparable before/after reliability curves, and a stated SHAP scale and visible feature ranking for the comparisons to Figs 12–13."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          15,
+          17,
+          25,
+          26,
+          27
+        ],
+        "evidence": "Cell 25 uses test ECE to choose the model whose improvement cell 27 reports on that same test set. ECE excludes predictions of exactly zero, and the before/after comparison changes from one fitted pipeline to a cross-validation ensemble. Several stochastic estimators lack explicit seeds, and KNN and MLP have no explicit class weights despite the scope wording.",
+        "change": "Select the calibration target using training-only validation or fix it in advance from the paper calibration section. Compare matched uncalibrated and calibrated predictors, include both probability endpoints in ECE, replace the improvement assertion with reporting, and document seeds, weighting, and realized iterations or convergence.",
+        "acceptance": "The run shows a calibration target chosen without test labels, an ECE check covering probabilities zero and one, matched before/after test metrics whether or not they improve, and a per-model record of weighting, randomness and training budget."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          9,
+          17,
+          21,
+          23,
+          26,
+          27,
+          29,
+          31,
+          32
+        ],
+        "evidence": "No paper passages are supplied for Table 2, the calibration section, or Figs 12–13. Cell 17's full metrics table is not visible, cell 23's checkpoint comparison is clipped, and cell 29's feature rankings are not visible. The released class counts differ from the notebook's reported Fig 1 counts; the reported accuracy winner also differs, and the Platt ECE values differ materially. Checkpoint loading does not establish that the released models never trained on these test rows.",
+        "change": "Provide the complete numerical outputs and cited paper values, add a same-split no-skill baseline, report differences against explicit comparison criteria, and establish checkpoint split provenance or label that evaluation as a compatibility check. Narrow the scope to partial reproduction if the paper comparison cannot be verified.",
+        "acceptance": "The review can inspect all nine metric rows and checkpoint outcomes, baseline metrics, and the complete SHAP ranking. Any retained performance claim is supported by locatable paper evidence, explicit comparison criteria, and a documented account of dataset and split differences."
+      }
+    ]
+  }
+}

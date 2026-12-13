@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-e1e0b0f29a7d5145bc53c276d3251b77",
+  "source_commit": "2edc5b2f1e795cc74ad052dd05d61e1a31bce1ce",
+  "notebook_sha256": "6108bf517d7aa256c987eec1197eff81e8877f23dc728103d9989c5b57dd6ed8",
+  "preview_sha256": "551a5309a15c82354dda7524330f4ae1b65ec8e9232b3258867690ba76030bf6",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook contains real inference code and saved results for the first two checkpoints, but the supplied output stops before the third accuracy and computed mean. The paper comparison is unverified. This is a released-checkpoint evaluation, not a reproduction of training or full-paper performance.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          11,
+          13,
+          19,
+          25,
+          26
+        ],
+        "evidence": "Cell 19 records inference on 2,000 images. Cell 25 shows computed accuracies of 0.9885 and 0.9895, but its clipped output does not show the third result, mean, or difference. The setup and archive logs also stop before their final checks. Cell 13 defines the member list only on fresh extraction, so a standalone rerun with existing extracted files can fail.",
+        "change": "Save a complete fresh-runtime run and make test extraction safe to rerun without using stale files.",
+        "acceptance": "Saved outputs show CUDA validation, archive checksum verification, the 2,000-image inventory, and all three computed accuracies plus their mean and difference. Rerunning extraction uses the verified split without an undefined variable."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          13,
+          15,
+          20,
+          21
+        ],
+        "evidence": "Cell 15 shows test inputs with folder-derived labels, one first-listed image per class; this gives class coverage, not representative sampling. The cell 21 prediction PNG was saved but omitted from the attachments, not missing from the notebook. The thumbnail conveys the prediction task, but correct predictions alone do not show whether the model relies on lesions or backgrounds.",
+        "change": "Describe the sampling limits, remove the lesion-versus-background inference, and attach the full-size prediction panel with a clearly identified error example.",
+        "acceptance": "The panel is readable, distinguishes test inputs, folder-derived labels, and checkpoint predictions, and identifies random examples separately from any deliberately selected error. The text makes no claim about which image features drove the predictions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          19,
+          23,
+          24,
+          25,
+          26
+        ],
+        "evidence": "The attached confusion matrix identifies true and predicted axes and displays image counts. The final accuracy comparison is clipped, and no paper passage or section locator was supplied to verify the 98.97% reference, its aggregation, or its comparability to this split.",
+        "change": "Save the full comparison with explicit units and supply the relevant paper passage with its section label, or mark the reference as unverified.",
+        "acceptance": "A readable saved table shows all checkpoint accuracies, their mean, and the difference in percentage points on a consistent scale. The reference is clearly separated from notebook measurements, and any claim of comparability is supported by the cited passage."
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-9c74d8b1d07c5f907b26b00e1f7df5e6",
+  "source_commit": "d5d33a7645ce1227f5d114bb055e82b1e32cd4c9",
+  "notebook_sha256": "9ff510abd334de1cef4b36b13bf0aaafa451b8dab7448808b364715e530c2bcf",
+  "preview_sha256": "e8242985c5c03f75b493f5bc7eec0dc872ae5b3b7c380004c188acf76e5c3166",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows evidence of a CPU forward pass with the released checkpoint, but all four history slots are current-frame copies. This supports a padded-input smoke test, not the declared real-history demonstration or a benchmark result. The advertised download cap is not enforced.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          8,
+          11,
+          12,
+          14,
+          17,
+          18,
+          22
+        ],
+        "evidence": "The weights download reports a matching size and MD5, and the forward pass and NMS derive counts from the model rather than hardcoding them. The checkout log uses an existing clone, the archive log is clipped, and PREFIX_BYTES is never enforced. The reported head has 84 channels despite the one-class name map; NMS infers the class count and the clipped table does not establish that all retained class IDs are valid. Exact preprocessing parity with the author validator is asserted but not shown.",
+        "change": "Enforce a compressed-byte limit, isolate each extraction from stale files, and verify the head layout, NMS settings, and input transform against the pinned validator.",
+        "acceptance": "A fresh CPU run logs the pinned checkout, verified weights, actual streamed bytes and stop reason, and completes inference and CSV export with valid class IDs. Include a compact validator comparison or narrow the parity claims."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          0,
+          11,
+          12,
+          14,
+          16,
+          23
+        ],
+        "evidence": "The attached input PNG identifies sequence DJI_0357 and shows all four history panels labeled as padded copies. The archive path and frame identifiers support dataset attribution, but paper Sec. 2.1 and Sec. 3.6 passages were not supplied. One current image repeated five times is not evidence of inference with real temporal history or of test-set representativeness.",
+        "change": "Select a same-sequence group with four distinct real history frames at the stated offsets, or relabel the notebook as a padded-input execution check. Describe the sample as illustrative, not representative.",
+        "acceptance": "The run prints all five source members, offsets, and padding flags, and the attached input preview agrees. Retaining the partial-reproduction scope requires real history at all four offsets."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          16,
+          19,
+          20,
+          22
+        ],
+        "evidence": "The GitHub thumbnail identifies predictions, the confidence threshold, and the absence of reference labels. Its overlapping boxes and tiny labels are hard to read, and it does not disclose the fully padded history. The full-size cell 20 PNG is not attached; the save log does not establish how it renders at full size. The table labels coordinates in pixels.",
+        "change": "Provide a readable prediction detail beside the matching unannotated crop, and disclose the history composition in the thumbnail or its caption.",
+        "acceptance": "Attach the rendered prediction panel and thumbnail. Box labels are legible, input and predictions are clearly distinguished, and the confidence threshold, padding status, and absence of ground truth are visible."
+      }
+    ]
+  }
+}

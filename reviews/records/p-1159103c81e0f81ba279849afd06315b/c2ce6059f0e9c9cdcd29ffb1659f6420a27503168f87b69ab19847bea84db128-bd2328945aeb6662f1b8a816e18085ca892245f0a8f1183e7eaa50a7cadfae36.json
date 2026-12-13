@@ -1,0 +1,60 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-1159103c81e0f81ba279849afd06315b",
+  "source_commit": "90187d51729d0618e055abe1ab0ecfd124fa3427",
+  "notebook_sha256": "c2ce6059f0e9c9cdcd29ffb1659f6420a27503168f87b69ab19847bea84db128",
+  "preview_sha256": "e8295dfc78502a2f7efabae018d84ff4177769e8adc53055601ad1835687907c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes AP@0.5 of 0.9802 from one test volume; it does not reproduce the 226-image benchmark. The comparison misrenders the input, and the clipped inference log does not verify the claimed weight download and checksum. No paper passages were supplied to verify the quoted benchmark context.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          9,
+          19,
+          21
+        ],
+        "evidence": "The archive checksum is logged, and the metric is computed from the prediction TIFF rather than hardcoded. The CLI output shows tiled inference and a saved-mask message, but is clipped and does not establish that the specified weights were downloaded and verified.",
+        "change": "Save a concise fresh-run record with the model identifier, weight filename and verified SHA-256, actual inference mode, CLI exit status and newly written prediction artifact.",
+        "acceptance": "Saved outputs verify the specified weights and successful patch-mode inference, then show AP@0.5 computed from the new prediction and the paired reference."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          17,
+          25
+        ],
+        "evidence": "The attached thumbnail shows grayscale membrane detail, but the input panel in the attached three-way comparison is largely saturated. The identity test compares the plane against a newly indexed NumPy view, so it applies the label colormap and normalization to the intensity input.",
+        "change": "Set rendering explicitly by panel role: use grayscale with a documented intensity display range for the input and categorical colors for the two label masks.",
+        "acceptance": "The regenerated comparison visibly preserves membrane detail on the same indexed slice and clearly distinguishes input, author annotation and model prediction without implying that label colors establish instance matches."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          21,
+          23,
+          27,
+          28
+        ],
+        "evidence": "The count chart labels its units and compares the two masks, but the values are maximum label IDs, not verified instance counts. The displayed paper benchmark values also lack supplied supporting passages.",
+        "change": "Count unique non-background labels or verify that labels are contiguous. Supply the relevant paper passages for the benchmark context or remove the unsupported values.",
+        "acceptance": "The table and count chart report verified instance counts, and any retained paper comparison is supported by a supplied passage and clearly separated from the one-volume result."
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f44e9ea0db5c6f79131d28db83d37de4",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "62fdd41c7305fd90e01c6d6ef4d22518518edc24d09e5b239b540f73b787119d",
+  "preview_sha256": "b8313e87a90594dd448aabb72a4ab9f08ce06c50212c99de738a1c79b1ce13e8",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "This notebook demonstrates released-data inspection, not segmentation or paper performance. It uses real download, checksum, loader, and plotting code rather than hardcoded results. The attached figures show author annotations, but the clipped run record does not confirm every input check, and the paired plot needs clearer comparison controls and labeling.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          5,
+          7,
+          11,
+          17
+        ],
+        "evidence": "The saved log reports the pinned HEAD and successful checksums for all eight data files, but it clips the loader checksum, the final verification line, and the summaries for three model inputs. The code does not assert that every expected file is covered by the checksum list or that each model input has exactly 4096 rows. The initial checkout also runs before sparse checkout is configured, so the final file listing does not establish that the GIF was never fetched.",
+        "change": "Configure sparse checkout before materializing the pinned tree. Assert checksum coverage for the eight expected data files and the loader, and validate both formats and all four 4096-point counts. Save a compact fresh-runtime verification record.",
+        "acceptance": "An unclipped fresh-run record shows the pinned commit, checksum success for all eight data files and the loader, and the format and point count for each file. The checkout sequence supports the claim that the GIF is excluded from download, or the notebook narrows that claim to exclusion from the final working tree."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          12,
+          13,
+          14,
+          15,
+          17,
+          18
+        ],
+        "evidence": "The thumbnail is a meaningful paired view and the attached overview shows all four released plants. The paired panels use the same camera angle but autoscale independently. The semantic panel names the classes without a color legend in the figure, and the axes and extent table do not say that coordinate units are unspecified.",
+        "change": "Use shared XYZ limits and coordinate-proportional aspect for the paired view, add a stem/leaf color legend, and label plot coordinates and tabulated extents as having unspecified units.",
+        "acceptance": "The refreshed paired figure and thumbnail use matching limits and aspect, show the semantic color key, and distinguish annotations from predictions. The figures and extent table identify units as unspecified without implying physical measurements."
+      }
+    ]
+  }
+}
