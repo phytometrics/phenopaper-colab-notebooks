@@ -50,6 +50,21 @@ To change limits, use a user systemd drop-in to replace the review service's `Ex
 with the same command and add the `--day`, `--month` and `--backfill` values in
 millionths of a US dollar. No key is written into either unit.
 
+The live DGX review service uses `60-review-budget.conf` as of 2026-12-13.
+It sets `--day 2000000 --month 15000000 --backfill 350000` ($2 per UTC day,
+$15 per UTC month, and $0.35 per UTC day for historical first reviews).
+The daily allowance resets at 09:00 JST. The worker reserves a maximum
+before each request and reconciles successful Sol responses against their
+token receipts. A conservative reservation can defer the next request
+before the recorded usage reaches the limit.
+
+Drain the review worker before changing its service arguments. An existing
+budget deferral is stored in the local queue and survives a restart. On a
+cap increase, verify the exact budget reason and available daily and monthly
+headroom before reopening a deferred review. Keep prior reservations and any
+provider or credential holds. Re-reviews of executed revisions have priority
+and use the shared daily and monthly allowance.
+
 One revision process consumes actionable reviews in severity order. It uses one
 of the existing Colab GLM admissions only while editing. It never reserves idle
 GLM capacity or expands the common three-session limit. GLM proposes short exact
