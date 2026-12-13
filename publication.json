@@ -20029,7 +20029,12 @@
         "caption": "Original Fo frame (t=0) with the 421 detected single-cell contours (blue) from the authors' PAMalysis segmentation"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-2a4a3a2582c1480b4b03d18a14691f17/0637e6f68861563993293b53419917c1c3d4ce4bce9433c15fb93badd959d85c-e7a83e66e958617408414955e62f398891fa3ab09cb7e159ec928c403712ea69.json",
+        "notebook_sha256": "0637e6f68861563993293b53419917c1c3d4ce4bce9433c15fb93badd959d85c",
+        "preview_sha256": "9f2d0222cfba4725d1870a97acd4cf9ebdded2d2dbd5d4c0b4a563dabf9c0d5a"
+      }
     },
     {
       "public_id": "p-610c9fda470ea38e553a1cb08d7a0678",
