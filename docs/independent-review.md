@@ -176,6 +176,12 @@ check separately. The Mac validates the commit, exact notebook and preview hashe
 incremented manifest version, and links before opening a PR. The signed-off dossier
 and local clearance remain on DGX. Merge the PR after reviewing the public changes.
 
+The release check reports the paper IDs awaiting clearance, with invalid
+clearance, with a changed published version, or with release evidence that failed
+verification. It can pass over those candidates to offer another verified
+release. When none can be offered, the scheduled handoff can still export
+completed first reviews.
+
 The Mac LaunchAgent `com.phenopaper.colab-review-handoff` runs the export every
 20 minutes in the login session. Inspect its last exit code with
 `launchctl print "gui/$(id -u)/com.phenopaper.colab-review-handoff"`.

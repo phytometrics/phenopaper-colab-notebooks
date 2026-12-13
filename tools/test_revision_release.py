@@ -144,6 +144,84 @@ class RevisionRelease(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,"preview.*agree"):
                     handoff.verify_release(base,git("rev-parse","HEAD"),PID)
 
+    def test_release_handoff_reports_blocked_candidates_and_continues(self):
+        pending, invalid, stale, bad_evidence, bad_export, valid = [f"p-{n:032x}" for n in range(6)]
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo, state = root/"repo", root/"state"
+            repo.mkdir()
+            state.mkdir()
+
+            def git(*args, cwd=repo, **_):
+                if args[0] == "-c" and "fetch" in args:
+                    return ""
+                return subprocess.check_output(["git", *args], cwd=cwd, text=True).strip()
+
+            git("init", "-q", "-b", "main")
+            git("config", "user.name", "Fixture")
+            git("config", "user.email", "fixture@example.org")
+            git("remote", "add", "origin", quality_review.ORIGIN)
+            git("commit", "--allow-empty", "-qm", "Published notebooks")
+            base = git("rev-parse", "HEAD")
+            git("update-ref", "refs/remotes/origin/main", base)
+            current = b"current notebook"
+            db = worker.connect(state)
+            try:
+                worker.sync(db,{pid:("1"*40,None,"2026-12-09")
+                                for pid in (pending,invalid,stale,bad_evidence,bad_export,valid)},base,10)
+                with db:
+                    db.execute("UPDATE versions SET revision='release_ready'")
+                for row in db.execute("SELECT * FROM versions"):
+                    pid = row["pid"]
+                    folder = worker.candidate_path(state,row).parent/"release"
+                    folder.mkdir(parents=True)
+                    if pid!=pending:
+                        (folder/"clearance.json").write_text("{}")
+                    val.durable_json(folder/"release.json",{"public_id":pid})
+                    val.durable_json(folder/"before.json",{"notebook_sha256":val.sha(b"old" if pid==stale else current),
+                                                           "preview_sha256":None})
+
+                def clearance(folder):
+                    if folder.parents[1].name == invalid:
+                        raise ValueError("Clearance does not match")
+
+                def bundle(folder):
+                    if folder.parents[1].name == bad_evidence:
+                        raise ValueError("Execution evidence does not match")
+
+                def run(*args, cwd, **_):
+                    if args[1] == "tools/revision_release.py":
+                        (cwd/"staged.txt").write_text(Path(args[3]).parents[1].name)
+                        git("add","staged.txt",cwd=cwd)
+                        git("commit","-qm","Prepared replacement",cwd=cwd)
+
+                def verify(_base, _commit, pid):
+                    if pid == bad_export:
+                        raise ValueError("Prepared file differs from the review")
+
+                branch = "codex/colab-release-export-" + "a"*16
+                with (
+                    patch.object(handoff,"git",side_effect=git),
+                    patch.object(handoff,"run",side_effect=run),
+                    patch.object(release,"checked_clearance",side_effect=clearance),
+                    patch.object(release,"checked_bundle",side_effect=bundle),
+                    patch.object(quality_review,"source",return_value=({},current,None)),
+                    patch.object(handoff,"verify_release",side_effect=verify),
+                ):
+                    result = handoff.stage_release(base,branch,state)
+                    self.assertEqual(result,{"public_id":valid,"commit":git("rev-parse",branch),
+                        "awaiting_clearance":[pending],"clearance_attention":[invalid],
+                        "source_changed":[stale],"release_attention":[bad_evidence,bad_export]})
+                    self.assertEqual(git("show",f"{branch}:staged.txt"),valid)
+                    self.assertEqual(git("rev-parse","HEAD"),base)
+                    with db:
+                        db.execute("UPDATE versions SET active=0 WHERE pid=?",(valid,))
+                    no_release = handoff.stage_release(base,"codex/colab-release-export-"+"b"*16,state)
+                    self.assertEqual(no_release,{**{k:v for k,v in result.items() if k!="commit"},"public_id":None})
+                    self.assertEqual(git("branch","--list","codex/colab-release-export-*"),branch)
+            finally:
+                db.close()
+
     def test_revision_stages_claim_without_leasing_extra_reviews(self):
         now=1796769990
         with TemporaryDirectory() as tmp:
