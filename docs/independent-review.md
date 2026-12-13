@@ -118,6 +118,17 @@ Oversized and undecodable PNGs are reported as unavailable. Review can continue
 with the other safely decoded figures and retains any actual lack of visual evidence.
 The full private logs are kept locally and are not sent to Console.
 A request for changes may use the same one-repair allowance.
+
+When a finding depends on a paper table, figure, or method section, attach a
+version-bound primary evidence record under the owner-only DGX quality state at
+`paper-evidence/<public-id>/<queue-version>.json`. Record `public_id`, `doi`,
+`original_sha256`, and `items`. Each item has a public HTTPS `url`, a precise
+`locator`, the source's reuse `permission`, and a short `summary`. Use the
+published version and independently verified primary sources. The revision and
+re-review workers include the supplied locators in their OpenCode inputs. A
+re-review uses a distinct cache for each evidence digest and records that digest.
+The local evidence file stays on DGX.
+
 A pass writes a private, digest-verified `release/` dossier. Missing previously saved
 images or tables are flagged even when the code ran. New automatic
 review records stay separate from the live publication checkout, under

@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -69,6 +70,27 @@ class WorkerQueueTest(unittest.TestCase):
         worker.recover(self.db,self.root,"review")
         self.assertEqual(self.row(self.old)["review"],"attention")
         self.assertIsNone(worker.claim(self.db,"review",self.now))
+
+    def test_primary_evidence_must_match_the_exact_published_notebook(self):
+        worker.sync(self.db,self.baseline,"a"*40,self.now,self.baseline)
+        row = self.row(self.old)
+        entry = {"doi":"10.1234/article"}
+        original = b"published notebook"
+        folder = self.root/"paper-evidence"/self.old
+        folder.mkdir(parents=True)
+        path = folder/(row["id"]+".json")
+        self.assertIsNone(worker.publication_evidence(self.root,row,entry,original))
+        item = {"url":"https://example.org/article", "locator":"Section 4, Table 1",
+                "permission":"CC BY", "summary":"Results for the specified cohort"}
+        packet = {"public_id":self.old, "doi":entry["doi"], "original_sha256":worker.val_digest(original), "items":[item]}
+        path.write_text(json.dumps(packet))
+        path.chmod(0o600)
+        self.assertEqual(json.loads(worker.publication_evidence(self.root,row,entry,original)),[item])
+        with self.assertRaisesRegex(ValueError,"different published version"):
+            worker.publication_evidence(self.root,row,entry,b"updated notebook")
+        path.chmod(0o644)
+        with self.assertRaisesRegex(ValueError,"owner-only"):
+            worker.publication_evidence(self.root,row,entry,original)
 
     def test_backfill_cannot_consume_reserved_capacity_for_new_and_cap_resets(self):
         both={**self.baseline,self.new:("c"*40,None,"2026-12-08")}
