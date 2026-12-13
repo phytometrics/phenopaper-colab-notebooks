@@ -107,6 +107,33 @@ class WorkerQueueTest(unittest.TestCase):
             worker.reserve(self.db,new,1,1000,2000,350,self.now+2*86400)
         worker.reserve(self.db,new,1000,1000,2000,350,self.now+31*86400)
 
+    def test_paid_review_turns_cover_new_notebooks_backfill_and_rereviews(self):
+        rereview_first, rereview_second, rereview_third, latest, older_new = [f"p-{n:032x}" for n in range(3,8)]
+        versions = {**self.baseline,self.new:("c"*40,None,"2026-12-08"),
+                    latest:("a"*40,None,"2026-12-10"),older_new:("b"*40,None,"2026-12-09")}
+        versions.update({pid:("d"*40,None,"2026-12-01") for pid in (rereview_first,rereview_second,rereview_third)})
+        baseline = {pid:versions[pid] for pid in (self.old,rereview_first,rereview_second,rereview_third)}
+        worker.sync(self.db,versions,"a"*40,self.now,baseline)
+        with self.db:
+            self.db.execute("""UPDATE versions SET review='revise', revision='validation_passed'
+                WHERE pid IN (?,?,?)""",(rereview_first,rereview_second,rereview_third))
+        first = worker.claim(self.db,"review",self.now)
+        self.assertEqual(first["pid"],rereview_first)
+        with self.assertRaisesRegex(ValueError,"review-budget:all"):
+            worker.reserve(self.db,{**first,"fresh":1},1500,1000,3000,350,self.now)
+        self.assertIsNone(self.db.execute("SELECT value FROM meta WHERE key='next-review-turn'").fetchone())
+        worker.reserve(self.db,{**first,"fresh":1},100,1000,3000,350,self.now)
+
+        # A restart and the next UTC allowance keep the pending first-review turn.
+        self.db.close()
+        self.db = worker.connect(self.root)
+        for expected in (latest,rereview_second,self.old,rereview_third,older_new):
+            row = worker.claim(self.db,"review",self.now+86400)
+            self.assertEqual(row["pid"],expected)
+            charged = {**row,"fresh":1} if row["revision"]=="validation_passed" else row
+            worker.reserve(self.db,charged,100,1000,3000,350,self.now+86400)
+        self.assertEqual(self.db.execute("SELECT SUM(micros) FROM reservations WHERE backfill=1").fetchone()[0],100)
+
     def test_both_workers_can_initialize_the_same_queue_at_boot(self):
         root = self.root/"new"
         root.mkdir()
@@ -124,6 +151,7 @@ class WorkerQueueTest(unittest.TestCase):
         worker.sync(self.db,both,"x"*40,self.now,self.baseline)
         with self.db:
             self.db.execute("INSERT INTO meta VALUES('review-backfill-hold-until',?)", (str(self.now+10),))
+            self.db.execute("INSERT INTO meta VALUES('next-review-turn','3')")
         self.assertEqual(worker.claim(self.db,"review",self.now)["pid"],self.new)
         self.assertIsNone(worker.claim(self.db,"review",self.now))
         self.assertEqual(worker.claim(self.db,"review",self.now+10)["pid"],self.old)

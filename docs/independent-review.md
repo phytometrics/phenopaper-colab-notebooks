@@ -64,8 +64,12 @@ Drain the review worker before changing its service arguments. An existing
 budget deferral is stored in the local queue and survives a restart. On a
 cap increase, verify the exact budget reason and available daily and monthly
 headroom before reopening a deferred review. Keep prior reservations and any
-provider or credential holds. Re-reviews of executed revisions have priority
-and use the shared daily and monthly allowance.
+provider or credential holds. Review slots rotate through an executed revision,
+a new or changed notebook, another executed revision, and a historical notebook.
+Empty or deferred queues are skipped. The worker saves the next slot only when
+it reserves a paid request, and restores it after a restart.
+Re-reviews use the shared daily and monthly allowance. Historical first reviews
+retain their existing daily sub-limit.
 
 One revision process consumes actionable reviews in severity order. It uses one
 of the existing Colab GLM admissions only while editing. It never reserves idle
