@@ -1,0 +1,54 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a02b8543119c309dd79ea5f838a54027",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "4a6dcdcdcdbf10caa18f5bbad6115907a8df78b6b234039b2d7a44d8f1f267d5",
+  "preview_sha256": "d03e29fb43d2c324f850f276f82c40689437501598be508e2be0a48ba3166652",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes FAPAR, LAI, and their uncertainty components from a documented Landsat 5 window using released weights. This is a one-window inference reproduction, not a reproduction of paper performance. Exact agreement with the pinned implementation is not established, and the input thumbnail is saturated.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          5,
+          7,
+          9,
+          15,
+          17,
+          19,
+          23
+        ],
+        "evidence": "Scene and raster logs support real downloads, and the results are computed rather than hardcoded. The setup and export logs are clipped, so clean run-all completion and CSV creation are not confirmed. The constant check does not verify operations, the scalar check repeats the same formulas for one FAPAR pixel, and the raster erosion is an approximation of the GEE geometry buffer.",
+        "change": "Provide an unclipped fresh Colab run and compare both variables against the pinned GEE implementation on matched inputs. Limit the exactness claim to the operations verified and distinguish the window and masking adaptations.",
+        "acceptance": "A fresh run shows completed setup, real raster reads, and a readable eight-row CSV. A pinned-reference comparison reports tolerances and observed differences for both predictions and all three uncertainty outputs, with preprocessing and mask differences explicitly documented."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          11,
+          21
+        ],
+        "evidence": "Cell 11 divides raw digital numbers by 2500 even though the recorded minimum is 7091, so the attached thumbnail is white apart from masked pixels. Cell 21 shows spatially informative prediction and total-uncertainty maps with separate colorbars, but the colorbars omit units.",
+        "change": "Render RGB from the scaled reflectance using the stated display range, use a meaningful thumbnail, and label prediction and uncertainty colorbars with units for each variable.",
+        "acceptance": "The updated RGB attachment and thumbnail show recognizable scene detail, the masked and unmasked panels use the same stretch, and the output colorbars identify FAPAR as a fraction and LAI in square meters of leaf area per square meter of ground."
+      }
+    ]
+  }
+}

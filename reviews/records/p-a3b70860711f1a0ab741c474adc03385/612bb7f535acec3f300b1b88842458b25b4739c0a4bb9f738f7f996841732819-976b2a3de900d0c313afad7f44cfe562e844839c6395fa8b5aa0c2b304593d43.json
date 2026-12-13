@@ -1,0 +1,56 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a3b70860711f1a0ab741c474adc03385",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "612bb7f535acec3f300b1b88842458b25b4739c0a4bb9f738f7f996841732819",
+  "preview_sha256": "093525e837168500d0f8b525754e290c73f012760b94b7a50a44e55ac4ba46e3",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a deterministic forward-model demonstration: lower canopy-wide mean leaf angles raise simulated NIR reflectance and increase SWIR reflectance at the illustrated angles. It does not isolate a liana-layer angle effect or reproduce paper-level performance. The supplied record does not independently verify the paper parameter mapping or a clean Colab installation.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          5,
+          7,
+          12,
+          16,
+          18,
+          20
+        ],
+        "evidence": "The code calls the model and computes the comparisons rather than printing hardcoded results. The scenario table and plots provide downstream evidence, but the install log is clipped before the version guard. Cell 7 reports version 0.1.6 without establishing that cell 5 installed it from a clean runtime.",
+        "change": "Install the pinned release directly from a clean CPU runtime and retain concise completion checks for setup and model outputs.",
+        "acceptance": "An unclipped Run all record shows successful installation of ccrtm 0.1.6, completion of all model cells, the full sweep table, and generation of the displayed artifacts."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          10,
+          12,
+          17,
+          18,
+          21,
+          22
+        ],
+        "evidence": "No independent paper excerpts are supplied to verify the version citation in Open-data or the scenario mapping described under Eq. 1a–1c and Figure 2. The scenario changes both tree LAI fraction and canopy-wide angle. The fixed-fraction sweep isolates canopy-wide angle, not upper-layer liana angle, and tabulates only NIR; the SWIR comparison is graphical.",
+        "change": "Supply located primary-source excerpts and distinguish the paper setup from the canopy-wide adaptation. Report fixed-fraction NIR and SWIR band means at the two cited angles.",
+        "acceptance": "The source excerpts support the claimed package and parameter provenance, and a computed comparison at fixed tree fraction shows the NIR and SWIR changes at 27.9 and 37.1 degrees without claiming a layer-specific reproduction."
+      }
+    ]
+  }
+}

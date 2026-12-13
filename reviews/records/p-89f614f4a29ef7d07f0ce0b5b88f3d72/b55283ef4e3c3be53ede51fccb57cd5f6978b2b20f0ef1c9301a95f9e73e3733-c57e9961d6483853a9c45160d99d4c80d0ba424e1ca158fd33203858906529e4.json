@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-89f614f4a29ef7d07f0ce0b5b88f3d72",
+  "source_commit": "8b5bbdd474117cae9017c6320977f8b362a8d2aa",
+  "notebook_sha256": "b55283ef4e3c3be53ede51fccb57cd5f6978b2b20f0ef1c9301a95f9e73e3733",
+  "preview_sha256": "fcb923078efa36e5e7f45b8dee58dff537fa35fc84d96e93dd235ed62815b220",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs show a real-data QTL analysis with computed scale selection and genome scans. The run selects 7 rather than the notebook's stated paper value of 7.81. Three seeded permutations exercise the code but do not validate paper performance or significance.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          4,
+          6,
+          8
+        ],
+        "evidence": "The data files are hash-checked and the import log reports rNeighborQTL 1.1.2, but the installer accepts any existing version or installs the current release. The supplied install log is clipped.",
+        "change": "Install from a verified versioned package artifact, assert the loaded version, and save a compact clean-run manifest.",
+        "acceptance": "A fresh CPU run records package verification, loaded versions, and successful completion of all stages with computed results."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          10,
+          14,
+          18,
+          20
+        ],
+        "evidence": "The thumbnail represents the observed tray layout and leaf-hole distribution. The attached scale and LOD plots are derived analysis outputs, not annotations or predictions. Cell 20's second PNG was saved in the notebook but was not attached, so its visual content cannot be assessed.",
+        "change": "Attach the saved effect panel and identify its generating cell.",
+        "acceptance": "Both saved PNGs from cell 20 are inspectable and correctly identified as scan or estimated-effect outputs."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          14,
+          18,
+          20,
+          24
+        ],
+        "evidence": "The thumbnail is meaningful, but the ΔPVE plot does not specify the spatial-scale units or that ΔPVE is on a fractional scale. The LOD plots show chromosome numbers without a chromosome-axis label or genetic-position units.",
+        "change": "Label spatial scale in tray-coordinate units and ΔPVE as a fraction or percentage-point change. Label the chromosome axis, clarify within-chromosome positioning, and make the two LOD panels directly comparable.",
+        "acceptance": "Rendered plots identify quantities and units, mark the selected scale, and allow self and neighbor LOD comparisons without implying a significance threshold."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          12,
+          16,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "evidence": "This is an inferential scan, so no predictive split is required. The seeded three-permutation run uses different covariates from the main scan and cannot support cell 25's significance interpretation. The scanone check is a rounded row-order correlation, not pointwise agreement. The cited Results passage is unavailable, and the proposed explanations for the scale and LOD differences are untested.",
+        "change": "Treat the permutations as a smoke test only, remove unsupported significance and causal explanations, supply the Results excerpt or label the references unverified, and compare scanone scores at matched genomic positions.",
+        "acceptance": "The summary separates computed results from verified or explicitly unverified paper references, reports position-matched baseline agreement with a stated tolerance, and makes no significance claim from the bounded run."
+      }
+    ]
+  }
+}

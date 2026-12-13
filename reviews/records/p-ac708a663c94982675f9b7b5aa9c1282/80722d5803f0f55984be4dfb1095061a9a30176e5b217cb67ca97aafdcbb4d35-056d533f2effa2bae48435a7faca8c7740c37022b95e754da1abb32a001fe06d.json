@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ac708a663c94982675f9b7b5aa9c1282",
+  "source_commit": "cde5c18e123075a9e2734c9ababbd2e1d5b4ca0c",
+  "notebook_sha256": "80722d5803f0f55984be4dfb1095061a9a30176e5b217cb67ca97aafdcbb4d35",
+  "preview_sha256": "a858f1d8ac729b9d651f7931f6727195961ae2c9b67852352780a21a825830a1",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support real execution of bidirectional t0–t1 registration, t0 watershed segmentation, and t0–t3 quantification from supplied annotations. They do not establish paper-level performance or exact method fidelity. The wall-intensity analysis includes a likely background label, which affects both the reported aggregate and the plotted trajectories.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          24,
+          25,
+          27
+        ],
+        "evidence": "The driver treats every occupied label as a wall. Label 1 covers about 92% of the t0 volume, consistent with background, but is included in the wall count, global mean, and largest-wall ranking. Matching numeric IDs across hours is assumed rather than verified.",
+        "change": "Use the distributed masks' documented label convention to exclude non-wall labels, verify temporal ID correspondence, and regenerate the CSV and summaries.",
+        "acceptance": "Show the label convention and evidence that retained IDs identify the same walls over time. Report per-hour wall counts and missing IDs, and show that the corrected CSV and summaries exclude background."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          5,
+          11,
+          13,
+          16,
+          18,
+          19,
+          20,
+          21,
+          29,
+          30
+        ],
+        "evidence": "Saved logs show imports, the pinned checkout, and downstream computation, but setup, member-download, and final-record excerpts are clipped. Hull preprocessing is reimplemented, and no paper passages were supplied to verify exact method fidelity. The prose says strictly below 4.1, while the code uses less than or equal to 4.1.",
+        "change": "Provide a compact fresh-run manifest and check the reimplemented preprocessing and threshold rule against the pinned source. Qualify paper-equivalence claims where evidence is unavailable.",
+        "acceptance": "Show successful setup, all eight member names and hashes, the pinned commit, and a complete run record. Document a parity check for the hull adaptation or narrow the claim, and make the threshold rule consistent with the cited source."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          15,
+          17,
+          19,
+          23,
+          25,
+          27
+        ],
+        "evidence": "The thumbnail meaningfully shows raw input and a reference overlay, and the watershed comparison distinguishes computed from supplied boundaries. The trajectory axes are labeled in hours and arbitrary units, but the plot includes likely background as a wall. Spatial panels lack scale bars, residual deformation units are unspecified, and the registration figure shows only the post-registration comparison.",
+        "change": "Regenerate the trajectory plot from verified wall labels, add physical scale bars, state the verified deformation units, and show a matched pre-registration comparison.",
+        "acceptance": "Provide readable figures with scale bars, explicit deformation units, matched before-and-after registration views, and wall-only trajectories and aggregates that agree with the corrected CSV."
+      }
+    ]
+  }
+}

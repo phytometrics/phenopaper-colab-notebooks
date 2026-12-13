@@ -1,0 +1,57 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-9340b1bd54cf0ccc0cff900f94014dab",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "cdad570faa52dbee299ac11722d07471c5ba41d71379b91c9bbba0aed2bde876",
+  "preview_sha256": "da3f96b6f5f12f66a14cb715e24a7ac9daa46390237a2dc120e05fbca8a760d2",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows pinned downloads and computed growth results for the declared 3A/3B subset. Clipped logs, unavailable paper excerpts, and an unexplained model-count mismatch prevent verification of full agreement with Figure 3 and Table 2.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          5,
+          8,
+          19,
+          21,
+          23,
+          27,
+          29,
+          33,
+          34
+        ],
+        "evidence": "Hash checks, solver code, downstream plots, and selected numerical outputs support real execution rather than hardcoded simulation results. The install log, sweep and Table 2 logs, and final checks are clipped. Both saved models report 1036 genes, 1719 metabolites, and 2170 reactions, versus the notebook's stated paper counts of 1035, 1720, and 2171. No paper excerpt independently verifies the Figure 3 or Table 2 references, and cell 33 does not implement the advertised full-versus-PO-only check.",
+        "change": "Provide a complete fresh CPU run record and exported results, explain the model-count differences against the pinned author build, and document the reference values and comparison tolerances. State that the simulations are deterministic and use no training split or random seed.",
+        "acceptance": "Show runtime and solver versions, successful completion of 27 sweeps per condition with 72 LL and 36 intervals per HL condition per sweep, and all 12 Table 2 cases. Report Figure 3 mean and spread and per-case Table 2 differences, including full versus PO-only, against supplied excerpts or a separately identified pinned author run. Reconcile the model counts or document how the differences limit the claim."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          6,
+          7,
+          25,
+          30,
+          31
+        ],
+        "evidence": "The thumbnail meaningfully shows the Figure 3 simulation distributions in inverse hours. The spectra are input data, not annotations or predictions. The lamp plot uses the absorption table's wavelength index on the basis of equal row counts rather than checking the lamp's own wavelengths, and the plotted HL_2 and LL_2 series are unexplained. In the Table 2 chart both experimental bands are gray and only LL is named in the legend.",
+        "change": "Plot the lamp against its own wavelength column and verify wavelength alignment in the simulation. Explain the extra absorption series and distinguish the LL and HL experimental bands with separate legend entries and visual styles.",
+        "acceptance": "The regenerated input plot uses verified wavelength coordinates and identifies which spectra feed the sweeps. The Table 2 plot unambiguously maps both experimental bands to their conditions and distinguishes them from this run's bars and the published simulation markers."
+      }
+    ]
+  }
+}

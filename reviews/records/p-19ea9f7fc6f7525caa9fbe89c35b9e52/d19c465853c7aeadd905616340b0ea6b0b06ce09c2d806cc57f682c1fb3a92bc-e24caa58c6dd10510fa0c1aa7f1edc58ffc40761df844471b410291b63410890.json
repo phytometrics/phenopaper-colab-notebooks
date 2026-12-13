@@ -1,0 +1,55 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-19ea9f7fc6f7525caa9fbe89c35b9e52",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "d19c465853c7aeadd905616340b0ea6b0b06ce09c2d806cc57f682c1fb3a92bc",
+  "preview_sha256": "31973b23cb21a85674c21ab49f8a7f327b44fc1f139dba9f9a464b083813e348",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "The notebook claims to reproduce one experiment in Section 3.4, Table 5. The saved comparison reports a rerun R² of −1.7373 versus −1.7437 in the archive, and both supplied visuals are consistent with their stated roles. Clipped run evidence and unavailable paper passages prevent verification of the full protocol and the claimed match to the paper.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          5,
+          7,
+          15,
+          17,
+          20
+        ],
+        "evidence": "The download reports HTTP 200 and a SHA-256 digest. The code invokes the training script and reads rerun metrics separately from archived metrics, but the inventory and manifest outputs are clipped, and the visible training log stops after fold 1 without an exit status. The validation record also points to the wrong cells for the digest and manifest checks.",
+        "change": "Provide an unclipped fresh Colab run that checks the archive against a pinned digest, verifies the manifest, and shows that the rerun output directory did not exist before training. Correct the validation record to cite cells 3 and 7.",
+        "acceptance": "The candidate outputs show successful archive and manifest checks, all eight folds, exit code zero, and newly created prediction and metric files. Reported rerun metrics are computed from those files rather than copied from the archive."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          9,
+          13,
+          14,
+          15,
+          17,
+          19,
+          20
+        ],
+        "evidence": "The notebook describes eight LOGO folds and seeds 42, 7, and 2026, but the visible outputs do not establish the training budget, stopping rule, fold isolation, or one held-out prediction per record. Pooled metrics are read from JSON rather than cross-checked against predictions, and the training-mean comparator is quoted rather than rerun. Sections 2.6–2.7 and 3.4 and Table 5 are named but not supplied.",
+        "change": "Provide the cited paper excerpts and relevant Supplementary Code S1 settings. Show the effective seeds, training budget and stopping rule, verify fold membership and training-only fitting, and recompute pooled metrics and the fold-specific training-mean baseline from record-level outputs.",
+        "acceptance": "Evidence shows eight disjoint held-out cultivar folds with 60 unique records each, the stated seeds and paper-matched training settings, and metrics computed from all 480 out-of-fold predictions. The comparison with Table 5 uses a stated numerical tolerance, and the conclusion is limited to this dataset and cultivar-level SSC references."
+      }
+    ]
+  }
+}

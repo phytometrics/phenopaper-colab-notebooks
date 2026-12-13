@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2e0352c31f54f78d817fa6d90b4e45a6",
+  "source_commit": "3ea27f59894c09d56946c5af21e054c1075dc579",
+  "notebook_sha256": "7411d878f0ddebeda9d4856496d9fef3ddac56494f22fef0a8531ba809fade38",
+  "preview_sha256": "c54dc41ed97deae8b38f7394cce03d90a43adf62e974fd48e7625d92d1e86342",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook contains runnable analysis code and reports results computed with released coefficients, but the supplied evidence does not establish that the released script completed verbatim or that the results match the paper. The scope is a partial reproduction of the released example, not a model-training or paper-performance reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          5,
+          7,
+          13,
+          17,
+          18
+        ],
+        "evidence": "Cell 13 overwrites the extracted script with an embedded copy and checks that copy against a hardcoded digest, not against the extracted file. Its return code and clipped log do not establish whether the verbatim run completed or the fallback ran. The fallback's unequal-row diagnosis is not established by the simulation CSV counts because the script first outer-joins the simulations to the field table. The download log is clipped, and the displayed results table cuts off before the 2015 sPE row.",
+        "change": "Execute the archive member directly or verify byte equality before execution. Report the verbatim run status separately from any repair, and validate plot IDs and prediction dimensions before differencing.",
+        "acceptance": "A clean-run record shows all four archive checks, verification against the extracted script, which execution path produced the results, and all six computed summaries. If a repair is needed, show the actual error and alignment checks and describe the result as repaired rather than verbatim."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          9,
+          10,
+          11
+        ],
+        "evidence": "The attached preview distinguishes observed and simulated inputs and names the plots, but selection can silently fall back to the first observed plot while retaining monoculture or mixture labels. SimT bands are matched by position, and the single 2014 example does not establish representativeness across years or simulation types.",
+        "change": "Verify plot classes using species richness, match bands explicitly to wavelength identifiers, and label the preview as illustrative rather than representative unless broader coverage is shown.",
+        "acceptance": "The preview output confirms the plot IDs and classes, the matched SimT row and band mapping, and the limited scope of the example. No fallback silently changes what a curve represents."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "evidence": "The thumbnail is meaningful: it distinguishes field measurements from predictions, labels units and years, and includes a 1:1 line. The attached input preview has unexplained spikes above 100 on a reflectance axis with no stated scale, compressing most of each curve. Cell 15 has an image display record and code that saves the PNG; the scatter is visible as the thumbnail, but no separate cell 15 image bytes are supplied. No paper passages were supplied to verify the claimed correspondence to Figs. 3–4.",
+        "change": "Document the reflectance scale and diagnose the spikes; retain a full-range view and add a view that makes ordinary bands legible. Present the scatter as a notebook-added comparison unless the figure correspondence can be substantiated. Label bias units and clarify that displayed zero p-values are rounded.",
+        "acceptance": "The rendered preview states the reflectance scale, explains the extreme values, and makes the observed and simulated curves legible. The scatter retains its units, year legend and 1:1 line, and the results table clearly labels units and rounded p-values. Any claim of correspondence to Figs. 3–4 is supported by supplied paper evidence or removed."
+      }
+    ]
+  }
+}

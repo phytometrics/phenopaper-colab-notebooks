@@ -1,0 +1,42 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-60ddf1e714e6537dc887d06e70d77fe1",
+  "source_commit": "4f14eb2fa6efe3ac820dd1a62a3bf9629feb1f30",
+  "notebook_sha256": "a05d27fb2952d5fff3763d7a3841fcf316101c21fac0955168b42695f4ae45fa",
+  "preview_sha256": "178087ff896cbac17a8ee502f40fba73688f1770dd9f6b5bba8f707115fb1e4e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a computed single-sample run of a third-party pipeline and clearly discloses the watershed substitute. It does not establish paper performance. Paper-method fidelity and exact source parity remain unverified, and the final visualizations need to distinguish the no-data basin from crown predictions.",
+    "axes": {
+      "execution": "insufficient_evidence",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          19,
+          28,
+          29,
+          31,
+          35,
+          37,
+          38,
+          39,
+          41
+        ],
+        "evidence": "The before-and-after DSM panels use independent color scaling and unlabeled spatial axes. The thumbnail identifies watershed as a substitute but does not identify the basin that absorbs the zero-filled surroundings. The histogram code includes that basin and labels all segments as crowns. The promised per-pair screening angles are not printed, and rendered screening and histogram outputs were not supplied.",
+        "change": "Use a shared elevation scale and labeled spatial axes for the DSM comparison. Mark the no-data footprint and affected basin in the final overlay and thumbnail, and report raw segment extents separately from any footprint-restricted summary. Print the screening angles or remove the promise, and supply the rendered diagnostic and histogram.",
+        "acceptance": "Rendered outputs show a directly comparable DSM pair, clearly distinguish the no-data basin from crown predictions, and state which segments the extent summary includes. The screening description matches the saved diagnostics."
+      }
+    ]
+  }
+}

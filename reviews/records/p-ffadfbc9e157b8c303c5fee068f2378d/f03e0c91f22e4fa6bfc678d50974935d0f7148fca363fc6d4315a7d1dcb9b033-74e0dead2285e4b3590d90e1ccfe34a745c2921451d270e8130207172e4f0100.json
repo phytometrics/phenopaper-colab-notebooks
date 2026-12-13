@@ -1,0 +1,83 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ffadfbc9e157b8c303c5fee068f2378d",
+  "source_commit": "99855b96bc8849a5ef70ee75c2cb12a806bf601f",
+  "notebook_sha256": "f03e0c91f22e4fa6bfc678d50974935d0f7148fca363fc6d4315a7d1dcb9b033",
+  "preview_sha256": "8522572b1d3c69351c15327ba387ee48c7dea5b4a9a5365071dc90fe28139567",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows computational seed phenotyping on two deposited drought-condition scans, not population-level reproduction. The reported counts and segmentation images support a limited demonstration, but the area conversion is wrong, and the supplied evidence does not establish exact agreement with the pinned author code or paper methods.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          15,
+          17,
+          19,
+          23
+        ],
+        "evidence": "The CSV applies 0.085 to both lengths and areas. Multiplying pixel area by a linear factor does not produce square millimeters.",
+        "change": "Apply 0.085 mm/px to lengths and its square to areas. Name converted area columns with an _mm2 suffix and merge only results from the current run.",
+        "acceptance": "A fresh run produces one CSV row per analyzed seed across the two scans. A saved check verifies the squared factor for area and convex hull area and the linear factor for length traits."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          5,
+          9,
+          14,
+          15,
+          22,
+          26
+        ],
+        "evidence": "The download transcript is clipped before size and checksum confirmation. The notebook runs a local rewrite with the plain 3.6.2 release, while citing an author build with a different version string. No pinned-source comparison or paper passage is supplied to verify exact equivalence.",
+        "change": "Save a complete clean-runtime log and substantiate the equivalence claim with pinned-source evidence and an output comparison, or describe the notebook as an adapted implementation and limit claims about agreement with the paper.",
+        "acceptance": "The log shows completed download verification and both scans processed. Any retained claim of exact equivalence is backed by the pinned implementation and a same-input comparison; otherwise the claim is explicitly narrowed."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          11,
+          13,
+          20,
+          21,
+          26
+        ],
+        "evidence": "The attached input preview shows two raw scans, but its titles display literal placeholders instead of filenames and dimensions. Both selected scans are the first eligible drought-condition examples. The masks and overlays are algorithm outputs, not manual annotations.",
+        "change": "Render the actual filenames and dimensions, retain the archive member paths and treatment labels, and identify the outputs as unvalidated segmentations from two convenience examples.",
+        "acceptance": "The saved preview identifies both inputs and their drought-condition provenance, and the captions distinguish raw scans and algorithm outputs without implying ground truth or treatment representativeness."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          17,
+          19,
+          21,
+          23,
+          24,
+          25
+        ],
+        "evidence": "The summary and histogram label linearly scaled area as square millimeters, and the histogram computes bin edges separately for each scan. The thumbnail meaningfully shows segmentation, but the trait figure is represented only by a figure summary in the supplied evidence. The reported marker values equal the full image pixel counts, not a measured marker area.",
+        "change": "Regenerate the trait summary and plot from corrected areas, use shared histogram bin edges, and label marker detection as failed and unused for conversion. Attach the regenerated plot.",
+        "acceptance": "The attached plot shows corrected area units, common bin edges, scan labels, and length axes in millimeters. The accompanying output clearly distinguishes the failed marker reading from the fixed DPI conversion."
+      }
+    ]
+  }
+}

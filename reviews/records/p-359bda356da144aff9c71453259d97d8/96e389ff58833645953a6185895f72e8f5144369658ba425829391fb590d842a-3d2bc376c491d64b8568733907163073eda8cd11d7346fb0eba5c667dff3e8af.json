@@ -1,0 +1,42 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-359bda356da144aff9c71453259d97d8",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "96e389ff58833645953a6185895f72e8f5144369658ba425829391fb590d842a",
+  "preview_sha256": "368649058ab304a6b1eda41887971a34e43b07230adfece5f0c196354aae5850",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs support a real two-movie run yielding 0.608 and 0.161 percent per hour. This is a single-example plausibility check, not a paper performance reproduction. The supplied record does not independently establish that the comparison uses the paper's growth statistic or that the segmentation remains representative across both movies.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          9,
+          10,
+          16,
+          17,
+          18,
+          19,
+          22
+        ],
+        "evidence": "Checksums support the stated movie provenance. Cell 9 shows raw first frames; the GitHub thumbnail shows computed mid-frame outlines, not manual annotations. The no-sucrose outline includes a thin extension, and the external contour does not show all counted pixels. There are no late-frame masks to check whether the largest component continues to track the thallus. The notebook discloses an omitted crop and a 68-versus-67 frame discrepancy, but independent excerpts from Methods 2.4, Results 3.3, and the supporting movie captions were not supplied to verify the input mapping or growth statistic.",
+        "change": "Show filled measurement masks alongside raw frames at early, middle, and late times for both conditions. Provide the relevant paper excerpts and distinguish the notebook's largest-component rule and growth formula from any steps that cannot be verified against the paper.",
+        "acceptance": "The supplied figures show which pixels were counted at representative times in both movies and explain any visible non-thallus inclusions. The cited excerpts support the movie labels and the comparison values; if the paper's exact frame selection or formula cannot be established, the notebook labels its computed rates as a plausibility comparison rather than the same reproduced statistic."
+      }
+    ]
+  }
+}

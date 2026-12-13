@@ -1,0 +1,57 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-fec530bf63b57f94fb6a0ca71ea4c814",
+  "source_commit": "3546c6001da3ff4d3cfe30c1d53cdd2f3b07bdf9",
+  "notebook_sha256": "956062999e509b54d4940ec31c45537bcdfa6b3f573ee7df732b5835dc822820",
+  "preview_sha256": "c38daf09016f35d03e085d6ff7570de5c09b9a29b27266f2e7fe9fb68ce3496a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a code-driven MarrowQuant run on one IDR section with automatically generated annotations. This is a partial workflow reproduction, not a reproduction of paper performance. Clipped outputs leave some promised measurements unverified, and the figures need clearer labels and more faithful overlays.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          7,
+          9,
+          17,
+          19,
+          23,
+          25,
+          27,
+          29
+        ],
+        "evidence": "The code downloads and verifies the author scripts, and saved outputs show a generated table and classified objects rather than hardcoded results. Several logs are clipped, including the pipeline completion check. The table is clipped before the cellularity, adiposity, and adipocyte count values, and the export assertion checks only for a non-null boundary area.",
+        "change": "Save a concise fresh-runtime run summary and print the complete set of promised measurements for the named section. Validate those fields before writing the CSV.",
+        "acceptance": "Saved outputs confirm a fresh CPU run through segmentation and export and show one row for F8wk_RF6_scaled4 with finite compartment areas, cellularity and adiposity percentages, and a nonnegative integer adipocyte count."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          17,
+          19,
+          26,
+          28,
+          29
+        ],
+        "evidence": "The attached raw preview is distinct from the segmentation thumbnail, but the thumbnail has no legend separating automated annotations from segmentation outputs. The renderer fills the tissue boundary and ignores polygon holes, so the overlay can obscure the H&E and paint excluded regions. The preview uses decimated pixel coordinates while the overlay uses input pixel coordinates. The ROI logs label pixel-squared values as square micrometers.",
+        "change": "Use matching coordinates or scale bars for the raw and overlay panels. Add a readable legend that separates annotations from segmentation outputs, draw the tissue boundary as an outline, preserve polygon holes, and correct the ROI log units. Refresh the thumbnail to show the distinction at its published size.",
+        "acceptance": "Attached figures show aligned raw and overlay views with readable units and class labels, distinguish annotations from segmentation outputs, and render polygon holes correctly. Saved ROI logs distinguish pixel area from calibrated physical area."
+      }
+    ]
+  }
+}

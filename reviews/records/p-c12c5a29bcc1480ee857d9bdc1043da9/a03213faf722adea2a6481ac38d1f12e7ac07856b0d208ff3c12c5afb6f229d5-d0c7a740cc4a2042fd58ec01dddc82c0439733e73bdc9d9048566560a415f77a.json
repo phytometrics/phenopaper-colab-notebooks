@@ -1,0 +1,54 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c12c5a29bcc1480ee857d9bdc1043da9",
+  "source_commit": "b6d6d522de4b5ede9df0ed7e2dc9b39adcd011e5",
+  "notebook_sha256": "a03213faf722adea2a6481ac38d1f12e7ac07856b0d208ff3c12c5afb6f229d5",
+  "preview_sha256": "f431a2c866031a8c363b6890a939f01be2a4689f4185d07dc34fb0415625598f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook demonstrates released-model inference on six labeled field photos, not training or paper test-set performance. The attached figures show all six comparisons, but the clipped numerical outputs and missing reference evidence prevent verification of the full results and the claimed exact web-app match.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          15,
+          17,
+          19,
+          21
+        ],
+        "evidence": "The code runs ONNX inference and computes metrics from predictions and labels rather than hardcoding results. The attached figures cover six samples, but the visible inference log stops after three and the table is clipped before the final row and the pixel accuracy and IoU columns. The CSV save message does not expose its contents.",
+        "change": "Save a compact, unclipped six-row results table and include the complete inference log.",
+        "acceptance": "Saved outputs show inference for all six selected IDs and report predicted and labeled cover, pixel accuracy, and per-class IoU for each, with undefined IoU identified."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          5,
+          10,
+          11,
+          14,
+          15,
+          22
+        ],
+        "evidence": "The size and hash checks identify the downloaded artifact against the notebook's declared values, but the supplied evidence does not include the release-note passage linking it to the article or the web-app source excerpt or parity results supporting the exact-port claim. Cell 22 also acknowledges possible resize differences. No paper passages were supplied for independent verification.",
+        "change": "Provide the relevant pinned release and source excerpts, check the six input dimensions, and compare the Python port with the web app on those samples. Limit exactness claims to what the comparison verifies.",
+        "acceptance": "Supplied release evidence supports the model attribution, and saved parity checks show whether the six samples agree in preprocessing, predicted masks, and reported cover, with any differences disclosed."
+      }
+    ]
+  }
+}

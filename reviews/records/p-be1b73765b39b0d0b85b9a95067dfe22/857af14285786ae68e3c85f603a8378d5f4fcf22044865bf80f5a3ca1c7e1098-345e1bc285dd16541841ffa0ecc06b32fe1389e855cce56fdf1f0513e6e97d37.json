@@ -1,0 +1,60 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-be1b73765b39b0d0b85b9a95067dfe22",
+  "source_commit": "1a08c15eefbf17b9881be14e1f339feeff3a2d71",
+  "notebook_sha256": "857af14285786ae68e3c85f603a8378d5f4fcf22044865bf80f5a3ca1c7e1098",
+  "preview_sha256": "ec27568588e48690f714b6daea482f736b234ee4f2514c4b00ae4de0b2eaf5bf",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook runs a mesh-analysis workflow on bundled examples, not on the paper’s published samples. The saved evidence supports verified downloads and a computed closest distance of about 99.3 nm, but clips key morphometry and contact-band results. The thumbnail also hides both organelles. No training is in scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          7,
+          11,
+          13,
+          15,
+          19,
+          22,
+          23
+        ],
+        "evidence": "Hash-checked downloads and checked subprocess calls support real execution, and cell 15 shows a computed distance of 99.31 nm. Cell 11 clips before the mitochondrial morphometry values, and cell 19 clips before the 30 nm no-band message and the 200 nm area and fraction. The validation narrative does not independently establish those results.",
+        "change": "Save a compact, computed summary after a fresh Run all, preserving the decisive output from both contact-band runs.",
+        "acceptance": "Saved outputs show surface area and volume for all three meshes, the computed minimum distance, the explicit 30 nm no-band outcome, and the 200 nm extracted area and fraction."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          11,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "evidence": "The thumbnail shows only orange proximity marks: cell 17 plots the meshes in raw coordinates but uses nm for the segments and axis limits. Cell 11 prints meter labels despite the intended nm or raw mesh units. The curve labels distance and percentage, but does not identify the denominator organelle or mark the 30 and 200 nm bands. The notebook refers to Methods “Distance between organelles” and quotes a plastid denominator, while its example curve uses mitochondrial area. No paper passage was supplied to verify the correspondence.",
+        "change": "Use a common coordinate scale for both meshes and the overlays, regenerate the thumbnail, and add an unambiguous morphometry summary. Identify the curve’s denominator and show both band outcomes directly. Support the paper comparison with the relevant passage or describe the directional example readout without claiming it matches the paper’s denominator.",
+        "acceptance": "The saved thumbnail visibly shows both labeled organelles and their closest approach. The summary distinguishes nm-based quantities from raw mesh units. The curve or an accompanying table identifies the denominator and both band outcomes, without an unsupported equivalence to Methods “Distance between organelles.”"
+      }
+    ]
+  }
+}

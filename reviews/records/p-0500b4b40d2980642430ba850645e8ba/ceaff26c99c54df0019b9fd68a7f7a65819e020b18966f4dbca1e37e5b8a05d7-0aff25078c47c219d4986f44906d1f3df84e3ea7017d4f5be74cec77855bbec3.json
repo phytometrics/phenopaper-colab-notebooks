@@ -1,0 +1,89 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-0500b4b40d2980642430ba850645e8ba",
+  "source_commit": "86bb9d5160c6995786b44d0b0b2934ca45ecc669",
+  "notebook_sha256": "ceaff26c99c54df0019b9fd68a7f7a65819e020b18966f4dbca1e37e5b8a05d7",
+  "preview_sha256": "43fd24c29edc48acb4dcd7fe78e7acd9344e5e89c3a87e0812839ef83e51144b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook contains a substantive seeded simulation and four-model comparison, not a reproduction of empirical performance. The saved table conflicts with the code's wavelength grid, and the clipped logs do not establish that all outputs came from a fresh run of this candidate.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          10,
+          11,
+          12,
+          22,
+          23
+        ],
+        "evidence": "The code computes 211 wavelengths from 400 to 2500 nm, but cell 22 hardcodes a 2400 nm endpoint and cell 11 says 81 wavelengths. Installation and pipeline logs are clipped before completion, and the artifact listing prints literal placeholders.",
+        "change": "Clear prior outputs, fix the artifact listing, derive grid metadata from the CSV, and rerun from a fresh runtime.",
+        "acceptance": "Saved outputs show dependency installation, the PROSPECT-5 smoke test, successful pipeline exit, and nonempty artifacts. The CSV grid is validated and matches the reported count, range, and spacing throughout."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          10,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The attachments distinguish the simulated tree and chlorophyll traits from predicted reflectance and fitted model weights. They illustrate one seeded example, not measured leaves. Cell 20 had a saved composite PNG that was omitted from the attachments; the GitHub thumbnail does not establish that it is the same artifact or from the same run.",
+        "change": "Attach the cell 20 composite and document how the thumbnail and all panels were generated from the fresh run.",
+        "acceptance": "The composite and separate panels can be checked against the same run artifacts, with captions distinguishing simulated inputs, regime labels, predictions, and model-fit outputs."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The thumbnail is meaningful, but wavelength axes omit nm, the traitgram omits chlorophyll units and normalized time, and the reflectance difference lacks a stated scale. The result plot shows only OUM, and its caption treats a weight above 0.5 as a comparison against Brownian motion alone rather than against the other three candidates combined.",
+        "change": "Label axes and units, identify the reflectance baseline, and show all four model weights or provide a companion comparison. Correct the caption and disclose the composite's axis change as well as its resolution change.",
+        "acceptance": "The figures and thumbnail identify quantities and units, the four candidates are directly comparable, and the caption correctly explains the OUM threshold."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          10,
+          17,
+          21,
+          22,
+          23
+        ],
+        "evidence": "The seeds, single simulation, and four candidate models are specified; no train/test split is needed for this in-sample AIC comparison. Fit convergence is not shown. Band summaries double-count 700 and 1300 nm and omit wavelengths above 2400 nm. No passages were supplied from Results 'Framework for modeling the evolution of spectra' or 'Understanding the evolution of spectra' to verify the claimed correspondence.",
+        "change": "Report fit diagnostics, define nonoverlapping bands and the treatment of the full grid, and distinguish highest model weight from weight above 0.5. Supply the relevant paper passages or narrow the claims to the companion-code demonstration.",
+        "acceptance": "Fresh outputs report fit status and band denominators, and reproduce the visible-band conclusion from validated weights. Paper comparisons are supported by supplied passages or removed; no empirical performance claim is made."
+      }
+    ]
+  }
+}

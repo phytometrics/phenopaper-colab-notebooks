@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-49d21be543ada2c09dc80e26e9349b6c",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "b22cc195cb3993b88ba02905902719da3de440bdfb63ee9a8a776138cbcee155",
+  "preview_sha256": "4f3392f9ee33ee8e92558b6dc03964d69886ecce7754716acab7f644266ff7e9",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook attempts to reproduce the deposited agreement analysis, not independently verify paper performance. It contains real download and R execution code, but the validation does not establish that the matching files were newly generated or that the summary is byte-identical. The article text was not supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          9,
+          11,
+          13,
+          21,
+          23,
+          27,
+          29,
+          30
+        ],
+        "evidence": "The archive is extracted with its reference outputs still in the script's output directory, so the file listing, numeric checks, and figure displays can read preexisting files. The summary comparison uses decoded text, not bytes, and the JSON check only compares shared numeric keys. The supplied install, checksum, script completion, and comparison logs are clipped.",
+        "change": "Preserve the deposited baseline separately, run with an initially empty output directory, check the expected result files and numeric key coverage, and compare the summary as bytes. Include a compact, unclipped validation record.",
+        "acceptance": "A fresh CPU run shows successful setup, archive checksum match, R exit zero, and creation of all claimed artifacts from an empty output directory. It reports byte equality and numeric agreement under explicit tolerances, or narrows the claim to what the checks establish."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "evidence": "The deposit paths identify the C01 evaluation scan and the photographic rating aid. C01 is a single example with no selection rationale or severity coverage. The caption says unaided only, but the code selects both sessions for the two raters. The added text reports reference measurements and human estimates, not model predictions.",
+        "change": "Identify C01 as illustrative or show a small severity-spanning sample selected by a documented rule. Make the session description match the displayed rows and distinguish the original scan, rating aid, and notebook-added labels.",
+        "acceptance": "Each example has a deposit filename and a clear role, the selection and its limits are stated, and the displayed sessions match the caption."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          16,
+          17,
+          27,
+          28,
+          29
+        ],
+        "evidence": "The attached agreement and error plots label the session comparisons and use appropriate coefficient, percent severity, and percentage-point error axes. The C01 thumbnail shows a recognizable leaf, but the burned-in reference and rater values are too small to read at the supplied size.",
+        "change": "Move the C01 measurements into a readable caption or adjacent table and give the thumbnail a short title that identifies the evaluation scan.",
+        "acceptance": "The thumbnail is legible at preview size, and the reference and human estimates can be read without zooming into the image."
+      }
+    ]
+  }
+}

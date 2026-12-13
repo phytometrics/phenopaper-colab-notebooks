@@ -1,0 +1,51 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-d37f3dc6434f51dd37c4a1e6f990c442",
+  "source_commit": "9697b0b893ac20f6b8769b9c7b7be3f3ab2707ec",
+  "notebook_sha256": "fa680c80ee748c0dc611eeecc4bb758827a0fcb0c63cba220112db407ce7f24b",
+  "preview_sha256": "a21905ff48dbbfec4bd96663c4a6970bd3fefe8553192c87837ade76bebdabd8",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved T4 run reports mAP@50 of 87.04% from re-evaluating the released checkpoint on the 491-image test split. No candidate CPU run or independent evidence for Table IV is supplied. Training was not reproduced, and the disclosed train/test duplicates preclude a group-independent performance claim.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          2,
+          14,
+          15,
+          16,
+          21
+        ],
+        "evidence": "The notebook invokes the evaluator and reads generated CSVs; only the reference values are hardcoded. The saved run identifies a T4, not a CPU. The CPU figure is attributed to the authors, Table IV was not supplied, and the class-wise output is clipped.",
+        "change": "Limit the claim to the evidenced T4 run or attach a fresh CPU run. Supply the cited Table IV excerpt and complete evaluator outputs, and replace the runtime placeholder.",
+        "acceptance": "For each claimed device, show the runtime, evaluator settings, evaluated image count, and complete overall and per-class metrics. Verify the reference values against Table IV and report absolute differences in percentage points at enough precision to support the claimed bound."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          6,
+          7,
+          8
+        ],
+        "evidence": "The checkout asserts the pinned commit, but the checkpoint check only prints its computed SHA-256. It does not compare the digest with the recorded value as described, and the saved README excerpt is clipped before that value is visible.",
+        "change": "Compare the downloaded checkpoint digest with the expected digest recorded at the pinned revision and fail on mismatch.",
+        "acceptance": "A fresh run shows the expected and computed SHA-256 digests and an explicit successful equality check before loading the checkpoint."
+      }
+    ]
+  }
+}

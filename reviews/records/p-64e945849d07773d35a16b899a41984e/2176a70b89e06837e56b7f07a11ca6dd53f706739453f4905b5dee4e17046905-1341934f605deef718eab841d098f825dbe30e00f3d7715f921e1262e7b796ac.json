@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-64e945849d07773d35a16b899a41984e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2176a70b89e06837e56b7f07a11ca6dd53f706739453f4905b5dee4e17046905",
+  "preview_sha256": "63ab1441925f147385e902bf0cb7dfaed388fc6fe3ead6550d8dcbf867f2fa70",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook runs a pinned R analysis on deposited nitrogen and calcium predictions rather than retraining the models. The supplied outputs support part of that analysis, but clipped logs, unattached variance-partition plots, and unavailable paper passages prevent full verification. The results plots also need clearer units and labels.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          7,
+          9,
+          13,
+          14,
+          15,
+          17,
+          19,
+          20,
+          21
+        ],
+        "evidence": "The code downloads and verifies inputs, patches the pinned R script, and reads generated results rather than hardcoding them. Extraction and the R exit status are visible, but the download log ends before the checksum, package versions and model summaries are not visible, and the metrics table is clipped. No independent paper passage was supplied to verify the claimed correspondence.",
+        "change": "Provide a complete fresh CPU run record and the relevant paper excerpts, or limit the verified claim to the deposited-script execution.",
+        "acceptance": "The record shows package versions, final byte count and checksum match, successful script execution, all 12 metric rows, and variance-partition results for both traits. Any retained paper comparison is supported by a supplied passage with its section label."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          16,
+          17,
+          18,
+          19
+        ],
+        "evidence": "The attached spectra show measured inputs for one explicitly selected individual, not a population-wide example. The attached trait panels distinguish spectral predictions from wet-chemistry reference values. The cell 19 display records have no attached image bytes, so their contents cannot be inspected; this is not evidence that the outputs were never generated.",
+        "change": "Attach both variance-partition PNGs and identify them as analyses of deposited predictions, not wet-chemistry measurements.",
+        "acceptance": "Both plots are inspectable and identify the trait, the factors being partitioned, and the species–leaf-type collinearity caveat."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          16,
+          17
+        ],
+        "evidence": "The thumbnail meaningfully shows both traits across milling treatments with a 1:1 reference, but the trait axes omit mg/g and the drying legend uses unexplained codes. The table heading does not clearly distinguish RMSE in mg/g from dimensionless NRMSE. The spectra axis does not state whether reflectance is a fraction or a percentage.",
+        "change": "Add units and expand treatment labels in the plots or immediately adjacent captions, and distinguish RMSE units from NRMSE normalization.",
+        "acceptance": "The rendered figures and thumbnail identify observed and predicted values in mg/g, decode FF and OD, and explain the 1:1 line. The table identifies NRMSE as dimensionless, and the spectra label states the reflectance scale."
+      }
+    ]
+  }
+}

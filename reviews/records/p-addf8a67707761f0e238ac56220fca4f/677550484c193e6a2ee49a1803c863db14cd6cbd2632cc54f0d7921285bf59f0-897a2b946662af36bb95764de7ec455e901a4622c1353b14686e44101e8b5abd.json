@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-addf8a67707761f0e238ac56220fca4f",
+  "source_commit": "999d52fd5308b23a8b0dcaf78c75c611a32c3482",
+  "notebook_sha256": "677550484c193e6a2ee49a1803c863db14cd6cbd2632cc54f0d7921285bf59f0",
+  "preview_sha256": "97c8ef97571a1150ceda694fd4404fa36f66424a797752a6fba51b65fbe9464c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook uses downloads and a subprocess to rebuild a released intermediate dataset, rather than hardcoding the result. Its saved comparison reports zero differences, but the assertion does not enforce full-table equality, and clipped logs leave the fresh-runtime download checks unconfirmed. This is a downstream partial reproduction, not a model-performance reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "not_applicable",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          22
+        ],
+        "evidence": "Cell 17 reports matching columns, row counts, and ID sets, but only asserts zero differences after restricting both tables to shared IDs. It does not require unique IDs, and default CSV missing-value parsing plus sentinel filling can mask differences in field values.",
+        "change": "Require identical column order, exactly 1,299,144 rows in each table, unique nonempty IDs, and identical sorted IDs before comparing all fields. Preserve CSV field text without default missing-value conversion.",
+        "acceptance": "A fresh run shows both complete tables have the expected schema, row count, and unique matching IDs, with zero differing fields. A missing ID, duplicate ID, or changed field causes validation to fail."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          7,
+          11,
+          15,
+          17
+        ],
+        "evidence": "The score and reference downloads are clipped before their completion and checksum messages. Cell 11 prints None for subprocess stdout because it is not captured. The saved comparison is evidence of a reported match, but does not independently establish a clean run with verified inputs.",
+        "change": "Save a compact fresh-CPU run log with final byte counts and checksum results for all three downloads, reference extraction confirmation, and the subprocess exit status and output path.",
+        "acceptance": "One fresh run shows all three downloads verified, the unmodified extracted script creating a new output file, and the full-table comparison passing against the separately extracted reference."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "evidence": "The supplied thumbnail is readable and compares categories using percentages and counts, but its title says 'rebuilt in Colab' even though the chart summarizes the released curated file. No paper passage was supplied to verify the claimed reproduction of the paper's composition result.",
+        "change": "Label the plot and thumbnail as a summary of the released curated data and explicitly identify the denominator as observations with usable votes. Describe the White and Yellow ranking as a result of this tabulation unless a paper passage and direct comparison are supplied.",
+        "acceptance": "The rendered chart and thumbnail identify the released curated input and the denominator of 507,945 observations with usable votes. Any retained paper-reproduction claim is supported by a supplied passage with a section label and a direct comparison."
+      }
+    ]
+  }
+}

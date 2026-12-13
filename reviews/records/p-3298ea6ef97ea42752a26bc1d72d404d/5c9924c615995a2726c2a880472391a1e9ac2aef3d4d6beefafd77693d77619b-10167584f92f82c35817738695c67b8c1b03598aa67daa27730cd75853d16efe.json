@@ -1,0 +1,77 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-3298ea6ef97ea42752a26bc1d72d404d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "5c9924c615995a2726c2a880472391a1e9ac2aef3d4d6beefafd77693d77619b",
+  "preview_sha256": "1b29220911de044a9aebb289c788e8cb30d88fb5ed2e64db26a8969c6d558621",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a genuine headless run on one bundled, prearranged karyotype, not a reproduction of paper performance. The advertised r = 0.995 is not visible in the supplied outputs, and the code computes a size-rank correlation rather than validating chromosome identities.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          20,
+          21,
+          22,
+          23
+        ],
+        "evidence": "Cell 20 reports no chromosome-number matches, then pairs estimates with the largest reference entries by size rank and scales estimates by the sum of all index entries. Its saved output is clipped before the comparison table and Pearson r. Cell 22 runs the optimizer only after rank pairing has selected the reference subset; agreement is not independent validation.",
+        "change": "Either compare against an explicit chromosome-to-accession mapping with a documented reference denominator and separate X and Y identities, or narrow the claim to a rank-based comparison of size distributions. Correct the account of where the optimizer is used.",
+        "acceptance": "A complete saved run shows the actual pairings, reference entries included in scaling, and computed Pearson r. The published claim agrees with those outputs and does not imply identity validation if pairing is by rank."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          1,
+          2,
+          14
+        ],
+        "evidence": "The setup queries PuLP package metadata before installing it and can stop if PuLP is absent. The saved version log shows an environment where it was available. The grid output is clipped before all settings and the selection line.",
+        "change": "Handle an absent PuLP installation and preserve the complete grid and selection output.",
+        "acceptance": "A fresh CPU run completes without relying on a preinstalled PuLP package and records the full grid and chosen parameters."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          13,
+          15,
+          16,
+          18
+        ],
+        "evidence": "The attached input is a prearranged karyotype with printed labels, and the attached curated mask is a separate author reference. Keeping 46 objects does not establish that each is a chromosome. The 41 of 46 area matches ignore location and use the same author example used to select parameters.",
+        "change": "Describe largest-46 selection as a heuristic and compare the final retained components spatially with the curated mask. Report unmatched objects, splits, merges, and naming disagreements.",
+        "acceptance": "A saved final comparison distinguishes the annotated input, curated reference, and generated labels, and reports spatial correspondence and exceptions without treating same-sample tuning as independent validation."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          18,
+          20,
+          22
+        ],
+        "evidence": "Cell 10 calls the loaded RGB panel grayscale. The thumbnail shows the naming result, but the red tags are hard to read at thumbnail size. Cells 18 and 22 record figures and contain PNG save calls, but their saved PNG bytes are not attached. The comparison plot code includes bp units and an identity line, but its labels and title do not disclose the size-rank pairing.",
+        "change": "Correct the input label, improve thumbnail legibility, and attach the final naming and comparison figures. Identify the pairing method and reference-based scaling directly on the comparison figure.",
+        "acceptance": "The rendered figures are inspectable, labels are accurate and legible, and the comparison shows units, an identity line, the pairing method, and the statistic from the saved run."
+      }
+    ]
+  }
+}

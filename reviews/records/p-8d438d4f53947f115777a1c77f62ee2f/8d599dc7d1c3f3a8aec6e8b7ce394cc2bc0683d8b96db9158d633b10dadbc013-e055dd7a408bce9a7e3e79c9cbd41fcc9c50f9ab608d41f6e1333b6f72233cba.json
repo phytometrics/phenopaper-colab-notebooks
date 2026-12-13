@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-8d438d4f53947f115777a1c77f62ee2f",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "8d599dc7d1c3f3a8aec6e8b7ce394cc2bc0683d8b96db9158d633b10dadbc013",
+  "preview_sha256": "1d631437a0e4aa2e1771708d6e978dcbee4b8cbe548ebe64e2f937ba96fbc0e3",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook runs the pinned package on the authors' embedded poplar example and shows computed association results. This is a package-level demonstration, not a reproduction of the published root-trait GWAS. The full-suite pass is unverified, the initial SKAT plot misstates the window count, and the final Manhattan plot was saved but not attached for inspection.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          7,
+          12,
+          13,
+          15,
+          17,
+          19,
+          22
+        ],
+        "evidence": "The saved outputs show the pinned package installation, an explicit initial SKAT reference match, workflow completion, and a computed CSV preview. The full-suite output is clipped before the verdict. The wrapper checks failed expectations but does not explicitly reject test errors, empty results, or unexpected skips.",
+        "change": "Save a compact setup and test verdict separately from verbose logs. Report per-test outcomes and make the wrapper fail on errors, failed expectations, empty results, and unexpected skips.",
+        "acceptance": "A clean run shows the dependency and pinned package versions, identifies the expected author tests, and reports a nonempty suite with zero errors, zero failures, and no unexpected skips, followed by a successful exit and generated workflow artifacts."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          10,
+          11,
+          17
+        ],
+        "evidence": "The input preview prints dimensions and sample rows but does not verify sample alignment as claimed.",
+        "change": "Verify sample identity and order where identifiers are available, and document how the identifier-free covariate rows are matched to the phenotype and genotype samples.",
+        "acceptance": "Saved output confirms the sample checks, and the notebook documents the basis for the covariate row order or limits its claim to a structural preview."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          8,
+          12,
+          15,
+          19,
+          20,
+          21
+        ],
+        "evidence": "The initial SKAT plot has labeled axes but says 90 windows, while cells 15 and 19 report 29 tested windows. Cell 21 had a saved PNG output whose bytes were not attached, so the final plot's labels and treatment of unresampled windows cannot be checked. The supplied thumbnail appears blank.",
+        "change": "Generate the plot title from the result count, distinguish allocated from tested windows, attach the final Manhattan PNG, and use a readable result plot as the thumbnail.",
+        "acceptance": "The initial plot count agrees with the result table. The attached Manhattan plot identifies genomic position and units, the p-value scale, and how initial and empirical results are distinguished, without treating missing empirical values as results. The thumbnail conveys the example GWAS at preview size."
+      }
+    ]
+  }
+}

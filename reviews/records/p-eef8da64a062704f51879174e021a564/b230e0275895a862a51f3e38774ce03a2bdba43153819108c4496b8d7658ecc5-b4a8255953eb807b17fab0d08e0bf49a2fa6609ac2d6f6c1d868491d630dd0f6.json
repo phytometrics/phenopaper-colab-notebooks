@@ -1,0 +1,50 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-eef8da64a062704f51879174e021a564",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "b230e0275895a862a51f3e38774ce03a2bdba43153819108c4496b8d7658ecc5",
+  "preview_sha256": "2e195e03d93bf2bec24b17fa156318b18111b9ad78f507a77e2a90b0cd6ae359",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs support a one-site execution check: the notebook verifies the released data download, runs PROSPECT-5 inversion code, and reports fitted results for both growth forms. The method is presented as an adaptation of Section 2.2.2, but the paper passage was not supplied, so fidelity to that section cannot be independently verified. The short run does not establish posterior stability, biological significance, or paper-level performance.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          15,
+          17
+        ],
+        "evidence": "The fit thumbnail is relevant and distinguishes observations from fitted values. The input preview subtitle is clipped in the supplied rendering, and the posterior facets show parameter abbreviations without units.",
+        "change": "Shorten or wrap the preview subtitle and label each posterior facet with its trait name and units or dimensionless status.",
+        "acceptance": "Supply rendered plots with readable provenance at the intended display size and explicit units or dimensionless labels for every displayed trait."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          14,
+          15,
+          17,
+          18
+        ],
+        "evidence": "Seed 42 and 4,000 requested iterations are disclosed, but no warm-up policy or trace, effective sample size, or repeat-run evidence is reported. The Kruskal-Wallis test treats MCMC draws as independent observations; its p-values do not establish biological growth-form differences from one median spectrum per group. The displayed RMSE is for a regression of fitted values on observations, not direct spectral prediction error. No baseline is reported, and the supplied paper evidence does not verify the claimed correspondence to Section 2.2.2.",
+        "change": "Report retained-draw settings and sampling diagnostics, and replace the significance interpretation with descriptive posterior contrasts and uncertainty conditional on this site and model. Label the regression residual metric and report direct in-sample spectral RMSE. State that there is no held-out split or baseline because the scope is calibration, not predictive benchmarking. Remove the unsupported claim that the shorter run necessarily has wider uncertainty, and supply the relevant paper passage and pinned author-code excerpts or qualify the fidelity claim.",
+        "acceptance": "Saved outputs show the requested and retained draws, diagnostics for both growth forms, descriptive posterior contrasts with uncertainty, and direct residual metrics for both fits. The text makes no biological significance or predictive performance claim from this run and supports or explicitly qualifies each material comparison with Section 2.2.2."
+      }
+    ]
+  }
+}

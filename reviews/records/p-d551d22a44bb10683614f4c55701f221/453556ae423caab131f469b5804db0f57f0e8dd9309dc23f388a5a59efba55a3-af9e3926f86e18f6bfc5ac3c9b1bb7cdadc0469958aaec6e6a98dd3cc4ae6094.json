@@ -1,0 +1,55 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-d551d22a44bb10683614f4c55701f221",
+  "source_commit": "b7cdd1205042612eadb876379e091056d8cae51c",
+  "notebook_sha256": "453556ae423caab131f469b5804db0f57f0e8dd9309dc23f388a5a59efba55a3",
+  "preview_sha256": "97c5e1fa4d1632a12d821a5f2ebba73f11425dd7c736023b216eb9171f91a345",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "This is a results rebuild from author-supplied folds, not a reproduction of model performance. The saved record reports 19 of 19 LaTeX matches and a passing statement checker, but the notebook does not invoke reproduce.sh as advertised and its validation can count shipped files as regenerated. The available plots are readable; full figure coverage and agreement with the paper are not established.",
+    "axes": {
+      "execution": "revise",
+      "images": "not_applicable",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          12,
+          13,
+          15,
+          17,
+          19,
+          28,
+          29
+        ],
+        "evidence": "The notebook runs numbered Python scripts directly, not reproduce.sh. It snapshots the shipped outputs but leaves those files in the generation directory; even a fresh checkout therefore starts with the expected artifacts already present. The 19 LaTeX matches and six matching PDF names do not prove fresh generation. The saved stage logs are clipped, although cell 19 records the checker verdict. No paper passages were supplied to independently verify the claim that every paper result is covered.",
+        "change": "Run the pinned entry point, or describe the direct script runner accurately and document how it corresponds to the entry point. Keep the reference snapshot separate and ensure the generated targets cannot be inherited from the checkout. Limit claims to the shipped reference unless paper coverage is documented.",
+        "acceptance": "A saved run shows successful completion of all stages from clean generated targets, exact expected LaTeX and PDF inventories, 19 of 19 byte-identical LaTeX files, and a passing statement checker. Any claim of complete paper coverage is backed by a paper-to-artifact mapping."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          17,
+          19,
+          22,
+          23
+        ],
+        "evidence": "The thumbnail meaningfully shows the spectral-view comparison and its baseline. The three attached cell 23 PNGs show labeled band-budget, wavelength-importance, and separability comparisons, with wavelength in nm where applicable. Cell 23's saved PNG output 1 was present in the notebook but not attached; the thumbnail does not verify its provenance. Cell 19 checks PDF names only, so it does not establish that all six figures match the shipped references.",
+        "change": "Provide inspectable renders of all six freshly generated PDFs and compare them with the shipped reference figures. Identify the thumbnail's source and distinguish unattached renders from missing outputs.",
+        "acceptance": "Each of the six generated figures is mapped to its reference and has an inspectable render with readable labels, units where applicable, and clear comparisons. The comparison records any visual differences, and the thumbnail is traced to its source."
+      }
+    ]
+  }
+}

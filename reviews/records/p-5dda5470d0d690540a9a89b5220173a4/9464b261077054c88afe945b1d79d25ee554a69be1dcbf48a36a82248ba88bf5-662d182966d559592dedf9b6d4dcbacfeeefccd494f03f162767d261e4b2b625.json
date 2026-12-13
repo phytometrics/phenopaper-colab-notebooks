@@ -1,0 +1,74 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-5dda5470d0d690540a9a89b5220173a4",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "9464b261077054c88afe945b1d79d25ee554a69be1dcbf48a36a82248ba88bf5",
+  "preview_sha256": "dcc489d2dbd2a3b947f85f458df59d995d804e620554414a2acc68bf36bac4f6",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes 1113 raw detections from a Fiji results table for one neomycin-treated example; the count is not hardcoded. The evidence does not establish equivalence to the published macro or reproduce manually corrected counts or dataset-level performance.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          16,
+          17,
+          19,
+          25,
+          26
+        ],
+        "evidence": "The notebook writes an inline adaptation rather than fetching or running the original macro. No original macro or supplied Methods passage (Quantification of HCs) establishes equivalence. The clipped logs do not show the smoke-test token, final success token, or artifact sizes, although later cells report 1113 CSV rows. Cell 17 clears the progress file but not prior result artifacts.",
+        "change": "Describe the workflow consistently as a headless adaptation, document its differences from the original, and run in a fresh output directory with a compact completion log.",
+        "acceptance": "Provide the versioned original macro and a comparison of commands, parameters, and adaptations, with the relevant Methods excerpt, or narrow the attribution to the implemented workflow. Show a clean run with Fiji version, calibration, completion status, fresh artifact sizes, and the count computed from the new CSV."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          10,
+          11,
+          14,
+          15
+        ],
+        "evidence": "The download path, CZI signature, recorded digest, and four-channel preview document the example input. The metadata shows generic detector labels; the filename lists markers but does not independently establish their array order. The preview alone does not confirm that channel 3 is Pou4f3. One treated specimen supports the declared example scope, not broader representativeness.",
+        "change": "Document the channel-to-marker mapping from the authors or corroborate it with a labeled reference for this exact CZI.",
+        "acceptance": "Show evidence linking channel 3 to Pou4f3 for this exact file, or label it as an assumed channel and report the count without asserting confirmed marker identity."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          0,
+          15,
+          16,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          26
+        ],
+        "evidence": "The attached histogram has area units and object counts, and the thumbnail meaningfully compares input with automated outlines, though its titles are clipped. Cell 23 displays a side-by-side comparison, not an overlay; its saved PNG output is listed but not separately attached. Cells 0 and 26 claim an ROI set that cell 16 says is not exported, and cell 18 promises a circularity distribution that cells 19–21 do not provide.",
+        "change": "Call the figure a side-by-side comparison or add a registered overlay. Make the thumbnail labels legible, include a spatial scale, and remove unsupported ROI-set and circularity-output claims unless those artifacts are produced.",
+        "acceptance": "Show a readable figure and thumbnail with a scale bar, clear input and automated-detection labels, and no implication of manual ground truth. Ensure the text matches the displayed and exported artifacts."
+      }
+    ]
+  }
+}

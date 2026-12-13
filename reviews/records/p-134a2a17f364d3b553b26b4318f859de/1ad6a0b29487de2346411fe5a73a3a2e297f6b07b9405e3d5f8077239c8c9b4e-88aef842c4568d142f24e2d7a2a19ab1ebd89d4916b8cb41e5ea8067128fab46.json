@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-134a2a17f364d3b553b26b4318f859de",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1ad6a0b29487de2346411fe5a73a3a2e297f6b07b9405e3d5f8077239c8c9b4e",
+  "preview_sha256": "7bea8112374cdc99e5a8fffd2305fef0e3251494a8d0bd80b34addfc9c3adad2",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real three-tree run with CSV-derived results, not a paper performance reproduction. The pair selection narrows the author workflow and includes differing filename parameter tokens for one tree. The supplied paper passages are insufficient to verify method fidelity or the claimed agreement with the paper.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          10,
+          12,
+          13,
+          18,
+          19,
+          24
+        ],
+        "evidence": "Cell 13 gives the author script only two files per tree, leaving just one possible partner rather than a choice among available repeats. The two visible files for tree 8015 also differ in a token before the final repeat index, contradicting the description that only the repeat index differs. The notebook does not establish that the pair isolates reconstruction variability under fixed settings.",
+        "change": "Either preserve the eligible repeat pool for the author's partner selection or explicitly label the run a fixed-pair adaptation. Verify shared source-cloud provenance and document which reconstruction settings differ within each pair.",
+        "acceptance": "Show each tree's eligible repeat pool, the full filenames and settings of the actual A/B pair, and evidence that both inputs share a source cloud. State whether partner selection was unrestricted and qualify the noise estimate if settings differ."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          15,
+          19,
+          21,
+          24,
+          25
+        ],
+        "evidence": "The saved logs show CRC checks, per-tree counts, and CSV exports, but the extraction log and pooled results are clipped. No paper passages were supplied for Phase One: Initial branch matching or Branch matching algorithm accuracy analyses. The visible branch-count rates are roughly 39–48% per tree and side; calling them low and consistent with the paper is unsupported.",
+        "change": "Publish a compact, unclipped run record and remove the qualitative agreement claim unless supported by a comparable paper result. Treat the separate manual accuracy result as context, not a baseline for repeat-reconstruction noise.",
+        "acceptance": "Show all six CRC outcomes, both sides' pooled numerators, denominators, and rates, and the run status. Support any retained paper comparison with the relevant labeled passage and a like-for-like metric; otherwise describe the results as a three-tree demonstration without verified paper agreement."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          17,
+          21
+        ],
+        "evidence": "The thumbnail meaningfully shows two labeled input reconstructions, but cell 17 normalizes branch-order colors separately for each panel and builds the shared colorbar from repeat B only. The saved results PNG is attached and labels the percentage comparison, but its legend overlaps the bars and its threshold subtitle omits the notebook's stated small-branch cost rule.",
+        "change": "Use a shared discrete branch-order scale for both input panels, move the results legend clear of the bars, and correct or simplify the threshold subtitle.",
+        "acceptance": "Provide regenerated images in which the same branch order has the same color in both input panels, all bars are unobscured, and any displayed thresholds accurately reflect the run."
+      }
+    ]
+  }
+}

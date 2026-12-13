@@ -1,0 +1,53 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-752130dd7a813812957b13c271b6b4fc",
+  "source_commit": "c72ff9c6c5e40cad8cdecb13c9a66187ee36966e",
+  "notebook_sha256": "4442105317fe6044ebf116d8d599e9d263c54bcff49a2057513768906083e824",
+  "preview_sha256": "319d2ee156c207a25f5425042984a186e3433b5dcbf96f0138989067b80accae",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a genuine one-scan QI computation, not a paper performance reproduction. The supplied record does not fully verify the clean run, the embedded code's match to the pinned source, or the method's match to the paper. The generated plots need clearer axis labels.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          6,
+          9,
+          10,
+          12,
+          14,
+          17
+        ],
+        "evidence": "Cell 6 reports a verified input download, and cells 10–14 show runnable computation and CSV readback rather than hardcoded results. The dependency output lacks the promised versions, the R log clips before successful completion, and the table is clipped. No source diff or paper passage is supplied to verify the claimed matches.",
+        "change": "Save a compact clean-run record, verify the embedded R excerpt against the pinned source, and supply the paper's QI method passage or narrow the claim to an execution check of the repository workflow.",
+        "acceptance": "Saved output shows dependency versions, a successful R exit, and all eight finite result rows. A source comparison accounts for the documented adaptations. A cited paper passage supports the method match, or the paper reproduction claim is removed."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          14,
+          15,
+          16
+        ],
+        "evidence": "The thumbnail clearly shows the measured input and band overlays. The QI chart labels a categorical D1–D6 axis as bandwidth in nm without displaying the intervals. The R figure uses raw variable names for its axes and does not explicitly identify wavelength units.",
+        "change": "Label the QI axis as spectral band or show each band interval in nm. Add explicit wavelength and spectral irradiance units to the displayed R figure or an adjacent caption.",
+        "acceptance": "Saved outputs distinguish band IDs from wavelength intervals and identify wavelength in nm and spectral irradiance in microwatts per square centimeter per nanometer."
+      }
+    ]
+  }
+}

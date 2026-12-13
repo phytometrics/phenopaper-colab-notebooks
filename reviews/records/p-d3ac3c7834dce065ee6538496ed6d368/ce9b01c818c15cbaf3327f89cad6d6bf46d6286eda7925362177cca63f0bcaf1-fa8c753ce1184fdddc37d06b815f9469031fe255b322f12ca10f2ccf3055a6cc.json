@@ -1,0 +1,62 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-d3ac3c7834dce065ee6538496ed6d368",
+  "source_commit": "6552c8cba699ac246029e8a3bf691428ddabad0c",
+  "notebook_sha256": "ce9b01c818c15cbaf3327f89cad6d6bf46d6286eda7925362177cca63f0bcaf1",
+  "preview_sha256": "e044e12a3dc41188046619b9f0f78dade2731f0896e0180c1bbec3a3263be123",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook recomputes delay embeddings and redraws model-derived panels from deposited coefficients. It does not refit the SSM or reproduce paper-level performance. The supplied record supports the downloads and some outputs, but not a complete Figure 3 match. The attached embeddings also have labeling defects.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          7,
+          9,
+          15,
+          17
+        ],
+        "evidence": "Saved logs report three size-checked downloads, MAT loading, and a data-derived coefficient table. The plotting code computes curves rather than hardcoding results, but the supplied cell 15 record shows only three figures and no height-load log. The thumbnail is not evidence that the full plotting cell completed.",
+        "change": "Run all cells in a fresh CPU runtime and print a manifest of the generated panels, height coverage, and any missing inputs or placeholder panels.",
+        "acceptance": "A fresh run logs the three downloads and produces all 11 non-placeholder panels. The manifest confirms the height inputs for kappa; an unscaled coefficient ratio does not count as kappa."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          0,
+          14,
+          15,
+          18
+        ],
+        "evidence": "The three attached cell 15 images show embeddings computed from tracked displacement, not source photos, annotations, or predictions. The remaining panels are described as derived from fitted coefficients. The notebook identifies the pots as examples, but no paper passage or reference figure was supplied to verify their selection or the claimed Figure 3 match. The review record does not establish whether the later panel outputs were saved.",
+        "change": "Provide the Figure 3 reference and relevant selection text, and map each generated panel to its pot, observed day, and input type. Label any saved but unattached output as omitted.",
+        "acceptance": "The panel mapping and paper evidence verify the claimed correspondence, and the notebook presents the three pots as examples rather than evidence for the full plant population."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          13,
+          15
+        ],
+        "evidence": "The kappa thumbnail is a meaningful day comparison with a zero reference. The attached embeddings have different axis ranges, lack units and pot identifiers, and clip the third-axis label. The save helper clears titles, and the embedding code labels nearest-day selections as the requested days without checking for exact matches.",
+        "change": "Keep panel and pot identifiers, state displacement and damping units or normalization, label the actual selected days and lag, and export without clipping. Use shared scales for direct amplitude comparisons or explicitly flag independent scales.",
+        "acceptance": "The rendered panels have complete labels, documented units or normalization, accurate day legends, and clear scale conventions. The thumbnail remains legible and identifies the pot series."
+      }
+    ]
+  }
+}

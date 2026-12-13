@@ -1,0 +1,55 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-59e7b328953a864b2d2c6137014d80e8",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "4ec3167510f4be0a6f8b6300cdc45253c6428f72ec7dc79874cd1084eb8fb2f3",
+  "preview_sha256": "ac4cdd2fc4625c01d5f581e250c68037cbb0367f4c36734feeac80c1b23068a2",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows pinned downloads and fitted six-model, 12-fold CN cross-validation, not a smoke test. All six displayed accuracies match the notebook’s transcribed Table 1 CN values, but the paper reference, preprocessing provenance, and complete metric comparison are not independently verifiable. The external-test cell reports a 108-versus-707 feature mismatch and generates no external predictions.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          7,
+          8,
+          17,
+          18,
+          20
+        ],
+        "evidence": "The input plot labels signed released feature values as intensity without stating their scale. The confusion matrices label true and predicted classes and show counts, but use panel-specific color scales. The ROC thumbnail is relevant but its small labels are difficult to read; it is not an attached copy of cell 18's notebook output.",
+        "change": "Label the input scale as released feature values and state the documented transformation or that it is unknown. Use a shared count scale and a thumbnail with legible labels.",
+        "acceptance": "The rendered input plot identifies the scale without implying raw intensity, the same count has the same color across confusion panels, and the thumbnail is readable at display size."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          20,
+          27
+        ],
+        "evidence": "The code fits six classifiers on deterministic stratified folds and chooses thresholds from training predictions. Table 1 CN is not supplied independently, and the comparison is clipped after accuracy. The near-perfect negative symmetry in the input plot raises a preprocessing question but does not prove leakage. The SVM probability seed is unset despite the determinism claim. The MLP matrix implies a fold with no predicted positives, for which the metric code yields undefined precision and F1 while warnings are suppressed.",
+        "change": "Supply the paper's Table 1 CN rows and relevant methods passages, document whether released-table preprocessing used held-out samples or labels, and show complete fold metrics and comparisons. Report effective fit limits, convergence, seed settings, undefined-metric handling, and a simple same-fold reference baseline.",
+        "acceptance": "A fresh run reports all 12 folds for each model, a same-fold baseline, and a complete independently checkable Table 1 CN comparison. It documents preprocessing, convergence, randomness, and undefined metrics, and limits the performance claim to what those records establish."
+      }
+    ]
+  }
+}

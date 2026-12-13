@@ -1,0 +1,38 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-10233519f38d43e832a4f8657edbc2cd",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f3766f52a671c39c857b9dc54d7a839a969e0d05535bb4adc1df51c0713ab10c",
+  "preview_sha256": "0908006bdaf1e680d64f73f8745d5e6e70ccb5147199f987bdb6be8872099cb7",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook demonstrates pretrained inference on the five bundled MB0361 plates, not paper-level performance. Saved outputs show real input acquisition and plausible pipeline artifacts, but do not establish that all artifacts came from one clean, completed run. No paper passages were supplied, so paper-specific claims were not independently verified.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          8,
+          12,
+          14,
+          16,
+          22
+        ],
+        "evidence": "The notebook checks the fixture and weight bytes, calls the pinned entry point, and reads results from files rather than hardcoding them. The supplied run log is clipped during plate 1 of 5 and does not show the completion timing. Later cells report 62 object rows, 20 lane rows, 25 PNGs, two CSVs, and two HTML files, but the fixed output directory is not cleared or made unique, so the inventory does not rule out files from an earlier run.",
+        "change": "Run in a fresh Colab session with a new output directory and save a compact completion summary that checks the outputs against the five fixture IDs.",
+        "acceptance": "Saved outputs show the pinned checkout and weight check, a successful return from the entry point, and fresh artifacts for all five plates, including both CSVs, one lane row for each of the four lanes per plate, and both HTML QC reports."
+      }
+    ]
+  }
+}

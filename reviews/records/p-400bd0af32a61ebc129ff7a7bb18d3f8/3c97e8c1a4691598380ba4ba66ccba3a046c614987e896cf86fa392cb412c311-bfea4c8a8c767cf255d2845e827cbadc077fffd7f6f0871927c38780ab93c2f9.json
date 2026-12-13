@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-400bd0af32a61ebc129ff7a7bb18d3f8",
+  "source_commit": "fea39882e206c89430f2d96254da3dc1ce0b2fd8",
+  "notebook_sha256": "3c97e8c1a4691598380ba4ba66ccba3a046c614987e896cf86fa392cb412c311",
+  "preview_sha256": "a213dd7fbd300c5a2004357193c8595e503c9a415ba6abbdc1533ebbb01370c2",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a computed, single-site-year Norstar simulation, not a reproduction of paper-level performance. The result plot leaves its event markers unidentified, and the supplied evidence does not establish exact agreement with the paper or the original app.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          5,
+          7,
+          11,
+          13,
+          20
+        ],
+        "evidence": "Hash checks, the R solver call, and computed CSV rows support a real simulation rather than hardcoded results. The install log is clipped, no same-input app comparison is supplied, and the cited paper Table 1 and Table 2 passages are unavailable to verify the coefficient and verbatim-code claims.",
+        "change": "Provide a complete fresh-runtime log and compare the daily output with the pinned app for the same input and settings. Supply the cited table excerpts or qualify the paper-specific claims.",
+        "acceptance": "An unclipped record shows successful setup and execution, and a same-input comparison reports agreement within stated tolerances or explains differences. Claims about Table 1 and Table 2 are supported or narrowed."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          9,
+          15,
+          17,
+          19
+        ],
+        "evidence": "The attached input chart and representative thumbnail distinguish the bundled crown-temperature input from predicted LT50. The notebook records saving and displaying the result PNG and lists its file size. The saved PNG was present but its bytes were omitted from the review attachments, so the exact displayed artifact cannot be inspected directly.",
+        "change": "Attach the saved result PNG separately from the thumbnail.",
+        "acceptance": "The attached PNG is identifiable as the output displayed by cell 17 and can be inspected at full size."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          14,
+          15,
+          20
+        ],
+        "evidence": "The thumbnail has temperature units and distinguishes the input and prediction traces, but its two dotted lines are unlabeled despite the promised labels. The title names Western Canada without identifying it as the cultivar region or naming the Prague-area run. The event code selects the first maximum even if progress never reaches saturation.",
+        "change": "Label each event with its name and date, identify the simulated site-year, and show a saturation marker only when the corresponding threshold is reached. State that no respiration periods were flagged in this run.",
+        "acceptance": "The rendered figure and thumbnail clearly identify the input, prediction, site-year, and both event markers. The event logic checks threshold attainment and reports no saturation when it is not reached."
+      }
+    ]
+  }
+}

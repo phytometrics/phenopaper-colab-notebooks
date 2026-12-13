@@ -1,0 +1,52 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-861b6af947318c7bb19dd15180b1ce52",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c7b5c78e928057cd7cc0038515a1923d01aaf7be4fb55188eec1f7c66bc232eb",
+  "preview_sha256": "4e0dc02c1c008e6750d8e852e1fcf1d4a50c25492b84b8dabffd0979d1b0b584",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook uses real ONNX inference and reports 10 of 12 correct for each model on the same deterministic test sample. This is a pretrained-model sanity check, not a reproduction of paper performance. Exact preprocessing parity and the full clean-run record are not independently established.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          11,
+          13,
+          17,
+          21,
+          22
+        ],
+        "evidence": "Model verification and downstream inference outputs support a real run, and the code derives predictions rather than hardcoding them. The supplied setup output stops before the dependency version report, and the archive log is clipped before the final byte and hash checks. Cell 17 implements the stated transform, but the pinned upstream code and a parity check are not supplied. The paper §3.2 passage cited in cell 22 is unavailable.",
+        "change": "Provide an unclipped fresh CPU run record and verify preprocessing against the pinned upstream test transform. Supply the cited paper passage for benchmark claims or remove those claims and the suggestion that this sample should score near 90%.",
+        "acceptance": "The record shows dependency setup, archive byte and SHA-256 verification, extraction, both model runs, and CSV export. A comparison on the same inputs documents agreement with the pinned transform at the ONNX input, and any retained paper benchmark claim is supported by paper §3.2."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "evidence": "The attached thumbnail conveys the seed-classification task, and the attached cell 15 preview separates inputs and ground truth from predictions. Cell 18 promises green and red encoding, but cell 19 uses OK and WRONG text. Cell 20 promises top-5 probabilities, while cell 21 exports ranked names only and hides them from the displayed table. The displayed accuracy is an unlabeled fraction, and the per-image table is clipped.",
+        "change": "Align the captions with the actual encodings and exported fields. Show each model's result as a count and percentage on the 12-image sample, and provide a readable, complete per-image comparison.",
+        "acceptance": "The result clearly reports 10 of 12 correct (83.3%) per model, distinguishes ground truth from both models' predictions for all 12 images, and describes top-5 ranks and correctness encoding as actually displayed or exported."
+      }
+    ]
+  }
+}

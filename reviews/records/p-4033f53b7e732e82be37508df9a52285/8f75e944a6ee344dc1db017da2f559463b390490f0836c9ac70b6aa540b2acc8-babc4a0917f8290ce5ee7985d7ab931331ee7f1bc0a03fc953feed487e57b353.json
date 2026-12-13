@@ -1,0 +1,85 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4033f53b7e732e82be37508df9a52285",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "8f75e944a6ee344dc1db017da2f559463b390490f0836c9ac70b6aa540b2acc8",
+  "preview_sha256": "e66e7123551fd252a1a1bf9b7c806522ca527cb0e66e046ef4b7e3ae064bf8e5",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The notebook contains code that computes synthetic ROC AUC rather than hardcoding it, but the supplied source and outputs do not establish a clean run as written. The reported fits pool all years, so the year-by-year results and thumbnail are misleading. This is not a partial or performance reproduction; no paper passages were supplied to verify fidelity claims.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          5,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          27
+        ],
+        "evidence": "Saved output reports successful pinned downloads, but cell 9 lists eight configured bins, cell 13 uses those keys for ts_cols, and cell 15 plots them against 12 x-values. The supplied chart cannot be generated from that state. The generator seed is set in the parent, not the child process. Clipped logs do not establish that the current source ran end to end.",
+        "change": "Reconcile the configured, generated, and plotted columns; seed the generator inside its process or remove the determinism claim. Rerun from a fresh CPU runtime.",
+        "acceptance": "Supply complete fresh-run outputs showing verified downloads, matching column counts, successful plotting and scoring, and a CSV generated from that run. If claiming determinism, show matching generated-data hashes across fresh runs."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          13,
+          14,
+          15,
+          17
+        ],
+        "evidence": "The supplied preview identifies notebook-generated synthetic inputs grouped by synthetic class labels, not predictions. However, the saved 12-point image conflicts with the eight configured keys used by the plotting code, and four first-listed 2015 rows do not establish representativeness of the pooled model input.",
+        "change": "Regenerate the preview from the verified feature columns and evaluation population. Describe the selection rule and either label the examples illustrative or add a class-level distribution summary.",
+        "acceptance": "The fresh saved image matches the plotting code and feature columns, identifies the population and selection rule, and clearly distinguishes input values and synthetic labels from predictions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          17,
+          18,
+          19,
+          28
+        ],
+        "evidence": "The thumbnail labels three bars as separate years and calls the protocol 10-fold CV, but the runs use pooled inputs and repeated stratified shuffle splits. The equal-height bars do not show a meaningful year comparison, and their truncated baseline emphasizes a comparison the run does not support.",
+        "change": "Replace the thumbnail and result plot with a meaningful synthetic input or result view. Show year comparisons only for verified year subsets and label the split design, metric, and any uncertainty accurately.",
+        "acceptance": "The replacement thumbnail is readable and informative at thumbnail size, and the saved plots match the actual run population and protocol without implying paper performance."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          16,
+          17,
+          19,
+          20,
+          21,
+          28
+        ],
+        "evidence": "Each nominal year in cell 17 returns all 32,000 rows, and cell 21 uses the same loader mode for its nominal 2015 comparison. Ten seeds with ten 80% train shuffle splits per seed are not ten-fold CV. The four-model comparison is useful as a smoke test, but its year label is unsupported and the fit count is assigned rather than tallied from scores.",
+        "change": "Either enforce and verify year-specific inputs or revise the published scope and notebook to describe one pooled synthetic check. Name the split design accurately, derive completed fit counts from scores, and report comparisons on matched splits with a clearly labeled chance reference if interpreting AUC.",
+        "acceptance": "Saved outputs verify the evaluated population, split method, seeds, train and test sizes, completed fit counts, and computed ROC AUC. Comparisons use matching inputs and splits, and all claims remain limited to synthetic execution."
+      }
+    ]
+  }
+}

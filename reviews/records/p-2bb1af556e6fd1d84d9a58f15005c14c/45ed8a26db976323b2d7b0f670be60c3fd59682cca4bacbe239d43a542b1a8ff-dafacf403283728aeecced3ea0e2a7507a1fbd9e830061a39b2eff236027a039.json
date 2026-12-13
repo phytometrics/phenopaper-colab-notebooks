@@ -1,0 +1,85 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2bb1af556e6fd1d84d9a58f15005c14c",
+  "source_commit": "a1c28dcc352710b6b396a73d19ecf318beadf41d",
+  "notebook_sha256": "45ed8a26db976323b2d7b0f670be60c3fd59682cca4bacbe239d43a542b1a8ff",
+  "preview_sha256": "90d30854f2f525f7bc3587dda90f0b061375d4c9c28e0a24c1e95c7e42bf9245",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "The declared scope is released-checkpoint performance reproduction. The supplied outputs show a CSV-based seed-0 comparison and a real qualitative example, but they do not establish that both checkpoints were evaluated under the paper protocol or that the results agree within seed variation.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          12,
+          13,
+          14,
+          16,
+          20,
+          22
+        ],
+        "evidence": "The code invokes an evaluator and reads its CSV rather than hardcoding measured metrics. However, the clone helper checks moving branches without checking out the requested commits. The dataset cell counts images but does not assert the advertised instance counts. Saved logs stop before the parameter checks, checkpoint verification, and full evaluation results are visible; exit code 0 and a CSV read do not establish that the CSV was freshly generated for both checkpoints.",
+        "change": "Check out the exact commits, verify the extracted split and label counts, and write evaluation results to a fresh path. Retain the completed checks and evaluation logs.",
+        "acceptance": "A clean run shows the exact commits, successful parameter-count and archive checks, the extracted checkpoint names, split image and instance counts, and completed evaluation of both checkpoints on 418 images with a newly generated CSV."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          13,
+          17,
+          18,
+          23,
+          24
+        ],
+        "evidence": "Both attached images are visible. The thumbnail shows author annotations over the input, and cell 24 separates annotations from predictions. The preview calls 22058110 the record number, while acquisition uses record 22058111 and identifies 22058110 as the DOI suffix. The first file by name is a reproducible example, not evidence of representativeness.",
+        "change": "Correct the record identifier and describe the sample as illustrative. Label the preview as an annotated original, not the preprocessed model input.",
+        "acceptance": "The thumbnail and captions use consistent dataset provenance and distinguish the original image, author annotations, and model predictions without implying split-wide representativeness."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          18,
+          21,
+          22,
+          24,
+          26,
+          27
+        ],
+        "evidence": "The thumbnail is relevant but its long title crowds the labels. The side-by-side figure clearly distinguishes ground truth from predictions, but the caption does not call out that the example shows two leaf-spot annotations and one grey-mildew prediction. The Table 5 comparison omits recall, and the promised per-class values are not displayed.",
+        "change": "Shorten the thumbnail title, describe the visible disagreement, and display all four aggregate metrics on a consistent 0–1 scale. Show the per-class comparison if retaining the Table 14 claim.",
+        "acceptance": "The thumbnail is legible at thumbnail size, the qualitative caption acknowledges the disagreement, and complete saved tables support each retained quantitative comparison."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          19,
+          20,
+          22,
+          25,
+          26,
+          27
+        ],
+        "evidence": "Training and ablations are explicitly out of scope; evaluating both released seed-0 checkpoints is appropriate. No paper passages were supplied to verify the split, effective evaluator settings, Table 5 values, Supplementary Table S4 variation, or Table 14 ranges. Against the notebook's own transcribed Table 5 values, SCD-YOLO precision and mAP50 are more than one reported SD below the means, so a blanket within-variation claim needs a defined criterion and supporting evidence.",
+        "change": "Provide the relevant paper excerpts and effective evaluator settings. Compare all four metrics for both models against documented seed-0 values or an explicit, justified tolerance. Narrow the conclusion if the evidence supports only a partial reproduction.",
+        "acceptance": "The supplied evidence verifies protocol and split parity, and a complete comparison shows which metrics meet the stated criterion. Unsupported paper-level and per-class agreement claims are removed."
+      }
+    ]
+  }
+}

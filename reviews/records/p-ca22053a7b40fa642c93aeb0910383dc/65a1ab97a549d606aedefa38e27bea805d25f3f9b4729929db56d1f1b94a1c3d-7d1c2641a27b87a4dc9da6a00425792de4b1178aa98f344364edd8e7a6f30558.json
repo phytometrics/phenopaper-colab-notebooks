@@ -1,0 +1,69 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ca22053a7b40fa642c93aeb0910383dc",
+  "source_commit": "49eb418e27db930cb2888152fc8dc00a5065078b",
+  "notebook_sha256": "65a1ab97a549d606aedefa38e27bea805d25f3f9b4729929db56d1f1b94a1c3d",
+  "preview_sha256": "f3d5224b25a34b4e25efa1740b61ea7f0c9e506ebe5f29470e80621c337f9e3c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook demonstrates released-model inference on all 127 annotated tiles of one deterministically selected test root. This is a single-root comparison, not a reproduction of paper-level performance. The supplied notebook cannot run cleanly as written, and exact agreement with the authors' pipeline is not established by the supplied evidence.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          12,
+          14,
+          20,
+          22,
+          24,
+          26,
+          30
+        ],
+        "evidence": "Cell 12 assigns the dataset file metadata to naf but reads af, which no earlier cell defines. The saved download log does not show that this version runs from a fresh runtime. The downstream metrics are computed from predictions in code, not hardcoded.",
+        "change": "Use one variable name for the dataset metadata and rerun the corrected notebook from a fresh Colab runtime.",
+        "acceptance": "A clean Run all completes both checksum-verified downloads, selects the test root, runs direct and contextual inference, and regenerates the metrics, figures, and CSVs."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          19,
+          20,
+          21,
+          22,
+          25,
+          26,
+          31
+        ],
+        "evidence": "The notebook reimplements preprocessing, contextual voting, and the colonisation formula rather than invoking the pinned author functions. No source excerpts or parity outputs establish exact equivalence, including vote ties and image boundaries. No paper passages were supplied to verify the paper-specific references.",
+        "change": "Run the pinned author functions or compare the notebook implementation against them. Cite supporting passages for retained paper claims or omit the unverified reference values.",
+        "acceptance": "Saved outputs demonstrate parity for preprocessing, contextual labels, and colonisation totals on the selected root at the disclosed 0.8 threshold, with boundary and tie behavior checked if the reimplementation is retained."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          16,
+          24,
+          26,
+          28
+        ],
+        "evidence": "The attached thumbnail and prediction overlay distinguish expert annotations from model output and use the same class colors. Cell 16 reports saving the expert overlay, but its notebook PNG is not separately attached. The attached confusion matrix gives class names and tile counts but does not label rows as expert annotations or columns as predictions. The six-class Macro F1 also includes three classes with no expert support on this root.",
+        "change": "Label both confusion-matrix axes and the colorbar, explain how absent classes affect Macro F1, and show direct and contextual agreement metrics together on the same annotated tiles.",
+        "acceptance": "The regenerated matrix identifies expert rows, prediction columns, and tile-count units. The accompanying comparison reports direct and contextual scores on the same tiles, states the absent-class convention, and keeps single-root results separate from dataset-level claims."
+      }
+    ]
+  }
+}

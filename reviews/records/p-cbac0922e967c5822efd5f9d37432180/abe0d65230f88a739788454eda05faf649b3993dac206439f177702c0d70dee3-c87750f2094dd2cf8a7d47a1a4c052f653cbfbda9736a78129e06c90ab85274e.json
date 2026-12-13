@@ -1,0 +1,84 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-cbac0922e967c5822efd5f9d37432180",
+  "source_commit": "932f4ffe78b49a125d7142598a51b679a7f94f1c",
+  "notebook_sha256": "abe0d65230f88a739788454eda05faf649b3993dac206439f177702c0d70dee3",
+  "preview_sha256": "cfb89c33e7ba564c71d4ace9a56d9915ced58706653c7d8e8f066a24c0229e0f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "The notebook contains real inference and metric code, but it does not establish the declared Table 7 agreement. Predictions and ground truth are prepared in different row orders without an alignment check, the dry-weight R² difference is rounded at the tolerance boundary, and the cited paper evidence is unavailable. The claim is limited to released-checkpoint performance, not retraining or full-paper reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          5,
+          7,
+          13,
+          15
+        ],
+        "evidence": "The notebook shows plausible download and strict model-loading code, but the supplied logs clip the imports and image download. Cell 4 claims every download is hash-verified; cell 15 checks the checkpoint format and model keys but not the LFS payload digest.",
+        "change": "Verify the checkpoint payload against the pinned LFS pointer's SHA-256 and size, and supply complete fresh-runtime logs.",
+        "acceptance": "A clean run shows successful imports, all 58 RGB and 58 mask downloads, checkpoint digest and size verification, strict loading, and completed inference and exports."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          11,
+          16,
+          17,
+          19,
+          21
+        ],
+        "evidence": "The thumbnail and attached crop distinguish the supplied mask and crop annotation from the RGB model input; neither is a prediction. The four first-ID examples cover every cultivar, but all four are far below the test-set mean for leaf area and fresh weight.",
+        "change": "Label the current examples as cultivar coverage only, or expand the preview with a deterministic selection spanning plant sizes.",
+        "acceptance": "The preview states its selection rule and limits, and clearly distinguishes raw RGB, mask overlay, crop, and model input."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          23,
+          27,
+          29
+        ],
+        "evidence": "The attached scatterplot has labeled measured and predicted axes with units, cultivar colors, and identity lines. Its point pairs, cultivar colors, and R² titles nevertheless depend on the unchecked row alignment in cell 23.",
+        "change": "Regenerate the scatterplot and metric comparison from a single filename-keyed evaluation table.",
+        "acceptance": "The regenerated plot and table use the same verified image pairs and cultivar labels, and the complete comparison is visible."
+      },
+      {
+        "axis": "training",
+        "priority": "critical",
+        "cells": [
+          0,
+          8,
+          9,
+          13,
+          20,
+          23,
+          25,
+          26,
+          27,
+          31,
+          32
+        ],
+        "evidence": "Inputs use filenames sorted by numeric ID, while targets and cultivars use CSV row order. The displayed rows are consistent with alignment for some examples but do not establish it for all 58. Table 7, Table 2, and Eqs. 1–3 are cited without supplied passages. The clipped metrics show dry-weight R² of 0.957 against 0.958, but the rounded difference cannot establish compliance with the 0.001 limit. Training seeds, iterations, and baselines are outside the inference-only scope.",
+        "change": "Use one verified test manifest for inputs, targets, cultivars, and exports. Provide the relevant paper excerpts, document the preprocessing difference, and test the declared tolerance before rounding.",
+        "acceptance": "All 58 unique test filenames have verified one-to-one prediction, target, and cultivar matches. The full comparison identifies the matching Table 7 configuration and reports unrounded R² differences and tolerance status for every trait. If agreement cannot be established, narrow the claim to checkpoint evaluation."
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-04ca851111a51eb295bbbbc1d7977147",
+  "source_commit": "567b47cd95a87d664d3ea3bf7c446deb5a473427",
+  "notebook_sha256": "a662b971ca5fe20270ec207177900eedcd8234a61d6e744cdba0dbedca3091f5",
+  "preview_sha256": "71d6dcaa0ad2f927532b368ea3c737f23d542ef288de2f5491d21b776af0bc90",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a fresh archive-backed run of the primary analysis. They do not establish the exact headline contrast and confidence interval claimed. Secondary analyses and raw-image extraction are outside scope.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "evidence": "The input plots distinguish treatment groups and identify the example plants, but the elapsed-time axis says 'dataset units' while the prose interprets values as days. The dictionary output is clipped. The descriptor axis shows only a column name.",
+        "change": "Show the relevant dictionary definitions and label both axes with the documented quantities and units or scales. Qualify any interpretation in days if the archive does not establish that conversion.",
+        "acceptance": "The saved plots and visible dictionary evidence agree on both scales, with any undocumented units explicitly identified."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          19,
+          21,
+          22,
+          23,
+          26
+        ],
+        "evidence": "The standard-profile invocation and saved held-out baseline metrics are visible. The exact M0→MT contrast row and final comparison are clipped. Cell 23 checks contrast means but not CI endpoints, and its inner joins can silently omit unmatched rows. The split, seed and fitting settings are described but not shown from the effective configuration. The paper §3 passage cited in cell 21 was not supplied.",
+        "change": "Display the complete fresh and archived headline contrast rows, assert that the required keys are present and unique, and compare the mean and both CI endpoints at a declared tolerance. Show the effective split, seed, fitting limits and bootstrap settings. Supply the cited paper passage or limit the exact-match claim to the archived reference.",
+        "acceptance": "Unclipped saved outputs verify the standard-profile settings, held-out M0 and MT baseline comparison, and fresh contrast and CI endpoint agreement with the archive. A paper-level exact-match claim is supported by the cited passage and matching values."
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-eb88796123bf697f04ea25eacc25d83e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "688841930795712b9102543b461dcfb6152239ea014bf740396e3886bb116696",
+  "preview_sha256": "c29c306110bf1f6d7e59f3f500ecdd3c1e2be68828f7c2a910f6464892ee6905",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows real downloads and fitted results on the committed VI-slope table. It supports a partial reproduction of the released code, not independent predictive performance or verified fidelity to the paper. Several interpretations contradict the saved outputs, and the paper passages and some final results are unavailable.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "insufficient_evidence"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          9,
+          13,
+          19,
+          22,
+          23,
+          26
+        ],
+        "evidence": "The thumbnail meaningfully shows four measured VI slopes over time with ground-truth mast labels, not predictions. The attached coefficient plots contradict their captions: all four color intervals cross zero, and RSR has a positive estimate with an interval crossing zero. Some heatmap annotations crowd adjacent cells.",
+        "change": "Describe the displayed estimates and intervals accurately, and improve heatmap annotation spacing or precision.",
+        "acceptance": "Saved figures and captions distinguish measured slopes, ground-truth labels, and fitted coefficients; identify the 95% intervals; and keep heatmap values readable."
+      }
+    ]
+  }
+}

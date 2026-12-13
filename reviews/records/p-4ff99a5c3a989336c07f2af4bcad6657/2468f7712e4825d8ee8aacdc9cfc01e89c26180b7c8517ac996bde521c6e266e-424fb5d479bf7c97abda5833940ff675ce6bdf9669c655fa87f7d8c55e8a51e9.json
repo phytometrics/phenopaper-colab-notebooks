@@ -1,0 +1,54 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4ff99a5c3a989336c07f2af4bcad6657",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2468f7712e4825d8ee8aacdc9cfc01e89c26180b7c8517ac996bde521c6e266e",
+  "preview_sha256": "17a6341cb2249d39445984f2ee11f959af7766c4a3216510bf8451a82037a4d5",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows plausible single-sample outputs from the pinned geometry tool, but the saved evidence does not establish a fresh end-to-end run or fully verify the reported width and area outputs. It does not reproduce paper-level performance, and no paper passages were supplied to verify claims about the method or defaults.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          5,
+          6,
+          9,
+          10,
+          12,
+          14,
+          19
+        ],
+        "evidence": "The code invokes the tool and parses files rather than hardcoding results. However, the checkout log lacks the conditional clone command despite the fresh-runtime claim, the launch log is clipped, and old outputs can be reused. Cell 14 reads the first matching area CSV rather than the exact sample file. Its visible table does not show area values, and it labels all 29 rows complete despite the notebook's stated breakdown of 17 complete and 12 incomplete rows. The commit lookup checks the recorded Git blob, not the working SVG bytes, and the 40-character ID is mislabeled SHA-256.",
+        "change": "Record an unclipped fresh-runtime run, verify the working SVG against the pinned blob, and use clean output paths and the exact t17 area filename. Show compact checks for the transect positions, raw width series, and area values, and report area row types accurately. Attribute the 50-transect setting to the cited README section rather than to unavailable paper text.",
+        "acceptance": "Saved outputs show a fresh clone and pinned checkout, a matching working-file blob, successful CLI completion, 50 transect positions with the expected perimeter spacing, raw width values from the new CSV, and numeric areas with row counts by type from the newly generated t17 file."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          16,
+          17,
+          18
+        ],
+        "evidence": "The attached input and measurement plots distinguish the traced sketch from derived results and label widths in SVG units. The GitHub thumbnail shows the overlay, but does not establish what cell 16 displayed. No cell 16 image is attached or explicitly listed as an omitted saved PNG; its figure placeholder and path count are visible. The overlay title explains the orange lines but not the gray exterior marks. The measurement plot calls a normalized perimeter position an angle, although it is not shown to be a geometric angle.",
+        "change": "Provide the saved cell 16 rendering, explain the overlay marks in a caption or legend, and label the measurement x-axis as normalized position along the boundary unless a geometric angle is actually computed.",
+        "acceptance": "The saved overlay is inspectable and distinguishes traced boundaries, generated transects, and other marks. The measurement plot labels the horizontal coordinate by what it measures and retains the SVG width units."
+      }
+    ]
+  }
+}

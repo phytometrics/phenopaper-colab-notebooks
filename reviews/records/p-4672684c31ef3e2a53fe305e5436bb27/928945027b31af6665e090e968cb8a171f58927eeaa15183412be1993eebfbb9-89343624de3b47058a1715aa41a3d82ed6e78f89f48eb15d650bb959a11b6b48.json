@@ -1,0 +1,83 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4672684c31ef3e2a53fe305e5436bb27",
+  "source_commit": "b3dfc7d22ba72136e47493db295146d1a12d4b12",
+  "notebook_sha256": "928945027b31af6665e090e968cb8a171f58927eeaa15183412be1993eebfbb9",
+  "preview_sha256": "553fe57380384cce3ee3386ad197166738111e010ea6e496daa8e590fab6f797",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a full-length fit of one leaf-on model, not a reproduction of paper performance. The input plot matches the reported data, but the thumbnail contradicts the reported posterior and the fitted plot's code. The pinned data check is visible; exact author-code fidelity and agreement with the paper are not established.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          13,
+          15,
+          17,
+          25
+        ],
+        "evidence": "The data download passes the declared blob check. The model and runner are embedded as strings, not fetched or checked against the pinned source. The visible run log reaches parallel completion and downstream outputs show computed results, but the clipped log does not show the claimed elapsed time or final success marker.",
+        "change": "Verify the pinned author script and show a diff for the executed model and runner. Retain the final run status and elapsed time.",
+        "acceptance": "A fresh CPU run shows the verified data and source, the documented changes to the runner, a successful exit, measured elapsed time, and newly generated exports."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          11,
+          19,
+          21,
+          23
+        ],
+        "evidence": "The attached cell 11 PNG is a labeled input scatter whose group counts sum to 911. The thumbnail purports to show posterior fits but is inconsistent with the reported draws. Cell 23 has a recorded figure output, but its image bytes are not attached, so the thumbnail cannot establish what that cell rendered.",
+        "change": "Attach the rendered cell 23 PNG and replace the thumbnail with a verified figure from the same run.",
+        "acceptance": "The attachments identify their source and clearly distinguish raw observations from fitted means and uncertainty bands. The thumbnail is representative of the verified notebook output."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          19,
+          21,
+          22,
+          23
+        ],
+        "evidence": "The thumbnail's fitted lines sit around DOY 450–870, yet at mean latitude the reported coefficients imply fitted means of about DOY 109 for native species and 83 for exotic species. Cell 23 labels units and compares the groups, but its rendering cannot be checked from the figure placeholder.",
+        "change": "Regenerate the fit and thumbnail from the exported draws and latitude scaling. Label the bands as pointwise credible intervals for the fitted group mean, not prediction intervals.",
+        "acceptance": "The rendered lines agree with the reported intercepts at mean latitude and the reported slopes after conversion to degrees north. Observations, fitted means, and bands are distinguishable on a meaningful DOY scale."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          0,
+          15,
+          16,
+          18,
+          19,
+          20,
+          21,
+          26
+        ],
+        "evidence": "The code specifies three seed-free chains of 120,000 iterations, with 90,000 burn-in and thinning by three. Saved outputs show slope intervals and convergence diagnostics. A held-out split and predictive baseline are not required for this full-data inferential fit. Cell 21 falsely says Bayesian R² was printed, and cell 18 invokes the paper's Abstract without a supplied passage to verify the expected interval.",
+        "change": "Remove the false R² print statement and align the scope and results text with what is displayed. State that the reported diagnostics and estimates describe the fitted model, and either supply the relevant paper passage or remove the unverified comparison.",
+        "acceptance": "Saved outputs and prose agree on which metrics are displayed, disclose the seed-free full-data fit, and limit paper comparisons to claims supported by supplied passages with section labels."
+      }
+    ]
+  }
+}

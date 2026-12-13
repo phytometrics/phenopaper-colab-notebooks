@@ -1,0 +1,54 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-0212ff75233bf227ceccacda8b4347d0",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "5592c17277dbd18c9936100b291ebf34659bd98a6ca0f42df8ba893ec6d7b0d5",
+  "preview_sha256": "6d28a5f75d13e6d467dd98334a6fc69f78c07cdd1daa646d7454044d84516618",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs support an execution check of the pinned TOE workflow, but do not establish that the generated scores reproduce the paper's scores. The computed r = -0.656 is a correlation between input traits, not a score validation metric. No predictive performance is reproduced or claimed within scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          5,
+          8,
+          9,
+          10,
+          11,
+          13,
+          15,
+          18
+        ],
+        "evidence": "The saved logs show hash-checked downloads, a real subprocess invocation, and 326 non-null quadratic scores in the summary. The correlation is computed from the downloaded traits, not hardcoded. The subprocess log, row-count line, and ranking evidence are clipped. The only quoted paper Method passage concerns code and sample-data availability; it does not identify the quadratic scores as the paper's result or supply a score reference.",
+        "change": "Run in a clean output directory and display the exit status and compact checks of unique accession IDs, exact input-to-output ID coverage, and finite scores. Separate the input correlation check from score validation. Supply a located paper passage identifying the panel and score definition, and compare the generated scores to an authoritative reference if claiming numerical agreement; otherwise describe the result as an execution check.",
+        "acceptance": "Unclipped outputs show a successful run and one finite quadratic score for each of the 326 input accessions. Any retained paper-reproduction claim is supported by located paper evidence and any claimed numerical agreement by a documented reference comparison."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          16,
+          17
+        ],
+        "evidence": "The supplied thumbnail meaningfully shows the phenotype cloud and quadratic frontier. Both supplied images name the traits, but the axes do not identify their 0–1 values as dimensionless min–max-scaled measurements. The panels lack visible stage or fit-degree labels, and score coloring has no visible key. The ranking table likewise uses the original trait names for scaled values.",
+        "change": "Preserve the author figures and add adjacent captions or labeled companion figures that state the scaling, identify panels in order, and explain the point and curve encodings, including the direction of score coloring. Label the ranking table's trait columns as scaled.",
+        "acceptance": "The rendered notebook identifies measured inputs, frontier candidates, fitted curves, and computed scores without relying on color alone. Readers can identify the dimensionless scales, distinguish the three fit degrees, and interpret the score colors."
+      }
+    ]
+  }
+}

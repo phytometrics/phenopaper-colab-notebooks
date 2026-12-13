@@ -1,0 +1,81 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c73291c23c20651dc3a0ca9e5ddda135",
+  "source_commit": "d683094b18b7579d04dac8dfb4a36ddeccea773a",
+  "notebook_sha256": "abe045413beac5611b7e65a4dc72b4eeb26da6749d1c885292248d8771551a56",
+  "preview_sha256": "1e2fb0942f28b0325199d85cd4bd942062f6a93e1d328eecfa92e86ae3df717c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support execution of both pretrained models and a computed nine-configuration evaluation, not reproduction of paper performance. The AP calculation, annotation schema check, and visual comparison need correction before this can substantiate the declared single-plot evaluation.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          12,
+          14,
+          15,
+          16
+        ],
+        "evidence": "The thumbnail is a meaningful SPA36 input preview tied to the checksum-verified download, but its green rectangles are annotation bounds, not the TLS polygons claimed in the title and text. It represents one plot, not the wider study.",
+        "change": "Label the marks as TLS-derived bounding boxes or draw the actual polygon outlines. Identify the preview as a single-plot example.",
+        "acceptance": "The updated thumbnail and notebook preview accurately distinguish the orthomosaic from the TLS annotation geometry shown."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          42,
+          43,
+          44
+        ],
+        "evidence": "The PR figure uses shared, labeled, dimensionless axes. In the attached comparison figure, the reference panel is blank and the prediction panel is effectively unreadable. The overlay panels add patches without setting the raster limits and orientation, so the claimed same-extent comparison is not demonstrated. DeepForest is not shown.",
+        "change": "Use the same raster pixel extent, y direction, and aspect in every panel. Show the TLS reference and both models' predictions on the orthomosaic or on aligned panels. If predictions are filtered for readability, disclose the score threshold and counts.",
+        "acceptance": "An attached rerun figure visibly distinguishes the input, TLS reference, and both models' predictions on a common pixel frame, with readable labels and any display filtering documented."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          31,
+          32,
+          33,
+          34,
+          36,
+          38,
+          40,
+          42,
+          45
+        ],
+        "evidence": "The AP port prepends precision 1 and integrates with left endpoints. A curve with a single positive-recall point therefore gets AP equal to that recall regardless of its precision. This can affect AP values and grid selection. No paper passages or author-code outputs were supplied to verify parity with the procedure attributed to preprint Section 2.2.2. No training is claimed, so training splits, seeds, and iteration counts are not required.",
+        "change": "Verify the AP integration, matching, and confidence sweep against the pinned author implementation. If that implementation intentionally uses this AP convention, label and explain it; otherwise correct the port. Regenerate the tables and figures, and label best-grid metrics as selected on SPA36 rather than held-out estimates.",
+        "acceptance": "Saved parity tests cover a single true positive with false positives, no matches, and competing matches. Rerun outputs show the verified metrics and selected settings. Any comparison to preprint Section 3 is sourced and clearly separated from the single-plot result, or removed."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          13,
+          14,
+          29,
+          30,
+          45
+        ],
+        "evidence": "The displayed annotation contains nested attributes.height_vis, but the availability check scans only top-level keys and the adapter sets every height field to -1. This does not establish that the specific tree_hght field needed for the canopy subset is absent, nor that height_vis is a usable substitute.",
+        "change": "Inspect nested attribute keys across all crowns and distinguish the presence of height_vis from the availability of the tree_hght variable required by the cited author procedure. Keep the canopy subset out of scope unless the required variable is verified.",
+        "acceptance": "Unclipped schema output and consistent notebook text document which height attributes are present, their coverage, and why the canopy subset is omitted."
+      }
+    ]
+  }
+}
