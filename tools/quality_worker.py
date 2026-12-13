@@ -640,7 +640,8 @@ def repair_one(db,root,row,args):
         result = {"repair":"Move the optional family plot display after the confirmed generator"}
     else:
         result = quality.revise(SimpleNamespace(public_id=row["pid"],commit=before["source_commit"],before_review=before_path,
-            candidate=output,opencode=args.opencode,stop=STOP,working=working,repair_findings=additional),original)
+            candidate=output,opencode=args.opencode,stop=STOP,working=working,repair_findings=additional,
+            check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
     draft = validation.read(output,quality.MAX_NOTEBOOK)
     validation.eligible(original,draft)
     validation.durable_json(output.parent/"revision.json",{"public_id":row["pid"],"source_commit":before["source_commit"],
@@ -690,7 +691,8 @@ def revise_one(db, root, row, args):
     _, original, _ = quality.source(commit,row["pid"])
     target = candidate_path(root,row)
     metadata = quality.revise(SimpleNamespace(public_id=row["pid"],commit=commit,before_review=Path(row["record"]),
-                                              candidate=target,opencode=args.opencode,stop=STOP),original)
+        candidate=target,opencode=args.opencode,stop=STOP,
+        check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
     records.dump(target.parent/"revision.json",{"public_id":row["pid"],"source_commit":commit,
         "original_sha256":records.digest(original),"draft_sha256":records.digest(target.read_bytes()),
         "review_record":row["record"],"status":"awaiting_validation","model":quality.GLM_MODEL,**metadata})
@@ -698,6 +700,13 @@ def revise_one(db, root, row, args):
     with db:
         db.execute("UPDATE versions SET revision='awaiting_validation',message=? WHERE id=?",(
             f"Draft leaves {outstanding} review finding(s) unresolved" if outstanding else None,row["id"]))
+
+
+def verify_revision_draft(original, candidate):
+    try:
+        validation.eligible(original,json.dumps(candidate,ensure_ascii=False).encode())
+    except validation.ManualValidation as exc:
+        raise quality.review_model.RevisionOutputError(str(exc)) from None
 
 
 def status(db):

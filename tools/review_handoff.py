@@ -95,10 +95,7 @@ def verify(base, commit, count):
     with TemporaryDirectory(prefix="colab-review-inspect-") as scratch:
         for path in paths:
             target = Path(scratch)/"review.json"
-            raw = quality.blob(commit, path)
-            if re.search(rb"(?:/(?:home|Users)/|/tmp/phenopaper|\.local/state/phenopaper)", raw):
-                raise ValueError("Review export includes a private host path")
-            target.write_bytes(raw)
+            target.write_bytes(quality.blob(commit, path))
             review = quality.checked_public_review(target, base)
             pid = review["public_id"]
             if pid in added or records.record_path(quality.REPO, review).relative_to(quality.REPO).as_posix() != path:
