@@ -1,0 +1,71 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-610c9fda470ea38e553a1cb08d7a0678",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "21b742a475901ba8da45253263ee16904c6dda0bbd47bc648384bbebec74b683",
+  "preview_sha256": "58933753838d48b17204b76a525c73742bc81072792c6a5a83c7b4980048f930",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a computed demo result of 1,377 pixels and 84.32 percent reduction, not reproduction of Tables 1 through 5. The walkthrough fidelity claim, clipped run evidence, and interpretation of the validation metrics need attention.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          5,
+          7,
+          15,
+          17,
+          21,
+          23,
+          24
+        ],
+        "evidence": "The notebook downloads and checks the helper, but not the walkthrough. The helper checksum does not establish that the generated stage scripts are byte-identical to the walkthrough. Package versions, convergence warnings, and portions of the results are clipped.",
+        "change": "Verify the pinned walkthrough and document differences in the stage scripts, or narrow the fidelity claim to the verified helper. Preserve complete run diagnostics and result tables.",
+        "acceptance": "A fresh CPU run records package versions, complete warnings and their disposition, and complete computed results. The source record distinguishes verified upstream files from notebook adaptations."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          18,
+          19,
+          23
+        ],
+        "evidence": "The thumbnail identifies the selected size and labels the log pixel axis, but the learning curve caps Accuracy at one and clips an upper SD whisker without noting it. The block plot does not distinguish the selection block from the other blocks.",
+        "change": "Show the entire SD whiskers or mark clipping explicitly, and identify Block 1 in the block Accuracy plot. Attach a reviewable rendering of the learning curve output as well as the thumbnail.",
+        "acceptance": "The learning curve explains any truncated whisker, and the block plot visibly distinguishes Block 1. Both retain readable axes and comparison markers."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          9,
+          12,
+          14,
+          15,
+          17,
+          20,
+          21,
+          23,
+          24
+        ],
+        "evidence": "Walkthrough sections 3 through 6 are represented by a seeded partition, 50 replications per size, and per-block estimates. The reported aggregate includes Block 1, which selected the size. Positive-class metrics appear to use non-skin, based on the reported prevalence. No baseline is reported.",
+        "change": "Report Blocks 2 through 20 separately from the walkthrough aggregate. Verify the positive class, split, and RNG behavior in the helper. Add a same-split majority baseline or explicitly limit the claim to matching the demo without a baseline comparison.",
+        "acceptance": "Outputs show both aggregates with valid counts, identify the positive class and split and seed behavior, and provide a baseline or a clear statement that no comparative performance claim is made."
+      }
+    ]
+  }
+}

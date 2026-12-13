@@ -19851,7 +19851,12 @@
         "caption": "Confusion matrices for the SENSOR, ESTIM-LW and SENSOR-ADJ model variants at the 250-degree-hour threshold, with accuracy/precision/recall/specificity, reproduced with the authors' metrica calls on their 2014-2017 detector-plant data."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-41058e99098ae274c6a39440c7891527/4af04e40c1a775279dc92a9f03b5e440963b3c2c251607310d448aab60f4d243-9906372b9bf03877d8853808b7d4ea48a7a7d0c712e90a1f737784854620f103.json",
+        "notebook_sha256": "4af04e40c1a775279dc92a9f03b5e440963b3c2c251607310d448aab60f4d243",
+        "preview_sha256": "a16547817bd6eda1987f825ae8172e04bcc59d833c23e0bf259096bc2adc8856"
+      }
     },
     {
       "public_id": "p-0bf0233539fc893de37033066ab0742b",
@@ -20066,7 +20071,12 @@
         "caption": "PARSEG selection-phase learning curve: Accuracy vs sample size (mean ± SD, 50 reps) with the convergence-detected s*=1377, from the authors' R code on UCI Skin_NonSkin"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-610c9fda470ea38e553a1cb08d7a0678/21b742a475901ba8da45253263ee16904c6dda0bbd47bc648384bbebec74b683-27b92c5d13c8f500269a8349cb2efed5d1266addf15f82ab2e4440cb33b4c8d3.json",
+        "notebook_sha256": "21b742a475901ba8da45253263ee16904c6dda0bbd47bc648384bbebec74b683",
+        "preview_sha256": "58933753838d48b17204b76a525c73742bc81072792c6a5a83c7b4980048f930"
+      }
     },
     {
       "public_id": "p-fdb8c6d7a9e226cbec386d6849bad56f",

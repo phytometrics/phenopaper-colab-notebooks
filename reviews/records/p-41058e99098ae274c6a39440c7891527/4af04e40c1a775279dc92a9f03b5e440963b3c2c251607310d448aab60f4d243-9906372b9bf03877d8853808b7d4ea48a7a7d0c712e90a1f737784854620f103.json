@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-41058e99098ae274c6a39440c7891527",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "4af04e40c1a775279dc92a9f03b5e440963b3c2c251607310d448aab60f4d243",
+  "preview_sha256": "a16547817bd6eda1987f825ae8172e04bcc59d833c23e0bf259096bc2adc8856",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a data-driven rerun of the vignette, not a verified match to the paper. SENSOR-ADJ is recomputed; SENSOR and ESTIM-LW use author-supplied indices. The model-validation subsection is unavailable for comparison. Visible plots need revision, and some image and GLM evidence cannot be inspected.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          11,
+          19,
+          21,
+          23
+        ],
+        "evidence": "The input preview shows observed counts, the thumbnail shows predictions against observations, and the visible GLM separates points from fitted curves. The confusion PNG in cell 19 was saved but omitted after preflight could not decode it safely; it was not inspected. Only one of the three GLM panels is inspectable.",
+        "change": "Attach safely decodable copies of the saved confusion output and all three GLM outputs, labeled by cell and model. Keep the representative confusion thumbnail and identify it as a result rather than input data.",
+        "acceptance": "Each saved figure can be inspected and matched to its generating cell and model. The observed data, predictions, and fitted annotations are distinguishable without treating the thumbnail as evidence for an uninspected output."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          19,
+          21,
+          23
+        ],
+        "evidence": "The weekly preview groups by site but neither facets nor labels by site, so matching event numbers can overlap. The thumbnail clips metric text. ROC specificity extends outside its valid range and the added diagonal slopes the wrong way for a reversed axis. The visible GLM has overlapping subtitles and no index units.",
+        "change": "Separate or explicitly aggregate sites, reflow metric text and GLM subtitles, label index units, and use valid ROC limits and a reference line consistent with the chosen axis direction.",
+        "acceptance": "Rendered plots make site and model comparisons readable, show units, and keep annotations within their panels. ROC axes span zero to one and the chance reference is correct. The thumbnail remains legible at its intended size."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          15,
+          17,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          26
+        ],
+        "evidence": "Fixed-rule scoring and same-data GLM refits need no random split or seed, but held-out performance is not shown. GLM rows are clipped and convergence is not reported. The ROC reverses observed and predicted roles. The supplied accuracy is lower for SENSOR than ESTIM-LW, so accuracy alone does not support the cited abstract ranking.",
+        "change": "Show complete metrics and fit diagnostics, including analyzed rows, exclusions, iterations, and convergence. Label the deviance ratio as explained deviance. Separate the legacy ROC from a conventional observed-label ROC, report an always-positive baseline, and qualify claims against the abstract and Table 2.",
+        "acceptance": "All three variants use a documented evaluation cohort and baseline, and all twelve GLM fits are inspectable. The notebook distinguishes descriptive refits from held-out performance and either documents agreement with the model-validation subsection or limits its claim to a vignette rerun."
+      }
+    ]
+  }
+}
