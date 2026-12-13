@@ -27,6 +27,7 @@ import quality_review as quality
 import review_records as records
 import revision_release as release
 
+REVIEW_TURNS = ("rereview", "fresh", "rereview", "backfill")
 BASELINE = "b7c3df9cd581e66b2266c1fa4be1a0fcf6f17bc8"
 DEFAULT_STATE = Path.home()/".local/state/phenopaper-colab-quality"
 REVISION_GATE_SECONDS = 600
@@ -222,6 +223,9 @@ def reserve(db, row, amount, cap, month_cap, backfill_cap, now):
             raise ValueError("review-budget:backfill:" + str(day+86400))
         inserted = db.execute("INSERT INTO reservations(at,version,backfill,micros) VALUES(?,?,?,?)",
                               (now,row["id"],1-row["fresh"],amount))
+        if "review_turn" in row.keys():
+            next_turn = (row["review_turn"] + 1) % len(REVIEW_TURNS)
+            db.execute("INSERT OR REPLACE INTO meta VALUES('next-review-turn',?)", (str(next_turn),))
         return inserted.lastrowid
 
 
@@ -256,6 +260,32 @@ def settle_for(root):
     return settle
 
 
+def claim_review(db, now):
+    saved_turn = db.execute("SELECT value FROM meta WHERE key='next-review-turn'").fetchone()
+    start = int(saved_turn[0]) if saved_turn else 0
+    backfill_hold = db.execute("SELECT value FROM meta WHERE key='review-backfill-hold-until'").fetchone()
+    for offset in range(len(REVIEW_TURNS)):
+        turn = (start + offset) % len(REVIEW_TURNS)
+        queue = REVIEW_TURNS[turn]
+        if queue == "rereview":
+            row = db.execute("""SELECT *, ? AS review_turn FROM versions WHERE active=1 AND review='revise'
+                AND revision='validation_passed' AND defer_until<=?
+                ORDER BY revision_rank DESC,fresh DESC,seen DESC,pid LIMIT 1""", (turn,now)).fetchone()
+            if row:
+                db.execute("UPDATE versions SET revision='rereview_running',message=NULL WHERE id=?", (row["id"],))
+                return row
+        else:
+            if queue == "backfill" and backfill_hold and int(backfill_hold[0]) > now:
+                continue
+            row = db.execute("""SELECT *, ? AS review_turn FROM versions WHERE active=1 AND review='queued'
+                AND fresh=? AND defer_until<=? ORDER BY validation_date DESC,seen DESC,pid LIMIT 1""",
+                (turn,int(queue=="fresh"),now)).fetchone()
+            if row:
+                db.execute("UPDATE versions SET review='running',message=NULL WHERE id=?", (row["id"],))
+                return row
+    return None
+
+
 def claim(db, role, now, *, queue_commit=None):
     with db:
         db.execute("BEGIN IMMEDIATE")
@@ -266,13 +296,14 @@ def claim(db, role, now, *, queue_commit=None):
         hold = db.execute("SELECT value FROM meta WHERE key=?", (role+"-hold-until",)).fetchone()
         if hold and int(hold[0]) > now:
             return None
-        if role in ("review","revision"):
-            start,end = ("validation_passed","rereview_running") if role=="review" else ("repair_queued","repair_running")
+        if role == "review":
+            return claim_review(db, now)
+        if role == "revision":
             row = db.execute("""SELECT * FROM versions WHERE active=1 AND review='revise'
-                AND revision=? AND defer_until<=? ORDER BY revision_rank DESC,fresh DESC,seen DESC,pid LIMIT 1""",
-                (start,now)).fetchone()
+                AND revision='repair_queued' AND defer_until<=? ORDER BY revision_rank DESC,fresh DESC,seen DESC,pid LIMIT 1""",
+                (now,)).fetchone()
             if row:
-                db.execute("UPDATE versions SET revision=?,message=NULL WHERE id=?",(end,row["id"]))
+                db.execute("UPDATE versions SET revision='repair_running',message=NULL WHERE id=?",(row["id"],))
                 return row
         if role == "validation":
             if db.execute("SELECT 1 FROM meta WHERE key='validation-cleanup-hold'").fetchone():
@@ -283,14 +314,11 @@ def claim(db, role, now, *, queue_commit=None):
             if row:
                 db.execute("UPDATE versions SET revision='validation_running',message=NULL WHERE id=?",(row["id"],))
             return row
-        order = ("revision_rank DESC, " if role=="revision" else "") + "fresh DESC, validation_date DESC, seen DESC, pid"
-        backfill = db.execute("SELECT value FROM meta WHERE key='review-backfill-hold-until'").fetchone() if role=="review" else None
-        newer_only = " AND fresh=1" if backfill and int(backfill[0])>now else ""
-        tail = ("AND defer_until<=?" + newer_only if role=="review" else
-                "AND review='revise' AND record IS NOT NULL AND defer_until<=?")
-        row = db.execute(f"SELECT * FROM versions WHERE active=1 AND {role}='queued' {tail} ORDER BY {order} LIMIT 1",(now,)).fetchone()
+        row = db.execute("""SELECT * FROM versions WHERE active=1 AND revision='queued'
+            AND review='revise' AND record IS NOT NULL AND defer_until<=?
+            ORDER BY revision_rank DESC,fresh DESC,validation_date DESC,seen DESC,pid LIMIT 1""", (now,)).fetchone()
         if row:
-            db.execute(f"UPDATE versions SET {role}='running',message=NULL WHERE id=?",(row["id"],))
+            db.execute("UPDATE versions SET revision='running',message=NULL WHERE id=?",(row["id"],))
         return row
 
 
