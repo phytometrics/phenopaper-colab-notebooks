@@ -1,0 +1,62 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-7939dd81520fd0e355f37dc06e3bcdf0",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c779e3ac5c03df938799ff0f70fa64412b54151310ac20d8341f230c6a030c90",
+  "preview_sha256": "c8b011ca275c5888cbfb577a2c29b83c41cafa153cd5c51f0502fe43d2af5a6a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved logs support execution of the packaged simulation for all four photon settings, not camera performance. The large-sample plots show only about fifty-five thousand counts under a one hundred thousand photon title, and filename checks do not establish fidelity to Figure 3.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          10,
+          12,
+          14,
+          15
+        ],
+        "evidence": "The checksum and successful Octave exit support real execution. The raw large-sample bin labels total far fewer photons than the title declares. The clipped script and diff do not resolve why. The final provenance table also contradicts the logged file totals.",
+        "change": "Run in a fresh output directory with a recorded seed. Report sampled, binned, and excluded photons at each stage for every setting, verify the compatibility shim against the original binning behavior, and correct the provenance totals.",
+        "acceptance": "A clean run produces all four series and reconciles every plotted count with the requested photon total or a documented exclusion. The provenance table agrees with the run log."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          12,
+          14,
+          15
+        ],
+        "evidence": "The attached panels distinguish simulated input histograms from rebinned outputs. One saved PNG was omitted from the attachments after preflight and was not inspected. Filename matching does not establish visual fidelity, and the Results section titled Artefact correction algorithm was not supplied.",
+        "change": "Provide safely decodable copies of the representative panels, including the omitted PNG, and compare regenerated plots with the archived counterparts and the relevant Figure 3 caption or Results excerpt.",
+        "acceptance": "Inspectable evidence verifies panel roles, provenance, and visual correspondence for the declared simulation scope, allowing for stochastic count differences."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          14
+        ],
+        "evidence": "The thumbnail conveys the before-and-after comparison and shows time in picoseconds, but its vertical-axis label is clipped, photon marks merge into a dark band, and the raw and rebinned outlines lack an explicit legend.",
+        "change": "Keep the original renders and add a readable thumbnail with both axis labels, a legend for raw and rebinned counts, and photon marks that remain legible or are omitted from the summary view.",
+        "acceptance": "At thumbnail size, both units and series identities are legible, and the raw and rebinned histograms can be compared on the same scale."
+      }
+    ]
+  }
+}

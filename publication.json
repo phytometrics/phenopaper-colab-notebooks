@@ -20281,7 +20281,12 @@
         "caption": "Monte-Carlo rebinned photon histogram in virtual equidistant 50-ps TDC bins (k=100000), regenerated with the authors' script"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-7939dd81520fd0e355f37dc06e3bcdf0/c779e3ac5c03df938799ff0f70fa64412b54151310ac20d8341f230c6a030c90-4621fc43698a7a2e4e8a4683e849133011fcdb1ab85c82cbf0f442b2d759e5e0.json",
+        "notebook_sha256": "c779e3ac5c03df938799ff0f70fa64412b54151310ac20d8341f230c6a030c90",
+        "preview_sha256": "c8b011ca275c5888cbfb577a2c29b83c41cafa153cd5c51f0502fe43d2af5a6a"
+      }
     },
     {
       "public_id": "p-337b67a1b28bc14ca024ff63b2dc5b6c",
