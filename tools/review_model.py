@@ -151,7 +151,7 @@ def complete_console(model, prompt, images, key, *, budget, max_output=MAX_OUTPU
         {"type": "input_text", "text": prompt},
         *({"type": "input_image", "image_url": image, "detail": "high"} for image in images),
     ]}], "stream": False, "store": False, "max_output_tokens": max_output,
-        "reasoning": {"effort": "low"}, "text": {"format": {"type": "json_object"}}}
+        "reasoning": {"effort": "medium"}, "text": {"format": {"type": "json_object"}}}
     result = upstream(CONSOLE, body, key)
     served = result.get("model")
     if not isinstance(served, str) or (served != model and not served.startswith(model + "-")):
