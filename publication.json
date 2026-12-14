@@ -24280,6 +24280,41 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-c10bab7b273b69d7f04edb761adb5d61",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "A Simple Stomatal Model That Unifies the Metabolic and Hydraulic Control of Carbon and Water Flux.",
+      "journal": "Global change biology",
+      "authors": [
+        "Buckley TN, Lamour J, Barnard DM, Buckley DW, Jarvis AJ, Diaz-Espejo A, Rogers A, Sack L."
+      ],
+      "doi": "10.1111/gcb.70999",
+      "compute": "CPU",
+      "validated_on": "2026-12-14",
+      "demonstration": "Executes the authors' pinned figure2.R (commit 41a2994, MIT) on the bundled Dataset #1 CSVs in Colab R, refitting the new stomatal model and USO/BB references (27 Nelder-Mead fits) and regenerating Figure 2; one-figure partial scope, dataset-level statistics not verified.",
+      "semantic_tags": [
+        "organ:stomata",
+        "task:physiology",
+        "trait:photosynthesis",
+        "trait:stomatal_traits",
+        "trait:water_status"
+      ],
+      "preview": {
+        "alt": "Regenerated Figure 2: predicted vs measured diurnal stomatal conductance for grapevine, olive and almond under well-watered and drought treatments (authors' code and data)",
+        "caption": "Regenerated Figure 2: predicted vs measured diurnal stomatal conductance for grapevine, olive and almond under well-watered and drought treatments (authors' code and data)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
