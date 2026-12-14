@@ -24209,6 +24209,42 @@
         "notebook_sha256": "4442105317fe6044ebf116d8d599e9d263c54bcff49a2057513768906083e824",
         "preview_sha256": "319d2ee156c207a25f5425042984a186e3433b5dcbf96f0138989067b80accae"
       }
+    },
+    {
+      "public_id": "p-3b8bb833cae787ac7c4a4a838b31ece0",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Machine Learning-Based Prediction of Stem Water Potential in Olive Orchards Using PlanetScope Imagery and Meteorological Data.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "authors": [
+        "Martínez-Ruedas C, Yanes-Luis S, Toral SL, Gutiérrez-Reina D, Castillejo-González IL."
+      ],
+      "doi": "10.3390/s26196062",
+      "compute": "CPU",
+      "validated_on": "2026-12-14",
+      "demonstration": "CPU reproduction of the authors' XGBoost stem-water-potential pipeline (1628 PlanetScope+meteorology records, stratified 80/20): val RMSE 0.299 MPa / R2 0.831 vs paper 0.27/0.84, with a reduced 10-trial Optuna TPE demonstration instead of the paper's 100 trials.",
+      "semantic_tags": [
+        "crop:olive",
+        "environment:field",
+        "modality:spectral",
+        "organ:stem",
+        "task:physiology",
+        "trait:water_status"
+      ],
+      "preview": {
+        "alt": "True vs predicted stem water potential (MPa) on the stratified 20% validation split; XGBoost with the paper Tables 4-5 hyperparameters.",
+        "caption": "True vs predicted stem water potential (MPa) on the stratified 20% validation split; XGBoost with the paper Tables 4-5 hyperparameters."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
