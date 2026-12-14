@@ -1,0 +1,67 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-fdb8c6d7a9e226cbec386d6849bad56f",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "24b97d58020e025dcb292dd3a4bd1afb083bb21b73ce2e56888427c1e476f1d0",
+  "preview_sha256": "31fb837e2e2f2cd3d9f618b0f678d59361acd41256e5cf15737f97f3cda163c6",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved output shows that the R script ran and computed the paired test, but the comparison table hardcodes the reproduced values. Clipped logs and unavailable paper passages prevent verification of the full statistical claim. The training experiment itself is out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          8,
+          10,
+          22
+        ],
+        "evidence": "Cell 10 shows a successful R exit and computed paired-test output, but the log cuts off before the remaining results. Cell 4 shows only three of five checksum confirmations. Cell 22 hardcodes the reproduction column rather than reading the R results.",
+        "change": "Export structured results from R and generate the comparison table from that export. Include an unclipped fresh-run record of all five checksum checks and all four analyses.",
+        "acceptance": "A fresh run verifies all five downloads and generates every reproduction value in the displayed table and CSV from the R outputs without manually entered reproduction values."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          8,
+          9,
+          21,
+          22,
+          23
+        ],
+        "evidence": "The notebook downloads the verified Rmd but runs a separately written script. Section 2.2 and Results are cited but not supplied, so script fidelity, coverage of every reported statistic, and the explanation for the opposite t sign cannot be independently checked. The table also treats Rmd coefficients as paper values.",
+        "change": "Provide the relevant Section 2.2 and Results excerpts and map the executed code to the deposited Rmd. Separate paper values from Rmd reference values and state the contrast direction and rounding for each comparison where relevant.",
+        "acceptance": "Each in-scope result traces to a computed value and a supplied reference passage or Rmd chunk. The paired-test sign is reconciled using a documented contrast, and the completeness claim matches the evidence."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          12,
+          14,
+          16,
+          18,
+          20
+        ],
+        "evidence": "The thumbnail meaningfully shows the pre/post comparison, and the attached retention and experience plots have readable labels and units. Cell 16 had a saved PNG that was omitted after preflight could not safely decode it. The thumbnail does not verify that specific inline output.",
+        "change": "Re-export and attach a safely decodable copy of the saved cell 16 PNG.",
+        "acceptance": "The cell 16 PNG opens and shows labeled pre/post groups, average inaccuracy in percent, and the mean and standard error markers described in the caption."
+      }
+    ]
+  }
+}

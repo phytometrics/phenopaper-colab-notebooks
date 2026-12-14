@@ -1,0 +1,59 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a3d03a2b10e8e7a2b89a917a5e6ffa97",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "889553b489c7e57650482658a16e44c73640fbd7daa1a0c6540503499ab56568",
+  "preview_sha256": "9dbc6421cb1f14ee249e18532820fddafca12f97a7a365c1e4c38caa699f1f3e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a code-driven training, inference, and counting demo, not a reproduction of paper performance. Revise the evaluation and reproducibility controls. The supplied paper evidence does not independently establish fidelity to the authors' pipeline.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          9,
+          14,
+          21,
+          25,
+          35,
+          37
+        ],
+        "evidence": "Pinned helper imports and downstream outputs support execution, and metrics and counts are computed rather than hardcoded. Download and training logs are clipped. S1 File and Section 4.1 passages are unavailable to verify the claimed pipeline match.",
+        "change": "Attach a concise fresh-run log with completed download checks, training and inference completion, and source excerpts for the claimed method match.",
+        "acceptance": "One fresh GPU run confirms every dataset checksum, completed weight loading, all epochs and final counts. Supplied source excerpts support the claimed match, with deviations identified."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          8,
+          19,
+          21,
+          23,
+          24,
+          25,
+          27,
+          35,
+          36
+        ],
+        "evidence": "The whole-frame holdout is from the same session, and evaluation excludes tiles without annotations. Only Python is seeded, leaving head initialization, shuffling and augmentation uncontrolled. No pretraining-step baseline is reported on the same split, and the paper score is explicitly not comparable.",
+        "change": "Seed PyTorch before model construction and control loader randomness. Call the holdout a same-session diagnostic, disclose excluded tiles beside AP, and report a before-fine-tuning baseline using the same initialized head and evaluation tiles.",
+        "acceptance": "Saved outputs document seeds, split membership, tile exclusions, actual update counts, and baseline and final AP on the same tiles. The notebook makes no independent-session or paper-performance claim."
+      }
+    ]
+  }
+}

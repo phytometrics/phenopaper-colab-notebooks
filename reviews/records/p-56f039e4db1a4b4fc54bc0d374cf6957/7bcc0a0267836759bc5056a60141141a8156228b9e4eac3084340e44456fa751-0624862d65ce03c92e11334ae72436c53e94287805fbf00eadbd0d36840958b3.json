@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-56f039e4db1a4b4fc54bc0d374cf6957",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "7bcc0a0267836759bc5056a60141141a8156228b9e4eac3084340e44456fa751",
+  "preview_sha256": "63dfdeaf7f9cf06d10c22116d668272bf9db8d1b2cdccd292638aeb858de8b0c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support an adapted rerun on checksum-verified data. They show minority recall gains, but the gains do not reach the notebook's quoted paper targets, and the feature order differs. The cited paper passages were not supplied, so performance reproduction is not established.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          7,
+          9,
+          10,
+          11
+        ],
+        "evidence": "The thumbnail shows measured inputs grouped by phenotype labels, not predictions. The separate cell 11 PNG was saved but omitted from the attachments, so it was not inspected. The box plots exclude missing values, and the clipped counts do not establish coverage by trait and class.",
+        "change": "Attach a decodable copy of the cell 11 PNG and report observed and total counts for every trait and phenotype.",
+        "acceptance": "The displayed PNG is inspectable, and its caption identifies the source, distinguishes measured inputs and reference labels from predictions, and states how much data each box represents."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          8,
+          10,
+          11,
+          18,
+          19
+        ],
+        "evidence": "The thumbnail is relevant but dense at preview size, and SLA lacks units and a mass-basis label. Cell 19 shows fitted importance with error bars but gives the quoted paper ranking only in the title, leaving rank discrepancies and the meaning of the bars implicit.",
+        "change": "Use a legible thumbnail, label SLA units and its mixed mass basis, explain the log transform and clipping, and show observed and quoted paper ranks side by side with a legend for the error bars.",
+        "acceptance": "Preview labels are readable, units and transformations are explicit, and readers can distinguish the fitted ranks and across-split variability from the quoted paper order."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          8,
+          13,
+          15,
+          17,
+          19,
+          20,
+          21,
+          22
+        ],
+        "evidence": "Twenty seeded eighty-twenty row splits use training-only oversampling. Taxon overlap is unchecked, boosting rounds are implicit, and majority and binary no-oversampling baselines are absent. Minority recall falls short of quoted targets and the fitted rank differs. RESULTS/Fig. 3 was cited but not supplied.",
+        "change": "Audit taxon overlap and add grouped sensitivity if taxa repeat. Report effective boosting rounds, fix repeat-count logging, add same-split majority and binary no-oversampling baselines, and qualify comparisons with Fig. 2 and RESULTS/Fig. 3 unless excerpts are supplied.",
+        "acceptance": "Rerun outputs show split overlap, repeat counts, boosting rounds, and paired baseline metrics with variability. The conclusion distinguishes observed recall gains and ranking differences from unverified paper claims."
+      }
+    ]
+  }
+}

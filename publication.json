@@ -19413,7 +19413,12 @@
         "caption": "Reproduced Fig. 4: NMDS ordination of sampling slots by root-growth period (stress 0.167) from the authors' released data and R code."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-19f5838f5218cbfdc86bd1f4a224d278/4da6b95bb9226f9c481e835f4c6065b6dccb759b5fe2d28020313ffdcab2567d-41da136f78305be08876376144f27a3c3333207ce92c130108a55ffa3448899c.json",
+        "notebook_sha256": "4da6b95bb9226f9c481e835f4c6065b6dccb759b5fe2d28020313ffdcab2567d",
+        "preview_sha256": "370d0a18ccc5a81f69f80322a98b83d55a0bc9cd678d3a437efb06fce72a81fb"
+      }
     },
     {
       "public_id": "p-6f9a8b620ab0a416e1940e9bd5f3ca85",
@@ -19460,7 +19465,12 @@
         "caption": "NemaQuant YOLO11 predictions on author-bundled sample images: red boxes are detected eggs (class egg, confidence ≥ 0.6); counts 22/37/13."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-6f9a8b620ab0a416e1940e9bd5f3ca85/59962d5091fb472ebd807fae81c9e9cca6f9adf2fc693db2657eb6530233fe0e-00d0b731eda8f49beb205f6c0f58e53bf1d50a8d1b4726d22535d9bcf9943889.json",
+        "notebook_sha256": "59962d5091fb472ebd807fae81c9e9cca6f9adf2fc693db2657eb6530233fe0e",
+        "preview_sha256": "1ea968ae4a1d7641221c754e02a4cd41ab67386b1b080ffa456046757b7f3219"
+      }
     },
     {
       "public_id": "p-c505800b9279049db39a58534a6cd075",
@@ -19493,7 +19503,12 @@
         "caption": "Arabidopsis embryo label image (left, author segmentation) vs the same slice backtracked with the authors' committed lineage annotation through TreeJ (center) and the largest author tag domain (right)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-c505800b9279049db39a58534a6cd075/aa04e28975a40062b5224169e421cd6c27c90f368cba5c1b1e53c562e7fcd950-2686a750768f4ea359163d8dac0f14b7ec3dab46f33ce4db973308324da342b9.json",
+        "notebook_sha256": "aa04e28975a40062b5224169e421cd6c27c90f368cba5c1b1e53c562e7fcd950",
+        "preview_sha256": "fbbeeeef9e42825c0b2c8e2c9fa6f30864e0253720d78afa29c0f2a5ab8b7820"
+      }
     },
     {
       "public_id": "p-e3aa1ae0e04d8345a62cb9b261a3aa58",
@@ -19594,7 +19609,12 @@
         "caption": "Confusion matrices of the three leaf-wetness model variants against observed weekly blight labels at the 250 risk-unit criterion (A: SENSOR, B: ESTIM-LW, C: SENSOR-ADJ)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-8e847af6a82ada25b5e6009305985624/e35b51c28fe308ed8e46774d85e11baf39f934eff21b8efbc82b1f1826da6d15-04085c524d52a2d8510886657e2fc2a43a8506c15dfe47d91dbee7bcd4774502.json",
+        "notebook_sha256": "e35b51c28fe308ed8e46774d85e11baf39f934eff21b8efbc82b1f1826da6d15",
+        "preview_sha256": "fc5948c19596e2fad5185329f7a06b159388fe304001c639f507a4eb1758032a"
+      }
     },
     {
       "public_id": "p-5a1c70c555b80c86b1dc518aac2584c5",
@@ -19633,7 +19653,12 @@
         "caption": "Measured vs predicted SPAD (train/test) for the best reduced-grid KS+D2+LARS+LGBM configuration on the published maize-leaf spectra."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-5a1c70c555b80c86b1dc518aac2584c5/8024768f7804eb25258be6dcdc74e8aaef96b0e55baa56e9b1a6e0eb43124500-9f1cb9dede6f1506d0fd4df3b9e9409fdee4989a9c4e5e077a2ae69358b83b76.json",
+        "notebook_sha256": "8024768f7804eb25258be6dcdc74e8aaef96b0e55baa56e9b1a6e0eb43124500",
+        "preview_sha256": "93512c2610dddc17a3927d7be7c7692306b7dd590a5920c87b60755fd35cbec3"
+      }
     },
     {
       "public_id": "p-cf7c2c14703f3ea727bd46958b33172c",
@@ -19669,7 +19694,12 @@
         "caption": "Bootstrap distributions of paired accuracy differences between released LITE seeds with 95% CIs (figure created for this notebook)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-cf7c2c14703f3ea727bd46958b33172c/854d363b3634da8af09807ca2bfd508dedfd719f7f14427fb089ff6aaa3ae1d8-cb5fdf27daea9cf17c711d4a428e72bab44698dccf60224225997a30282afeb6.json",
+        "notebook_sha256": "854d363b3634da8af09807ca2bfd508dedfd719f7f14427fb089ff6aaa3ae1d8",
+        "preview_sha256": "9797c1ce916053c00f202a00d7e8aa44c9304cf1b081c9d5bc02fb77fea9cab3"
+      }
     },
     {
       "public_id": "p-a3d03a2b10e8e7a2b89a917a5e6ffa97",
@@ -19704,7 +19734,12 @@
         "caption": "EWD input image (20210403170602-Grassland) with the dataset's real Pascal-VOC reference annotations drawn in green — the annotated overview input consumed by the paper's pipeline."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-a3d03a2b10e8e7a2b89a917a5e6ffa97/889553b489c7e57650482658a16e44c73640fbd7daa1a0c6540503499ab56568-4fd721e6334bfb41fb69bc646f0ac0a7b5e9896f68b6550c96915dd444efa5df.json",
+        "notebook_sha256": "889553b489c7e57650482658a16e44c73640fbd7daa1a0c6540503499ab56568",
+        "preview_sha256": "9dbc6421cb1f14ee249e18532820fddafca12f97a7a365c1e4c38caa699f1f3e"
+      }
     },
     {
       "public_id": "p-19f37e64cd24e2e4f0f58e31a70324b6",
@@ -19740,7 +19775,12 @@
         "caption": "OSBS test-set inputs: RGB crown crops and hyperspectral mid-band previews with field-collected species labels (Zenodo 10926344 crops.zip)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-19f37e64cd24e2e4f0f58e31a70324b6/e00566f7c0c1bd7587f32339fc650e26dc10f1e8c2ab233e67a9cbcfd39f0863-9c360eb0779ab4c5bee814ab89f078c1f39c77b214cbf9a0bb7e064e1161e00e.json",
+        "notebook_sha256": "e00566f7c0c1bd7587f32339fc650e26dc10f1e8c2ab233e67a9cbcfd39f0863",
+        "preview_sha256": "9623e7a14c7472b4fc241d28d62ee12d76dbd0c776aa57a7680f5ad131ff3cd6"
+      }
     },
     {
       "public_id": "p-40a1b5deb01ace83c654da21444a2a12",
@@ -19775,7 +19815,12 @@
         "caption": "Accepted root-hair splines extracted by DIRT/mu (authors' pipeline output) drawn over the classified minimal crop"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-40a1b5deb01ace83c654da21444a2a12/7b8e65424628a4a11615fa79abd5037cb850fe1f23c77cc64cf171be5deb1bc9-f6896b26785eff3a0740d24174a6cc9710d1a0e6d2b0b66d25bf8b6d92134515.json",
+        "notebook_sha256": "7b8e65424628a4a11615fa79abd5037cb850fe1f23c77cc64cf171be5deb1bc9",
+        "preview_sha256": "e234f5bafbd88c3f83360a3514993bdd7c0460df5ae07f132bf3a48d30a90679"
+      }
     },
     {
       "public_id": "p-b97a55bb8bbb7d2c417d59e93e5d4516",
@@ -19816,7 +19861,12 @@
         "caption": "Released sample 2_MH_guangjingmeng_Q1: four multispectral bands (Green/NIR/Red/RedEdge, original released scale) and de-normalized leaf RGB scans (front/back) from the pinned author data release"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-b97a55bb8bbb7d2c417d59e93e5d4516/e3c9f42b3f01f0d511469d1cbe176ed7a2dbbd3c8bdf20c0c56c502fdced4aa7-b3ea6be38deb6f388eda34ddd1d56083fdfe3de339afebc4e99b723617fc2011.json",
+        "notebook_sha256": "e3c9f42b3f01f0d511469d1cbe176ed7a2dbbd3c8bdf20c0c56c502fdced4aa7",
+        "preview_sha256": "5ce57f02c2e7c85c5d3d14bd9c0cb3cfc3aa97044d4416739ec80e606c939ca9"
+      }
     },
     {
       "public_id": "p-41058e99098ae274c6a39440c7891527",
@@ -19892,7 +19942,12 @@
         "caption": "Single-QTL LOD curves for the four recomputed kinematic traits (Haley-Knott regression, 25,000 permutations; dashed lines are per-trait 5% thresholds)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-0bf0233539fc893de37033066ab0742b/cd75ace59b20c40d9db23a5f252e973365e19cac07deb5430678a59c415f7dfa-772f11d94d85d54991b43683ee75e189333482c2575cdd8b882e053b7ca53108.json",
+        "notebook_sha256": "cd75ace59b20c40d9db23a5f252e973365e19cac07deb5430678a59c415f7dfa",
+        "preview_sha256": "57973e13de44c00029293241bf3f79edad285945ae8eb790b77542ce525aaace"
+      }
     },
     {
       "public_id": "p-56f039e4db1a4b4fc54bc0d374cf6957",
@@ -19929,7 +19984,12 @@
         "caption": "Anatomical feature distributions (log10) by CAM phenotype from the authors' merged dataset, reproducing the paper's Figure 2 comparison."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-56f039e4db1a4b4fc54bc0d374cf6957/7bcc0a0267836759bc5056a60141141a8156228b9e4eac3084340e44456fa751-0624862d65ce03c92e11334ae72436c53e94287805fbf00eadbd0d36840958b3.json",
+        "notebook_sha256": "7bcc0a0267836759bc5056a60141141a8156228b9e4eac3084340e44456fa751",
+        "preview_sha256": "63dfdeaf7f9cf06d10c22116d668272bf9db8d1b2cdccd292638aeb858de8b0c"
+      }
     },
     {
       "public_id": "p-4cfdc15d302e98f865ed40ef0d60c000",
@@ -19961,7 +20021,12 @@
         "caption": "Observed net photosynthetic rate (dataset 1a, Chen et al. 2016 Table S4) with the five fitted light-response models (EM, RHM, NHM, MRHM, Repar-RHM)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-4cfdc15d302e98f865ed40ef0d60c000/f6dba921bcb52764338fa9f79ab691418f41499e4dba7894fb5ca5e2b41ff3fb-0b7dd761b4378f79d0bb86fabf48c10efff40a4532418ba640b3ad61f2c022db.json",
+        "notebook_sha256": "f6dba921bcb52764338fa9f79ab691418f41499e4dba7894fb5ca5e2b41ff3fb",
+        "preview_sha256": "7cfeecf6c99b42dd3782c7ca4d4354f8dc8b762ae5cbdd25b66b82a6520595db"
+      }
     },
     {
       "public_id": "p-83013aac61b0b528ba5acaf8a883cb9d",
@@ -19998,7 +20063,12 @@
         "caption": "Ash-gourd leaf samples (authors' released test images): original RGB input vs HSV, CIELAB, and the reproduced Nutrispace conversion"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-83013aac61b0b528ba5acaf8a883cb9d/a4569e7300112154b717681af06b37ad095b36a17446a2cd9460e219f26f2afb-22f308b2ebc7a854689d96d39a744a4440b5590e0042dd55791d886b10de7702.json",
+        "notebook_sha256": "a4569e7300112154b717681af06b37ad095b36a17446a2cd9460e219f26f2afb",
+        "preview_sha256": "cc1019b849fe81ba8f39d28dce9d37393377a4a8dfec075e24a7406238f6c50c"
+      }
     },
     {
       "public_id": "p-2a4a3a2582c1480b4b03d18a14691f17",
@@ -20105,7 +20175,12 @@
         "caption": "Re-created Figure 1 analog: novice average cover-estimation inaccuracy before vs immediately after COVERater training (n=24), violin plots with mean +/- SE bars."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-fdb8c6d7a9e226cbec386d6849bad56f/24b97d58020e025dcb292dd3a4bd1afb083bb21b73ce2e56888427c1e476f1d0-aa1106d5390ce3db4af6401eb448854fab1dcc602f577c87de6294c9dd010c5c.json",
+        "notebook_sha256": "24b97d58020e025dcb292dd3a4bd1afb083bb21b73ce2e56888427c1e476f1d0",
+        "preview_sha256": "31fb837e2e2f2cd3d9f618b0f678d59361acd41256e5cf15737f97f3cda163c6"
+      }
     },
     {
       "public_id": "p-345f92cc65cfd4961920472e9b4c6563",
@@ -20181,7 +20256,12 @@
         "caption": "Fitted light-response curves for dataset 1-1: data with EM, RHM, NHM, MRHM and Repar-RHM IPEC fits, annotated with parameters, RMSE and curvatures"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-bf553950a7e70c3f0bd584871d43a040/70df982400259d008e2849f1e57fb99c16ccdd16bef3858cdc8beebfb9b12dd7-1d4b12b96b85dc5bce23f65b259162823920b37f93b0feeccdb25bf32a047b2b.json",
+        "notebook_sha256": "70df982400259d008e2849f1e57fb99c16ccdd16bef3858cdc8beebfb9b12dd7",
+        "preview_sha256": "da9941a8c0679edc31cd939b401db971370ca038e04f936daa513495128a4492"
+      }
     },
     {
       "public_id": "p-fab935ee321a2d668a5d689a8f28dd46",
@@ -20214,7 +20294,12 @@
         "caption": "Held-out test WAP/MAP/WR by model (LDA, RFC on LDA transform, PLSDA) and resampling scheme (raw, RAS, SMOTE) for N and K status classification, generated from the executed run"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-fab935ee321a2d668a5d689a8f28dd46/e6c8c1253a8996013f70bbad4f241e08ab921922e276dd36bac95b3ae90376e9-49daead314e587d4a1bb042d349b3230b7a9a0176446fa51b8213653fb80760b.json",
+        "notebook_sha256": "e6c8c1253a8996013f70bbad4f241e08ab921922e276dd36bac95b3ae90376e9",
+        "preview_sha256": "a9cfe487c32fff1c761732f4300062d715f0b223f9a49735db4a3122b83e8020"
+      }
     },
     {
       "public_id": "p-99aa85ebfdcd35176425fc259f95b6fa",
@@ -20250,7 +20335,12 @@
         "caption": "RedEdge reference band of RafanoSet scene IMG_0081 with the manual wild-radish ground-truth mask overlay (green) and the VIA-rebuilt mask outline (magenta)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-99aa85ebfdcd35176425fc259f95b6fa/d64b857e95fc51dbfb6e3b391d46af10bf95c572f46d52c137c4c9de6cd69940-2778fd8a4dfdeb745e73ea42954e12ec35819b6fd3ba3eb3479fc896682d1a0d.json",
+        "notebook_sha256": "d64b857e95fc51dbfb6e3b391d46af10bf95c572f46d52c137c4c9de6cd69940",
+        "preview_sha256": "a2cecbab35345a245009e9cba00f198430635eafd6f0d9bd75ef398389e7b19a"
+      }
     },
     {
       "public_id": "p-7939dd81520fd0e355f37dc06e3bcdf0",
@@ -20363,7 +20453,12 @@
         "caption": "Prediction abilities of the reproduced one-sided IPK-to-ICARDA winter TGW prediction versus the authors' published reference outputs (error bars: author bootstrap SEs)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-d3395c0d7f496aed30afb199fc994c4c/d6851657775bb1add4b257006b841d19f0db6f23ab9f9a06df49b94a2153b03e-aa24151846de147c99fddeeae4142738c8d296e837567b71761f76143fca4054.json",
+        "notebook_sha256": "d6851657775bb1add4b257006b841d19f0db6f23ab9f9a06df49b94a2153b03e",
+        "preview_sha256": "48949138e6b015cbbd3431869d5358cb272e5fd8980cc9dee227d15e23083b31"
+      }
     },
     {
       "public_id": "p-ba7b4a7b798d192eac31efd430683659",
@@ -20405,7 +20500,12 @@
         "caption": "Authors' Fig. A1 regenerated on test tile ts_000000000014: NIR-R-G input, ground truth, YOLO baseline, +OLSC refined mask, and TP/FP/FN error map."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-ba7b4a7b798d192eac31efd430683659/b5d21861286ea6fbe700b0b95b9059230d08284e8f96ff70c7a177714aa958a7-d3fd7a99e4d5473de18fdb53adf7cda76a2007de0c270fdbadbd4efc8a303647.json",
+        "notebook_sha256": "b5d21861286ea6fbe700b0b95b9059230d08284e8f96ff70c7a177714aa958a7",
+        "preview_sha256": "643c1ea04fd9f6377feaa905f14157c69218b80c90616c8ffb4413b588bcc020"
+      }
     },
     {
       "public_id": "p-740b7651673adf7e91b552c243e869ea",
@@ -20530,7 +20630,12 @@
         "caption": "Reproduced Figure 1: Spring32 total/primary/lateral root length trajectories (mean +/- SE) under high, low, trace, and zero nitrate over days 5-17"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-918533d0f7ed411af366075038a27dce/2fa2b4350c4c2bdbca8c9d8c125e9cd93401541e7163c5f01b3e2268af8b851f-3813bbd41346a7f9009032d3ad8d05aed5ffca21fa19a48ba39d5bd09cdd680c.json",
+        "notebook_sha256": "2fa2b4350c4c2bdbca8c9d8c125e9cd93401541e7163c5f01b3e2268af8b851f",
+        "preview_sha256": "da63bb0ce0c09a852782f89d810c6fba84caa755aef03fb91cc629f448d3bc6c"
+      }
     },
     {
       "public_id": "p-eda9fc02d8009d4d148f9d991a6522a5",

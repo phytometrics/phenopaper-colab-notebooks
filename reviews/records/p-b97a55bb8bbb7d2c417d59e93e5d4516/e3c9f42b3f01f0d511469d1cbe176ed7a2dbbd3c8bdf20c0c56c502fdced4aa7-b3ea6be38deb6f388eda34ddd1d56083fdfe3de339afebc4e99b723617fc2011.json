@@ -1,0 +1,37 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b97a55bb8bbb7d2c417d59e93e5d4516",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "e3c9f42b3f01f0d511469d1cbe176ed7a2dbbd3c8bdf20c0c56c502fdced4aa7",
+  "preview_sha256": "5ce57f02c2e7c85c5d3d14bd9c0cb3cfc3aa97044d4416739ec80e606c939ca9",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The notebook runs the public-data utilities, not the paper's model or a performance reproduction. Saved outputs support the integrity summary and demonstration folds, but the checkout log is clipped and the test exit code does not establish which tests ran. No paper passages were supplied to verify paper-specific claims.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          8,
+          18
+        ],
+        "evidence": "The checkout transcript ends before detached checkout and the printed commit and array count. The loader and integrity CLI report thirteen samples across three gardens, but the test output retains only a zero exit code, which can also occur when no tests are discovered.",
+        "change": "Retain the complete checkout and verbose test logs from a fresh Colab CPU run, including test standard error. Keep the existing loader and integrity outputs.",
+        "acceptance": "Saved outputs show the asserted commit, thirty-nine downloaded arrays, successful loader and integrity checks, and a nonzero test count with named tests and a passing suite summary."
+      }
+    ]
+  }
+}

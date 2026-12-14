@@ -1,0 +1,81 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-0bf0233539fc893de37033066ab0742b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "cd75ace59b20c40d9db23a5f252e973365e19cac07deb5430678a59c415f7dfa",
+  "preview_sha256": "57973e13de44c00029293241bf3f79edad285945ae8eb790b77542ce525aaace",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes four traits from published profiles and shows data-derived QTL peaks. It does not establish paper-level agreement: the main scan log is clipped, the PC1 trait correlations are undefined, and the trait distribution panel is empty.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          14,
+          26,
+          28,
+          30,
+          32,
+          33
+        ],
+        "evidence": "Cell 26 correlates string-indexed PC scores with integer-indexed traits and returns undefined values. The main R log clips during installation; the printed peak table supports downstream execution but does not verify completion of the requested permutations.",
+        "change": "Align RIL identifiers and report paired sample sizes, or remove the optional PC1 analysis and its success claim. Skip empty profiles explicitly and retain compact completion logs from a clean run.",
+        "acceptance": "A clean run shows fit counts, R exit status, completed permutations and generated artifacts. If retained, both PC1 comparisons report finite correlations with matched sample sizes."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          11,
+          12,
+          21,
+          22
+        ],
+        "evidence": "The input preview identifies File S2, but the claim that the three selected lines span the population is unsupported. The population overview calls its velocity curves averaged profiles even though the code plots fitted predictions.",
+        "change": "Document how the preview lines were selected and distinguish measured averaged profiles, fitted curves and derived REGR in the captions.",
+        "acceptance": "The preview gives a reproducible selection rule or labels the lines as illustrative, and the population panels explicitly identify their curves as model-derived."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          18,
+          22,
+          30
+        ],
+        "evidence": "Cell 22 has a visibly empty distribution panel and no plotting call for it. Cell 18 provides units and identity lines. The thumbnail conveys the QTL result, but the saved cell 30 PNG was not attached and could not be visually checked.",
+        "change": "Plot the four trait distributions on separate labeled scales and provide a decodable export of the notebook LOD figure.",
+        "acceptance": "The updated figures show populated distributions with units and a readable LOD plot with chromosome labels, centimorgan positions and permutation thresholds."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          14,
+          16,
+          20,
+          27,
+          28,
+          30,
+          32,
+          33
+        ],
+        "evidence": "No holdout is needed for this population scan. Methods 4.2 is cited but unavailable, permutations are unseeded, and the File S1 baseline compares significant peaks with unrestricted maxima. Section 2.1 agreement is overstated: the computed minimum correlation is zero point one three, below the cited zero point five one.",
+        "change": "Seed and log the full permutation run, check fit convergence, and compare like-for-like peaks on a verified common map. Provide the cited paper passages or qualify comparisons as unverified, and report correlation discrepancies explicitly.",
+        "acceptance": "Outputs show the seed, software version, matched RIL counts, fit status and twenty-five thousand completed permutations per trait. A complete File S1 comparison uses the same peak criteria and separates observed agreement from unverified paper claims."
+      }
+    ]
+  }
+}

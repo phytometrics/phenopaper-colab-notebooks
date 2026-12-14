@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-19f5838f5218cbfdc86bd1f4a224d278",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "4da6b95bb9226f9c481e835f4c6065b6dccb759b5fe2d28020313ffdcab2567d",
+  "preview_sha256": "370d0a18ccc5a81f69f80322a98b83d55a0bc9cd678d3a437efb06fce72a81fb",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support execution of the released R analysis on the three verified databases, but do not establish agreement with the paper. Fix the HTML option placement and the added growth summary, and provide complete, readable figure and table evidence. Detector training is out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "not_applicable",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          11,
+          14,
+          15,
+          17,
+          19,
+          28
+        ],
+        "evidence": "The analysis reports success, but the HTML table option is set in the extraction process only and does not carry into the separate analysis process. The saved download and artifact logs are clipped, leaving the Rmd checksum result and complete table inventory unconfirmed.",
+        "change": "Set the HTML table option in the process that sources the extracted code. Run in an empty work directory and save a compact verification record.",
+        "acceptance": "A fresh run shows all four checksum matches, successful analysis, and a complete manifest of newly generated, readable figure and table PDFs."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          12,
+          26,
+          27
+        ],
+        "evidence": "The added growth summary labels its rates as millimeters per day while the input preview documents centimeters and the calculation shows no conversion. It also filters before calculating lags and assumes six-hour intervals without checking timestamps.",
+        "change": "Remove the added summary or verify source units, sort observations by root and timestamp, handle gaps explicitly, and check the calculation against the released R code before claiming equivalence.",
+        "acceptance": "The summary is removed or a worked example verifies the unit conversion, lag and filtering rules, elapsed time, and agreement with the stated method."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          19,
+          21,
+          23,
+          25,
+          28
+        ],
+        "evidence": "The NMDS thumbnail is meaningful, but the attached co-occurrence plot is hard to read at review size. Only selected renderings were inspectable; the PNG skipped by preflight was not inspected. Display loops select the first page even though conversion lists a second Sankey page. Paper comparators were not supplied.",
+        "change": "Provide legible renders of every relevant page and captions with units and comparison groups. Compare key outputs with cited paper figures or tables where available, and distinguish unverified agreement from successful generation.",
+        "acceptance": "Reviewable pages show readable labels, units where applicable, and comparison groups. Paper agreement is documented with concrete comparisons and locators, or the claim is explicitly limited to generating the release outputs."
+      }
+    ]
+  }
+}
