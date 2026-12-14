@@ -24315,6 +24315,45 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-edfbf4d8b33577ad4639e0e15e7af1f4",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Crop Leaf Lesion Phenotyping with a Linear-Complexity RWKV Network: Accuracy Limits and Applicability",
+      "journal": "Plants",
+      "authors": [
+        "Shutong Hou",
+        "Jiani Zhang",
+        "Jingpeng Chai",
+        "Zeyu Fan",
+        "Xiongwei He"
+      ],
+      "doi": "10.3390/plants15243932",
+      "compute": "CPU",
+      "validated_on": "2026-12-14",
+      "demonstration": "Operator-level reproduction of the paper's pure-PyTorch WKV scan: author self-check, CUDA-kernel non-equivalence audit, linear-complexity timing, denominator-cancellation probe, and a random-weights A0/FULL forward smoke test; no trained checkpoints exist, so the paper's accuracy numbers are not reproduced.",
+      "semantic_tags": [
+        "organ:leaf",
+        "organ:seed",
+        "task:object_detection",
+        "task:segmentation",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "Measured CPU wall time of the author's vectorised WKV scan versus the explicit O(T^2) definition as sequence length grows (log-log), showing linear versus quadratic scaling",
+        "caption": "Measured CPU wall time of the author's vectorised WKV scan versus the explicit O(T^2) definition as sequence length grows (log-log), showing linear versus quadratic scaling"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
