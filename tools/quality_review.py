@@ -26,7 +26,8 @@ import review_records as records
 
 REPO = Path(__file__).resolve().parents[1]
 ORIGIN = "https://github.com/phytometrics/phenopaper-colab-notebooks.git"
-CONSOLE_MODEL = "gpt-6.2-sol"
+CONSOLE_MODEL = "gpt-6.3-astra"
+CONSOLE_INPUT_USD, CONSOLE_OUTPUT_USD = review_model.console_rates(CONSOLE_MODEL)
 GLM_MODEL = "GLM-5.3-Flash"
 MAX_NOTEBOOK = 25_000_000
 MAX_PROMPT = 95_000
@@ -356,8 +357,9 @@ def review(args, entry, original, preview):
     previous = records.load_record(args.before_review, args.public_id, original) if args.before_review else None
     preview = args.candidate_preview.read_bytes() if args.candidate_preview else (None if args.candidate else preview)
     if args.candidate and (not previous or previous["result"]["decision"] != "revise"
-                           or previous["source_commit"] != args.commit or previous["model"] != f"opencode/{args.model}"):
-        raise ValueError("Re-review requires the actionable review for this source and the same independent model")
+                           or previous["source_commit"] != args.commit
+                           or not records.compatible_review_models(previous["model"], f"opencode/{args.model}")):
+        raise ValueError("Re-review requires an actionable review for this source and compatible independent models")
     if args.candidate and notebook == original:
         raise ValueError("Candidate must differ from the original")
     verified = getattr(args,"verified_execution",None)
@@ -777,11 +779,15 @@ def main():
     if args.command in {"review", "vision-canary"}:
         if not records.MODEL.fullmatch(args.model) or "/" in args.model or not args.model.startswith("gpt-"):
             raise ValueError("Choose an exact OpenCode Console GPT model ID")
-        if args.model != CONSOLE_MODEL and (args.input_usd is None or args.output_usd is None):
-            raise ValueError("Supply verified rates for a model other than GPT-6.2 Sol")
+        known_rates = review_model.CONSOLE_RATES.get(args.model)
+        if known_rates is None and (args.input_usd is None or args.output_usd is None):
+            raise ValueError("Supply verified rates for a model without built-in prices")
         # MAX_PROMPT plus the four bounded image reserves stays below 272K.
-        args.input_usd = args.input_usd if args.input_usd is not None else Decimal(2)
-        args.output_usd = args.output_usd if args.output_usd is not None else Decimal(10)
+        if known_rates is not None:
+            if args.input_usd is None:
+                args.input_usd = known_rates[0]
+            if args.output_usd is None:
+                args.output_usd = known_rates[1]
         if args.command == "vision-canary":
             if not preview:
                 raise ValueError("Choose a published notebook with a preview")

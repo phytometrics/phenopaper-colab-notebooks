@@ -149,7 +149,7 @@ def checked_bundle(folder):
     draft,report,hardware,runs,output,index,preview,_=gather(folder,pid,entry,original,old_preview,before,commit)
     after=records.load_record(folder/"after.json",pid,output)
     if (before["result"]["decision"]!="revise" or after["result"]["decision"]!="pass"
-            or before["source_commit"]!=commit or before["model"]!=after["model"]
+            or before["source_commit"]!=commit or not records.compatible_review_models(before["model"], after["model"])
             or after["source_commit"]!=commit or after["parent_sha256"]!=val.sha(original)
             or after["preview_sha256"]!=val.sha(preview) or val.read(folder/"preview.png")!=preview
             or manifest["draft_sha256"]!=val.sha(draft) or manifest["output_sha256"]!=val.sha(output)
