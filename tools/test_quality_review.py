@@ -461,6 +461,7 @@ class IndependentQualityTest(unittest.TestCase):
             self.assertEqual(json.loads(text), {"image": True})
             url, body, key = upstream.call_args.args
             self.assertEqual(url, "https://opencode.ai/inference/openai/v1/responses")
+            self.assertEqual(body["reasoning"], {"effort": "medium"})
             self.assertEqual(body["input"][0]["content"][1]["type"], "input_image")
             self.assertFalse(body["store"])
             self.assertEqual(key, "console-fixture")
