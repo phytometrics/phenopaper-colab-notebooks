@@ -151,6 +151,31 @@ class IndependentQualityTest(unittest.TestCase):
             self.assertEqual(quality.normalize_review_lines(result_two)["summary"], "Checked data on a fresh runtime")
             self.assertEqual(json.loads((root/"provider-receipt.json").read_text())["result"]["summary"], payload["summary"])
 
+    def test_astra_rereviews_a_sol_candidate_and_records_the_actual_model(self):
+        original, revised = nb(), nb("print(2)")
+        entry = {"title": "Example", "demonstration": "Small execution check"}
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            before = record(original, None, True)
+            before["model"] = "opencode/gpt-6.2-sol"
+            review_path = root/"before.json"
+            records.dump(review_path, before)
+            candidate = root/"candidate.ipynb"
+            candidate.write_bytes(revised)
+            args = SimpleNamespace(candidate=candidate, before_review=review_path, public_id=PID,
+                commit=SHA, model=quality.CONSOLE_MODEL, candidate_preview=None, send_public_images=False,
+                public_evidence=None, output_root=root)
+            with patch.object(quality, "review_response", return_value=result()) as response:
+                quality.review(args, entry, original, None)
+                args.model = "gpt-6.2-astra"
+                with self.assertRaisesRegex(ValueError, "compatible independent models"):
+                    quality.review(args, entry, original, None)
+                response.assert_called_once()
+            saved_path = records.record_path(root, {"public_id": PID, "notebook_sha256": records.digest(revised)}, cache=True)
+            saved = records.load_record(saved_path, PID, revised)
+            self.assertEqual(saved["model"], "opencode/gpt-6.3-astra")
+            self.assertEqual(saved["parent_sha256"], records.digest(original))
+
     def test_schema_rejects_unfounded_findings_and_private_text(self):
         value = result(True)
         value["findings"][0]["cells"] = [9]
@@ -451,16 +476,20 @@ class IndependentQualityTest(unittest.TestCase):
             auth.chmod(0o600)
             key = model.console_key(auth)
             self.assertEqual(key, "console-fixture")
-            reply = {"model": VERSION, "status": "completed", "usage": {"input_tokens": 100, "output_tokens": 10},
+            reviewer = "gpt-6.3-astra"
+            self.assertEqual(quality.CONSOLE_MODEL, reviewer)
+            reply = {"model": reviewer, "status": "completed", "usage": {"input_tokens": 100, "output_tokens": 10},
                      "output": [{"type": "reasoning"}, {"type": "message", "content": [
                          {"type": "output_text", "text": '{"image":true}'}
                      ]}]}
             with patch.object(model, "upstream", return_value=reply) as upstream:
-                text = model.complete_console(VERSION, "inspect", ["data:image/png;base64,fixture"], key,
-                                              budget=(Path(folder)/"budget", Decimal(4), Decimal(15)))
+                text = model.complete_console(quality.CONSOLE_MODEL, "inspect", ["data:image/png;base64,fixture"], key,
+                                              budget=(Path(folder)/"budget", quality.CONSOLE_INPUT_USD, quality.CONSOLE_OUTPUT_USD))
             self.assertEqual(json.loads(text), {"image": True})
             url, body, key = upstream.call_args.args
             self.assertEqual(url, "https://opencode.ai/inference/openai/v1/responses")
+            self.assertEqual(body["model"], reviewer)
+            self.assertEqual(body["reasoning"], {"effort": "low"})
             self.assertEqual(body["input"][0]["content"][1]["type"], "input_image")
             self.assertFalse(body["store"])
             self.assertEqual(key, "console-fixture")

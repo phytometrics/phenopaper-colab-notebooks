@@ -21,6 +21,10 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def compatible_review_models(before, after):
+    return before == after or (before, after) == ("opencode/gpt-6.2-sol", "opencode/gpt-6.3-astra")
+
+
 def dump(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -202,7 +206,7 @@ def archive_revision(repo, old_entry, old, old_preview, new, before, after, old_
             or digest(new) != after["notebook_sha256"] or after["parent_sha256"] != digest(old)
             or before["source_commit"] != after["source_commit"]
             or before["result"]["decision"] != "revise" or after["result"]["decision"] != "pass"
-            or before["model"] != after["model"] or digest(old) == digest(new)):
+            or not compatible_review_models(before["model"], after["model"]) or digest(old) == digest(new)):
         raise ValueError("Revision requires a pinned actionable review and an independent pass on the changed notebook")
     plain(revision_summary, 1000)
     root = repo / "archive" / pid

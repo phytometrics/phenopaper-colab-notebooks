@@ -52,6 +52,21 @@ class WorkerQueueTest(unittest.TestCase):
         self.assertIsNone(worker.claim(self.db,"revision",self.now))
         self.assertEqual(self.row(self.old)["revision_rank"],32)
 
+    def test_reviewer_upgrade_keeps_persisted_queue_and_candidate_ids(self):
+        notebook, preview, _ = self.baseline[self.old]
+        source = "a"*40
+        legacy_id = worker.records.digest(
+            f"{self.old}:{notebook}:{preview}:{worker.records.RUBRIC}:gpt-6.2-sol".encode())
+        worker.sync(self.db,self.baseline,source,self.now,self.baseline)
+        self.assertEqual(self.row(self.old)["id"],legacy_id)
+        with self.db:
+            self.db.execute("UPDATE versions SET review='revise',revision='validation_passed',record='legacy.json'")
+        worker.sync(self.db,self.baseline,"b"*40,self.now+1)
+        row = self.row(self.old)
+        self.assertEqual((row["id"],row["review"],row["revision"],row["record"]),
+                         (legacy_id,"revise","validation_passed","legacy.json"))
+        self.assertEqual(worker.candidate_path(self.root,row).parent.name,legacy_id)
+
     def test_lagging_worker_follows_public_source_before_claiming_a_new_revision(self):
         old_commit, published_commit = "a"*40, "b"*40
         worker.sync(self.db,self.baseline,published_commit,self.now,self.baseline)

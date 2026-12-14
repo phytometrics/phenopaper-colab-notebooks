@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
-from decimal import Decimal
 import fcntl
 import json
 import os
@@ -98,7 +97,8 @@ def inventory(commit):
 
 
 def key(pid, notebook_blob, preview_blob):
-    return records.digest(f"{pid}:{notebook_blob}:{preview_blob}:{records.RUBRIC}:{quality.CONSOLE_MODEL}".encode())
+    # Preserve the deployed queue IDs and their draft paths across reviewer upgrades.
+    return records.digest(f"{pid}:{notebook_blob}:{preview_blob}:{records.RUBRIC}:gpt-6.2-sol".encode())
 
 
 def sync(db, versions, commit, now, baseline=None):
@@ -223,7 +223,8 @@ def reserve(db, row, amount, cap, month_cap, backfill_cap, now):
 
 
 def reconcile_charge(db,ticket,reserved,used,model,input_tokens,output_tokens):
-    if not 0<used<=reserved or (input_tokens*2+output_tokens*10)!=used:
+    input_rate, output_rate = quality.review_model.console_rates(model)
+    if not 0<used<=reserved or input_tokens*input_rate+output_tokens*output_rate!=used:
         raise ValueError("Console settlement does not match configured rates")
     with db:
         db.execute("BEGIN IMMEDIATE")
@@ -551,7 +552,8 @@ def prior_candidate_findings(folder, pid, entry, original, old_preview, before):
         path = records.record_path(folder/"rereview",identity,cache=True)
     prior = records.load_record(path,pid,output)
     if (prior["source_commit"] != commit or prior["parent_sha256"] != val_digest(original)
-            or prior["model"] != before["model"] or prior["result"]["decision"] != "revise"):
+            or not records.compatible_review_models(before["model"], prior["model"])
+            or prior["result"]["decision"] != "revise"):
         raise ValueError("Prior re-review does not match the source of this repair")
     return prior["result"]["findings"]
 
@@ -597,7 +599,8 @@ def rereview_one(db,root,row,args):
         raise ValueError("The executed draft is not the current queued version")
     repair_findings = prior_candidate_findings(folder.parent,row["pid"],entry,original,old_preview,before) if folder.name=="repair" else []
     paper = publication_evidence(root,row,entry,original)
-    cache = folder/("rereview-v2-" + records.digest(paper.encode()) if paper else "rereview-v2")
+    cache_identity = json.dumps([quality.CONSOLE_MODEL, paper], ensure_ascii=False).encode()
+    cache = folder/("rereview-v2-" + records.digest(cache_identity))
     cache.mkdir(mode=0o700,exist_ok=True)
     preview_file = cache/"preview.png"
     preview_file.write_bytes(preview)
@@ -615,8 +618,8 @@ def rereview_one(db,root,row,args):
         "preview_saved_png_cell":cell,"preview_sha256":val_digest(preview)}
     quality.review(SimpleNamespace(commit=commit,public_id=row["pid"],candidate=runs[hw][0]/"candidate_output.ipynb",
         before_review=before_path,candidate_preview=preview_file,send_public_images=True,public_evidence=None,paper_evidence=paper,
-        output_root=cache,opencode=args.opencode,model=quality.CONSOLE_MODEL,input_usd=Decimal(2),
-        output_usd=Decimal(10),reserve_call=take_budget,settle_call=settle_for(root),verified_execution=receipt,
+        output_root=cache,opencode=args.opencode,model=quality.CONSOLE_MODEL,input_usd=quality.CONSOLE_INPUT_USD,
+        output_usd=quality.CONSOLE_OUTPUT_USD,reserve_call=take_budget,settle_call=settle_for(root),verified_execution=receipt,
         repair_findings=repair_findings,durable_provider_response=True,
         asset_labels=release.verified_png_labels(output,preview,cell)),entry,original,old_preview)
     path = records.record_path(cache,{"public_id":row["pid"],"notebook_sha256":val_digest(output)},cache=True)
@@ -698,13 +701,14 @@ def finish_review(db, row, path, review):
 
 def review_one(db, root, row, args):
     entry, original, preview = quality.source(row["commit_sha"],row["pid"])
-    out = root/"review-runs"/row["id"]
+    out = root/"review-runs"/row["id"]/quality.CONSOLE_MODEL
     # Automatic upload is limited to the published notebook and its public
     # saved outputs. It cannot accept private excerpts or an arbitrary image path.
     clean = SimpleNamespace(commit=row["commit_sha"],public_id=row["pid"],candidate=None,before_review=None,
                             candidate_preview=None,send_public_images=True,public_evidence=None,
                             output_root=out,opencode=args.opencode,model=quality.CONSOLE_MODEL,
-                            input_usd=Decimal(2),output_usd=Decimal(10),durable_provider_response=True)
+                            input_usd=quality.CONSOLE_INPUT_USD,output_usd=quality.CONSOLE_OUTPUT_USD,
+                            durable_provider_response=True)
     # The relay executes on its own thread, so open a short-lived budget connection.
     def take_budget(amount):
         other = connect(root)
@@ -747,6 +751,7 @@ def verify_revision_draft(original, candidate):
 def status(db):
     summary = {k:dict(Counter(row[0] for row in db.execute(f"SELECT {k} FROM versions WHERE active=1")))
                for k in ("review","revision")}
+    summary["review_profile"] = {"model":quality.CONSOLE_MODEL, "reasoning_effort":quality.review_model.CONSOLE_REASONING_EFFORT}
     day, month = utc_periods(int(time.time()))
     daily, monthly, backfill_used = db.execute("""SELECT
         COALESCE(SUM(CASE WHEN at>=? THEN micros END),0), COALESCE(SUM(micros),0),

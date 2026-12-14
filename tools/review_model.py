@@ -17,6 +17,11 @@ import sys
 from urllib import error, request
 
 CONSOLE = "https://opencode.ai/inference/openai/v1/responses"
+CONSOLE_RATES = {
+    "gpt-6.3-astra": (Decimal(8), Decimal(40)),
+    "gpt-6.2-sol": (Decimal(2), Decimal(10)),
+}
+CONSOLE_REASONING_EFFORT = "low"
 GLM = "http://127.0.0.1:8020/v1/chat/completions"
 MAX_OUTPUT = 4096
 GLM_MAX_OUTPUT = 6144
@@ -24,6 +29,13 @@ GLM_HTTP_TIMEOUT = 360
 GLM_OPENCODE_TIMEOUT = 395
 CONSOLE_OPENCODE_TIMEOUT = 300
 MAX_RESPONSE = 1_000_000
+
+
+def console_rates(model):
+    for name, rates in CONSOLE_RATES.items():
+        if model == name or model.startswith(name + "-"):
+            return rates
+    raise ValueError("Unknown Console model rates")
 
 
 class RevisionOutputError(ValueError):
@@ -151,7 +163,7 @@ def complete_console(model, prompt, images, key, *, budget, max_output=MAX_OUTPU
         {"type": "input_text", "text": prompt},
         *({"type": "input_image", "image_url": image, "detail": "high"} for image in images),
     ]}], "stream": False, "store": False, "max_output_tokens": max_output,
-        "reasoning": {"effort": "low"}, "text": {"format": {"type": "json_object"}}}
+        "reasoning": {"effort": CONSOLE_REASONING_EFFORT}, "text": {"format": {"type": "json_object"}}}
     result = upstream(CONSOLE, body, key)
     served = result.get("model")
     if not isinstance(served, str) or (served != model and not served.startswith(model + "-")):

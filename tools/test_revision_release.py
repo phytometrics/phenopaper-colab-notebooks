@@ -36,8 +36,10 @@ class RevisionRelease(unittest.TestCase):
             run.mkdir()
             (folder/"draft.ipynb").write_bytes(draft)
             source = record(original,None,True)
+            source["model"] = "opencode/gpt-6.2-sol"
             source["result"]["findings"][0]["cells"] = [0]
             after = record(output,image,False,original)
+            after["model"] = "opencode/gpt-6.3-astra"
             val.durable_json(folder/"before.json",source)
             val.durable_json(folder/"after.json",after)
             e = val.verify_output(draft,output,history,"CPU",0)
@@ -123,6 +125,7 @@ class RevisionRelease(unittest.TestCase):
             base=git("rev-parse","HEAD")
             git("update-ref","refs/remotes/origin/main",base)
             before,after=record(initial,old_png,True),record(revised,new_png,False,initial)
+            before["model"], after["model"] = "opencode/gpt-6.2-sol", "opencode/gpt-6.3-astra"
             before["source_commit"]=after["source_commit"]=base
             before["result"]["findings"][0]["cells"]=[0]
             records.archive_revision(repo,entry,initial,old_png,revised,before,after,base,"Verified revision")
@@ -179,9 +182,13 @@ class RevisionRelease(unittest.TestCase):
             row=db.execute("SELECT * FROM versions").fetchone()
             first=worker.reserve(db,row,300,1000,3000,500,10)
             uncertain=worker.reserve(db,row,200,1000,3000,500,10)
+            astra=worker.reserve(db,row,700,1800,3000,1800,10)
             self.assertTrue(worker.reconcile_charge(db,first,300,100,"gpt-6.2-sol",45,1))
             self.assertFalse(worker.reconcile_charge(db,first,300,100,"gpt-6.2-sol",45,1))
-            self.assertEqual(dict(db.execute("SELECT id,micros FROM reservations")),{first:100,uncertain:200})
+            with self.assertRaisesRegex(ValueError,"configured rates"):
+                worker.reconcile_charge(db,astra,700,100,"gpt-6.3-astra",45,1)
+            self.assertTrue(worker.reconcile_charge(db,astra,700,400,"gpt-6.3-astra-fixture",45,1))
+            self.assertEqual(dict(db.execute("SELECT id,micros FROM reservations")),{first:100,uncertain:200,astra:400})
             db.close()
 
 
