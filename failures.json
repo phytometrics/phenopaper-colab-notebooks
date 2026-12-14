@@ -2,6 +2,94 @@
   "schema_version": 1,
   "failures": [
     {
+      "public_id": "p-9411c460545ef2d8274df1d55e4b84e4",
+      "title": "p-9411c460545ef2d8274df1d55e4b84e4",
+      "journal": null,
+      "authors": [],
+      "investigation_run_id": "p-9411c460545ef2d8274df1d55e4b84e4-20261213T144905Z-2786215",
+      "run_id": "p-9411c460545ef2d8274df1d55e4b84e4",
+      "status": "failed",
+      "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-12-14T05:00:39.970Z] ! permission requested: external_directory (/tmp/*); auto-rejecting | [2026-12-14T05:00:39.979Z] ✗ mkdir -p /home/phyto/phenotyping-colab/runs/p-9411c460545ef2d8274df1d55e4b84e4-20261214T050000Z-{sources,notes,logs,deliverables} && mv /home/phyto/phenotyping-colab/runs/p-9411c460545ef2d8274df1d55e4b84e4-20261 | [2026-12-14T05:00:39.979Z] Error: The user rejected permission to use this specific tool call. | Required queue-result.json is unavailable or invalid: FileNotFoundError",
+      "created_on": "2026-12-14"
+    },
+    {
+      "public_id": "p-df702b34bddc0f00b126f83e19b72135",
+      "title": "Using computer vision on herbarium specimen images to discriminate among closely related horsetails ( Equisetum ).",
+      "journal": "Applications in plant sciences",
+      "authors": [
+        "Pryer KM, Tomasi C, Wang X, Meineke EK, Windham MD."
+      ],
+      "investigation_run_id": "p-df702b34bddc0f00b126f83e19b72135-20261213T031709Z-2141708",
+      "run_id": "p-df702b34bddc0f00b126f83e19b72135-20261213T034848Z",
+      "status": "failed",
+      "reason": "Reproduction pipeline executed end-to-end twice on fresh Colab T4 runtimes with error-free scientific cells; 5-NN on the paper's aH/aL features matched Table 4 exactly (27/30 = 90%). Two display-only string bugs in notebook-authored text required repairs; the 3-session budget was exhausted before the final corrected source (one print/title line, no scientific change) could be re-executed on a fresh runtime. Published nothing; corrected source with cleared outputs in deliverables/; resume instructions in notes/RESUME.md.",
+      "created_on": "2026-12-13",
+      "notebook_path": "notebooks/unverified/p-df702b34bddc0f00b126f83e19b72135.ipynb"
+    },
+    {
+      "public_id": "p-510adfb937cc881bec27ef12fd7304bf",
+      "title": "A 3D grain-level phenotypic extraction framework for rice using contour-guided NeRF reconstruction and mamba-based point cloud segmentation",
+      "journal": "Plant Methods",
+      "authors": [
+        "Fang Qu",
+        "He Huang",
+        "Wentao Song",
+        "Wei Zhang",
+        "Lifang Wu",
+        "Caiguo Tang",
+        "Junqing Zhang",
+        "Youqiang Sun"
+      ],
+      "investigation_run_id": "p-510adfb937cc881bec27ef12fd7304bf-20261209T222143Z-1809669",
+      "run_id": "p-510adfb937cc881bec27ef12fd7304bf-20261210T041215Z-1000",
+      "status": "failed",
+      "reason": "PRSNet grain instance segmentation: the authors' released checkpoint/config/tools/test.py run end to end on Colab T4, but the top-level model glue (InstancePointTransformer, WheelSegDataset, utils.py, MaskDataCriterion, NormalizePointsColor1, LoadBox3D) is unpublished and the AI reconstruction does not reproduce the author reference metrics (best attempt all_ap 0.0125 vs result.log 0.9038; two coordinate conventions tested: 0.0125 / 0.0009). The corrected final notebook (v3, with the pscan_chunked append fix) could not be fully executed on a fresh runtime because the 3-session budget was spent; the v2 fresh run covered env setup, pinned code assembly, data download/conversion and the input preview, and its later cells failed only on the now-fixed patch. Delivered as an UNVERIFIED/INCOMPLETE reference per operator policy; execution-verified publisher not invoked.",
+      "created_on": "2026-12-10",
+      "notebook_path": "notebooks/unverified/p-510adfb937cc881bec27ef12fd7304bf.ipynb"
+    },
+    {
+      "public_id": "p-89f614f4a29ef7d07f0ce0b5b88f3d72",
+      "title": "Neighbor QTL: an interval mapping method for quantitative trait loci underlying plant neighborhood effects.",
+      "journal": "G3 (Bethesda, Md.)",
+      "authors": [
+        "Sato Y, Takeda K, Nagano AJ."
+      ],
+      "investigation_run_id": "p-89f614f4a29ef7d07f0ce0b5b88f3d72-20261209T095838Z-1076769",
+      "run_id": "p-89f614f4a29ef7d07f0ce0b5b88f3d72-20261209T101557Z-306d7e03",
+      "status": "failed",
+      "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-12-09T10:57:05.105Z] ✗ cd /home/phyto/phenotyping-colab/runs/p-89f614f4a29ef7d07f0ce0b5b88f3d72-20261209T101557Z-306d7e03/logs && mv ../deliverables/p-89f614f4a29ef7d07f0ce0b5b88f3d72_output.ipynb diag1_failed_output.ipynb && cp diag_ | [2026-12-09T10:57:05.106Z] Error: The user rejected permission to use this specific tool call. | [2026-12-09T10:57:06.472Z] Archiving the failed diagnostic output, then re-running the repaired notebook in the same diagnostic session (packages already installed there, so this validates all repaired stages quickly). | Required queue-result.json is unavailable or invalid: FileNotFoundError",
+      "created_on": "2026-12-09",
+      "notebook_path": "notebooks/unverified/p-89f614f4a29ef7d07f0ce0b5b88f3d72.ipynb"
+    },
+    {
+      "public_id": "p-85b014c4d768cf96717a4e3d4516702d",
+      "title": "ChroMo , an Application for Unsupervised Analysis of Chromosome Movements in Meiosis.",
+      "journal": "Cells",
+      "authors": [
+        "León-Periñán D, Fernández-Álvarez A."
+      ],
+      "investigation_run_id": "p-85b014c4d768cf96717a4e3d4516702d-20261206T160135Z-1139034",
+      "run_id": "p-85b014c4d768cf96717a4e3d4516702d-20261207T052031Z",
+      "status": "failed",
+      "reason": "Fresh Colab CPU validation failed on dependency completeness, and the 3-session budget is exhausted. Attempt 1 (chromo-final-85b0, logs/final_cpu_exec.log): pipeline cell failed because the author code requires segclust2d/mclust/tie/tseries/dplR/ggpubr ATTACHED (app.R requires all packages); repaired and validated in the diagnostic session (repair_diag_exec.log: segment.timeseries 0.9 s, 49 segments, Mclust 8 clusters, PIPELINE OK) except the plot cell. Attempt 2 (chromo-retry-85b0, logs/final_cpu2_exec.log): pipeline failed with 'there is no package called tseries' because the notebook's apt list lacked r-cran-tseries (na.remove for stats::spectrum). Repair applied to the notebook source (r-cran-tseries + r-cran-digest added to apt list and source fallback; plots.R now sourced in the plot cell) and statically validated, but no session budget remains for a fresh top-to-bottom run. The repaired notebook is deliverables/p-85b014c4d768cf96717a4e3d4516702d.ipynb (sha256 5c0b26bfbdfeec863f8",
+      "created_on": "2026-12-07",
+      "notebook_path": "notebooks/unverified/p-85b014c4d768cf96717a4e3d4516702d.ipynb"
+    },
+    {
+      "public_id": "p-4192133f886e8efd4d7565dd78c32925",
+      "title": "Correcting for the clumping effect in leaf area index calculations using one-dimensional fractal dimension",
+      "journal": "Remote Sensing of Environment",
+      "authors": [
+        "Lai Y, Mu X, Li W, Zou J, Bian Y, Zhou K, Hu R, Li L, Xie D, Yan G."
+      ],
+      "investigation_run_id": "p-4192133f886e8efd4d7565dd78c32925-20261204T081758Z-2099292",
+      "run_id": "p-4192133f886e8efd4d7565dd78c32925-20261204T091742Z",
+      "status": "failed",
+      "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-12-04T10:28:10.514Z] from simulated scenes show that the LAI estimated using the 1DFD                             Data will be made available on request. | [2026-12-04T10:28:10.514Z] method from digital cover photography (DCP) images achieves the best | [2026-12-04T10:28:10.514Z] agreement with a reference LAI (RMSE = 0.28 and R2 = 0.98 for circular                   Acknowledgements | Required queue-result.json is unavailable or invalid: FileNotFoundError",
+      "created_on": "2026-12-04",
+      "notebook_path": "notebooks/unverified/p-4192133f886e8efd4d7565dd78c32925.ipynb"
+    },
+    {
       "public_id": "p-bf553950a7e70c3f0bd584871d43a040",
       "title": "Comparison of four light-response models using relative curvature measures of nonlinearity.",
       "journal": "Scientific reports",
@@ -2058,97 +2146,6 @@
         "Kalhari Manawasinghe",
         "Karen Tanino"
       ]
-    },
-    {
-      "public_id": "p-4192133f886e8efd4d7565dd78c32925",
-      "title": "Correcting for the clumping effect in leaf area index calculations using one-dimensional fractal dimension",
-      "journal": "Remote Sensing of Environment",
-      "authors": [
-        "Lai Y, Mu X, Li W, Zou J, Bian Y, Zhou K, Hu R, Li L, Xie D, Yan G."
-      ],
-      "investigation_run_id": "p-4192133f886e8efd4d7565dd78c32925-20261204T081758Z-2099292",
-      "run_id": "p-4192133f886e8efd4d7565dd78c32925-20261204T091742Z",
-      "status": "failed",
-      "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-12-04T10:28:10.514Z] from simulated scenes show that the LAI estimated using the 1DFD                             Data will be made available on request. | [2026-12-04T10:28:10.514Z] method from digital cover photography (DCP) images achieves the best | [2026-12-04T10:28:10.514Z] agreement with a reference LAI (RMSE = 0.28 and R2 = 0.98 for circular                   Acknowledgements | Required queue-result.json is unavailable or invalid: FileNotFoundError",
-      "created_on": "2026-12-04",
-      "notebook_path": "notebooks/unverified/p-4192133f886e8efd4d7565dd78c32925.ipynb"
-    },
-    {
-      "public_id": "p-85b014c4d768cf96717a4e3d4516702d",
-      "title": "ChroMo , an Application for Unsupervised Analysis of Chromosome Movements in Meiosis.",
-      "journal": "Cells",
-      "authors": [
-        "León-Periñán D, Fernández-Álvarez A."
-      ],
-      "investigation_run_id": "p-85b014c4d768cf96717a4e3d4516702d-20261206T160135Z-1139034",
-      "run_id": "p-85b014c4d768cf96717a4e3d4516702d-20261207T052031Z",
-      "status": "failed",
-      "reason": "Fresh Colab CPU validation failed on dependency completeness, and the 3-session budget is exhausted. Attempt 1 (chromo-final-85b0, logs/final_cpu_exec.log): pipeline cell failed because the author code requires segclust2d/mclust/tie/tseries/dplR/ggpubr ATTACHED (app.R requires all packages); repaired and validated in the diagnostic session (repair_diag_exec.log: segment.timeseries 0.9 s, 49 segments, Mclust 8 clusters, PIPELINE OK) except the plot cell. Attempt 2 (chromo-retry-85b0, logs/final_cpu2_exec.log): pipeline failed with 'there is no package called tseries' because the notebook's apt list lacked r-cran-tseries (na.remove for stats::spectrum). Repair applied to the notebook source (r-cran-tseries + r-cran-digest added to apt list and source fallback; plots.R now sourced in the plot cell) and statically validated, but no session budget remains for a fresh top-to-bottom run. The repaired notebook is deliverables/p-85b014c4d768cf96717a4e3d4516702d.ipynb (sha256 5c0b26bfbdfeec863f8",
-      "created_on": "2026-12-07",
-      "notebook_path": "notebooks/unverified/p-85b014c4d768cf96717a4e3d4516702d.ipynb"
-    },
-    {
-      "public_id": "p-89f614f4a29ef7d07f0ce0b5b88f3d72",
-      "title": "Neighbor QTL: an interval mapping method for quantitative trait loci underlying plant neighborhood effects.",
-      "journal": "G3 (Bethesda, Md.)",
-      "authors": [
-        "Sato Y, Takeda K, Nagano AJ."
-      ],
-      "investigation_run_id": "p-89f614f4a29ef7d07f0ce0b5b88f3d72-20261209T095838Z-1076769",
-      "run_id": "p-89f614f4a29ef7d07f0ce0b5b88f3d72-20261209T101557Z-306d7e03",
-      "status": "failed",
-      "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-12-09T10:57:05.105Z] ✗ cd /home/phyto/phenotyping-colab/runs/p-89f614f4a29ef7d07f0ce0b5b88f3d72-20261209T101557Z-306d7e03/logs && mv ../deliverables/p-89f614f4a29ef7d07f0ce0b5b88f3d72_output.ipynb diag1_failed_output.ipynb && cp diag_ | [2026-12-09T10:57:05.106Z] Error: The user rejected permission to use this specific tool call. | [2026-12-09T10:57:06.472Z] Archiving the failed diagnostic output, then re-running the repaired notebook in the same diagnostic session (packages already installed there, so this validates all repaired stages quickly). | Required queue-result.json is unavailable or invalid: FileNotFoundError",
-      "created_on": "2026-12-09",
-      "notebook_path": "notebooks/unverified/p-89f614f4a29ef7d07f0ce0b5b88f3d72.ipynb"
-    },
-    {
-      "public_id": "p-510adfb937cc881bec27ef12fd7304bf",
-      "title": "A 3D grain-level phenotypic extraction framework for rice using contour-guided NeRF reconstruction and mamba-based point cloud segmentation",
-      "journal": "Plant Methods",
-      "authors": [
-        "Fang Qu",
-        "He Huang",
-        "Wentao Song",
-        "Wei Zhang",
-        "Lifang Wu",
-        "Caiguo Tang",
-        "Junqing Zhang",
-        "Youqiang Sun"
-      ],
-      "investigation_run_id": "p-510adfb937cc881bec27ef12fd7304bf-20261209T222143Z-1809669",
-      "run_id": "p-510adfb937cc881bec27ef12fd7304bf-20261210T041215Z-1000",
-      "status": "failed",
-      "reason": "PRSNet grain instance segmentation: the authors' released checkpoint/config/tools/test.py run end to end on Colab T4, but the top-level model glue (InstancePointTransformer, WheelSegDataset, utils.py, MaskDataCriterion, NormalizePointsColor1, LoadBox3D) is unpublished and the AI reconstruction does not reproduce the author reference metrics (best attempt all_ap 0.0125 vs result.log 0.9038; two coordinate conventions tested: 0.0125 / 0.0009). The corrected final notebook (v3, with the pscan_chunked append fix) could not be fully executed on a fresh runtime because the 3-session budget was spent; the v2 fresh run covered env setup, pinned code assembly, data download/conversion and the input preview, and its later cells failed only on the now-fixed patch. Delivered as an UNVERIFIED/INCOMPLETE reference per operator policy; execution-verified publisher not invoked.",
-      "created_on": "2026-12-10",
-      "notebook_path": "notebooks/unverified/p-510adfb937cc881bec27ef12fd7304bf.ipynb"
-    },
-    {
-      "public_id": "p-df702b34bddc0f00b126f83e19b72135",
-      "title": "Using computer vision on herbarium specimen images to discriminate among closely related horsetails ( Equisetum ).",
-      "journal": "Applications in plant sciences",
-      "authors": [
-        "Pryer KM, Tomasi C, Wang X, Meineke EK, Windham MD."
-      ],
-      "investigation_run_id": "p-df702b34bddc0f00b126f83e19b72135-20261213T031709Z-2141708",
-      "run_id": "p-df702b34bddc0f00b126f83e19b72135-20261213T034848Z",
-      "status": "failed",
-      "reason": "Reproduction pipeline executed end-to-end twice on fresh Colab T4 runtimes with error-free scientific cells; 5-NN on the paper's aH/aL features matched Table 4 exactly (27/30 = 90%). Two display-only string bugs in notebook-authored text required repairs; the 3-session budget was exhausted before the final corrected source (one print/title line, no scientific change) could be re-executed on a fresh runtime. Published nothing; corrected source with cleared outputs in deliverables/; resume instructions in notes/RESUME.md.",
-      "created_on": "2026-12-13",
-      "notebook_path": "notebooks/unverified/p-df702b34bddc0f00b126f83e19b72135.ipynb"
-    },
-    {
-      "public_id": "p-9411c460545ef2d8274df1d55e4b84e4",
-      "title": "Dynamic force measurements on swimming Chlamydomonas cells using micropipette force sensors.",
-      "journal": "Journal of the Royal Society, Interface",
-      "authors": [
-        "Böddeker TJ, Karpitschka S, Kreis CT, Magdelaine Q, Bäumchen O."
-      ],
-      "investigation_run_id": "p-9411c460545ef2d8274df1d55e4b84e4-20261213T144905Z-2786215",
-      "run_id": "p-9411c460545ef2d8274df1d55e4b84e4-20261213T151916Z",
-      "status": "failed",
-      "reason": "OpenCode/reporter exited with status 1; see run log p-9411c460545ef2d8274df1d55e4b84e4-20261213T151748Z.log.\n直近のツールエラー（最終原因との一致はログで確認）:\nNameError: name 'RUN' is not defined\nAttributeError: 'list' object has no attribute 'replace'\nError: Cannot connect to API: ECONNREFUSED: Unable to connect. Is the computer able to access the url?",
-      "created_on": "2026-12-14",
-      "notebook_path": "notebooks/unverified/p-9411c460545ef2d8274df1d55e4b84e4.ipynb"
     }
   ]
 }
