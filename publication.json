@@ -24393,6 +24393,42 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-ff660465c52348dffd77cedd03bf4be5",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Laser ablation tomography (LATscan) as a new tool for anatomical studies of woody plants",
+      "journal": "bioRxiv",
+      "authors": [
+        "Cunha Neto IL, Hall B, Lanba A, Blosenski J, Onyenedum JG."
+      ],
+      "doi": "10.1101/2022.11.07.515046",
+      "compute": "CPU",
+      "validated_on": "2026-12-15",
+      "demonstration": "Reproduces the paper's Dataset S2 / Fig. 9 analysis by running the authors' pinned R script (ANOVA, Tukey HSD, compact letters, violin figure) on CPU; imaging and 3D reconstruction are out of scope, and one Tukey p-value differs from the preprint text.",
+      "semantic_tags": [
+        "modality:microscopy",
+        "organ:cell",
+        "organ:stem",
+        "organ:tissue",
+        "task:morphology",
+        "task:reconstruction"
+      ],
+      "preview": {
+        "alt": "Violin/jitter/boxplot of Dataset S2 cell-wall fluorescence with Tukey HSD compact letters, reproduced with the authors' R script",
+        "caption": "Violin/jitter/boxplot of Dataset S2 cell-wall fluorescence with Tukey HSD compact letters, reproduced with the authors' R script"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
