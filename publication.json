@@ -24354,6 +24354,45 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-57ec37c05a5ec64c43fccdc195ee50d5",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Floral organ semantic segmentation from Chinese Cymbidium orchid images via architecture adaptation and fine-tuning of the Segment Anything model",
+      "journal": "Frontiers in Plant Science",
+      "authors": [
+        "Bingxiao Wu",
+        "Jie Gao",
+        "Fengxi Yang",
+        "Junhong Zhao",
+        "Maroof Ali",
+        "Huazhong Lu",
+        "Yonglu Wei"
+      ],
+      "doi": "10.3389/fpls.2026.2019857",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-15",
+      "demonstration": "Pretrained SAM&LOSS (adapted SAM) prompt-free inference of four floral organs on 3 released test images with author metrics vs the archive's expert RGB labels; decoder forward is an AI reconstruction (author decoder code unreleased) and the 3-image subset does not verify dataset-level accuracy.",
+      "semantic_tags": [
+        "organ:flower",
+        "task:morphology",
+        "task:segmentation"
+      ],
+      "preview": {
+        "alt": "Input test image with the authors' expert reference annotation (middle) and the SAM&LOSS prediction overlay from this run (right); colormap: red=sepal, cyan=petal, yellow=labellum, green=gynostemium.",
+        "caption": "Input test image with the authors' expert reference annotation (middle) and the SAM&LOSS prediction overlay from this run (right); colormap: red=sepal, cyan=petal, yellow=labellum, green=gynostemium."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
