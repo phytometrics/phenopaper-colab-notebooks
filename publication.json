@@ -24429,6 +24429,55 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-d1a241b02ba3cea65f6d14e696d1a4c7",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Comparison of RGB-D geometric descriptors for longan cluster weight estimation under partial cluster visibility",
+      "journal": "Frontiers in Horticulture",
+      "authors": [
+        "Gaia Moretti",
+        "Vito Aurelio Cerasola",
+        "Matteo Landolfo",
+        "Watcharra Chintakovid",
+        "Aussanee Pichakum",
+        "Teera Phatrapornnant",
+        "Giuseppina Pennisi",
+        "Giorgio Prosdocimi Gianquinto",
+        "Francesco Orsini"
+      ],
+      "doi": "10.3389/fhort.2026.2043469",
+      "compute": "CPU",
+      "validated_on": "2026-12-15",
+      "demonstration": "Executes the authors' pinned calibration script on their released 51-cluster view-level dataset, exactly reproducing the paper's LOOCV descriptor comparison (Table 5), bootstrap CIs and aggregation analysis; YOLO segmentation, feature extraction and counting are out of scope because raw recordings and trained weights are only available on request.",
+      "semantic_tags": [
+        "modality:mesh_voxel",
+        "modality:rgbd",
+        "organ:fruit",
+        "organ:whole_plant",
+        "task:annotation_qc",
+        "task:counting",
+        "task:object_detection",
+        "task:reconstruction",
+        "task:segmentation",
+        "task:tracking",
+        "trait:biomass"
+      ],
+      "preview": {
+        "alt": "Reproduced author Figure 7: LOOCV calibration fits of the four RGB-D geometric descriptors against measured cluster weight on the quality-controlled dataset (script output)",
+        "caption": "Reproduced author Figure 7: LOOCV calibration fits of the four RGB-D geometric descriptors against measured cluster weight on the quality-controlled dataset (script output)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
