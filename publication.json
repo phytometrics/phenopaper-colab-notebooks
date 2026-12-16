@@ -24518,6 +24518,38 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-3b0ae26fa897802073b95169f3cfb503",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Carbon-phosphorus exchange rate constrains density-speed trade-off in arbuscular mycorrhizal fungal growth.",
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "authors": [
+        "Bisot C, Galvez LO, Kahane F, van Son M, Turcu B, Broekman R, Lin KK, Bontenbal P, Winter MK, Kokkoris V, West SA, Godin C, Kiers ET, Shimizu TS."
+      ],
+      "doi": "10.1073/pnas.2512182123",
+      "compute": "CPU",
+      "validated_on": "2026-12-17",
+      "demonstration": "Reruns the paper's Fig. 4A/4C C/P exchange-rate analysis on the authors' deposited datatables (pinned commit 509f38d1) for the full-P panels only; the low-P Fig. 4D panel and the upstream CNN image pipeline are out of scope.",
+      "semantic_tags": [
+        "task:morphology",
+        "task:physiology"
+      ],
+      "preview": {
+        "alt": "Fig. 4A rerun - carbon expenditure vs phosphorus supply for strain C2 on host Carrot Toby (100P medium); regression slope 2.31 ugC/ugP matches the authors' pinned output exactly.",
+        "caption": "Fig. 4A rerun - carbon expenditure vs phosphorus supply for strain C2 on host Carrot Toby (100P medium); regression slope 2.31 ugC/ugP matches the authors' pinned output exactly."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
