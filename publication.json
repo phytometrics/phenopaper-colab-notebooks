@@ -24478,6 +24478,46 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-a4ea925a40a2be22bd82761136ee1e80",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "PheMuT: A phenology-informed, multi-modal time-series model for strawberry yield forecasting",
+      "journal": "Computers and Electronics in Agriculture",
+      "authors": [
+        "Zijing Huang",
+        "Won Suk Lee",
+        "Yiannis G. Ampatzidis",
+        "Shinsuke Agehara",
+        "Natália A. Peres"
+      ],
+      "doi": "10.1016/j.compag.2026.111526",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-17",
+      "demonstration": "Runs the authors' pinned PheMuT code end-to-end on the versioned two-season data: regenerates the 64-D weather embeddings, executes the full default baseline LSTM forecasting grid and both interpretability analyses; the vision phenotyping stack is not public and regenerated stochastic embeddings mean numbers differ from the authors' local runs.",
+      "semantic_tags": [
+        "crop:strawberry",
+        "organ:fruit",
+        "organ:whole_plant",
+        "task:time_series",
+        "task:yield_biomass",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Yield forecast ground truth vs prediction scatter (season 2023-24, LSTM with manual count inputs, seq_len 4) computed by the authors' plotting code, with per-day and overall RMSE/MAE/MAPE/R2 metrics.",
+        "caption": "Yield forecast ground truth vs prediction scatter (season 2023-24, LSTM with manual count inputs, seq_len 4) computed by the authors' plotting code, with per-day and overall RMSE/MAE/MAPE/R2 metrics."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
