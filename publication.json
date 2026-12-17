@@ -25135,7 +25135,12 @@
         "caption": "Author example leaf-fold images with predicted trichome contours (numbered, per-instance colors) and measured centerlines from the released RF-DETR-Seg Small model; grey contours are leaf-filter-rejected detections (notebook-added overlay)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-e34f18a99add0918bfffe0a1d246b1de/ee2cbe11dae3d6c1820985235bceeb008ff603574516dbde38088ddaa0138c3f-23c7ff0614e77563b4f28feba089649d4d0074c68e704bcd552160a3e43ed29d.json",
+        "notebook_sha256": "ee2cbe11dae3d6c1820985235bceeb008ff603574516dbde38088ddaa0138c3f",
+        "preview_sha256": "d411470d06d697907b2b5eaa3da64e9376c3bf1b7e32e84e485f500e47a26c3c"
+      }
     },
     {
       "public_id": "p-a6a9348fb8c2490374c65ade9bb7e226",
@@ -25172,7 +25177,12 @@
         "caption": "Input author image 69-01.jpg beside its naive Bayes pixel classification (plant=green, necrosis=red, chlorosis=gold, background=gray)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-a6a9348fb8c2490374c65ade9bb7e226/371f9a7b39cf84d43e9107bf064bfcbe9abad70e4c9e7302c78c15ff287f73a0-57b2e2d87aea6f150f4d9dc18072eb69bcea240b96e81dfa7f56d0219291157d.json",
+        "notebook_sha256": "371f9a7b39cf84d43e9107bf064bfcbe9abad70e4c9e7302c78c15ff287f73a0",
+        "preview_sha256": "8e77eaa7b02aee5f35bcbdf8289856282f2cf20a63cca06e041795228bdf55ef"
+      }
     },
     {
       "public_id": "p-d5c7e6db180a97031cdaa69f121526cd",
