@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 
 import quality_worker as worker
+import revision_pilot
 
 
 class WorkerQueueTest(unittest.TestCase):
@@ -51,6 +52,28 @@ class WorkerQueueTest(unittest.TestCase):
         worker.finish_review(self.db,row,self.root/"review.json",record)
         self.assertIsNone(worker.claim(self.db,"revision",self.now))
         self.assertEqual(self.row(self.old)["revision_rank"],32)
+
+    def test_pilot_requeues_only_selected_version_and_bounds_repairs(self):
+        worker.sync(self.db,self.baseline,"x"*40,self.now,self.baseline)
+        row = self.row(self.old)
+        worker.finish_review(self.db,row,self.root/"review.json",{"result":{"decision":"revise","findings":[]}})
+        self.db.execute("UPDATE versions SET revision='attention',message='GLM patch rejected' WHERE id=?", (row["id"],))
+        self.db.commit()
+        with patch.object(revision_pilot, "eligible", return_value="queued"):
+            self.assertEqual(revision_pilot.enqueue(self.db,self.root,[row["id"]]),1)
+            with self.assertRaises(ValueError):
+                revision_pilot.enqueue(self.db,self.root,[row["id"]])
+        claimed = worker.claim(self.db,"revision",self.now)
+        self.assertEqual(claimed["id"],row["id"])
+        self.assertTrue(worker.agent_selected(self.db,claimed))
+        folder = worker.candidate_path(self.root,claimed).parent
+        for _ in range(2):
+            self.assertTrue(worker.repair_available(self.db,self.root,claimed,folder))
+            folder = folder/"repair"
+            folder.mkdir(parents=True,exist_ok=True)
+            (folder/"revision.json").write_text("{}")
+        self.assertEqual(worker.candidate_path(self.root,claimed).parent,folder)
+        self.assertFalse(worker.repair_available(self.db,self.root,claimed,folder))
 
     def test_lagging_worker_follows_public_source_before_claiming_a_new_revision(self):
         old_commit, published_commit = "a"*40, "b"*40

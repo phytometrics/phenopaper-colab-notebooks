@@ -17,6 +17,34 @@ python3 tools/quality_review.py review --commit COMMIT --public-id p-ID \
 
 Omit `--send-public-images` if approval for the images is missing and leave visual assessment open. Omit `--public-evidence` if no eligible primary excerpts are available; a claim of paper-level performance cannot pass on that input. Cached results are keyed by notebook hash and checked against model, rubric, origin commit, preview and evidence. The generation model comes from the publication manifest when recorded. Historical unrecorded model provenance remains unknown.
 
+## OpenCode source-editing pilot
+
+The pilot enrolls exact current versions that previously failed patch generation
+or a completed independent re-review. Run `python3 tools/revision_pilot.py`
+on DGX for the read-only ten-version preview. Each selected version is checked
+against its pinned review and, when available, its fresh execution and re-review.
+Enroll the resulting exact version IDs with
+`python3 tools/revision_pilot.py --enqueue VERSION ...`. The enrollment and
+requeue share a transaction and retain the prior candidate and review evidence.
+Use `python3 tools/revision_pilot.py --status` to observe the cohort.
+
+The enrolled versions use a local OpenCode editing agent in a read-only Docker
+container (the cached node:22-bookworm image), with a writable directory containing
+only notebook cell source files. The agent reads reviewed findings and permitted
+primary evidence with locators. The shared DGX admission helper covers each
+editing session. The authoring container has no notebook execution tool, host
+credentials or dataset access. Its provider is the existing local GLM endpoint.
+The host reconstructs the notebook and applies the existing URL, dependency,
+syntax, credential and source checks. A rejected draft receives the preflight
+feedback for a second edit attempt. Each enrolled version can use at most two
+rounds of execution/re-review repair. A nested repair directory preserves each
+previous draft and its exact validation evidence. The publication decision uses
+the existing fresh-run and independent review requirements.
+
+Evaluate the pilot's accepted source edits, execution passes, independent passes
+and completed releases before broadening enrollment. The established daily and
+monthly review spending caps apply to the pilot.
+
 ## Revise and validate
 
 1. For up to six selected actionable reviews, run `quality_review.py revise --commit COMMIT --public-id p-ID --before-review REVIEW.json --candidate PRIVATE_RUN/candidate.ipynb`. Run one at a time. It uses the installed DGX `spark-local/GLM-5.3-Flash` endpoint and existing Colab admission helper. The model can propose bounded cell edits, without receiving keys or running tools. It cannot replace the public notebook. Inspect the diff before any execution. If the fix requires new source assets or restructuring, use the same DGX Colab authoring workflow with the review findings and the repository's provider-download rules.

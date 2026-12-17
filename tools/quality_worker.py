@@ -270,7 +270,8 @@ def claim_review(db, now):
         if queue == "rereview":
             row = db.execute("""SELECT *, ? AS review_turn FROM versions WHERE active=1 AND review='revise'
                 AND revision='validation_passed' AND defer_until<=?
-                ORDER BY revision_rank DESC,fresh DESC,seen DESC,pid LIMIT 1""", (turn,now)).fetchone()
+                ORDER BY EXISTS(SELECT 1 FROM meta WHERE key='agent-revision:'||versions.id) DESC,
+                revision_rank DESC,fresh DESC,seen DESC,pid LIMIT 1""", (turn,now)).fetchone()
             if row:
                 db.execute("UPDATE versions SET revision='rereview_running',message=NULL WHERE id=?", (row["id"],))
                 return row
@@ -300,7 +301,9 @@ def claim(db, role, now, *, queue_commit=None):
             return claim_review(db, now)
         if role == "revision":
             row = db.execute("""SELECT * FROM versions WHERE active=1 AND review='revise'
-                AND revision='repair_queued' AND defer_until<=? ORDER BY revision_rank DESC,fresh DESC,seen DESC,pid LIMIT 1""",
+                AND revision='repair_queued' AND defer_until<=?
+                ORDER BY EXISTS(SELECT 1 FROM meta WHERE key='agent-revision:'||versions.id) DESC,
+                revision_rank DESC,fresh DESC,seen DESC,pid LIMIT 1""",
                 (now,)).fetchone()
             if row:
                 db.execute("UPDATE versions SET revision='repair_running',message=NULL WHERE id=?",(row["id"],))
@@ -310,13 +313,15 @@ def claim(db, role, now, *, queue_commit=None):
                 return None
             row = db.execute("""SELECT * FROM versions WHERE active=1 AND review='revise'
                 AND revision='awaiting_validation' AND defer_until<=?
-                ORDER BY revision_rank DESC,fresh DESC,validation_date DESC,seen DESC,pid LIMIT 1""",(now,)).fetchone()
+                ORDER BY EXISTS(SELECT 1 FROM meta WHERE key='agent-revision:'||versions.id) DESC,
+                revision_rank DESC,fresh DESC,validation_date DESC,seen DESC,pid LIMIT 1""",(now,)).fetchone()
             if row:
                 db.execute("UPDATE versions SET revision='validation_running',message=NULL WHERE id=?",(row["id"],))
             return row
         row = db.execute("""SELECT * FROM versions WHERE active=1 AND revision='queued'
             AND review='revise' AND record IS NOT NULL AND defer_until<=?
-            ORDER BY revision_rank DESC,fresh DESC,validation_date DESC,seen DESC,pid LIMIT 1""", (now,)).fetchone()
+            ORDER BY EXISTS(SELECT 1 FROM meta WHERE key='agent-revision:'||versions.id) DESC,
+            revision_rank DESC,fresh DESC,validation_date DESC,seen DESC,pid LIMIT 1""", (now,)).fetchone()
         if row:
             db.execute("UPDATE versions SET revision='running',message=NULL WHERE id=?",(row["id"],))
         return row
@@ -324,9 +329,21 @@ def claim(db, role, now, *, queue_commit=None):
 
 def candidate_path(root, row):
     parent = root/"candidates"/row["pid"]/row["id"]
-    if (parent/"repair"/"revision.json").is_file():
+    for _ in range(2):
+        if not (parent/"repair"/"revision.json").is_file():
+            break
         parent /= "repair"
     return parent/"draft.ipynb"
+
+
+def agent_selected(db, row):
+    return db.execute("SELECT 1 FROM meta WHERE key=?", ("agent-revision:"+row["id"],)).fetchone() is not None
+
+
+def repair_available(db, root, row, folder):
+    base = root/"candidates"/row["pid"]/row["id"]
+    attempt = len(folder.relative_to(base).parts)
+    return attempt < (2 if agent_selected(db, row) else 1)
 
 
 def defer_disconnected_revision(db, row, reason, now):
@@ -352,7 +369,7 @@ def recover(db, root, role):
                 parent = candidate_path(root,row).parent
                 if role=="review" and (parent/"release"/"release.json").is_file():
                     outcome = "release_ready"
-                elif role=="revision" and parent.name=="repair":
+                elif role=="revision" and parent.name=="repair" and not (parent/"validation.json").exists():
                     outcome = "awaiting_validation"
                 else:
                     outcome = "rereview_attention" if role=="review" else "repair_attention"
@@ -683,7 +700,7 @@ def validation_one(db, root, row, args):
         repairable = exc.cell is not None and (exc.diagnostic == validation.R_NOBS_DIAGNOSTIC or exc.error in {
             "FileNotFoundError","NameError","KeyError","TypeError","AttributeError","ValueError","IndexError",
             "AssertionError","UnboundLocalError","ZeroDivisionError"})
-        state,reason = ("repair_queued" if target.parent.name!="repair" and repairable else "validation_failed"),str(exc)
+        state,reason = ("repair_queued" if repair_available(db,root,row,target.parent) and repairable else "validation_failed"),str(exc)
     except (validation.RuntimeProblem,AllocationUncertain) as exc:
         state,reason = "validation_attention",str(exc)
         if "cleanup is unconfirmed" in reason:
@@ -790,8 +807,8 @@ def rereview_one(db,root,row,args):
         release.bundle(folder/"release",pid=row["pid"],entry=entry,draft=draft,report=report,hardware=hw,
             runs=runs,output=output,index=index,preview=preview,cell=cell,before_path=before_path,after_path=path)
         validation_terminal(db,row["id"],"release_ready","Independent review passed; GitHub replacement evidence ready")
-    elif after["result"]["decision"]=="revise" and folder.name!="repair":
-        validation_terminal(db,row["id"],"repair_queued","Independent re-review requests changes; one repair queued")
+    elif after["result"]["decision"]=="revise" and repair_available(db,root,row,folder):
+        validation_terminal(db,row["id"],"repair_queued","Independent re-review requests changes; repair queued")
     else:
         validation_terminal(db,row["id"],"rereview_attention","Independent review did not pass; retain existing publication")
 
@@ -801,8 +818,8 @@ val_digest = records.digest
 
 def repair_one(db,root,row,args):
     target = candidate_path(root,row)
-    if target.parent.name=="repair":
-        raise ValueError("Automatic repair already used")
+    if not repair_available(db,root,row,target.parent):
+        raise ValueError("Automatic repair allowance already used")
     before_path = Path(row["record"])
     review = json.loads(before_path.read_bytes())
     entry,original,old_preview = quality.source(review["source_commit"],row["pid"])
@@ -831,13 +848,13 @@ def repair_one(db,root,row,args):
             "change":"Fix the observed error at its cause. Preserve the requested outputs. A generated file must not be read before its producing cell succeeds.",
             "acceptance":"A new full run produces its required outputs with no exceptions or use of old runtime state."}]
     output = target.parent/"repair"/"draft.ipynb"
-    # No additional compute/reviewer reservation is made here. Exactly one
-    # revised draft is attempted and it must pass the same static checks.
+    # Each repair retains the preceding evidence and must pass the same
+    # preflight, full Colab execution and independent re-review.
     if STOP.is_set():
         raise ValueError("Stopped before starting GLM authoring")
     result = quality.revise(SimpleNamespace(public_id=row["pid"],commit=before["source_commit"],before_review=before_path,
         candidate=output,opencode=args.opencode,stop=STOP,working=working,repair_findings=additional,
-        paper_evidence=publication_evidence(root,row,entry,original),
+        paper_evidence=publication_evidence(root,row,entry,original),agent_revision=agent_selected(db,row),
         check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
     draft = validation.read(output,quality.MAX_NOTEBOOK)
     validation.eligible(original,draft)
@@ -889,6 +906,7 @@ def revise_one(db, root, row, args):
     target = candidate_path(root,row)
     metadata = quality.revise(SimpleNamespace(public_id=row["pid"],commit=commit,before_review=Path(row["record"]),
         candidate=target,opencode=args.opencode,stop=STOP,paper_evidence=publication_evidence(root,row,entry,original),
+        agent_revision=agent_selected(db,row),
         check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
     records.dump(target.parent/"revision.json",{"public_id":row["pid"],"source_commit":commit,
         "original_sha256":records.digest(original),"draft_sha256":records.digest(target.read_bytes()),
