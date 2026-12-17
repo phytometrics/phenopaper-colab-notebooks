@@ -27,10 +27,14 @@ import quality_review as quality
 import review_records as records
 import revision_release as release
 
+REVIEW_TURNS = ("rereview", "fresh", "rereview", "backfill")
 BASELINE = "b7c3df9cd581e66b2266c1fa4be1a0fcf6f17bc8"
 DEFAULT_STATE = Path.home()/".local/state/phenopaper-colab-quality"
 REVISION_GATE_SECONDS = 600
 VALIDATION_WAIT_SECONDS = 1800
+MAX_VALIDATION_PROVIDER_REFUSALS = 3
+LEGACY_ALLOCATION_FAILURE = "Colab runtime creation failed; see new.log"
+OPERATOR_503_BACKFILL = "operator-colab-503-backfill-1797186771"
 STOP = threading.Event()
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS versions(
@@ -219,6 +223,9 @@ def reserve(db, row, amount, cap, month_cap, backfill_cap, now):
             raise ValueError("review-budget:backfill:" + str(day+86400))
         inserted = db.execute("INSERT INTO reservations(at,version,backfill,micros) VALUES(?,?,?,?)",
                               (now,row["id"],1-row["fresh"],amount))
+        if "review_turn" in row.keys():
+            next_turn = (row["review_turn"] + 1) % len(REVIEW_TURNS)
+            db.execute("INSERT OR REPLACE INTO meta VALUES('next-review-turn',?)", (str(next_turn),))
         return inserted.lastrowid
 
 
@@ -253,6 +260,33 @@ def settle_for(root):
     return settle
 
 
+def claim_review(db, now):
+    saved_turn = db.execute("SELECT value FROM meta WHERE key='next-review-turn'").fetchone()
+    start = int(saved_turn[0]) if saved_turn else 0
+    backfill_hold = db.execute("SELECT value FROM meta WHERE key='review-backfill-hold-until'").fetchone()
+    for offset in range(len(REVIEW_TURNS)):
+        turn = (start + offset) % len(REVIEW_TURNS)
+        queue = REVIEW_TURNS[turn]
+        if queue == "rereview":
+            row = db.execute("""SELECT *, ? AS review_turn FROM versions WHERE active=1 AND review='revise'
+                AND revision='validation_passed' AND defer_until<=?
+                ORDER BY EXISTS(SELECT 1 FROM meta WHERE key='agent-revision:'||versions.id) DESC,
+                revision_rank DESC,fresh DESC,seen DESC,pid LIMIT 1""", (turn,now)).fetchone()
+            if row:
+                db.execute("UPDATE versions SET revision='rereview_running',message=NULL WHERE id=?", (row["id"],))
+                return row
+        else:
+            if queue == "backfill" and backfill_hold and int(backfill_hold[0]) > now:
+                continue
+            row = db.execute("""SELECT *, ? AS review_turn FROM versions WHERE active=1 AND review='queued'
+                AND fresh=? AND defer_until<=? ORDER BY validation_date DESC,seen DESC,pid LIMIT 1""",
+                (turn,int(queue=="fresh"),now)).fetchone()
+            if row:
+                db.execute("UPDATE versions SET review='running',message=NULL WHERE id=?", (row["id"],))
+                return row
+    return None
+
+
 def claim(db, role, now, *, queue_commit=None):
     with db:
         db.execute("BEGIN IMMEDIATE")
@@ -263,39 +297,66 @@ def claim(db, role, now, *, queue_commit=None):
         hold = db.execute("SELECT value FROM meta WHERE key=?", (role+"-hold-until",)).fetchone()
         if hold and int(hold[0]) > now:
             return None
-        if role in ("review","revision"):
-            start,end = ("validation_passed","rereview_running") if role=="review" else ("repair_queued","repair_running")
+        if role == "review":
+            return claim_review(db, now)
+        if role == "revision":
             row = db.execute("""SELECT * FROM versions WHERE active=1 AND review='revise'
-                AND revision=? AND defer_until<=? ORDER BY revision_rank DESC,fresh DESC,seen DESC,pid LIMIT 1""",
-                (start,now)).fetchone()
+                AND revision='repair_queued' AND defer_until<=?
+                ORDER BY EXISTS(SELECT 1 FROM meta WHERE key='agent-revision:'||versions.id) DESC,
+                revision_rank DESC,fresh DESC,seen DESC,pid LIMIT 1""",
+                (now,)).fetchone()
             if row:
-                db.execute("UPDATE versions SET revision=?,message=NULL WHERE id=?",(end,row["id"]))
+                db.execute("UPDATE versions SET revision='repair_running',message=NULL WHERE id=?",(row["id"],))
                 return row
         if role == "validation":
             if db.execute("SELECT 1 FROM meta WHERE key='validation-cleanup-hold'").fetchone():
                 return None
             row = db.execute("""SELECT * FROM versions WHERE active=1 AND review='revise'
                 AND revision='awaiting_validation' AND defer_until<=?
-                ORDER BY revision_rank DESC,fresh DESC,validation_date DESC,seen DESC,pid LIMIT 1""",(now,)).fetchone()
+                ORDER BY EXISTS(SELECT 1 FROM meta WHERE key='agent-revision:'||versions.id) DESC,
+                revision_rank DESC,fresh DESC,validation_date DESC,seen DESC,pid LIMIT 1""",(now,)).fetchone()
             if row:
                 db.execute("UPDATE versions SET revision='validation_running',message=NULL WHERE id=?",(row["id"],))
             return row
-        order = ("revision_rank DESC, " if role=="revision" else "") + "fresh DESC, validation_date DESC, seen DESC, pid"
-        backfill = db.execute("SELECT value FROM meta WHERE key='review-backfill-hold-until'").fetchone() if role=="review" else None
-        newer_only = " AND fresh=1" if backfill and int(backfill[0])>now else ""
-        tail = ("AND defer_until<=?" + newer_only if role=="review" else
-                "AND review='revise' AND record IS NOT NULL AND defer_until<=?")
-        row = db.execute(f"SELECT * FROM versions WHERE active=1 AND {role}='queued' {tail} ORDER BY {order} LIMIT 1",(now,)).fetchone()
+        row = db.execute("""SELECT * FROM versions WHERE active=1 AND revision='queued'
+            AND review='revise' AND record IS NOT NULL AND defer_until<=?
+            ORDER BY EXISTS(SELECT 1 FROM meta WHERE key='agent-revision:'||versions.id) DESC,
+            revision_rank DESC,fresh DESC,validation_date DESC,seen DESC,pid LIMIT 1""", (now,)).fetchone()
         if row:
-            db.execute(f"UPDATE versions SET {role}='running',message=NULL WHERE id=?",(row["id"],))
+            db.execute("UPDATE versions SET revision='running',message=NULL WHERE id=?",(row["id"],))
         return row
 
 
 def candidate_path(root, row):
     parent = root/"candidates"/row["pid"]/row["id"]
-    if (parent/"repair"/"revision.json").is_file():
+    for _ in range(2):
+        if not (parent/"repair"/"revision.json").is_file():
+            break
         parent /= "repair"
     return parent/"draft.ipynb"
+
+
+def agent_selected(db, row):
+    return db.execute("SELECT 1 FROM meta WHERE key=?", ("agent-revision:"+row["id"],)).fetchone() is not None
+
+
+def repair_available(db, root, row, folder):
+    base = root/"candidates"/row["pid"]/row["id"]
+    attempt = len(folder.relative_to(base).parts)
+    return attempt < (2 if agent_selected(db, row) else 1)
+
+
+def defer_disconnected_revision(db, row, reason, now):
+    pending = row["revision"]
+    running = "repair_running" if pending == "repair_queued" else "running"
+    with db:
+        db.execute("""INSERT INTO meta VALUES('revision-hold-until',?)
+            ON CONFLICT(key) DO UPDATE SET value=excluded.value
+            WHERE CAST(meta.value AS INTEGER)<CAST(excluded.value AS INTEGER)""",
+            (str(now+REVISION_GATE_SECONDS),))
+        db.execute("""UPDATE versions SET revision=?, message=?
+            WHERE id=? AND active=1 AND review='revise' AND revision=?""",
+            (pending, reason, row["id"], running))
 
 
 def recover(db, root, role):
@@ -308,7 +369,7 @@ def recover(db, root, role):
                 parent = candidate_path(root,row).parent
                 if role=="review" and (parent/"release"/"release.json").is_file():
                     outcome = "release_ready"
-                elif role=="revision" and parent.name=="repair":
+                elif role=="revision" and parent.name=="repair" and not (parent/"validation.json").exists():
                     outcome = "awaiting_validation"
                 else:
                     outcome = "rereview_attention" if role=="review" else "repair_attention"
@@ -401,6 +462,78 @@ def remove_legacy_validation_gate(db):
             AND message IN ('Daily Colab allocation limit reached','Daily T4 allocation limit reached')""")
 
 
+def legacy_unavailable_attempts(folder, row):
+    report = release.load(folder/"validation.json")
+    digest = validation.sha(validation.read(folder/"draft.ipynb", quality.MAX_NOTEBOOK))
+    if (report.get("version") != row["id"] or report.get("public_id") != row["pid"]
+            or report.get("draft_sha256") != digest or report.get("status") != "validation_attention"
+            or report.get("reason") != LEGACY_ALLOCATION_FAILURE):
+        return 0
+    attempts = []
+    for path in folder.glob("colab-*/attempt.json"):
+        attempt = release.load(path, 16_000)
+        if attempt.get("draft_sha256") == digest:
+            attempts.append((path.parent, attempt))
+    if not attempts:
+        return 0
+    attempts.sort(key=lambda pair: pair[1]["started_at"])
+    if (attempts[-1][1]["finished_at"] > report["finished_at"]
+            or any(attempt.get("phase") != "finished" for _, attempt in attempts)):
+        return 0
+
+    unavailable = []
+    for path, attempt in attempts:
+        session = attempt.get("session", "")
+        unavailable.append(
+            attempt.get("failure") == "RuntimeProblem"
+            and attempt.get("runtime") in report["required_runtimes"]
+            and validation.SAFE_SESSION.fullmatch(session) is not None
+            and "cli_exit_code" not in attempt
+            and not any((path/name).exists() for name in
+                        ("status.log", "exec.log", "history.log", "cells.jsonl", "candidate_output.ipynb"))
+            and validation.provider_unavailable(validation.read(path/"new.log", 64_000).decode(errors="replace"))
+            and validation.stop_confirmed(validation.read(path/"stop.log", 64_000).decode(errors="replace"), session)
+        )
+    return sum(unavailable) if unavailable[-1] else 0
+
+
+def recover_legacy_unavailable_allocations(db, root):
+    rows = db.execute("""SELECT * FROM versions WHERE active=1 AND review='revise'
+                     AND revision='validation_attention' AND message=?""", (LEGACY_ALLOCATION_FAILURE,)).fetchall()
+    for row in rows:
+        marker = "validation-legacy-unavailable-recovered:"+row["id"]
+        key = "validation-provider-refusals:"+row["id"]
+        try:
+            count = legacy_unavailable_attempts(candidate_path(root, row).parent, row)
+        except (validation.RuntimeProblem, OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+        if not count:
+            continue
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            recovered = db.execute("SELECT value FROM meta WHERE key=?", (marker,)).fetchone()
+            if recovered and recovered[0] != OPERATOR_503_BACKFILL:
+                continue
+            carried = db.execute("SELECT value FROM meta WHERE key=?", (key,)).fetchone()
+            previous = int(carried[0]) if carried else 0
+            if recovered:
+                # This backfill populated the ledger from these same saved
+                # attempts. Recover only when a subsequent 503 adds evidence.
+                if not carried or count <= previous:
+                    continue
+            else:
+                count += previous
+            if count >= MAX_VALIDATION_PROVIDER_REFUSALS:
+                continue
+            changed = db.execute("""UPDATE versions SET revision='awaiting_validation',defer_until=0,message=?
+                WHERE id=? AND active=1 AND review='revise' AND revision='validation_attention' AND message=?""",
+                (validation.PROVIDER_UNAVAILABLE, row["id"], LEGACY_ALLOCATION_FAILURE)).rowcount
+            if changed:
+                db.execute("INSERT OR REPLACE INTO meta VALUES(?,?)", (key, str(count)))
+                if not recovered:
+                    db.execute("INSERT INTO meta VALUES(?,?)", (marker, "1"))
+
+
 def recover_known_file_failure(db,root):
     # Backfill one proven legacy failure using the original error output.
     pid = "p-6cd66ecb2c73a2bb32cdaff64b1a74d5"
@@ -425,6 +558,53 @@ def recover_known_file_failure(db,root):
             validation.durable_json(path,report)
             validation_terminal(db,row["id"],"repair_queued","Confirmed figure is read before its generating cell")
             return
+
+
+def recover_rscript_failures(db, root):
+    """Recover the one repair allowance for confirmed legacy nobs failures."""
+    rows = db.execute("""SELECT * FROM versions
+        WHERE active=1 AND review='revise' AND record IS NOT NULL
+        AND revision='validation_failed' AND message LIKE 'Notebook cell %: RuntimeError'""").fetchall()
+    for row in rows:
+        target = candidate_path(root, row)
+        if target.parent.name == "repair" or (target.parent/"repair").exists():
+            continue
+        try:
+            path = target.parent/"validation.json"
+            report = release.load(path)
+            draft = validation.read(target, quality.MAX_NOTEBOOK)
+            if (not isinstance(report, dict) or report.get("version") != row["id"] or report.get("public_id") != row["pid"]
+                    or report.get("status") != "validation_failed" or report.get("draft_sha256") != val_digest(draft)):
+                continue
+            recorded = report.get("notebook_error")
+            if not isinstance(recorded, dict):
+                continue
+            for evidence in target.parent.glob("colab-*/attempt.json"):
+                try:
+                    attempt = release.load(evidence)
+                    if (not isinstance(attempt, dict) or attempt.get("phase") != "finished" or attempt.get("failure") != "BadExecution"
+                            or attempt.get("draft_sha256") != report["draft_sha256"]
+                            or not report["started_at"] <= attempt["finished_at"] <= report["finished_at"]
+                            or attempt.get("runtime") not in {"CPU", "T4"}
+                            or type(attempt.get("cli_exit_code")) is not int):
+                        continue
+                    output = validation.read(evidence.parent/"candidate_output.ipynb")
+                    history = validation.read(evidence.parent/"cells.jsonl")
+                    validation.verify_output(draft, output, history, attempt["runtime"], attempt["cli_exit_code"])
+                except validation.BadExecution as exc:
+                    if (exc.diagnostic != validation.R_NOBS_DIAGNOSTIC
+                            or recorded.get("cell") != exc.cell or recorded.get("type") != exc.error):
+                        continue
+                    report["notebook_error"] = exc.record()
+                    validation.durable_json(path, report)
+                    with db:
+                        db.execute("""UPDATE versions SET revision='repair_queued', defer_until=0, message=?
+                            WHERE id=? AND active=1 AND revision='validation_failed'""", (exc.diagnostic, row["id"]))
+                    break
+                except (OSError, ValueError, KeyError, TypeError, validation.RuntimeProblem):
+                    continue
+        except (OSError, ValueError, TypeError, validation.RuntimeProblem):
+            continue
 
 
 def validation_one(db, root, row, args):
@@ -484,15 +664,15 @@ def validation_one(db, root, row, args):
                 raise validation.ManualValidation("T4 execution is not enabled on this worker")
             key = "validation-provider-refusals:"+row["id"]
             rejected = db.execute("SELECT value FROM meta WHERE key=?",(key,)).fetchone()
-            if rejected and int(rejected[0]) >= 3:
-                raise validation.RuntimeProblem("Colab capacity refused this draft three times; evidence retained")
+            if rejected and int(rejected[0]) >= MAX_VALIDATION_PROVIDER_REFUSALS:
+                raise validation.RuntimeProblem("Colab could not allocate a runtime for this draft after three attempts; evidence retained")
             folder = target.parent/("colab-"+uuid.uuid4().hex[:24])
             folder.mkdir(mode=0o700)
             try:
                 result = validation.run_runtime(args.colab,hardware,draft,folder,admission,
                     lambda hw: reserve_validation(db,args.validation_daily,hw,int(time.time())),current)
             except AllocationWait as exc:
-                if str(exc) == "Colab provider refused the requested runtime":
+                if str(exc) in (validation.PROVIDER_REFUSED, validation.PROVIDER_UNAVAILABLE):
                     with db:
                         db.execute("INSERT OR REPLACE INTO meta VALUES(?,?)",(key,str(1+(int(rejected[0]) if rejected else 0))))
                 # A capacity/budget wait leaves no evidence to inspect if no
@@ -516,10 +696,11 @@ def validation_one(db, root, row, args):
     except validation.ManualValidation as exc:
         state,reason = "validation_blocked",str(exc)
     except validation.BadExecution as exc:
-        report["notebook_error"] = {"cell":exc.cell,"type":exc.error,"file":exc.evidence}
-        repairable = exc.cell is not None and exc.error in {"FileNotFoundError","NameError","KeyError","TypeError",
-            "AttributeError","ValueError","IndexError","AssertionError","UnboundLocalError","ZeroDivisionError"}
-        state,reason = ("repair_queued" if target.parent.name!="repair" and repairable else "validation_failed"),str(exc)
+        report["notebook_error"] = exc.record()
+        repairable = exc.cell is not None and (exc.diagnostic == validation.R_NOBS_DIAGNOSTIC or exc.error in {
+            "FileNotFoundError","NameError","KeyError","TypeError","AttributeError","ValueError","IndexError",
+            "AssertionError","UnboundLocalError","ZeroDivisionError"})
+        state,reason = ("repair_queued" if repair_available(db,root,row,target.parent) and repairable else "validation_failed"),str(exc)
     except (validation.RuntimeProblem,AllocationUncertain) as exc:
         state,reason = "validation_attention",str(exc)
         if "cleanup is unconfirmed" in reason:
@@ -626,8 +807,8 @@ def rereview_one(db,root,row,args):
         release.bundle(folder/"release",pid=row["pid"],entry=entry,draft=draft,report=report,hardware=hw,
             runs=runs,output=output,index=index,preview=preview,cell=cell,before_path=before_path,after_path=path)
         validation_terminal(db,row["id"],"release_ready","Independent review passed; GitHub replacement evidence ready")
-    elif after["result"]["decision"]=="revise" and folder.name!="repair":
-        validation_terminal(db,row["id"],"repair_queued","Independent re-review requests changes; one repair queued")
+    elif after["result"]["decision"]=="revise" and repair_available(db,root,row,folder):
+        validation_terminal(db,row["id"],"repair_queued","Independent re-review requests changes; repair queued")
     else:
         validation_terminal(db,row["id"],"rereview_attention","Independent review did not pass; retain existing publication")
 
@@ -637,8 +818,8 @@ val_digest = records.digest
 
 def repair_one(db,root,row,args):
     target = candidate_path(root,row)
-    if target.parent.name=="repair":
-        raise ValueError("Automatic repair already used")
+    if not repair_available(db,root,row,target.parent):
+        raise ValueError("Automatic repair allowance already used")
     before_path = Path(row["record"])
     review = json.loads(before_path.read_bytes())
     entry,original,old_preview = quality.source(review["source_commit"],row["pid"])
@@ -659,24 +840,22 @@ def repair_one(db,root,row,args):
         cells = validation.cells(validation.notebook(working))
         file = detail.get("file")
         located = [i for i,(kind,text) in enumerate(cells) if file and kind=="code" and file in text]
+        evidence = f"A clean Colab run raised {detail['type']} in cell {cell}"+(f" for {file}." if file else ".")
+        if detail.get("diagnostic") == validation.R_NOBS_DIAGNOSTIC:
+            evidence += " " + validation.R_NOBS_DIAGNOSTIC
         additional = [{"axis":"execution","priority":"critical","cells":sorted(set([cell,*located]))[:12],
-            "evidence":f"A clean Colab run raised {detail['type']} in cell {cell}"+(f" for {file}." if file else "."),
+            "evidence":evidence,
             "change":"Fix the observed error at its cause. Preserve the requested outputs. A generated file must not be read before its producing cell succeeds.",
             "acceptance":"A new full run produces its required outputs with no exceptions or use of old runtime state."}]
     output = target.parent/"repair"/"draft.ipynb"
-    # No additional compute/reviewer reservation is made here. Exactly one
-    # revised draft is attempted and it must pass the same static checks.
+    # Each repair retains the preceding evidence and must pass the same
+    # preflight, full Colab execution and independent re-review.
     if STOP.is_set():
         raise ValueError("Stopped before starting GLM authoring")
-    fixed = validation.fix_figure_order(working,detail) if row["pid"]=="p-6cd66ecb2c73a2bb32cdaff64b1a74d5" else None
-    if fixed:
-        quality.save_candidate(output,fixed)
-        result = {"repair":"Move the optional family plot display after the confirmed generator"}
-    else:
-        result = quality.revise(SimpleNamespace(public_id=row["pid"],commit=before["source_commit"],before_review=before_path,
-            candidate=output,opencode=args.opencode,stop=STOP,working=working,repair_findings=additional,
-            paper_evidence=publication_evidence(root,row,entry,original),
-            check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
+    result = quality.revise(SimpleNamespace(public_id=row["pid"],commit=before["source_commit"],before_review=before_path,
+        candidate=output,opencode=args.opencode,stop=STOP,working=working,repair_findings=additional,
+        paper_evidence=publication_evidence(root,row,entry,original),agent_revision=agent_selected(db,row),
+        check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
     draft = validation.read(output,quality.MAX_NOTEBOOK)
     validation.eligible(original,draft)
     validation.durable_json(output.parent/"revision.json",{"public_id":row["pid"],"source_commit":before["source_commit"],
@@ -727,6 +906,7 @@ def revise_one(db, root, row, args):
     target = candidate_path(root,row)
     metadata = quality.revise(SimpleNamespace(public_id=row["pid"],commit=commit,before_review=Path(row["record"]),
         candidate=target,opencode=args.opencode,stop=STOP,paper_evidence=publication_evidence(root,row,entry,original),
+        agent_revision=agent_selected(db,row),
         check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
     records.dump(target.parent/"revision.json",{"public_id":row["pid"],"source_commit":commit,
         "original_sha256":records.digest(original),"draft_sha256":records.digest(target.read_bytes()),
@@ -816,7 +996,9 @@ def main():
             recover_validation(db,root,args.colab)
             if not args.validation_daily:
                 remove_legacy_validation_gate(db)
+            recover_legacy_unavailable_allocations(db,root)
             recover_known_file_failure(db,root)
+            recover_rscript_failures(db, root)
         else:
             recover(db,root,args.role)
         next_fetch = 0
@@ -859,6 +1041,9 @@ def main():
                 else:
                     (review_one if args.role=="review" else revise_one)(db,root,row,args)
                     print(args.role,row["pid"],"finished",flush=True)
+            except quality.review_model.RevisionConnectionRefused as exc:
+                defer_disconnected_revision(db,row,str(exc),int(time.time()))
+                print(args.role,row["pid"],str(exc),flush=True)
             except Exception as exc:
                 if args.role == "validation":
                     print("validation",row["pid"],type(exc).__name__,"; stopping to reconcile",flush=True)

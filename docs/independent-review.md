@@ -17,6 +17,34 @@ python3 tools/quality_review.py review --commit COMMIT --public-id p-ID \
 
 Omit `--send-public-images` if approval for the images is missing and leave visual assessment open. Omit `--public-evidence` if no eligible primary excerpts are available; a claim of paper-level performance cannot pass on that input. Cached results are keyed by notebook hash and checked against model, rubric, origin commit, preview and evidence. The generation model comes from the publication manifest when recorded. Historical unrecorded model provenance remains unknown.
 
+## OpenCode source-editing pilot
+
+The pilot enrolls exact current versions that previously failed patch generation
+or a completed independent re-review. Run `python3 tools/revision_pilot.py`
+on DGX for the read-only ten-version preview. Each selected version is checked
+against its pinned review and, when available, its fresh execution and re-review.
+Enroll the resulting exact version IDs with
+`python3 tools/revision_pilot.py --enqueue VERSION ...`. The enrollment and
+requeue share a transaction and retain the prior candidate and review evidence.
+Use `python3 tools/revision_pilot.py --status` to observe the cohort.
+
+The enrolled versions use a local OpenCode editing agent in a read-only Docker
+container (the cached node:22-bookworm image), with a writable directory containing
+only notebook cell source files. The agent reads reviewed findings and permitted
+primary evidence with locators. The shared DGX admission helper covers each
+editing session. The authoring container has no notebook execution tool, host
+credentials or dataset access. Its provider is the existing local GLM endpoint.
+The host reconstructs the notebook and applies the existing URL, dependency,
+syntax, credential and source checks. A rejected draft receives the preflight
+feedback for a second edit attempt. Each enrolled version can use at most two
+rounds of execution/re-review repair. A nested repair directory preserves each
+previous draft and its exact validation evidence. The publication decision uses
+the existing fresh-run and independent review requirements.
+
+Evaluate the pilot's accepted source edits, execution passes, independent passes
+and completed releases before broadening enrollment. The established daily and
+monthly review spending caps apply to the pilot.
+
 ## Revise and validate
 
 1. For up to six selected actionable reviews, run `quality_review.py revise --commit COMMIT --public-id p-ID --before-review REVIEW.json --candidate PRIVATE_RUN/candidate.ipynb`. Run one at a time. It uses the installed DGX `spark-local/GLM-5.3-Flash` endpoint and existing Colab admission helper. The model can propose bounded cell edits, without receiving keys or running tools. It cannot replace the public notebook. Inspect the diff before any execution. If the fix requires new source assets or restructuring, use the same DGX Colab authoring workflow with the review findings and the repository's provider-download rules.
@@ -64,8 +92,12 @@ Drain the review worker before changing its service arguments. An existing
 budget deferral is stored in the local queue and survives a restart. On a
 cap increase, verify the exact budget reason and available daily and monthly
 headroom before reopening a deferred review. Keep prior reservations and any
-provider or credential holds. Re-reviews of executed revisions have priority
-and use the shared daily and monthly allowance.
+provider or credential holds. Review slots rotate through an executed revision,
+a new or changed notebook, another executed revision, and a historical notebook.
+Empty or deferred queues are skipped. The worker saves the next slot only when
+it reserves a paid request, and restores it after a restart.
+Re-reviews use the shared daily and monthly allowance. Historical first reviews
+retain their existing daily sub-limit.
 
 One revision process consumes actionable reviews in severity order. It uses one
 of the existing Colab GLM admissions only while editing. It never reserves idle
@@ -80,6 +112,9 @@ format templates, including templates for embedded R scripts. It makes at most o
 retry on an invalid patch, releases admission between requests, and leaves
 unsupported findings for manual work. A local relay or gateway outage leaves
 the affected job for inspection and pauses revision claims for ten minutes.
+If the local gateway refuses the TCP connection before submission, the
+original revision or repair returns to its queue and waits through the same
+pause. A longer existing pause takes precedence.
 There is no repeat Console charge or D1 traffic from revision attempts. Each candidate is an
 unexecuted notebook under
 `~/.local/state/phenopaper-colab-quality/candidates/<public_id>/<version>/draft.ipynb`;
@@ -91,17 +126,26 @@ DGX allocation guard as original authoring. It runs the exact draft in a new own
 session for every runtime in the original publication's compute field (CPU, T4,
 or both). The author and validator share at most two active Colab sessions. Validation
 has no default daily cap; the optional `--validation-daily` is independent of this
-shared limit. Temporary capacity refusals defer validation. New shell, dependency, dynamic
+shared limit. Temporary capacity refusals defer validation. A service-unavailable
+response during allocation also defers validation once cleanup is confirmed.
+Both responses count toward the existing three-refusal limit. New shell, dependency, dynamic
 execution or private access requirements are routed for manual inspection instead
 of being executed unattended.
 
 The worker stores a per-draft `validation.json`, CLI logs, the executed notebook and
 cell history under the same private candidate directory. It checks the actual
 hardware, all code cell sources and execution events, and error outputs, even
-when the CLI exits zero. It stops only its own named runtime, never blindly
+when the CLI exits zero. The local execution wrapper exits promptly on a
+verified kernel disconnect even if the Python client's threads remain active.
+The worker exports available history. It stops only its own named runtime, never blindly
 resubmits interrupted code, and keeps the published notebook and initial archive
-unchanged. A confirmed code-cell exception can trigger one evidence-led repair in
-a new draft directory, then another complete run. An uncertain transport outcome,
+unchanged. A confirmed code-cell exception can trigger one evidence-led OpenCode
+repair in a new draft directory, then another complete run. A confirmed Rscript failure
+where the fitted model lacks an `nobs` method uses this same repair allowance.
+The worker gives OpenCode a fixed summary of the error and the failed cell.
+At validation startup, older failures can use the allowance if the saved output
+matches the current candidate and its Colab attempt finished with cleanup
+confirmed. An uncertain transport outcome,
 unconfirmed cleanup, or unsupported execution setup does not submit more code.
 An execution result is not a scientific pass. The reviewer prioritizes exact
 executed candidates under the existing daily/monthly Console budget and checks
@@ -150,6 +194,12 @@ new tip. If an open PR conflicts with a newer publication, inspect and close the
 conflicting export so the next run can rebuild it. Use the release dossier steps
 below for publishing revised notebooks and previews.
 
+The handoff also recognizes a sole conflicting generated first-review PR. It
+verifies that earlier export, stages and verifies a new export on the current
+publication tip, and closes the superseded PR only after the replacement exists
+and the old head still matches. Release PRs and nonconflicting exports continue
+to use the ordinary review workflow.
+
 After verifying redistribution conditions, record clearance on DGX with
 `python3 tools/revision_release.py --bundle PRIVATE_RELEASE --archive-cleared
 --record-clearance --caption "..." --summary "..."`. Add `--demonstration` if the
@@ -163,6 +213,12 @@ before exporting first reviews. `handoff --reviewed-releases` runs the replaceme
 check separately. The Mac validates the commit, exact notebook and preview hashes,
 incremented manifest version, and links before opening a PR. The signed-off dossier
 and local clearance remain on DGX. Merge the PR after reviewing the public changes.
+
+The release check reports the paper IDs awaiting clearance, with invalid
+clearance, with a changed published version, or with release evidence that failed
+verification. It can pass over those candidates to offer another verified
+release. When none can be offered, the scheduled handoff can still export
+completed first reviews.
 
 The Mac LaunchAgent `com.phenopaper.colab-review-handoff` runs the export every
 20 minutes in the login session. Inspect its last exit code with
@@ -200,6 +256,14 @@ worktree, run `systemctl --user daemon-reload`, and resume the previously active
 The Atlas `colab-admission` scope must already
 be deployed before enabling validation. Keep other producers and any existing
 manual pauses intact.
+
+At startup, validation can recover a legacy provisioning failure when the
+latest attempt for the exact draft records a Colab 503, confirms cleanup of its
+owned session, and contains no execution evidence. Earlier 503s for that draft
+count toward the existing allocation limit. The initial operator backfill had
+already recorded those same attempts. For its candidates, recovery requires a
+newly confirmed 503 and counts each saved attempt once. The recovery preserves
+validation holds and leaves the execution and cleanup logs available for inspection.
 
 Check `WorkingDirectory`, `ExecStart`, and `DropInPaths` before every update.
 Validation can stay on an earlier compatible worktree while review and revision

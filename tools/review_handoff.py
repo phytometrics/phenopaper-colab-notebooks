@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Prepare checked first-review PRs on the Mac with read-only GitHub access on DGX."""
+"""Prepare checked Colab publication PRs on the Mac with read-only GitHub access on DGX."""
 from __future__ import annotations
 
 import argparse
+from contextlib import closing
 import fcntl
 import json
 from pathlib import Path
@@ -121,7 +122,7 @@ def verify(base, commit, count):
 
 def stage_release(base, branch, state):
     from quality_worker import candidate_path
-    from revision_release import checked_clearance, load
+    from revision_release import checked_bundle, checked_clearance, load
     from colab_validation import RuntimeProblem
 
     require_origin()
@@ -129,26 +130,45 @@ def stage_release(base, branch, state):
     if git("rev-parse", "origin/main") != base:
         raise ValueError("GitHub main moved. Retry from the new publication tip.")
     state = state.resolve(strict=True)
-    with sqlite3.connect((state/"queue.sqlite3").as_uri()+"?mode=ro", uri=True) as db:
+    with closing(sqlite3.connect((state/"queue.sqlite3").as_uri()+"?mode=ro", uri=True)) as db:
         db.row_factory = sqlite3.Row
         ready = db.execute("SELECT * FROM versions WHERE active=1 AND revision='release_ready' ORDER BY pid").fetchall()
-    problems = []
+    result = {"public_id": None, "awaiting_clearance": [], "clearance_attention": [],
+              "source_changed": [], "release_attention": []}
+    dossier_errors = (OSError, ValueError, RuntimeProblem, KeyError, AttributeError, TypeError, subprocess.SubprocessError)
     for row in ready:
         pid = row["pid"]
         folder = candidate_path(state,row).parent/"release"
+        if not (folder/"release.json").is_file():
+            result["release_attention"].append(pid)
+            continue
         if not ((folder/"clearance.json").is_file() or (folder.parent/"validated-assets-clearance.json").is_file()):
+            result["awaiting_clearance"].append(pid)
             continue
         try:
             checked_clearance(folder)
             dossier = load(folder/"release.json")
             parent = load(folder/"before.json")
-            _, old, preview = quality.source(base,pid,published=False)
-        except (OSError, ValueError, RuntimeProblem, KeyError, subprocess.SubprocessError):
-            problems.append(pid)
+            notebook_sha = parent["notebook_sha256"]
+            preview_sha = parent["preview_sha256"]
+            if dossier["public_id"] != pid:
+                raise ValueError("Release dossier belongs to a different paper")
+        except dossier_errors:
+            result["clearance_attention"].append(pid)
             continue
-        if dossier["public_id"] != pid or parent["notebook_sha256"] != records.digest(old) or (
-                parent["preview_sha256"] != (records.digest(preview) if preview is not None else None)):
-            continue  # Published source moved before this approved release could be offered.
+        try:
+            _, old, preview = quality.source(base,pid,published=False)
+        except dossier_errors:
+            result["release_attention"].append(pid)
+            continue
+        if notebook_sha != records.digest(old) or preview_sha != (records.digest(preview) if preview is not None else None):
+            result["source_changed"].append(pid)
+            continue
+        try:
+            checked_bundle(folder)
+        except dossier_errors:
+            result["release_attention"].append(pid)
+            continue
         with TemporaryDirectory(prefix="colab-release-export-") as scratch:
             worktree = Path(scratch)/"checkout"
             run_dir = Path(scratch)/"run"
@@ -161,8 +181,11 @@ def stage_release(base, branch, state):
                 run(sys.executable, "tools/publication.py", "render", "--metadata-only", "--check", cwd=worktree, timeout=180)
                 commit = git("rev-parse", "HEAD", cwd=worktree)
                 verify_release(base,commit,pid)
+            except (ValueError, subprocess.CalledProcessError):
+                result["release_attention"].append(pid)
+            else:
                 committed = True
-                return {"public_id":pid,"commit":commit,"clearance_attention":problems}
+                return {**result, "public_id": pid, "commit": commit}
             finally:
                 if not committed:
                     git("reset", "--hard", base, cwd=worktree)
@@ -170,7 +193,7 @@ def stage_release(base, branch, state):
                 git("worktree", "remove", str(worktree))
                 if not committed:
                     git("update-ref", "-d", "refs/heads/"+branch, base)
-    return {"public_id":None,"clearance_attention":problems}
+    return result
 
 
 def verify_release(base, commit, pid):
@@ -240,12 +263,28 @@ def verify_release(base, commit, pid):
 def handoff(args):
     require_origin()
     reviewed = args.reviewed_releases
+    stale_review = None
     if not args.prepare_only:
         prs = json.loads(run("gh", "pr", "list", "--repo", REPO, "--base", "main",
-                             "--state", "open", "--limit", "100", "--json", "headRefName,url"))
-        existing = next((pr for pr in prs if BRANCH.fullmatch(pr["headRefName"])
-                         or RELEASE_BRANCH.fullmatch(pr["headRefName"])), None)
-        if existing:
+                             "--state", "open", "--limit", "100", "--json",
+                             "headRefName,headRefOid,number,url,mergeable,isCrossRepository"))
+        exports = [pr for pr in prs if BRANCH.fullmatch(pr["headRefName"])
+                   or RELEASE_BRANCH.fullmatch(pr["headRefName"])]
+        if len(exports) == 1 and BRANCH.fullmatch(exports[0]["headRefName"]) and (
+                exports[0]["mergeable"] == "CONFLICTING" and not exports[0]["isCrossRepository"]):
+            if reviewed:
+                return False
+            stale_review = exports[0]
+            # Verify the exact earlier generated export before superseding it.
+            git("fetch", "--no-tags", "origin", "refs/heads/"+stale_review["headRefName"], timeout=120)
+            head = git("rev-parse", "FETCH_HEAD")
+            if head != stale_review["headRefOid"]:
+                raise ValueError("Stale review export changed during verification")
+            parent = git("rev-parse", head+"^")
+            added = change_paths(git("diff", "--name-status", "--no-renames", parent, head))
+            verify(parent, head, len(added))
+        elif exports:
+            existing = exports[0]
             print("A Colab publication export already awaits approval", existing["url"])
             return True
     git(*FETCH_MAIN, timeout=120)
@@ -287,6 +326,13 @@ def handoff(args):
     git("push", "origin", f"{ref}:{ref}", timeout=180)
     print(run("gh", "pr", "create", "--repo", REPO, "--base", "main", "--head", branch,
               "--title", title, "--body", body))
+    if stale_review:
+        current = json.loads(run("gh", "pr", "view", str(stale_review["number"]), "--repo", REPO,
+                                 "--json", "headRefOid,state,mergeable"))
+        if (current["headRefOid"] == stale_review["headRefOid"] and current["state"] == "OPEN"
+                and current["mergeable"] == "CONFLICTING"):
+            run("gh", "pr", "close", str(stale_review["number"]), "--repo", REPO)
+            print("Superseded conflicting first-review export", stale_review["number"])
     return True
 
 

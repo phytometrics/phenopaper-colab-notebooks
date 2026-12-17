@@ -23,6 +23,7 @@ from PIL import Image, UnidentifiedImageError
 import publication
 import review_model
 import review_records as records
+import revision_agent
 
 REPO = Path(__file__).resolve().parents[1]
 ORIGIN = "https://github.com/phytometrics/phenopaper-colab-notebooks.git"
@@ -694,7 +695,6 @@ def revise(args, original):
     working = getattr(args,"working",None) or original
     cells, _, _ = evidence(working)
     findings = before["result"]["findings"] + getattr(args,"repair_findings",[])
-    prompt = revision_prompt(cells, findings, getattr(args, "paper_evidence", None))
     if args.candidate.exists():
         raise ValueError("Candidate file already exists")
     # Import the DGX runtime's existing shared admission control, not a second FIFO.
@@ -704,6 +704,21 @@ def revise(args, original):
     import inspect
     stop = getattr(args, "stop", None)
     supports_stop = "stop_event" in inspect.signature(model_slot).parameters
+    if getattr(args, "agent_revision", False):
+        if stop is not None and stop.is_set():
+            raise ValueError("Stopped before starting GLM authoring")
+        with model_slot("colab", **({"stop_event": stop} if supports_stop else {})):
+            if stop is not None and stop.is_set():
+                raise ValueError("Stopped before starting GLM authoring")
+            candidate, metadata = revision_agent.revise(
+                working, findings, getattr(args, "paper_evidence", None), args.opencode,
+                apply=apply_edits, check=args.check_candidate,
+                credential_pattern=CREDENTIAL, notice=lambda reason: print(f"Agent revision retry: {reason}", flush=True))
+        save_candidate(args.candidate, candidate)
+        print(args.candidate)
+        return metadata
+
+    prompt = revision_prompt(cells, findings, getattr(args, "paper_evidence", None))
     def generate(prompt):
         if stop is not None and stop.is_set():
             raise ValueError("Stopped before starting GLM authoring")

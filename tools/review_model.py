@@ -34,6 +34,10 @@ class RevisionUnavailable(ValueError):
     """Transport/provider failure. Never immediately resend the same request."""
 
 
+class RevisionConnectionRefused(RevisionUnavailable):
+    """The local connection was refused before a model request could be sent."""
+
+
 @contextmanager
 def budget_entries(ledger):
     with open(ledger, "a+", encoding="ascii", opener=lambda path, flags: os.open(path, flags | os.O_NOFOLLOW, 0o600)) as stream:
@@ -179,6 +183,9 @@ def complete_glm(model, prompt):
     try:
         result = upstream(GLM, body, "local", timeout=GLM_HTTP_TIMEOUT)
     except (OSError, ValueError) as exc:
+        reason = exc.reason if isinstance(exc, error.URLError) else exc
+        if isinstance(reason, ConnectionRefusedError):
+            raise RevisionConnectionRefused("GLM connection refused before submission") from None
         category = "request timed out" if isinstance(exc, TimeoutError) or (
             isinstance(exc, error.URLError) and isinstance(exc.reason, TimeoutError)) else "gateway unavailable"
         if type(exc) is ValueError and re.fullmatch(r"Model gateway HTTP [1-5]\d\d", str(exc)):
@@ -322,6 +329,8 @@ def opencode(opencode_path, model, generate, *, timeout=CONSOLE_OPENCODE_TIMEOUT
                                     cwd=name, env=env, capture_output=True, timeout=timeout, check=False)
         except subprocess.TimeoutExpired as exc:
             if revision:
+                if isinstance(outcome.get("revision_error"), RevisionConnectionRefused):
+                    raise outcome["revision_error"]
                 raise RevisionUnavailable("GLM OpenCode relay could not complete") from None
             local_timeout = exc
         except OSError:
