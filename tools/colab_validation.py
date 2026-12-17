@@ -13,12 +13,15 @@ from string import Formatter
 import subprocess
 import uuid
 
+from colab_cli_entrypoint import CONNECTION_LOST_EXIT
 import quality_review as quality
 
 RUNTIMES = {"CPU": ("CPU",), "T4 GPU": ("T4",), "CPU + T4 GPU": ("CPU", "T4")}
 MAX_ARTIFACT = 100_000_000
 MAX_CELL_SECONDS = 1800
 MAX_RUN_SECONDS = 4200
+PROVIDER_REFUSED = "Colab provider refused the requested runtime"
+PROVIDER_UNAVAILABLE = "Colab provider temporarily unavailable during allocation"
 SAFE_SESSION = re.compile(r"ppq-[a-f0-9]{24}\Z")
 PRIVATE = re.compile(r"\b(?:drive\s*\.\s*mount|auth\s*\.\s*authenticate_user|userdata|google\.auth\.default|getpass)\b")
 SENSITIVE = {"eval", "exec", "compile", "__import__", "system", "popen", "subprocess", "socket", "urlopen",
@@ -28,6 +31,7 @@ SENSITIVE = {"eval", "exec", "compile", "__import__", "system", "popen", "subpro
 SAFE_ADDED_IMPORTS = {"collections", "copy", "dataclasses", "itertools", "json", "math", "operator", "pathlib",
                       "random", "statistics", "typing", "warnings", "numpy", "matplotlib", "pandas"}
 PYTHON_CELL_MAGICS = ("%capture", "%time", "%timeit")
+R_NOBS_DIAGNOSTIC = "Rscript reported that the fitted model has no nobs method."
 
 
 class ManualValidation(ValueError):
@@ -37,9 +41,16 @@ class ManualValidation(ValueError):
 class BadExecution(ValueError):
     """Evidence of an error in the attempted notebook execution."""
 
-    def __init__(self, message, *, cell=None, error=None, evidence=None):
+    def __init__(self, message, *, cell=None, error=None, evidence=None, diagnostic=None):
         super().__init__(message)
         self.cell, self.error, self.evidence = cell,error,evidence
+        self.diagnostic = diagnostic
+
+    def record(self):
+        result = {"cell": self.cell, "type": self.error, "file": self.evidence}
+        if self.diagnostic:
+            result["diagnostic"] = self.diagnostic
+        return result
 
 
 class RuntimeProblem(RuntimeError):
@@ -188,40 +199,30 @@ def eligible(original, draft):
 def output_counts(doc):
     counts = Counter()
     for i, cell in enumerate(doc["cells"]):
-        for out in cell.get("outputs", []):
+        outputs = cell.get("outputs", [])
+        for out in outputs:
             if out.get("output_type") == "error":
                 name = str(out.get("ename", "Error"))
                 safe = name if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,60}",name) else "Error"
+                message = str(out.get("evalue", ""))[:700]
                 files = re.findall(r"(?<![A-Za-z0-9_])[A-Za-z0-9_-]+\.(?:csv|txt|png|jpe?g|zip|json|tif|npy|npz|pth)(?![A-Za-z0-9_])",
-                                   str(out.get("evalue",""))[:700], re.I)
+                                   message, re.I)
                 file = files[-1] if files and safe == "FileNotFoundError" else None
-                raise BadExecution(f"Notebook cell {i}: {safe}",cell=i,error=safe,evidence=file)
+                diagnostic = None
+                if safe == "RuntimeError" and re.fullmatch(r"Rscript failed \(exit [1-9][0-9]{0,2}\); see stderr above\.", message):
+                    for stream in outputs:
+                        if stream.get("output_type") != "stream" or stream.get("name") != "stderr":
+                            continue
+                        stderr = quality.lines(stream.get("text"))[:32_768]
+                        if re.search(r"(?m)^Error in nobs\.default\([^\n]{1,120}\)\s*:\s*no 'nobs' method is available\s*$", stderr):
+                            diagnostic = R_NOBS_DIAGNOSTIC
+                            break
+                raise BadExecution(f"Notebook cell {i}: {safe}", cell=i, error=safe, evidence=file, diagnostic=diagnostic)
             data = out.get("data") or {}
             counts["images"] += int(any(kind.startswith("image/") for kind in data))
             counts["text"] += int(bool(out.get("text") or data.get("text/plain")))
             counts["tables"] += int("text/html" in data and "<table" in quality.lines(data["text/html"]).lower())
     return {name: counts[name] for name in ("images", "text", "tables")}
-
-
-def fix_figure_order(draft, error):
-    """Repair the observed family-plot order bug, only on the known source shape."""
-    name = "family_archetype_proportions.png"
-    path = "/content/"+name
-    if error != {"cell":23,"type":"FileNotFoundError","file":name}:
-        return None
-    doc = notebook(draft)
-    src = cells(doc)
-    display = f'display(IPyImage(filename="{path}"))'
-    explanation = 'print("Family-plot denominators are the genotypes per family tabulated by the proportions cell (partial demonstration, no statistical test).")'
-    if (len(src)<=25 or src[23][0]!="code" or src[25][0]!="code"
-            or src[23][1].splitlines().count(display)!=1 or src[23][1].splitlines().count(explanation)!=1
-            or f'png("{path}"' not in src[25][1] or display in src[25][1]):
-        return None
-    consumer = "\n".join(line for line in src[23][1].splitlines() if line not in (display,explanation))
-    producer = src[25][1].rstrip()+"\n\nfrom pathlib import Path\n"
-    producer += f'if Path("{path}").is_file():\n    {display}\n    {explanation}\n'
-    producer += 'else:\n    print("No family proportions figure was generated for this subset.")\n'
-    return quality.apply_edits(draft,{"edits":[{"cell":23,"source":consumer},{"cell":25,"source":producer}]})
 
 
 def verify_output(draft, output, history, hardware, exit_code):
@@ -248,10 +249,29 @@ def verify_output(draft, output, history, hardware, exit_code):
     return {"executed_code_cells": len(executed), "outputs": counts, "executed_sha256": sha(output)}
 
 
+def _console_script_interpreter(cli):
+    try:
+        with Path(cli).open("rb") as script:
+            shebang = script.readline(512).rstrip(b"\r\n")
+            header = script.read(512)
+    except OSError:
+        return None
+    match = re.fullmatch(rb"#!(/[^\s]*/python(?:\d+(?:\.\d+)?)?)", shebang)
+    if match and b"from colab_cli.cli import main" in header.splitlines():
+        return os.fsdecode(match[1])
+    return None
+
+
 def cli_run(cli, arguments, log, env, timeout):
+    command = [str(cli), *arguments]
+    if arguments and arguments[0] == "exec":
+        interpreter = _console_script_interpreter(cli)
+        if interpreter:
+            wrapper = Path(__file__).with_name("colab_cli_entrypoint.py")
+            command = [interpreter, str(wrapper), *command]
     with log.open("ab") as stream:
         try:
-            return subprocess.run([str(cli), *arguments], stdin=subprocess.DEVNULL, stdout=stream,
+            return subprocess.run(command, stdin=subprocess.DEVNULL, stdout=stream,
                                   stderr=subprocess.STDOUT, env=env, timeout=timeout, check=False).returncode
         except subprocess.TimeoutExpired:
             return None
@@ -268,8 +288,17 @@ def stop_owned(cli, session, folder, env):
     with log_path.open("rb") as stream:
         stream.seek(previous)
         log = stream.read().decode(errors="replace")
-    if "Session terminated." not in log and f"Session '{session}' not found." not in log:
+    if not stop_confirmed(log, session):
         raise RuntimeProblem("Owned Colab runtime cleanup could not be confirmed")
+
+
+def stop_confirmed(log, session):
+    return "Session terminated." in log or f"Session '{session}' not found." in log
+
+
+def provider_unavailable(log):
+    return bool(re.search(r"(?m)^ColabRequestError: Failed to issue request POST\b", log)
+                and log.rstrip().endswith(": Service Unavailable"))
 
 
 def environment(folder):
@@ -307,7 +336,10 @@ def run_runtime(cli, hardware, draft, folder, admission, before_allocate, curren
                 log = (folder/"new.log").read_text(errors="replace")
                 if "Allocation refused (precondition failed)" in log:
                     cleanup_needed = False  # The gateway explicitly rejected assignment.
-                    raise AllocationWait("Colab provider refused the requested runtime")
+                    raise AllocationWait(PROVIDER_REFUSED)
+                if provider_unavailable(log):
+                    # A failed POST can still have allocated a runtime. The finally block must confirm cleanup.
+                    raise AllocationWait(PROVIDER_UNAVAILABLE)
                 raise RuntimeProblem("Colab runtime creation failed; see new.log")
         if cli_run(cli, ["status","-s",session], folder/"status.log",env,35) != 0:
             raise RuntimeProblem("Colab runtime status could not be confirmed")
@@ -323,6 +355,8 @@ def run_runtime(cli, hardware, draft, folder, admission, before_allocate, curren
         log_code = cli_run(cli, ["log","-s",session,"-o",str(folder/"cells.jsonl")],folder/"history.log",env,90)
         if code is None:
             raise RuntimeProblem("Colab execution timed out; not retried automatically")
+        if code == CONNECTION_LOST_EXIT:
+            raise RuntimeProblem("Colab kernel connection was lost during execution; not retried automatically")
         if log_code != 0:
             raise RuntimeProblem("Colab cell history could not be exported")
         executed = folder/"candidate_output.ipynb"

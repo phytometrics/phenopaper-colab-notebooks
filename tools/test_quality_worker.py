@@ -71,6 +71,28 @@ class WorkerQueueTest(unittest.TestCase):
         self.assertEqual(self.row(self.old)["review"],"attention")
         self.assertIsNone(worker.claim(self.db,"review",self.now))
 
+    def test_refused_revision_returns_the_same_job_to_queue_and_preserves_any_longer_hold(self):
+        worker.sync(self.db,self.baseline,"x"*40,self.now,self.baseline)
+        row = self.row(self.old)
+        worker.finish_review(self.db,row,self.root/"review.json",{"result":{"decision":"revise","findings":[]}})
+        row = worker.claim(self.db,"revision",self.now)
+        reason = "GLM connection refused before submission"
+        worker.defer_disconnected_revision(self.db,row,reason,self.now)
+        self.assertEqual(self.row(self.old)["revision"],"queued")
+        self.assertIsNone(worker.claim(self.db,"revision",self.now))
+
+        after_hold = self.now+worker.REVISION_GATE_SECONDS
+        with self.db:
+            self.db.execute("UPDATE versions SET revision='repair_queued' WHERE id=?",(row["id"],))
+        repair = worker.claim(self.db,"revision",after_hold)
+        longer_hold = after_hold+2*worker.REVISION_GATE_SECONDS
+        with self.db:
+            self.db.execute("UPDATE meta SET value=? WHERE key='revision-hold-until'",(str(longer_hold),))
+        worker.defer_disconnected_revision(self.db,repair,reason,after_hold)
+        self.assertEqual(self.row(self.old)["revision"],"repair_queued")
+        self.assertIsNone(worker.claim(self.db,"revision",longer_hold-1))
+        self.assertEqual(worker.claim(self.db,"revision",longer_hold)["id"],row["id"])
+
     def test_primary_evidence_must_match_the_exact_published_notebook(self):
         worker.sync(self.db,self.baseline,"a"*40,self.now,self.baseline)
         row = self.row(self.old)
@@ -107,6 +129,33 @@ class WorkerQueueTest(unittest.TestCase):
             worker.reserve(self.db,new,1,1000,2000,350,self.now+2*86400)
         worker.reserve(self.db,new,1000,1000,2000,350,self.now+31*86400)
 
+    def test_paid_review_turns_cover_new_notebooks_backfill_and_rereviews(self):
+        rereview_first, rereview_second, rereview_third, latest, older_new = [f"p-{n:032x}" for n in range(3,8)]
+        versions = {**self.baseline,self.new:("c"*40,None,"2026-12-08"),
+                    latest:("a"*40,None,"2026-12-10"),older_new:("b"*40,None,"2026-12-09")}
+        versions.update({pid:("d"*40,None,"2026-12-01") for pid in (rereview_first,rereview_second,rereview_third)})
+        baseline = {pid:versions[pid] for pid in (self.old,rereview_first,rereview_second,rereview_third)}
+        worker.sync(self.db,versions,"a"*40,self.now,baseline)
+        with self.db:
+            self.db.execute("""UPDATE versions SET review='revise', revision='validation_passed'
+                WHERE pid IN (?,?,?)""",(rereview_first,rereview_second,rereview_third))
+        first = worker.claim(self.db,"review",self.now)
+        self.assertEqual(first["pid"],rereview_first)
+        with self.assertRaisesRegex(ValueError,"review-budget:all"):
+            worker.reserve(self.db,{**first,"fresh":1},1500,1000,3000,350,self.now)
+        self.assertIsNone(self.db.execute("SELECT value FROM meta WHERE key='next-review-turn'").fetchone())
+        worker.reserve(self.db,{**first,"fresh":1},100,1000,3000,350,self.now)
+
+        # A restart and the next UTC allowance keep the pending first-review turn.
+        self.db.close()
+        self.db = worker.connect(self.root)
+        for expected in (latest,rereview_second,self.old,rereview_third,older_new):
+            row = worker.claim(self.db,"review",self.now+86400)
+            self.assertEqual(row["pid"],expected)
+            charged = {**row,"fresh":1} if row["revision"]=="validation_passed" else row
+            worker.reserve(self.db,charged,100,1000,3000,350,self.now+86400)
+        self.assertEqual(self.db.execute("SELECT SUM(micros) FROM reservations WHERE backfill=1").fetchone()[0],100)
+
     def test_both_workers_can_initialize_the_same_queue_at_boot(self):
         root = self.root/"new"
         root.mkdir()
@@ -124,6 +173,7 @@ class WorkerQueueTest(unittest.TestCase):
         worker.sync(self.db,both,"x"*40,self.now,self.baseline)
         with self.db:
             self.db.execute("INSERT INTO meta VALUES('review-backfill-hold-until',?)", (str(self.now+10),))
+            self.db.execute("INSERT INTO meta VALUES('next-review-turn','3')")
         self.assertEqual(worker.claim(self.db,"review",self.now)["pid"],self.new)
         self.assertIsNone(worker.claim(self.db,"review",self.now))
         self.assertEqual(worker.claim(self.db,"review",self.now+10)["pid"],self.old)
@@ -141,6 +191,79 @@ class WorkerQueueTest(unittest.TestCase):
         self.assertEqual(worker.claim(self.db,"review",self.now)["pid"],self.new)
         self.assertEqual(worker.status(self.db)["revision_hold_until"],self.now+10)
         self.assertEqual(worker.claim(self.db,"revision",self.now+10)["pid"],self.old)
+
+    def test_legacy_unavailable_recovery_requires_proof_and_keeps_existing_limit(self):
+        worker.sync(self.db,self.baseline,"x"*40,self.now,self.baseline)
+        row = self.row(self.old)
+        key = "validation-provider-refusals:"+row["id"]
+        folder = worker.candidate_path(self.root,row).parent
+        attempt_folder = folder/("colab-"+"a"*24)
+        attempt_folder.mkdir(parents=True)
+        draft = b"unchanged candidate"
+        (folder/"draft.ipynb").write_bytes(draft)
+        digest = worker.validation.sha(draft)
+        session = "ppq-"+"a"*24
+        report = {"version":row["id"], "public_id":row["pid"], "draft_sha256":digest,
+                  "status":"validation_attention","reason":worker.LEGACY_ALLOCATION_FAILURE,
+                  "required_runtimes":["CPU"],"finished_at":"2026-12-08T04:00:03+00:00"}
+        attempt = {"session":session,"runtime":"CPU","phase":"finished","draft_sha256":digest,
+                   "failure":"RuntimeProblem","started_at":"2026-12-08T04:00:01+00:00",
+                   "finished_at":"2026-12-08T04:00:02+00:00"}
+        (folder/"validation.json").write_text(json.dumps(report))
+        (attempt_folder/"attempt.json").write_text(json.dumps(attempt))
+        (attempt_folder/"new.log").write_text(
+            "ColabRequestError: Failed to issue request POST https://example.invalid: Service Unavailable\n")
+        with self.db:
+            self.db.execute("UPDATE versions SET review='revise',revision='validation_attention',message=?",
+                            (worker.LEGACY_ALLOCATION_FAILURE,))
+            self.db.execute("INSERT INTO meta VALUES(?,?)", ("validation-hold-until",str(self.now+90)))
+        worker.recover_legacy_unavailable_allocations(self.db,self.root)
+        self.assertEqual(self.row(self.old)["revision"],"validation_attention")
+        (attempt_folder/"stop.log").write_text(f"Session '{session}' not found.\n")
+        executed = attempt_folder/"exec.log"
+        executed.touch()
+        worker.recover_legacy_unavailable_allocations(self.db,self.root)
+        self.assertEqual(self.row(self.old)["revision"],"validation_attention")
+        executed.unlink()
+        with self.db:
+            self.db.execute("INSERT INTO meta VALUES(?,?)",(key,"2"))
+        worker.recover_legacy_unavailable_allocations(self.db,self.root)
+        self.assertEqual(self.row(self.old)["revision"],"validation_attention")
+        with self.db:
+            self.db.execute("UPDATE meta SET value='1' WHERE key=?",(key,))
+        worker.recover_legacy_unavailable_allocations(self.db,self.root)
+        worker.recover_legacy_unavailable_allocations(self.db,self.root)
+        self.assertEqual(self.row(self.old)["revision"],"awaiting_validation")
+        self.assertEqual(self.db.execute("SELECT value FROM meta WHERE key=?",(key,)).fetchone()[0],"2")
+        self.assertIsNone(worker.claim(self.db,"validation",self.now))
+        self.assertEqual(worker.claim(self.db,"validation",self.now+90)["id"],row["id"])
+
+    def test_legacy_unavailable_recovery_reconciles_operator_attempts_once(self):
+        worker.sync(self.db,self.baseline,"x"*40,self.now,self.baseline)
+        row = self.row(self.old)
+        key = "validation-provider-refusals:"+row["id"]
+        marker = "validation-legacy-unavailable-recovered:"+row["id"]
+        with self.db:
+            self.db.execute("UPDATE versions SET review='revise',revision='validation_attention',message=?",
+                            (worker.LEGACY_ALLOCATION_FAILURE,))
+            self.db.executemany("INSERT INTO meta VALUES(?,?)", ((key,"1"), (marker,worker.OPERATOR_503_BACKFILL)))
+        with patch.object(worker,"legacy_unavailable_attempts",return_value=1):
+            worker.recover_legacy_unavailable_allocations(self.db,self.root)
+        self.assertEqual(self.row(self.old)["revision"],"validation_attention")
+        with patch.object(worker,"legacy_unavailable_attempts",return_value=2):
+            worker.recover_legacy_unavailable_allocations(self.db,self.root)
+        self.assertEqual(self.row(self.old)["revision"],"awaiting_validation")
+        self.assertEqual(self.db.execute("SELECT value FROM meta WHERE key=?",(key,)).fetchone()[0],"2")
+        self.assertEqual(self.db.execute("SELECT value FROM meta WHERE key=?",(marker,)).fetchone()[0],
+                         worker.OPERATOR_503_BACKFILL)
+
+        with self.db:
+            self.db.execute("UPDATE versions SET revision='validation_attention',message=?",
+                            (worker.LEGACY_ALLOCATION_FAILURE,))
+        for count in (2,3):
+            with patch.object(worker,"legacy_unavailable_attempts",return_value=count):
+                worker.recover_legacy_unavailable_allocations(self.db,self.root)
+            self.assertEqual(self.row(self.old)["revision"],"validation_attention")
 
 
 if __name__ == "__main__":
