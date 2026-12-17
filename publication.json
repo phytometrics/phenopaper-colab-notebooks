@@ -25285,6 +25285,48 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-87f99fcb3020edf267e7508ca9a6efd0",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "flexFitR and exploreHTP: Open‐source software to enable nonlinear modeling of plant growth from remote‐sensing imagery",
+      "journal": "The Plant Phenome Journal",
+      "authors": [
+        "Johan Steven Aparicio",
+        "Chelang'at Sitonik",
+        "Jeffrey B. Endelman"
+      ],
+      "doi": "10.1002/ppj2.70111",
+      "compute": "CPU",
+      "validated_on": "2026-12-17",
+      "demonstration": "Reproduces the paper's flexFitR growth-modeling pipeline on its published dt_potato_22 dataset: canopy linear-plateau and fn_exp2_exp height fits for plots 40/195, six-model GC selection with paper constraints on a 6-plot subset, and Table-3 trait derivation; full-trial fitting, the exploreHTP image-extraction phase, and the genetic analyses are out of scope.",
+      "semantic_tags": [
+        "crop:potato",
+        "environment:aerial",
+        "environment:field",
+        "modality:rgb",
+        "organ:whole_plant",
+        "task:time_series",
+        "task:yield_biomass",
+        "trait:growth_development",
+        "trait:plant_height",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Ground cover (GC %) observed UAV points with the authors' linear-plateau fits for plots 40 and 195 (paper dataset dt_potato_22)",
+        "caption": "Ground cover (GC %) observed UAV points with the authors' linear-plateau fits for plots 40 and 195 (paper dataset dt_potato_22)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
