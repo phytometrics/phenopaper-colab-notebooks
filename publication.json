@@ -24550,6 +24550,43 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-ac27055a6b8a8e691ceaf271de2ef60a",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Assessing the Spectral Sufficiency of Wheat Rust Classification: Views and Band Budgets from a UAV Hyperspectral Acquisition.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "authors": [
+        "Aryal SK, Uprety A, Adhikari A."
+      ],
+      "doi": "10.3390/s26237560",
+      "compute": "CPU",
+      "validated_on": "2026-12-17",
+      "demonstration": "Rebuilt every number, table, and figure of the paper from the shipped per-fold results with the authors' own reproduce.sh on a fresh Colab CPU runtime (statement checker: all 130 checks passed); retraining from the registration-gated ICPR 2026 competition imagery is out of scope.",
+      "semantic_tags": [
+        "crop:wheat",
+        "environment:aerial",
+        "modality:spectral",
+        "organ:seed",
+        "organ:whole_plant",
+        "task:classification",
+        "task:morphology"
+      ],
+      "preview": {
+        "alt": "Regenerated paper Figure 3: macro-F1 of RGB, MS, cleaned-HS, full-HS, and all-views feature sets for FLAML and TabPFN, rebuilt from the shipped per-fold results.",
+        "caption": "Regenerated paper Figure 3: macro-F1 of RGB, MS, cleaned-HS, full-HS, and all-views feature sets for FLAML and TabPFN, rebuilt from the shipped per-fold results."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
