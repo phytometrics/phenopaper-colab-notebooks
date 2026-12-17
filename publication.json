@@ -25327,6 +25327,40 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-7c99e12e5b0bd9067a0133645e84afc2",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "A High Throughput and User-Friendly Computational Tool for Quantifying and Visualizing Symmetry Variation in Image Datasets.",
+      "journal": "Bulletin of mathematical biology",
+      "authors": [
+        "O'Brien LD, Gandhi P, Ciocanel MV, Dawes AT."
+      ],
+      "doi": "10.1007/s11538-026-01754-9",
+      "compute": "CPU",
+      "validated_on": "2026-12-18",
+      "demonstration": "Ported the paper's MATLAB TI symmetry-center and TI-curve pipeline to Python and reproduced the authors' own rotation/reflection centers and centroid exactly (0.00 px) on two bundled flower images; full 171-image fPCA/GW-tau analysis and fern section are out of scope.",
+      "semantic_tags": [
+        "organ:flower",
+        "task:morphology",
+        "task:visualization",
+        "trait:architecture"
+      ],
+      "preview": {
+        "alt": "Bundled sample 4_nymphaeaceae.png with the computed TI symmetry centers: red circle = rotational center, cyan star = reflectional center, black triangle = intensity-weighted centroid (all matching the authors' MATLAB results exactly).",
+        "caption": "Bundled sample 4_nymphaeaceae.png with the computed TI symmetry centers: red circle = rotational center, cyan star = reflectional center, black triangle = intensity-weighted centroid (all matching the authors' MATLAB results exactly)."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
