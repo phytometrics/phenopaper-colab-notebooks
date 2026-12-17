@@ -25248,6 +25248,43 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-0053c3ae155d7d545f1abbda93f7fbb4",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Multiparametric Regressions and Machine Learning: UAV Imagery for Temperature Prediction of Irrigated Forage Cactus in the Brazilian Semiarid.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "authors": [
+        "da Silva EGFA, Almeida TAB, Melo RE, Lima JLMP, Santos Júnior JA, Montenegro AAA."
+      ],
+      "doi": "10.3390/s26196327",
+      "compute": "CPU",
+      "validated_on": "2026-12-17",
+      "demonstration": "Runs the authors' pinned regression algorithm (Fernandez-E/Regressao @ 24ea80c) headlessly in Colab on the repository's synthetic demo input teste.txt across all nine model families; outputs are tool-demonstration results on synthetic data and do not reproduce the paper's request-only field-dataset tables.",
+      "semantic_tags": [
+        "environment:aerial",
+        "environment:field",
+        "modality:spectral",
+        "modality:thermal",
+        "organ:whole_plant",
+        "task:physiology",
+        "trait:temperature"
+      ],
+      "preview": {
+        "alt": "1:1 observed-vs-predicted scatter for the best demo model (7-factor multiple regression, full-file R2 on the synthetic teste.txt input)",
+        "caption": "1:1 observed-vs-predicted scatter for the best demo model (7-factor multiple regression, full-file R2 on the synthetic teste.txt input)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
