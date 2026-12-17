@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-57ec37c05a5ec64c43fccdc195ee50d5",
+  "source_commit": "44feacaabb036e100da3341bd4c4a7c7bb6be608",
+  "notebook_sha256": "d474bb070f5791b3eb2706732bf386ac55153d2e98781f612a9886317be73dbf",
+  "preview_sha256": "3cf56bfeb355173ebd2d6d666f59e1e52fc9604f73e68b870d039a308ccae134",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "af6251bc2875ea94cfc26993f659d38e61751cf1e8cea1734205f1350dd2f0a0",
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The fresh T4 run verifies checkpoint loading and regenerates prompt-free predictions and metrics for three logged photo and RGB reference pairs. The attached result panel matches those pairs and distinguishes inputs, annotations, and predictions. The same images informed decoder selection, so scores are diagnostic only. The decoder remains a reconstruction hypothesis, and paper Section 3.2 was not independently verified.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": []
+  }
+}
