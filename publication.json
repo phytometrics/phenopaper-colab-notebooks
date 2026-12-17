@@ -25093,7 +25093,12 @@
         "caption": "Regenerated paper Figure 3: macro-F1 of RGB, MS, cleaned-HS, full-HS, and all-views feature sets for FLAML and TabPFN, rebuilt from the shipped per-fold results."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-ac27055a6b8a8e691ceaf271de2ef60a/12b0b7f37e2a46d5ba19317a018e3c601b00a14dbd821e34404712cab627a25e-5846dbf1fc6a633487c9a301b8bceee22e0cd34976602818222110ecde1709e3.json",
+        "notebook_sha256": "12b0b7f37e2a46d5ba19317a018e3c601b00a14dbd821e34404712cab627a25e",
+        "preview_sha256": "c0a169e6378830db2964ecc855cfd4e45be774c0d69368df1cef958a040df669"
+      }
     }
   ]
 }
