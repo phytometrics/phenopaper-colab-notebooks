@@ -25173,6 +25173,44 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-d5c7e6db180a97031cdaa69f121526cd",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Amphistomy increases leaf photosynthesis more in coastal than montane plants of Hawaiian ‘ilima ( Sida fallax )",
+      "journal": "bioRxiv",
+      "authors": [
+        "Triplett G, Buckley TN, Muir CD."
+      ],
+      "doi": "10.1101/2023.11.03.565529",
+      "compute": "CPU",
+      "validated_on": "2026-12-17",
+      "demonstration": "Reruns the authors' pinned R pipeline (raw LI-6800 processing, brms/CmdStan A-gsw fit, AA=log(two-sided/one-sided)) on all 12 sites in Colab CPU; habitat AA medians match the paper within CI, with no GPU path and Objectives 2a/2b out of scope.",
+      "semantic_tags": [
+        "environment:field",
+        "organ:leaf",
+        "organ:stomata",
+        "task:physiology",
+        "task:reconstruction",
+        "trait:photosynthesis",
+        "trait:stomatal_traits",
+        "trait:water_status"
+      ],
+      "preview": {
+        "alt": "Amphistomy advantage AA per site (posterior medians with 95% intervals) grouped by habitat; coastal sites show higher AA, reproducing the paper's Objective 1.",
+        "caption": "Amphistomy advantage AA per site (posterior medians with 95% intervals) grouped by habitat; coastal sites show higher AA, reproducing the paper's Objective 1."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
