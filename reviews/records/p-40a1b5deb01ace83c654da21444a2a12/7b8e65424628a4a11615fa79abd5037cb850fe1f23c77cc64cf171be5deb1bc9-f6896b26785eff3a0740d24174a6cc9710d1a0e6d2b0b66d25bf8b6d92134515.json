@@ -1,0 +1,58 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-40a1b5deb01ace83c654da21444a2a12",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "7b8e65424628a4a11615fa79abd5037cb850fe1f23c77cc64cf171be5deb1bc9",
+  "preview_sha256": "e234f5bafbd88c3f83360a3514993bdd7c0460df5ae07f132bf3a48d30a90679",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook presents a single-crop demonstration of the authors' pipeline, not a reproduction of paper performance. A saved table reports thirty-two hairs, but the supplied logs do not establish a fresh end-to-end run or the claimed runtime. The classified inputs are identifiable; the result figures need clearer labels and units.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          1,
+          5,
+          7,
+          9,
+          16,
+          17,
+          19,
+          21,
+          22
+        ],
+        "evidence": "The setup reused an existing environment despite the fresh-run claim. The clipped CLI log includes usage text but no visible exit status, wall time, or artifact checks. The code invokes the CLI and reads its CSV rather than hardcoding the count, but the saved thirty-two-row table does not establish that the artifacts were newly generated.",
+        "change": "Run from a clean CPU session with an empty output directory. Save the complete setup and CLI logs, resolved versions, effective annealing settings, and measured wall time. Report the seed if exposed, or disclose stochastic variation. Reconcile the runtime guidance with the measured run.",
+        "acceptance": "One clean run shows environment creation, verified downloads, a successful CLI exit, and newly generated plots and tables. Its saved outputs substantiate the reported hair count and runtime, or the published scope is corrected to match the run."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          15,
+          18,
+          19,
+          21,
+          22
+        ],
+        "evidence": "The thumbnail shows the extraction but lacks labels and scale, and its thin splines are hard to distinguish. The attached outlier panel has no in-panel legend. A saved PNG omitted after decode preflight is not a missing notebook output, but it cannot be assessed. The density panel and summary table are not verifiable from the supplied evidence.",
+        "change": "Show the classified crop and extracted splines side by side at the same extent, with a physical scale and clear labels for input classes, accepted splines, and rejected candidates. Use a labeled extraction thumbnail and supply decodable density and result panels plus the summary table with explicit units.",
+        "acceptance": "The thumbnail is legible at preview size. The paired panels distinguish classified input from predictions without implying ground truth. The attached results make accepted and rejected curves distinguishable and show the density definition and units consistently in the plot and table."
+      }
+    ]
+  }
+}

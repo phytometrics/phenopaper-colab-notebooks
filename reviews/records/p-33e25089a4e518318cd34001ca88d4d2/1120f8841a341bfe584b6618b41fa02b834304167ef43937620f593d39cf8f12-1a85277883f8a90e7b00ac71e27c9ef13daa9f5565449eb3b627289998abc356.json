@@ -1,0 +1,49 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-33e25089a4e518318cd34001ca88d4d2",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1120f8841a341bfe584b6618b41fa02b834304167ef43937620f593d39cf8f12",
+  "preview_sha256": "5baed92bd327e678803995f1f37c3e2404e32575a9af07f3f646b4db6a9f135d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support descriptor validation, computed traits, a C++ build and an OBJ preview for one plant. The figures show reconstructed geometry, not raw input images, annotations or predictions. The reported inclination error contradicts the conclusion, and the paper passages needed to verify the Fig. 2 comparison were not supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          18,
+          19,
+          22
+        ],
+        "evidence": "Median inclination error is about two degrees, contradicting the sub-degree summary. Both comparisons pair leaves by position without verifying identity. The Fig. 2 figures and README benchmarks are quoted but not independently verified.",
+        "change": "Verify leaf identities before comparing, report discrepancies by trait, and limit cross-engine conclusions to this sample. Supply source excerpts for the quoted benchmarks or remove them.",
+        "acceptance": "Saved outputs show all eight leaves matched by identity and give per-trait errors consistent with the conclusion. Any retained benchmark is traceable to a supplied source excerpt."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          15
+        ],
+        "evidence": "The thumbnail conveys the eight-leaf geometry, but its vertical axis label is clipped. The distance panel overlays nearly coincident bars without a legend and labels straight-line distance from the origin as cumulative internode distance.",
+        "change": "Keep all axis labels inside the thumbnail. Identify both distance series, label the measured quantity as distance from the origin, and show residuals in millimeters so the differences are visible.",
+        "acceptance": "The saved thumbnail has readable axis labels and units. The saved comparison distinguishes declared cumulative distance from measured straight-line distance and makes their residuals legible."
+      }
+    ]
+  }
+}

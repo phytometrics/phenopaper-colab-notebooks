@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-8923eb96c88f75ef4910156652e916ab",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c568a20e4b48498da7483f998c94cedd4bf2a7ee19bce7ce2c862b2ba7bf2fc5",
+  "preview_sha256": "2732de4f782fb293e8fd125be8ccd58ecfacbc2a70086bec7eb8a17e1d9fee9c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook contains real R code and saved results consistent with a run on the bundled example. It does not establish paper-level performance or exact agreement with the cited workflow. The package install is not pinned, the promised canopy closure map is not generated, and the saved onset-map PNG was omitted from the review attachments.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          6,
+          14,
+          18,
+          19
+        ],
+        "evidence": "The saved log shows cercospoRa 0.0.2, but the installer fetches the current release and does not enforce that version. The code computes results from package inputs, and the saved CSV readback supports execution. The referenced execution report was not supplied.",
+        "change": "Install and verify the declared package version. Save a clean CPU run record with exit statuses, dependency versions, and the generated artifact list.",
+        "acceptance": "A fresh CPU run verifies cercospoRa 0.0.2 before computation and produces the declared artifacts and summaries, with an unclipped completion record."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          13,
+          14,
+          19
+        ],
+        "evidence": "The notebook calls the workflow verbatim in one place and describes adaptations elsewhere. The cited source excerpts and paper passages were not supplied, so exact correspondence cannot be verified.",
+        "change": "Describe the notebook as an adaptation and supply the cited source excerpts or a diff for any retained equivalence claim.",
+        "acceptance": "The claims distinguish package calls from notebook adaptations, and any retained claim of exact correspondence is supported by inspectable source evidence."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          14,
+          15,
+          16
+        ],
+        "evidence": "The attached LAI panels are labeled as bundled inputs, and the boxplot summarizes predictions, not annotations. The thumbnail conveys the input-to-prediction comparison, but the saved onset-map PNG was present in the notebook and skipped by image preflight. It was not inspected.",
+        "change": "Attach a safely decodable copy of the saved onset-map output and identify it by cell and output position.",
+        "acceptance": "The attached notebook output can be opened and inspected, and it clearly distinguishes the two dated LAI inputs from the computed onset prediction."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          1,
+          10,
+          14,
+          16,
+          18
+        ],
+        "evidence": "The notebook promises a canopy closure date map, but the code only summarizes and exports closure dates. The attached LAI panels identify their dates, and the onset boxplot labels days after sowing. The LAI map axes show coordinates without naming them or stating their units.",
+        "change": "Generate and display the promised canopy closure map, or remove it from the promised outputs. Label map coordinates and units, and state whether both LAI dates share a color scale.",
+        "acceptance": "The saved visuals match the declared outputs and identify coordinate units, color scales, and the distinction between input LAI, canopy closure dates, and predicted onset in days after sowing."
+      }
+    ]
+  }
+}

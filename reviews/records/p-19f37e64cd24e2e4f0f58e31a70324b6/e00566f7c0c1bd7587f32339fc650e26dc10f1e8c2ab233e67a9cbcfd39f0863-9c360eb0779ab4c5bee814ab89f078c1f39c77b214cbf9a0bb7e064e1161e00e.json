@@ -1,0 +1,82 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-19f37e64cd24e2e4f0f58e31a70324b6",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "e00566f7c0c1bd7587f32339fc650e26dc10f1e8c2ab233e67a9cbcfd39f0863",
+  "preview_sha256": "9623e7a14c7472b4fc241d28d62ee12d76dbd0c776aa57a7680f5ad131ff3cd6",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a checksum-verified download and code-generated OSBS predictions. Its reduced epoch budget is appropriate for a demo, not a paper performance claim. The test plots also serve as training validation, and the clipped logs do not establish that every hierarchy level finished. Fidelity to Methods, Species prediction, cannot be verified without the passage.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          5,
+          13,
+          21,
+          23,
+          25,
+          29
+        ],
+        "evidence": "Saved outputs show a matching archive checksum and computed predictions, but the clipped setup and fit logs do not show the complete hierarchy and completion of every fit. No independent rerun was performed.",
+        "change": "Save a clean T4 run with compact completion records for dependency setup, pinned code fetch, each hierarchy level, prediction, and output export.",
+        "acceptance": "The saved run shows every configured level completing its declared epoch budget before prediction and confirms the generated artifacts."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          18,
+          19,
+          28,
+          29
+        ],
+        "evidence": "The attached thumbnail and error panel show released crops and distinguish reference labels from predictions. Cell 18 calls held-out crops training inputs and does not distinguish the RGB display from the hyperspectral model input. The preview requires RGB availability, and the error panel takes the first eligible errors. The cell 19 inline image bytes were not supplied.",
+        "change": "Label RGB as context only and the HSI panel as a display-scaled view of one band from a held-out model input. Disclose RGB eligibility and describe both panels as illustrative. Supply the inline preview for review.",
+        "acceptance": "The preview, captions, and selection notes distinguish inputs, field annotations, and predictions without implying that the displayed crowns represent all test crowns."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          19,
+          29
+        ],
+        "evidence": "The thumbnail is meaningful, and the matrix identifies true and predicted species, but its class labels are difficult to read at the supplied size and its colorbar has no unit. The thumbnail does not explain that each HSI panel is contrast-scaled independently.",
+        "change": "Enlarge matrix labels and label the colorbar as counts of test individuals. Explain the per-crop HSI scaling and add a row-normalized view if comparing error rates across species.",
+        "acceptance": "At the intended display size, species labels and count units are legible, and the HSI caption makes clear that colors are not comparable as absolute signal across crops."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          15,
+          21,
+          22,
+          23,
+          25,
+          27,
+          29,
+          30
+        ],
+        "evidence": "The split seed and plot-disjoint checks are present, but test plots are also used for validation during fitting. No training seed or baseline is reported. Metrics consume the merged ensemble rows without asserting one row per test tree, while the matrix deduplicates. Methods, Species prediction, was named but not supplied.",
+        "change": "Use separate plot-disjoint validation and final test sets, seed training, and score a train-majority baseline alongside the model. Assert unique and complete test-tree coverage before all metrics and plots. Supply the relevant Methods passage or qualify fidelity claims.",
+        "acceptance": "Saved outputs verify split disjointness and seeds, and model and baseline metrics use the same unique test trees as the plots. The write-up identifies adaptations and makes no paper performance claim."
+      }
+    ]
+  }
+}

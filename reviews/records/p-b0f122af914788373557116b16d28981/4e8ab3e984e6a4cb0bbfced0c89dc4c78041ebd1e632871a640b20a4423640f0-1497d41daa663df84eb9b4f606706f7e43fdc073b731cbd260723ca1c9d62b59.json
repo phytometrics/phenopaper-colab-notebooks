@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b0f122af914788373557116b16d28981",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "4e8ab3e984e6a4cb0bbfced0c89dc4c78041ebd1e632871a640b20a4423640f0",
+  "preview_sha256": "9522a3a5b0e5df963c2f0a54872f6c8edb57c7c0824064b4b8779db2bedc035d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real checkpoint evaluation and an eighty-frame tracking demo, not a full performance reproduction. The comparison uses notebook-transcribed paper values, pixel preservation after conversion is unverified, and the downstream plots cannot be fully audited from the supplied images. Training is out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          21,
+          22,
+          24,
+          26,
+          30,
+          31
+        ],
+        "evidence": "Stream copy failed and the run used an H.264 re-encode. A lossless encoder setting does not establish that pixel-format conversion preserved the source pixels. The selected path is described as a remux, and the wrapper catches cell execution errors without stopping later reads of fixed-path CSVs.",
+        "change": "Describe the actual conversion and compare decoded source and converted frames in the same pixel representation. Stop on pipeline errors after saving diagnostics, and isolate exports by run.",
+        "acceptance": "A clean run shows that all eighty input frames are pixel-identical and in order, or the scope discloses the measured conversion differences. A failed nested run cannot report old CSVs as current results."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          13,
+          14,
+          15,
+          31
+        ],
+        "evidence": "The saved table shows four metrics computed from evaluator output and compared with values typed into the notebook. The evaluator transcript is clipped, and no passage from Section 2.2.3 was supplied to independently verify the test set, metric definitions, or reported values.",
+        "change": "Provide the relevant paper passage and complete evaluator output, or describe the agreement only as a comparison with notebook-transcribed reference values.",
+        "acceptance": "The full output identifies the evaluated pairs and reports all four metrics. Any claim of a paper match is backed by Section 2.2.3 for the same checkpoint, test set, and metric definitions."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          11,
+          13,
+          17,
+          22,
+          28
+        ],
+        "evidence": "The attached examples distinguish input, reference annotations, and predictions. The petri preview is a deterministic first-frame example, not a representative sample. For that frame, cell 17 reports the maximum label ID as the ground-truth label count, while the evaluator reports twenty-nine instances.",
+        "change": "Count distinct non-background instance IDs instead of using the maximum ID. Explain any remaining difference from the evaluator and label the previews as examples.",
+        "acceptance": "The displayed ground-truth count agrees with the evaluator for the same frame, or a documented counting rule explains the difference. Captions keep inputs, annotations, and predictions distinct."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          22,
+          28,
+          30,
+          31
+        ],
+        "evidence": "The thumbnail makes the input, annotation, and prediction comparison clear. Cell 28 reports eight PNGs, but only its segmentation panel is attached and inspectable. A PNG skipped at preflight is not a missing notebook output. Captions also conflate the nominal eighty-frame window with the shorter elapsed time between the first and last frames.",
+        "change": "Attach decodable exports of the downstream plots with their author-cell provenance. Label quantities and units, and distinguish the nominal window from elapsed time between frame timestamps.",
+        "acceptance": "The downstream plots are inspectable with legible labels, units, and comparison keys where needed. Plot time axes and the CSV summary use the same stated time convention."
+      }
+    ]
+  }
+}

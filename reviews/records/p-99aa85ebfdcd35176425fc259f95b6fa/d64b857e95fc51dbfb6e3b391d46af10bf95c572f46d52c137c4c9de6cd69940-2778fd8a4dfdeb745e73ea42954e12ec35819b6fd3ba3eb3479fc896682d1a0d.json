@@ -1,0 +1,55 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-99aa85ebfdcd35176425fc259f95b6fa",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "d64b857e95fc51dbfb6e3b391d46af10bf95c572f46d52c137c4c9de6cd69940",
+  "preview_sha256": "a2cecbab35345a245009e9cba00f198430635eafd6f0d9bd75ef398389e7b19a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes all three registration strategies for one RafanoSet scene without hardcoded scores. The attached figures are meaningful, but the comparison lacks an unregistered baseline and the overlay uses a different reference for strategy A than the table does. Clipped logs and unavailable paper passages limit verification. No model training is in scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          12,
+          14,
+          16,
+          18,
+          19,
+          20,
+          25
+        ],
+        "evidence": "The code derives scores from downloaded data, but the supplied log ends before checksum confirmation and the metrics table is clipped. Paper passages for sections 2.2.4, 2.3 through 2.5, 2.10.1 and 2.10.2 are unavailable, so exact method fidelity and the quoted Table 2 and Table 3 means are unverified.",
+        "change": "Save a clean CPU Colab run with a compact checksum result and complete score output. Supply the cited method and table excerpts, or soften exact fidelity claims and remove unsupported numerical comparisons.",
+        "acceptance": "Saved outputs confirm archive verification and finite computed IoU and NCC for all twelve strategy and band combinations. Paper fidelity claims are supported by the cited passages or explicitly qualified as unverified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          14,
+          20,
+          22,
+          24
+        ],
+        "evidence": "The chart compares the three registered results but does not show whether any improves on unregistered alignment. The Green overlay scores strategy A against the shipped mask, whereas the table uses the rebuilt mask. The chart also clips negative NCC by construction.",
+        "change": "Add an identity alignment baseline using the same inputs and reference as each scored comparison. Use the table reference for each overlay, label overlap separately, and allow the NCC axis to display negative values.",
+        "acceptance": "Saved figures show unregistered and registered scores by band, display the full range of observed NCC values, and use overlay references and IoU labels that agree with the table."
+      }
+    ]
+  }
+}

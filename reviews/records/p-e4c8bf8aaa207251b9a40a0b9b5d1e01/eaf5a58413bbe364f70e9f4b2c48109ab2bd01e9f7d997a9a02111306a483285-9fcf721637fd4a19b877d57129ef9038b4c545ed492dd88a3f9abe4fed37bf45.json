@@ -1,0 +1,85 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-e4c8bf8aaa207251b9a40a0b9b5d1e01",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "eaf5a58413bbe364f70e9f4b2c48109ab2bd01e9f7d997a9a02111306a483285",
+  "preview_sha256": "8723926613745697cf4b9344de90c896aeaa30e8ce3dfbfa1b0ac9d93d691000",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The notebook shows a pretrained inference path on one released test image, not a reproduction of Table 2 performance. The prediction is computed, not hardcoded, but the displayed coordinates do not support the stated position agreement. The thumbnail and robustness preview expose alignment problems, and clipped logs leave parts of the run unverified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          24,
+          31
+        ],
+        "evidence": "The pinned checkout, CUDA operator import, and primary inference are logged. The supplied excerpts omit both completed download hashes, precompute completion, and the checkpoint key report. Cell 31's explanation of the missing keys cannot substitute for that report.",
+        "change": "Attach a concise clean-runtime log covering artifact verification, resolved split paths, completed precompute, checkpoint loading, and inference.",
+        "acceptance": "One fresh run records complete file sizes and hashes, successful extraction, generated training priors and validation index, all missing and unexpected checkpoint keys, and a live prediction. Any missing keys are shown not to affect the inference path."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          14,
+          19,
+          20,
+          21,
+          22,
+          29,
+          30
+        ],
+        "evidence": "Cell 22 labels the second preview as wax gourd ground truth, but it shows striped melons and several green boxes do not enclose the visible fruit. The deterministic selection rule makes the example repeatable, not representative, and a test directory name alone does not establish checkpoint holdout.",
+        "change": "Verify the RGB, label, calibration, and crop pairing for both examples. Document what is known about the checkpoint split, and correct or withdraw the robustness interpretation if the pairing cannot be established.",
+        "acceptance": "Outputs identify matching RGB, label, and calibration records and show aligned annotations, or explicitly document source annotation defects and exclude the affected example from robustness claims. Holdout wording matches the available split evidence."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          25,
+          26,
+          28
+        ],
+        "evidence": "Cell 26 draws wireframes projected with transformed intrinsics directly on the original RGB image while remapping only the 2D rectangles. In the attached thumbnail, the wireframes sit well below the primary annotated fruit even though the 2D boxes overlap it.",
+        "change": "Use original-image intrinsics or apply the inverse image transform to every projected corner. Verify box origin and angle conventions, then regenerate the prediction figure and thumbnail.",
+        "acceptance": "The refreshed figure and thumbnail clearly distinguish ground truth from predictions, and a numerical projection check confirms both wireframes use the displayed image's pixel coordinates."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          20,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "evidence": "The displayed primary boxes imply an IoU of about ninety-five percent, and the camera-frame y values alone differ by about nine millimeters, exceeding the claimed three millimeters. The lower-threshold diagnostic result is not shown in the supplied excerpt, and its code uses scaling without the primary path's shift correction.",
+        "change": "Compute matched IoU and camera-frame position error from unrounded values, using a common box origin and explicit units. Reconcile the published scope with the measured values. Use the same coordinate restoration for the diagnostic, or remove its localization claim.",
+        "acceptance": "A rerun prints matched boxes in original pixels, IoU, and per-axis and Euclidean errors in millimeters, with claims consistent with those outputs. Any retained diagnostic reports the outcome at both thresholds and computes overlap only from verified annotations in a common frame."
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-972e6ca50268b43da5d87bc18443c026",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "932c945159032c71df3c479f94b0485f5e17f8da0de43daae58b0f7c7fee3ea5",
+  "preview_sha256": "ecdeb6f44d96a861e810fdfdf2f09943899bc4388905e83c3169d32acdab638f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "Saved outputs support a pretrained inference smoke test on two bundled images, not reproduction of Table 1. Correct the script execution claim and the metric table, and retain evidence identifying the validation samples.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          14,
+          15,
+          19,
+          23,
+          26
+        ],
+        "evidence": "Cell 15 computes predictions with model.predict. Cells 19 and 23 record successful runs of the comparison and validation scripts, but no cell invokes predict.py. Cell 26 nevertheless says all three entry points ran.",
+        "change": "Describe inference as a direct model.predict call rather than a verified run of predict.py.",
+        "acceptance": "The execution record distinguishes the direct inference call from the two scripts actually invoked, and reported results remain computed from the checkpoint and demo data."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          23,
+          24,
+          25
+        ],
+        "evidence": "The supplied figures distinguish original images, ground truth, and predictions. Cell 25, however, places unitless box and mask mAP values in the predicted instances column in both the table and CSV.",
+        "change": "Separate the instance count comparison from the validation metrics in both the display and export.",
+        "acceptance": "Counts appear as integers, and each unitless mAP value is labeled with its box or mask type and IoU threshold or range."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          9,
+          22,
+          23,
+          26
+        ],
+        "evidence": "No training is claimed, so seeds, iterations, and a baseline are not required. The saved validation output shows four computed metrics but not the evaluated image list or instance tally. The dataset configuration excerpt is clipped before the split mapping.",
+        "change": "Retain the resolved validation split, evaluated filenames, and instance tally. Remove the unsupported inference about checkpoint training conditions.",
+        "acceptance": "Saved validation output identifies both bundled images and confirms the claimed thirty instances. Metrics are described only as demo results, with no claim about training conditions or Table 1 performance."
+      }
+    ]
+  }
+}

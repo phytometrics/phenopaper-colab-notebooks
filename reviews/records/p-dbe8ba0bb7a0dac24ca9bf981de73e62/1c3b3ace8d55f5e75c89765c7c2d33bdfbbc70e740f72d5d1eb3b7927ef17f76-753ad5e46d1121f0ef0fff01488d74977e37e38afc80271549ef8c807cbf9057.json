@@ -1,0 +1,60 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-dbe8ba0bb7a0dac24ca9bf981de73e62",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1c3b3ace8d55f5e75c89765c7c2d33bdfbbc70e740f72d5d1eb3b7927ef17f76",
+  "preview_sha256": "45366c09970e0d1f3585cc6f549af088f01d6868660b8defede55673a54d68dd",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes pooled OLS fits from downloaded MATLAB vectors rather than hardcoding results. The supplied plots distinguish measurements from fits, but clipped verification output and unavailable Results passages leave the claimed match across all eight panels unverified. This is not a test of predictive performance.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          16,
+          18
+        ],
+        "evidence": "The GitHub thumbnail shows all four Arabidopsis panels, and the attached cell 18 PNG shows all four spinach panels. Both distinguish author measurements from OLS fits. Cell 16 has a figure representation in the record, but no inspectable inline image bytes were supplied. That does not establish a missing notebook output.",
+        "change": "Attach a decodable export of the cell 16 figure and identify it separately from the GitHub thumbnail.",
+        "acceptance": "The supplied cell 16 image shows all four Arabidopsis panels with author measurements and computed fits clearly distinguished."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          16,
+          18
+        ],
+        "evidence": "Both visible plots label RWC in percent and distinguish measurements from fitted lines. The thumbnail is representative, but several panel titles display nonzero p values as zero after rounding.",
+        "change": "Use scientific notation or explicit thresholds for small p values in both plots, and regenerate the thumbnail.",
+        "acceptance": "Both figures and the thumbnail preserve readable axis labels and legends, and no nonzero p value is displayed as zero."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          14,
+          20,
+          21
+        ],
+        "evidence": "The Results values are transcribed in the notebook, but the paper passages are unavailable and the comparison output is clipped. The SciPy cross-check supports the OLS implementation, not the paper match. Splits, seeds, and iterations are not required for deterministic pooled OLS; larger in-sample R squared does not establish predictive superiority.",
+        "change": "Provide the relevant Results excerpts and an unclipped comparison for every panel. Frame indicator comparisons as differences in pooled fit, not predictive performance.",
+        "acceptance": "All eight computed R squared and p values are traceable to Results and visibly satisfy the reported precision or threshold. The conclusion stays within the scope of pooled OLS reproduction."
+      }
+    ]
+  }
+}

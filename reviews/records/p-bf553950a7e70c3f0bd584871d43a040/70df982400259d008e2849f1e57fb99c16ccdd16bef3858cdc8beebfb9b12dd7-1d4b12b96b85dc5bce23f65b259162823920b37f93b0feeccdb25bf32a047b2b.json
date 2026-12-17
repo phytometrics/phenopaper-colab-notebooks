@@ -1,0 +1,69 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-bf553950a7e70c3f0bd584871d43a040",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "70df982400259d008e2849f1e57fb99c16ccdd16bef3858cdc8beebfb9b12dd7",
+  "preview_sha256": "da9941a8c0679edc31cd939b401db971370ca038e04f936daa513495128a4492",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows download and fitting outputs for one dataset, but the clipped validation and incomplete checks do not establish agreement with all claimed published results. The broader paper statistics are explicitly out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          5,
+          7,
+          11,
+          15,
+          17,
+          21
+        ],
+        "evidence": "Saved outputs report verified downloads and a successful R subprocess. The code computes fits from observations, with reference values kept separate. The supplied validation output ends before the final assertion status, so full execution is not established.",
+        "change": "Provide a fresh CPU Run all record with the complete final validation output and explicit success status.",
+        "acceptance": "One fresh run verifies both downloads, generates the fit artifacts from the downloaded observations, and visibly completes validation without errors."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          12,
+          13,
+          15,
+          19
+        ],
+        "evidence": "The input plot and fitted-curve thumbnail label irradiance units but omit net photosynthetic rate units. The thumbnail conveys the observed-versus-fitted comparison, but its legends and diagnostic annotations are too small to read comfortably.",
+        "change": "Verify rate units from the source, add them to both figures, and simplify the thumbnail while retaining detailed diagnostics in the full-size figure.",
+        "acceptance": "Both plots show source-verified units, and the thumbnail makes model identities and the distinction between observations and fits legible at its displayed size."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          11,
+          14,
+          15,
+          17,
+          20,
+          21,
+          22
+        ],
+        "evidence": "The deterministic in-sample fit does not need a split or seed. Validation does not enforce agreement for parameters or either RMS curvature, and empty grade mappings can pass. The Tables S1–S7 comparison is clipped, and no optimizer convergence status is shown.",
+        "change": "Require complete parameter and grade mappings, compare unrounded estimates and both curvatures with justified tolerances, report convergence, and attach the complete Tables S1–S7 comparison and relevant Methods, Model assessment excerpts.",
+        "acceptance": "All five fits show convergence and pass complete checks against the published rows for parameters, RMSE, both RMS curvatures, Kc and exact grades. The interpretation identifies RMS parameter-effects curvature as a model-level measure, not a measure for one parameter."
+      }
+    ]
+  }
+}

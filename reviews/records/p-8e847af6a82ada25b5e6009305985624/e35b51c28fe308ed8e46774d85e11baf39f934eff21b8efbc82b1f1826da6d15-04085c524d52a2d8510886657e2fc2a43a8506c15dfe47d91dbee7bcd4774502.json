@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-8e847af6a82ada25b5e6009305985624",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "e35b51c28fe308ed8e46774d85e11baf39f934eff21b8efbc82b1f1826da6d15",
+  "preview_sha256": "fc5948c19596e2fad5185329f7a06b159388fe304001c639f507a4eb1758032a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes weekly validation metrics from bundled data, but reverses observed labels and predictions in ROC analysis. Clipped logs and unavailable paper passages limit verification of the full run and reported agreement.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          8,
+          22
+        ],
+        "evidence": "The code downloads and verifies inputs and computes results rather than copying them. Saved logs are clipped before package installation completes, before the final spreadsheet verification, and before the complete GLM table and exit status.",
+        "change": "Attach a complete clean-runtime execution log with dependency versions, all input checks, and final outputs.",
+        "acceptance": "The log shows successful installation or documented fallback, verification of all six spreadsheets, and successful completion of every analysis cell."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          7,
+          8,
+          12,
+          16
+        ],
+        "evidence": "The confusion-matrix thumbnail meaningfully shows observed versus predicted counts. The observed-leaf preview claims canopy and leaf debris only, but the code excludes mulch without excluding between-row records. The omitted saved confusion-matrix PNG was present but not attached and was not directly inspected.",
+        "change": "Label the preview with the treatments actually included and distinguish measured counts, derived observed labels, and model predictions. Supply a decodable copy of the omitted figure.",
+        "acceptance": "The preview caption matches the treatment filter and validation cohort, and the directly reviewable confusion figure identifies each variant and both class axes."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          19,
+          20
+        ],
+        "evidence": "The weekly chart uses one column of dodged bars rather than the described stacked two-by-two layout. It omits risk units, clips the bar baseline, and does not resolve whether distinct discards competing dates after the many-to-many join. ROC panels use internal names without identifying the fixed cutoff.",
+        "change": "Describe the rendered layout, label risk units, show the zero baseline, validate the date join, and label ROC panels with variant names and the fixed criterion.",
+        "acceptance": "Rendered plots match their captions, weekly bars have verified dates and a common zero-based risk-unit scale, and ROC panels distinguish fixed-cutoff operating points from threshold sweeps."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          12,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "evidence": "ROC uses predictions as the response and observed labels as scores. No prevalence baseline is shown. This is same-cohort validation and deterministic GLM refitting with a recorded seed, not iterative training. The GLM output is clipped, and no paper passages verify Fig. 5 agreement or cutoff superiority.",
+        "change": "Use observed disease as the ROC response, report fixed-cutoff performance separately, add an always-positive baseline, disclose cutoff selection and evaluation overlap, and provide full GLM comparisons with source locators.",
+        "acceptance": "Fixed-cutoff metrics reconcile with the confusion counts, ROC roles and direction are explicit, baseline metrics use the same cohort, and all twelve fits are visible with sourced references or clearly marked unverified."
+      }
+    ]
+  }
+}
