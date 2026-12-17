@@ -25135,7 +25135,12 @@
         "caption": "Author example leaf-fold images with predicted trichome contours (numbered, per-instance colors) and measured centerlines from the released RF-DETR-Seg Small model; grey contours are leaf-filter-rejected detections (notebook-added overlay)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-e34f18a99add0918bfffe0a1d246b1de/ee2cbe11dae3d6c1820985235bceeb008ff603574516dbde38088ddaa0138c3f-23c7ff0614e77563b4f28feba089649d4d0074c68e704bcd552160a3e43ed29d.json",
+        "notebook_sha256": "ee2cbe11dae3d6c1820985235bceeb008ff603574516dbde38088ddaa0138c3f",
+        "preview_sha256": "d411470d06d697907b2b5eaa3da64e9376c3bf1b7e32e84e485f500e47a26c3c"
+      }
     }
   ]
 }
