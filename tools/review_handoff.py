@@ -263,12 +263,28 @@ def verify_release(base, commit, pid):
 def handoff(args):
     require_origin()
     reviewed = args.reviewed_releases
+    stale_review = None
     if not args.prepare_only:
         prs = json.loads(run("gh", "pr", "list", "--repo", REPO, "--base", "main",
-                             "--state", "open", "--limit", "100", "--json", "headRefName,url"))
-        existing = next((pr for pr in prs if BRANCH.fullmatch(pr["headRefName"])
-                         or RELEASE_BRANCH.fullmatch(pr["headRefName"])), None)
-        if existing:
+                             "--state", "open", "--limit", "100", "--json",
+                             "headRefName,headRefOid,number,url,mergeable,isCrossRepository"))
+        exports = [pr for pr in prs if BRANCH.fullmatch(pr["headRefName"])
+                   or RELEASE_BRANCH.fullmatch(pr["headRefName"])]
+        if len(exports) == 1 and BRANCH.fullmatch(exports[0]["headRefName"]) and (
+                exports[0]["mergeable"] == "CONFLICTING" and not exports[0]["isCrossRepository"]):
+            if reviewed:
+                return False
+            stale_review = exports[0]
+            # Verify the exact earlier generated export before superseding it.
+            git("fetch", "--no-tags", "origin", "refs/heads/"+stale_review["headRefName"], timeout=120)
+            head = git("rev-parse", "FETCH_HEAD")
+            if head != stale_review["headRefOid"]:
+                raise ValueError("Stale review export changed during verification")
+            parent = git("rev-parse", head+"^")
+            added = change_paths(git("diff", "--name-status", "--no-renames", parent, head))
+            verify(parent, head, len(added))
+        elif exports:
+            existing = exports[0]
             print("A Colab publication export already awaits approval", existing["url"])
             return True
     git(*FETCH_MAIN, timeout=120)
@@ -310,6 +326,13 @@ def handoff(args):
     git("push", "origin", f"{ref}:{ref}", timeout=180)
     print(run("gh", "pr", "create", "--repo", REPO, "--base", "main", "--head", branch,
               "--title", title, "--body", body))
+    if stale_review:
+        current = json.loads(run("gh", "pr", "view", str(stale_review["number"]), "--repo", REPO,
+                                 "--json", "headRefOid,state,mergeable"))
+        if (current["headRefOid"] == stale_review["headRefOid"] and current["state"] == "OPEN"
+                and current["mergeable"] == "CONFLICTING"):
+            run("gh", "pr", "close", str(stale_review["number"]), "--repo", REPO)
+            print("Superseded conflicting first-review export", stale_review["number"])
     return True
 
 

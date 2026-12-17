@@ -194,6 +194,12 @@ new tip. If an open PR conflicts with a newer publication, inspect and close the
 conflicting export so the next run can rebuild it. Use the release dossier steps
 below for publishing revised notebooks and previews.
 
+The handoff also recognizes a sole conflicting generated first-review PR. It
+verifies that earlier export, stages and verifies a new export on the current
+publication tip, and closes the superseded PR only after the replacement exists
+and the old head still matches. Release PRs and nonconflicting exports continue
+to use the ordinary review workflow.
+
 After verifying redistribution conditions, record clearance on DGX with
 `python3 tools/revision_release.py --bundle PRIVATE_RELEASE --archive-cleared
 --record-clearance --caption "..." --summary "..."`. Add `--demonstration` if the

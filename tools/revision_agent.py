@@ -36,11 +36,10 @@ def check_ready():
 
 
 def configuration():
-    readable = {"*": "deny", "/work/*": "allow", "/work/**": "allow"}
     permissions = {
-        "*": "deny",
-        "read": readable, "glob": readable, "grep": readable, "list": readable,
-        "edit": {"*": "deny", "/work/cells/*": "allow", "cells/*": "allow"},
+        "*": "deny", "external_directory": "deny",
+        "read": "allow", "glob": "allow", "grep": "allow", "list": "allow",
+        "edit": {"*": "deny", "/work/cells/*": "allow", "cells/*": "allow", "./cells/*": "allow"},
     }
     return {
         "model": MODEL, "small_model": MODEL,
@@ -108,8 +107,12 @@ def run_agent(root, opencode, prompt):
                 continue
     if any(event.get("type") == "error" for event in events):
         raise review_model.RevisionUnavailable("OpenCode revision agent reported an error")
-    if not any(event.get("type") == "tool_use" for event in events):
-        raise review_model.RevisionOutputError("OpenCode did not use a source editing tool")
+    tools = [event.get("part", {}) for event in events if event.get("type") == "tool_use"]
+    if not any(part.get("tool") in {"edit","write","apply_patch"} and part.get("state",{}).get("status") == "completed"
+               for part in tools):
+        denied = any("rule which prevents" in str(part.get("state",{}).get("error","")) for part in tools)
+        raise review_model.RevisionOutputError("OpenCode source editing permission was denied" if denied
+                                               else "OpenCode did not complete a source editing tool call")
 
 
 def read_edits(directory, sources):
