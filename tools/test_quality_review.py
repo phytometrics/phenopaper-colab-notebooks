@@ -103,6 +103,21 @@ class IndependentQualityTest(unittest.TestCase):
         self.assertEqual(quality.evidence(notebook, overview, False, image_groups=([3],), inventory=private)[1:], ([], []))
         self.assertEqual(private, {})
 
+    def test_rereview_preserves_late_stream_fragments_and_marks_clipping(self):
+        pair_logs = ["pair "+str(i)+" "+("x"*280) for i in range(5)]
+        transfer = ["start download"] + ["progress "+str(i)+" "+("x"*45) for i in range(200)]
+        transfer += ["transfer complete; SHA256 verified", "checkpoint format confirmed"]
+        def cell(texts):
+            return {"cell_type":"code","source":"","outputs":[{"text":text} for text in texts]}
+        notebook = json.dumps({"nbformat":4,"cells":[cell(pair_logs),cell(transfer)]})
+        rows,_,_ = quality.evidence(notebook,priority=(0,1),extra_text=11000)
+        self.assertTrue(all(log in rows[0]["outputs"][0] for log in pair_logs))
+        self.assertIn("SHA256 verified",rows[1]["outputs"][0])
+        self.assertIn("checkpoint format confirmed",rows[1]["outputs"][0])
+        self.assertIn("saved output clipped",rows[1]["outputs"][0])
+        baseline,_,_ = quality.evidence(notebook)
+        self.assertTrue(all(len(row["outputs"][0])<=1350 for row in baseline))
+
     def test_repair_can_prioritize_a_png_omitted_from_a_prior_review(self):
         import base64
         figures = [png(color) for color in ("red", "blue", "green", "orange", "purple")]

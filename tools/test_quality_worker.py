@@ -75,6 +75,29 @@ class WorkerQueueTest(unittest.TestCase):
         self.assertEqual(worker.candidate_path(self.root,claimed).parent,folder)
         self.assertFalse(worker.repair_available(self.db,self.root,claimed,folder))
 
+    def test_pilot_output_evidence_retry_preserves_prior_artifact_and_is_one_shot(self):
+        worker.sync(self.db,self.baseline,"x"*40,self.now,self.baseline)
+        row = self.row(self.old)
+        before = self.root/"review.json"
+        before.write_text(json.dumps({"source_commit":"x"*40}))
+        worker.finish_review(self.db,row,before,{"result":{"decision":"revise","findings":[]}})
+        self.db.execute("UPDATE versions SET revision='rereview_attention' WHERE id=?", (row["id"],))
+        self.db.execute("INSERT INTO meta VALUES(?,?)",("agent-revision:"+row["id"],"{}"))
+        self.db.commit()
+        folder = worker.candidate_path(self.root,row).parent
+        folder.mkdir(parents=True)
+        marker = folder/"rereview-cache.json"
+        marker.write_text('{"directory":"rereview-v2"}')
+        with patch.object(revision_pilot.quality,"source",return_value=({},b"notebook",b"preview")), \
+                patch.object(revision_pilot.records,"load_record",return_value={}), \
+                patch.object(worker,"prior_candidate_findings",return_value=[{"axis":"execution"}]), \
+                patch.object(worker,"publication_evidence",return_value=None):
+            revision_pilot.retry_output_evidence(self.db,self.root,row["id"])
+            self.assertEqual(self.row(self.old)["revision"],"validation_passed")
+            self.assertEqual(marker.read_text(),'{"directory":"rereview-v2"}')
+            with self.assertRaises(ValueError):
+                revision_pilot.retry_output_evidence(self.db,self.root,row["id"])
+
     def test_lagging_worker_follows_public_source_before_claiming_a_new_revision(self):
         old_commit, published_commit = "a"*40, "b"*40
         worker.sync(self.db,self.baseline,published_commit,self.now,self.baseline)

@@ -45,6 +45,15 @@ Evaluate the pilot's accepted source edits, execution passes, independent passes
 and completed releases before broadening enrollment. The established daily and
 monthly review spending caps apply to the pilot.
 
+The review packet combines saved text output fragments in their original order.
+When a cell exceeds its bounded evidence budget, both its beginning and end
+remain visible with an explicit clipping marker. The extra text budget is shared
+among review-cited cells. This preserves completion receipts and checksum or
+paired-input logs that arrive after progress messages. A pilot candidate whose
+prior review lacked those excerpts may be re-reviewed using its exact existing
+execution evidence with `python3 tools/revision_pilot.py --retry-output-evidence VERSION`.
+The new packet has a distinct cache and a separately accounted review request.
+
 ## Revise and validate
 
 1. For up to six selected actionable reviews, run `quality_review.py revise --commit COMMIT --public-id p-ID --before-review REVIEW.json --candidate PRIVATE_RUN/candidate.ipynb`. Run one at a time. It uses the installed DGX `spark-local/GLM-5.3-Flash` endpoint and existing Colab admission helper. The model can propose bounded cell edits, without receiving keys or running tools. It cannot replace the public notebook. Inspect the diff before any execution. If the fix requires new source assets or restructuring, use the same DGX Colab authoring workflow with the review findings and the repository's provider-download rules.

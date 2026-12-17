@@ -765,6 +765,13 @@ def publication_evidence(root, row, entry, original):
     return evidence
 
 
+def rereview_cache(folder, paper):
+    # A new output-evidence packet needs a distinct cache even when the
+    # executed candidate and paper evidence remain the same.
+    identity = json.dumps({"paper":paper,"output_evidence":2},sort_keys=True)
+    return folder/("rereview-v2-" + records.digest(identity.encode()))
+
+
 def rereview_one(db,root,row,args):
     target = candidate_path(root,row)
     folder = target.parent
@@ -778,7 +785,7 @@ def rereview_one(db,root,row,args):
         raise ValueError("The executed draft is not the current queued version")
     repair_findings = prior_candidate_findings(folder.parent,row["pid"],entry,original,old_preview,before) if folder.name=="repair" else []
     paper = publication_evidence(root,row,entry,original)
-    cache = folder/("rereview-v2-" + records.digest(paper.encode()) if paper else "rereview-v2")
+    cache = rereview_cache(folder,paper)
     cache.mkdir(mode=0o700,exist_ok=True)
     preview_file = cache/"preview.png"
     preview_file.write_bytes(preview)
