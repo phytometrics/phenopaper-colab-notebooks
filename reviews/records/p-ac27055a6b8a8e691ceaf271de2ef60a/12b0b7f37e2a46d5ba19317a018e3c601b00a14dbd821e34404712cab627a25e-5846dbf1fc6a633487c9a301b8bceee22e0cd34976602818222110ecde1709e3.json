@@ -1,0 +1,67 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ac27055a6b8a8e691ceaf271de2ef60a",
+  "source_commit": "5e9dec2ef9ad5cfd74faa011a799b41e879e8906",
+  "notebook_sha256": "12b0b7f37e2a46d5ba19317a018e3c601b00a14dbd821e34404712cab627a25e",
+  "preview_sha256": "c0a169e6378830db2964ecc855cfd4e45be774c0d69368df1cef958a040df669",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook reruns the authors' analysis from shipped fold results without retraining. The statement checker reports all one hundred thirty checks passed, but the evidence does not establish that every paper artifact was regenerated. The baseline preview plots an inner selection score and labels it as outer fold performance.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          12,
+          13,
+          14,
+          22,
+          28,
+          29
+        ],
+        "evidence": "The pinned checkout, saved runtime, and checker output support a real analysis run. The pipeline log is clipped before its exit status, and the artifact check tests only presence and size. Without a paper inventory, it does not establish that every claimed artifact was newly generated.",
+        "change": "Run from a clean checkout with generated output paths cleared. Save an unclipped completion record and map each regenerated artifact to its paper section, table, or figure. Narrow the coverage claim if the paper inventory is unavailable.",
+        "acceptance": "Saved outputs show a successful run, the checker result, and a complete manifest of newly generated artifacts for the stated scope. Any claim of full paper coverage is backed by a paper inventory."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          14,
+          23,
+          24,
+          25,
+          26
+        ],
+        "evidence": "Figure 4 is attached and traceable to the band budget PDF. The Figure 3 PNG was saved in cell 24 but omitted from the attachments after image preflight could not safely decode it. The thumbnail is informative but cannot verify that saved output or the other paper figures.",
+        "change": "Attach a safely decodable render of Figure 3 and reviewable renders of any other figures covered by the full rebuild claim. Identify each as a regenerated result, and distinguish those results from source imagery, annotations, and shipped predictions.",
+        "acceptance": "Each figure within the claimed coverage is reviewable and traceable to its regenerated PDF and paper label. Any example imagery is identified by provenance and role rather than treated as evidence of new predictions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          10,
+          16
+        ],
+        "evidence": "Cell 10 selects inner_best_macro_f1 by substring and plots it under an outer fold macro-F1 title. This is an inner selection score per outer fold, not the held-out baseline performance summarized in cell 16.",
+        "change": "Select macro_f1 explicitly for the outer fold preview. Label the fold order and regenerate the plot and its summary from that column.",
+        "acceptance": "Saved output names macro_f1, the attached plot labels the held-out metric and fold order correctly, and the plotted mean and spread agree with the regenerated baseline summary at the displayed precision."
+      }
+    ]
+  }
+}
