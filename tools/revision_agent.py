@@ -38,8 +38,10 @@ def check_ready():
 def configuration():
     permissions = {
         "*": "deny", "external_directory": "deny",
-        "read": "allow", "glob": "allow", "grep": "allow", "list": "allow",
-        "edit": {"*": "deny", "/work/cells/*": "allow", "cells/*": "allow", "./cells/*": "allow"},
+        # The container mounts /work read-only except for cells/. OpenCode
+        # resolves edit permission patterns differently for its editing tools;
+        # the filesystem mount is the write boundary for every tool.
+        "read": "allow", "edit": "allow", "list": "allow",
     }
     return {
         "model": MODEL, "small_model": MODEL,
