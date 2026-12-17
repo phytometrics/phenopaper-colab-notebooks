@@ -25211,6 +25211,43 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-98dded812e87d8432fb71106b7799256",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Topological properties accurately predict cell division events and organization of Arabidopsis thaliana’s shoot apical meristem",
+      "journal": "bioRxiv",
+      "authors": [
+        "Matz TW, Wang Y, Kulshreshtha R, Sampathkumar A, Nikoloski Z."
+      ],
+      "doi": "10.1101/2021.10.05.463218",
+      "compute": "CPU",
+      "validated_on": "2026-12-17",
+      "demonstration": "Executes the authors' pinned SVM pipeline (division-event and local-topology prediction on WT/katanin Arabidopsis SAM tables) inside Colab; the katanin test of the topoAndBio set is blocked by missing difference features in the deposited ktn table.",
+      "semantic_tags": [
+        "crop:arabidopsis",
+        "modality:microscopy",
+        "organ:cell",
+        "organ:tissue",
+        "task:classification",
+        "task:morphology",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "WT plant P2, time point 0: SAM cell-adjacency network from the deposited MorphoGraphX tables with the authors' manual division annotations (red = divides within 24 h, blue = non-dividing).",
+        "caption": "WT plant P2, time point 0: SAM cell-adjacency network from the deposited MorphoGraphX tables with the authors' manual division annotations (red = divides within 24 h, blue = non-dividing)."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
