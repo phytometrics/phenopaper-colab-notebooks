@@ -1,0 +1,7 @@
+{
+  "source_commit": "44feacaabb036e100da3341bd4c4a7c7bb6be608",
+  "notebook_sha256": "af6251bc2875ea94cfc26993f659d38e61751cf1e8cea1734205f1350dd2f0a0",
+  "preview_sha256": "3cf56bfeb355173ebd2d6d666f59e1e52fc9604f73e68b870d039a308ccae134",
+  "validated_on": "2026-12-15",
+  "preview_caption": "Input test image with the authors' expert reference annotation (middle) and the SAM&LOSS prediction overlay from this run (right); colormap: red=sepal, cyan=petal, yellow=labellum, green=gynostemium."
+}

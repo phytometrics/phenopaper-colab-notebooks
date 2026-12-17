@@ -24838,50 +24838,6 @@
       }
     },
     {
-      "public_id": "p-57ec37c05a5ec64c43fccdc195ee50d5",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.19.6",
-        "model": "spark-local/GLM-5.3-Flash",
-        "parameters": {
-          "variant": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "Floral organ semantic segmentation from Chinese Cymbidium orchid images via architecture adaptation and fine-tuning of the Segment Anything model",
-      "journal": "Frontiers in Plant Science",
-      "authors": [
-        "Bingxiao Wu",
-        "Jie Gao",
-        "Fengxi Yang",
-        "Junhong Zhao",
-        "Maroof Ali",
-        "Huazhong Lu",
-        "Yonglu Wei"
-      ],
-      "doi": "10.3389/fpls.2026.2019857",
-      "compute": "T4 GPU",
-      "validated_on": "2026-12-15",
-      "demonstration": "Pretrained SAM&LOSS (adapted SAM) prompt-free inference of four floral organs on 3 released test images with author metrics vs the archive's expert RGB labels; decoder forward is an AI reconstruction (author decoder code unreleased) and the 3-image subset does not verify dataset-level accuracy.",
-      "semantic_tags": [
-        "organ:flower",
-        "task:morphology",
-        "task:segmentation"
-      ],
-      "preview": {
-        "alt": "Input test image with the authors' expert reference annotation (middle) and the SAM&LOSS prediction overlay from this run (right); colormap: red=sepal, cyan=petal, yellow=labellum, green=gynostemium.",
-        "caption": "Input test image with the authors' expert reference annotation (middle) and the SAM&LOSS prediction overlay from this run (right); colormap: red=sepal, cyan=petal, yellow=labellum, green=gynostemium."
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-57ec37c05a5ec64c43fccdc195ee50d5/af6251bc2875ea94cfc26993f659d38e61751cf1e8cea1734205f1350dd2f0a0-3dc958d794301ce7c682f35db3d7c6bf1573048947ae176cf76cedc5ee9763ba.json",
-        "notebook_sha256": "af6251bc2875ea94cfc26993f659d38e61751cf1e8cea1734205f1350dd2f0a0",
-        "preview_sha256": "3cf56bfeb355173ebd2d6d666f59e1e52fc9604f73e68b870d039a308ccae134"
-      }
-    },
-    {
       "public_id": "p-ff660465c52348dffd77cedd03bf4be5",
       "generation": {
         "harness": "OpenCode",
@@ -25098,6 +25054,52 @@
         "record_path": "reviews/records/p-ac27055a6b8a8e691ceaf271de2ef60a/12b0b7f37e2a46d5ba19317a018e3c601b00a14dbd821e34404712cab627a25e-5846dbf1fc6a633487c9a301b8bceee22e0cd34976602818222110ecde1709e3.json",
         "notebook_sha256": "12b0b7f37e2a46d5ba19317a018e3c601b00a14dbd821e34404712cab627a25e",
         "preview_sha256": "c0a169e6378830db2964ecc855cfd4e45be774c0d69368df1cef958a040df669"
+      }
+    },
+    {
+      "public_id": "p-57ec37c05a5ec64c43fccdc195ee50d5",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Floral organ semantic segmentation from Chinese Cymbidium orchid images via architecture adaptation and fine-tuning of the Segment Anything model",
+      "journal": "Frontiers in Plant Science",
+      "authors": [
+        "Bingxiao Wu",
+        "Jie Gao",
+        "Fengxi Yang",
+        "Junhong Zhao",
+        "Maroof Ali",
+        "Huazhong Lu",
+        "Yonglu Wei"
+      ],
+      "doi": "10.3389/fpls.2026.2019857",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-17",
+      "demonstration": "Partial OrchidSAM inference demonstration on three logged author photo/reference pairs, using the released weights and an AI-reconstructed decoder. Diagnostic scores only; no independent dataset-level performance or training reproduction claim.",
+      "semantic_tags": [
+        "organ:flower",
+        "task:morphology",
+        "task:segmentation"
+      ],
+      "preview": {
+        "alt": "Three author test photos with RGB reference annotations and generated SAM&LOSS prediction overlays. Adapted panel from Wu et al., OrchidSAM test materials, https://github.com/wbx1727031/ORCHIDSAM/tree/454236415de47451d77b228529c27415752427e3 (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).",
+        "caption": "Three author test photos with RGB reference annotations and generated SAM&LOSS prediction overlays. Adapted panel from Wu et al., OrchidSAM test materials, https://github.com/wbx1727031/ORCHIDSAM/tree/454236415de47451d77b228529c27415752427e3 (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-57ec37c05a5ec64c43fccdc195ee50d5/d474bb070f5791b3eb2706732bf386ac55153d2e98781f612a9886317be73dbf-06cd3e71cbdce949773644ecd816fda45431df25ddf8538802748d167c3b33b6.json",
+        "notebook_sha256": "d474bb070f5791b3eb2706732bf386ac55153d2e98781f612a9886317be73dbf",
+        "preview_sha256": "3cf56bfeb355173ebd2d6d666f59e1e52fc9604f73e68b870d039a308ccae134",
+        "revision_notes": "archive/p-57ec37c05a5ec64c43fccdc195ee50d5/README.md#revision-d474bb070f57",
+        "initial_notebook_path": "archive/p-57ec37c05a5ec64c43fccdc195ee50d5/initial.ipynb"
       }
     }
   ]
