@@ -1,0 +1,41 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-adaab1acba5e07841a8eeb4070c437f5",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "80fe6aaef46bd17f879bbdc7853edff9584c34b0ae8179334402f78ab7c1f039",
+  "preview_sha256": "686e6138b414742b2c8faee9386e7f0ea65a7f0d5dee7f92753684d2d17e8dc8",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved CPU outputs report FRR and ORR computed from the released checkpoint evaluation, not hardcoded observations. They match the notebook's stated targets, but the archive verification log is clipped and the cited author reference is not supplied. The attached input grid and Stage I thumbnail are informative. The saved PNG listed as omitted was present in the notebook but was not inspected. Training is out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          7,
+          9,
+          11,
+          17,
+          19,
+          21,
+          22,
+          23
+        ],
+        "evidence": "The download log ends before size and checksum confirmation, and the final comparison table is clipped. The FRR and ORR cells show complete observed counts, but the reference values are notebook literals. The cited RESULTS.md excerpt is absent, so the claimed exact author match and the conflicting count attributed to the runner cannot be checked independently.",
+        "change": "Attach an unclipped fresh CPU run through archive verification, checkpoint loading, and evaluation. Supply the pinned RESULTS.md excerpt identifying the checkpoint, split, and reference counts, and document why it governs the comparison instead of the conflicting runner count.",
+        "acceptance": "A complete fresh-run record shows successful size and checksum checks, a checkpoint load with no missing or unexpected keys, and observed FRR and ORR denominators and stage counts matching the supplied pinned author record for the same checkpoint and split."
+      }
+    ]
+  }
+}

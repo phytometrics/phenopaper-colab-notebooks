@@ -1,0 +1,74 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c505800b9279049db39a58534a6cd075",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "aa04e28975a40062b5224169e421cd6c27c90f368cba5c1b1e53c562e7fcd950",
+  "preview_sha256": "fbbeeeef9e42825c0b2c8e2c9fa6f30864e0253720d78afa29c0f2a5ab8b7820",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Recorded runs support headless execution on two author examples, not paper performance. Core results are computed, but clipped logs and hardcoded summary entries limit verification. The supplied thumbnail is informative; the omitted embryo results PNG was saved but not inspected. No training applies.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          15,
+          17,
+          19,
+          21,
+          22,
+          23,
+          25,
+          27,
+          28
+        ],
+        "evidence": "Hash checks and successful Java exits support execution, and the SAM reload matches the current view. Clipping hides the Newick content and key tag and remap diagnostics. The summary hardcodes embryo annotation counts. The drivers implement relabeling and extraction rather than invoking the original GUI handlers.",
+        "change": "Generate summary values from parsed artifacts or runtime checks. Print compact checks for both exports, SAM masks and reload, and embryo remapping and tag extraction. Attribute jar calls and driver logic separately.",
+        "acceptance": "An unclipped clean run shows that both SAM exports encode the scripted topology, treeV retains the tag, both SAM masks match the intended source labels, reload matches the current view, and embryo TIFFs match mappings from the committed annotation."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          5,
+          9,
+          10,
+          11,
+          19,
+          24,
+          25,
+          28
+        ],
+        "evidence": "Pinned data and attached previews support author-example provenance. SAM pairings are scripted inputs, and embryo outputs apply an existing author annotation rather than predict lineage. The saved cell 25 PNG was omitted and not inspected. The paper application section was not supplied, so the exact paper-example link is unverified.",
+        "change": "Attach a safely decodable cell 25 image and provide the relevant paper application section passage linking the embryo to the example, or narrow the claim to the repository example. Describe the displayed slice as densest by labeled voxel count, not a midpoint.",
+        "acceptance": "The attached output distinguishes the source segmentation, annotation-derived ancestor relabeling, and tag mask. The paper-example attribution is supported by a supplied passage or removed. The examples are not presented as representative of the broader dataset."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          19,
+          24,
+          25
+        ],
+        "evidence": "Spatial axes use pixels, and the thumbnail gives a meaningful embryo comparison. Independent color scaling maps the same label to different colors across panels, and embryo result colorbars lack label units. The SAM changes occupy a small region that is easy to miss at notebook scale.",
+        "change": "Use consistent colors for shared label identities and distinguish original cell IDs from ancestor IDs. Label embryo colorbars, identify the selected slice consistently, and add a SAM zoom or changed-pixel overlay.",
+        "acceptance": "In readable outputs, viewers can locate the SAM edits and distinguish source cells, ancestors, and the tag mask without interpreting color rescaling as a biological change. Spatial units and label meanings are explicit."
+      }
+    ]
+  }
+}

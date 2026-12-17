@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6649a693354e6daf22a986aa72d2fb02",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ab930938ab129cfe1d1acbc39b41dff81cfe23935ecfa7cf8a55353c3a01f270",
+  "preview_sha256": "274b177a0e47977a9bc51145f25af67947ef001b5ca23a51c0e53861fcf28cfe",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes results from the released posterior on CPU. The saved logs support real computation, but clipped outputs and unavailable paper passages prevent verification of agreement with the paper. Fix the run report, input description and plot labels. Refitting and performance evaluation are out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          10,
+          11,
+          12,
+          14,
+          16,
+          18,
+          19
+        ],
+        "evidence": "Cell 6 reports hash-verified downloads, and downstream code computes results from the fit. Cell 18 labels a prefix-only file digest as the model SHA-256. Clipping hides the ratio summary and parts of the frequency and correlation outputs. The notebook promises a check against Section 3.1 but does not implement it. The paper passage was not supplied.",
+        "change": "Report the verified full digest and save an unclipped run report with all four result families. Supply source excerpts or reference outputs for Section 3.1, Tables 2 and 3, the environment-type results and Figure 10, then compare against them with stated tolerances.",
+        "acceptance": "A clean CPU run completes, its reported digest matches the download check, and the saved report gives each scoped result with its reference comparison or explicitly marks agreement as unverified."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          10,
+          13,
+          14
+        ],
+        "evidence": "Cell 10 computes literal interactions for three sampled cells but asserts agreement for only the first. Its success message implies all three were checked. Cell 13 claims equivalence to posterior-mean curves, while cell 14 computes posterior medians. No author curve reference was supplied.",
+        "change": "Assert agreement for every sampled interaction and report the exact coverage. Correct the curve description and verify the curve formula and summary statistic against a reference from the author workflow.",
+        "acceptance": "The saved log reports the number of interactions actually checked, and a named genotype and medoid curve agrees with the reference at matching time points using the same posterior summary."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          7,
+          8,
+          12,
+          14,
+          16
+        ],
+        "evidence": "The attached input preview is clearly labeled as simulated biomass for one reference genotype, not field data or a prediction. Cell 7 describes a complete sixteen-visit grid that does not match the stored row count. The location-year, medoid-curve and correlation cell PNGs are not attached for inspection. This does not establish missing notebook outputs.",
+        "change": "Describe the actual coverage of the model frame and preview. Provide decodable copies of the saved PNGs that were not attached, retaining the distinction between simulated inputs, medoid labels and fitted curves.",
+        "acceptance": "The stated row count and time coverage match a model-frame summary. Attached saved images can be inspected, with the fitted curves and simulated observations clearly distinguished."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          12,
+          14,
+          16
+        ],
+        "evidence": "The attached genotype-frequency chart and the informative medoid-curve thumbnail have clipped subtitles. The environment-type scatter panels name parameter pairs but do not label each axis as an adjusted effect on the log scale. The correlation plot code likewise drops the log-scale qualifier from parameter names.",
+        "change": "Wrap subtitles at notebook and thumbnail sizes. Label both axes in each environment-type panel and name the adjusted log-scale effects in the correlation plot. Keep the units and the key distinguishing fitted lines, bands and simulated points.",
+        "acceptance": "Rendered plots and the thumbnail show complete explanatory text at their intended sizes. Readers can identify the parameter and scale of each comparison and distinguish fitted curves from inputs."
+      }
+    ]
+  }
+}

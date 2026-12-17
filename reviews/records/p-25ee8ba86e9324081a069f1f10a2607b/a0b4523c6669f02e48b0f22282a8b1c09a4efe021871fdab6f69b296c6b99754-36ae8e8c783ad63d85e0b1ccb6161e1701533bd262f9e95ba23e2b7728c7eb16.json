@@ -1,0 +1,67 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-25ee8ba86e9324081a069f1f10a2607b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a0b4523c6669f02e48b0f22282a8b1c09a4efe021871fdab6f69b296c6b99754",
+  "preview_sha256": "8868f02fc664cc32e4cdb663879ec4f3cce4974d63137804a99162aeba048e5b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows substantial evidence of a real descriptor pipeline run, not a hardcoded result. It attempts all four splits of one baseline subsection. The repository comparison reports zero balanced accuracy difference, but clipped outputs and unavailable paper passages prevent verification of the full baseline performance claim.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          8,
+          16,
+          20,
+          22,
+          26
+        ],
+        "evidence": "The archive size and checksum checks passed in the supplied run, and downstream outputs support real execution despite clipped logs. The resume code appends to a partial archive without checking that the server honored the byte range.",
+        "change": "Check the response status and starting byte before appending. Restart cleanly if the server returns the full file, and retain the final size and checksum checks.",
+        "acceptance": "An interrupted download resumes from the correct byte or restarts cleanly if the range is ignored, and the final archive passes both integrity checks."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          27,
+          28
+        ],
+        "evidence": "The attached confusion matrices label true and predicted classes and print the counts. Their colorbars are unlabeled and use different scales, so the same shade can represent different counts. The attached input and mask thumbnail is relevant to the baseline.",
+        "change": "Use a shared color scale for the two confusion matrices and label it Test image count.",
+        "acceptance": "Both matrices retain readable class labels and counts, and the same shade represents the same number of test images in both panels."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          6,
+          19,
+          20,
+          21,
+          23,
+          24,
+          26,
+          29
+        ],
+        "evidence": "The random split seed, validation metric and search sizes are stated. Clipped logs do not show completed searches, the effective model seed or all test metrics and session aggregates. The zero balanced accuracy difference is against a committed run, not independently verified against the paper. No paper passage was supplied.",
+        "change": "Emit compact records of split membership checks, effective seeds, completed candidate counts, selected settings, all test metrics and session aggregates. Justify the chance reference and supply the paper passages and table locators for claims retained.",
+        "acceptance": "Outputs verify held out membership, validation only selection and full searches for both models on every split. Complete test metrics and session aggregates can be checked against the pinned reference and cited paper passages, or claims are limited to the verified repository result."
+      }
+    ]
+  }
+}

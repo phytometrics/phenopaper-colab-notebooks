@@ -1,0 +1,81 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-77a1c4921d9890cd7aba6d0d39149afa",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "b0aa8e1e4b461a70ff3635a4753120568ad387fe4781710de113c6a0b65a3205",
+  "preview_sha256": "0ab0f0e54e33d499ec94acdfb5842952586539f3b3e7a2185e519dfce446ca74",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support an adapted run on one B73 root, not paper-level performance reproduction. The notebook computes results from downloaded spectra, but clipped validation does not substantiate the headline recovery or exactness claims. The cluster strip and metabolite-channel labels also need correction.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          6,
+          8,
+          24,
+          31,
+          32,
+          35
+        ],
+        "evidence": "The code computes rather than hardcodes the results, but the saved report clips before final peak recovery and shared linescan error. The grid check tests length, not mass coordinates. The baseline uses a tolerance but is called exact. Cluster sizes do not establish agreement with MATLAB. A workspace hash mismatch does not stop execution.",
+        "change": "Save a complete validation report from a clean CPU run. Enforce the workspace checksum, verify raw file and scan counts, compare mass coordinates and intensities, and disclose tolerances. Compare shared-peak Ward assignments against MATLAB if available, or state that clustering was run but not validated against MATLAB.",
+        "acceptance": "Saved outputs show verified inputs, complete consensus and final peak match counts, a disclosed matching rule, shared linescan count and maximum error, and either a label-invariant cluster comparison or an explicit limitation. Every exact-match claim is backed by a direct check or narrowed."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          26,
+          28,
+          29,
+          30,
+          35
+        ],
+        "evidence": "The thumbnail meaningfully shows measured total-ion input and the authors' mask annotation for this section. The attached clustering plots are computed outputs, not annotations or predictions. Cell 30 has a figure record but no attached image bytes to inspect. Results, DIMPLE validation was not supplied to verify the metabolite attributions.",
+        "change": "Attach a decodable cell 30 PNG and document the sample, target mass sources, and observed channels. Supply the cited Results, DIMPLE validation passage or qualify the metabolite names as candidate mass matches rather than confirmed identities.",
+        "acceptance": "The rendered panels are inspectable and traceable to this single section and its computed channels. Measured input, author annotation, and derived output are clearly distinguished. Metabolite names are supported by supplied evidence or explicitly qualified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          24,
+          26,
+          28
+        ],
+        "evidence": "The attached dendrogram uses leaf order, while its adjacent cluster strip is independently sorted by cluster ID and uses different colors. The strip therefore cannot be read as annotations for the leaves above it. The heat map and profile also use different row origins.",
+        "change": "Order the dendrogram strip by leaf position and use a consistent cluster palette and legend. Mark cluster boundaries in the heat map and use the same root row origin and orientation in the heat map and profiles.",
+        "acceptance": "Each strip position matches the leaf above it. Cluster identities are traceable across the plots, and a given root row denotes the same position in the heat map and profiles."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          29,
+          30,
+          35
+        ],
+        "evidence": "Cell 30 multiplies absolute mass error by one million without dividing by the target mass, so its ppm annotation is incorrect. It always plots the nearest peak, with no mismatch rejection. The plotting code independently scales panels without intensity colorbars.",
+        "change": "Compute relative mass error using the target mass, apply a disclosed matching tolerance, and show unmatched targets explicitly. Add intensity colorbars and disclose whether panels share a scale or are normalized separately.",
+        "acceptance": "Panels report correct ppm errors and do not assign out-of-tolerance peaks to targets. Colorbars and normalization labels make clear which intensity comparisons the plots support."
+      }
+    ]
+  }
+}

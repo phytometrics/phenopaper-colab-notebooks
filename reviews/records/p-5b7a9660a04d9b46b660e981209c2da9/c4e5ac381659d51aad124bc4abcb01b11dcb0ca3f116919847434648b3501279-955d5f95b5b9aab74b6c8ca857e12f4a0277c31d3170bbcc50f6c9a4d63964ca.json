@@ -1,0 +1,77 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-5b7a9660a04d9b46b660e981209c2da9",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c4e5ac381659d51aad124bc4abcb01b11dcb0ca3f116919847434648b3501279",
+  "preview_sha256": "0389b0cd79b1b725f58258406387421b7b1006876c8d0a743702a41b02e7059f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU run on both checksum-verified CSV sets. The code fits retained frames, not a verified ten-second window, and duplicate identifiers overwrite traces. The live split agrees with the reported Fig. 1D counts after direction calibration. The paper passages were unavailable, and the skipped notebook PNG was not inspected.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          16,
+          17,
+          34
+        ],
+        "evidence": "The fit takes up to two thousand retained frames using the original timestamps. Filtering can leave gaps, so a frame count does not establish a ten-second fit. The supplied evidence does not include Methods, Analysis of coordinate data, or the cited author code excerpt.",
+        "change": "Provide the relevant paper and pinned code excerpts. Implement the supported fit rule, report each cell's fitted frame count and elapsed span, and distinguish an author-code frame slice from a fixed elapsed-time fit if they differ.",
+        "acceptance": "Saved outputs report the actual fit spans for both groups and show that the implementation matches the cited rule. Any difference between the notebook, author code, and paper is explicitly scoped."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          19,
+          21,
+          25,
+          29,
+          33
+        ],
+        "evidence": "The visible live and demembranated tables both contain duplicate cell labels. The batch code uses those labels as dictionary keys, so later traces overwrite earlier ones even though the slope table retains both rows.",
+        "change": "Key traces and exported results by a unique source-file identifier and assert that input files, result rows, and plot traces agree in each group.",
+        "acceptance": "Saved checks show forty-six distinct live identifiers and fifty-six distinct demembranated identifiers, with one result row and one plotted trace per input file."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          26,
+          27,
+          34
+        ],
+        "evidence": "The live majority defines the counterclockwise sign, so the exact count match is conditional on that naming convention. The demembranated result has three more clockwise calls than reported for Fig. 1D. The available evidence does not identify those calls as the visually reviewed cases.",
+        "change": "Report raw sign counts and keep the calibrated direction labels conditional unless independently supported. Supply the Fig. 1D evidence for the published counts and any claim about visual reclassification.",
+        "acceptance": "The output separates computed sign counts from calibrated direction counts and leaves the demembranated discrepancy unresolved unless case-level evidence accounts for it."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          28,
+          29,
+          30,
+          31
+        ],
+        "evidence": "The attached plots label units, and the thumbnail gives a meaningful comparison of both groups. However, the thumbnail claims all traces despite overwritten keys, and the velocity plot says first ten seconds without verifying that window. The unavailable notebook PNG was not inspected.",
+        "change": "Regenerate the trace figure and thumbnail with unique identifiers. Label the slope plot with the actual fit rule and provide readable saved outputs for both figures.",
+        "acceptance": "The attached figures show correct trace totals, retain readable units and group labels, and describe the implemented fit rule without implying an unverified duration."
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-3b8bb833cae787ac7c4a4a838b31ece0",
+  "source_commit": "ab63609916161ab90add5515ad8de560342950ec",
+  "notebook_sha256": "0f2f3237561358362984a392cc75bb8051f8de03aba2fe91bac31722f19645a7",
+  "preview_sha256": "d41a8d581db91cdc404d8076265b606393e95fbe7e6d7c181793e70a91b0b8e0",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs show a real fit and validation metrics computed from predictions on the derived table. The visuals distinguish measured targets from predictions. The ten trial search does not show guided TPE, and the unavailable paper passages prevent independent verification of the benchmark. This is not a performance reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          7,
+          9,
+          13
+        ],
+        "evidence": "Cell six says size and SHA-256 are verified, but cell seven only prints them. The notebook then imports the downloaded Python module and loads a pickle, both of which can execute code.",
+        "change": "Check trusted expected sizes and digests before using the downloads. Replace pickle loading with a plain parameter export and review the pinned Python source before importing it.",
+        "acceptance": "A fresh CPU run rejects a mismatched download before using it, reads saved parameters without loading a pickle, and computes and exports validation metrics from fitted predictions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          8,
+          10,
+          11
+        ],
+        "evidence": "The input table labels the raw target only as SWP, while the adjacent histogram uses MPa after conversion. The histogram uses counts for splits of unequal size, making their distribution shapes harder to compare.",
+        "change": "Label the raw target with its scale or display it in MPa. Use shared bin edges and normalize within each split if the goal is to compare distribution shapes.",
+        "acceptance": "The rendered preview makes the target scale explicit and lets readers compare the two distributions without confusing sample size with distribution shape."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          12,
+          14,
+          15,
+          17,
+          19,
+          26
+        ],
+        "evidence": "The ten trials use Optuna's default ten startup trials, so none demonstrates guided TPE. Cell nineteen compares two fitted configurations with quoted Section 3.3.2 Table 7 values but has no simple baseline. The supplied evidence cannot verify Section 3.3 Tables 4 and 5 or the claimed cause of the metric gap.",
+        "change": "Seed the sampler and shorten its startup phase, or relabel the run as a search smoke test. Add a training mean baseline on the same holdout. Supply the cited paper excerpts or label the comparisons as unverified, and do not assign a cause to the gap without evidence.",
+        "acceptance": "Saved outputs document the split and seeds, report same holdout baseline metrics, and either show completed guided trials or explicitly claim only a smoke test. Paper comparisons are source supported or clearly unverified."
+      }
+    ]
+  }
+}

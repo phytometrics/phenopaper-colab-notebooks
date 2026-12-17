@@ -1,0 +1,53 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2942bb14ff5d63920dbe1131380b116a",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2a7a0e3fe03839c274cfc94f99851f6be409f873128d5f52fa7b0abb19f560ad",
+  "preview_sha256": "0b97fbeb1dce919d94e9923bd93543b0b0c6686b91b6bf1538daa0ef991e52b9",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support checksum-verified downloads, the pinned CLI run, and recomputation from deposited seedling predictions. This is more than an execution check but does not reproduce live extraction performance. The supplied thumbnail and accuracy chart were reviewable; the skipped PNG was not inspected. Paper fidelity remains unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          32,
+          33
+        ],
+        "evidence": "The cited Results and Table S2 passages were not supplied. Accuracy and both raw agreement rates match the notebook's stated targets at the quoted precision, but the agreement gap does not round to its stated target. The human agreement baseline and seeded bootstrap are implemented, but their fidelity to the paper cannot be checked.",
+        "change": "Supply the relevant Results and Table S2 excerpts, map the reported metrics to them, and explain the gap discrepancy or mark it unresolved. If Table S2 is only a method reference, state that its values are not being reproduced.",
+        "acceptance": "Primary excerpts substantiate the claimed evaluation population, metric definitions, and comparison values. The gap discrepancy and any bootstrap assumptions are explicitly disclosed without claiming an exact match."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          19,
+          21,
+          25
+        ],
+        "evidence": "Normalization turns missing values into strings before eligibility checks, so missing predictions can be scored as present. The join does not validate key uniqueness. The bootstrap uses retained row labels as array positions, which can fail if an agreement row is dropped. Saved totals do not establish that missing values and duplicate keys were absent.",
+        "change": "Preserve missingness during normalization, apply explicit eligibility rules, validate join keys and annotator uniqueness, and reset row positions before bootstrapping. Save the resulting audit counts and metrics.",
+        "acceptance": "A rerun reports missing values, exclusions, duplicate keys, and final denominators. A test with a missing prediction confirms that eligibility follows the stated rule and that the seeded bootstrap still runs. Any changed metrics are reported."
+      }
+    ]
+  }
+}

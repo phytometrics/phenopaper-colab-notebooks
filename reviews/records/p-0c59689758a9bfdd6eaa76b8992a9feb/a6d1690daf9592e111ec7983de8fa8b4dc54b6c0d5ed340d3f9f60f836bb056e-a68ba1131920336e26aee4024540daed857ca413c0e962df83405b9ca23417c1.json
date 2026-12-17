@@ -1,0 +1,88 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-0c59689758a9bfdd6eaa76b8992a9feb",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a6d1690daf9592e111ec7983de8fa8b4dc54b6c0d5ed340d3f9f60f836bb056e",
+  "preview_sha256": "78a766beae62850344c0afd4026f63075c8c1d42acf04a79c54394547bbae317",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows substantial evidence of running the bundled random forest demo, not reproducing the paper benchmark. The final model retains flips from the sweep through 0.99 despite being reported at 0.95. Clipped logs leave full execution unconfirmed, and the figures need clearer separation of spectral inputs, weak annotations, and predictions.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          5,
+          7,
+          9,
+          19,
+          25,
+          35,
+          36
+        ],
+        "evidence": "Saved outputs show successful setup, pinned downloads, extraction, and import. The code computes results rather than hardcoding them. The progress logs stop after two CL-ST repeats and two sweep fits; later outputs support execution but do not confirm full completion in one fresh run.",
+        "change": "Attach a fresh Run all log with explicit completion counts, label-quality statistics, the sweep array shape, and the full results table.",
+        "acceptance": "One fresh Colab CPU run shows successful setup, all twenty CL-ST repeats, all one hundred sweep fits, and complete computed metrics and CSV export."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          11,
+          12,
+          13,
+          15,
+          32,
+          33
+        ],
+        "evidence": "The attached preview covers all three demo splits but shows weak annotations, not measured spectra. The thumbnail meaningfully shows test annotations beside kernel predictions. Those predictions are evaluated on kernel regions derived from the annotations, not on independently detected kernels.",
+        "change": "Add an aligned spectral band view from the same test cube beside the weak labels and predictions. Identify the band and explain how annotations define the evaluation region.",
+        "acceptance": "An attached figure identifies the demo split and spectral band, distinguishes measured input, weak annotation, and prediction, and makes clear that the comparison represents only this bundled demo."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          21,
+          23,
+          27,
+          33
+        ],
+        "evidence": "Cell 27 labels array indices as threshold and PMP without mapping them to fractions. The attached quality map colors background as zero quality. Cell 23 calls a capped PCA sample all labeled pixels and gives the two classes separate color normalization. Sweep PNG bytes were not attached for inspection.",
+        "change": "Use fractional sweep axes, label spatial coordinates in pixels, and mask unlabeled background. Give the PCA quality colors a shared scale and disclose sampling. Supply decodable renders for review.",
+        "acceptance": "The renders show threshold and PMP in fraction units, spatial coordinates in pixels, background distinct from low quality, and a shared PCA quality legend with the plotted sample described accurately."
+      },
+      {
+        "axis": "training",
+        "priority": "critical",
+        "cells": [
+          18,
+          19,
+          24,
+          25,
+          28,
+          29,
+          31,
+          35,
+          36
+        ],
+        "evidence": "The split counts, seeds, and no-flip baseline are documented. Cell 25 mutates labels through 0.99; cell 29 reuses them, so its reported 0.95 rebuild retains later flips and scores training predictions against modified labels. Cell 35 selects its best sweep row on test accuracy.",
+        "change": "Rebuild from immutable weak labels using the declared threshold. Report the cumulative script result separately if retained. Score baseline and rebuild against the same references and label the test maximum exploratory.",
+        "acceptance": "Rerun outputs verify the rebuild uses exactly the 0.95 flip mask and agrees with the matching sweep row at PMP 0.02. The table compares baseline and rebuild on identical references and identifies any test-selected maximum as descriptive only."
+      }
+    ]
+  }
+}

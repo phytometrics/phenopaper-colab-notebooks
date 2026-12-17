@@ -1,0 +1,69 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-918533d0f7ed411af366075038a27dce",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2fa2b4350c4c2bdbca8c9d8c125e9cd93401541e7163c5f01b3e2268af8b851f",
+  "preview_sha256": "da63bb0ce0c09a852782f89d810c6fba84caa755aef03fb91cc629f448d3bc6c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes Spring32 trait tables and reports close agreement with the release, but it overstates script fidelity, counts repeated observations as plants, and describes a symmetric percent difference as a baseline-relative increase. Exact paper figure and claim fidelity remain unverified.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          11,
+          13,
+          15,
+          17,
+          19,
+          32
+        ],
+        "evidence": "Downloads report checksum verification and the tables are computed, not hardcoded. Preprocessing and processing run embedded adaptations, not the downloaded files. The reported ninety-six rows are plant-day records, not ninety-six plants. Table checks can miss unequal missingness or key discrepancies.",
+        "change": "Describe the embedded adaptations accurately, report distinct plants and plant-day rows separately, and strengthen the release comparisons.",
+        "acceptance": "Show a clean run with unique matching keys, equal schemas and missingness, exact categorical agreement, and numeric agreement within a stated tolerance. Document deviations from the released scripts."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          21,
+          26,
+          27,
+          32
+        ],
+        "evidence": "Cell twenty-seven uses the average of both treatment means as the denominator, not the comparator mean implied by greater than. Its saved output clips both contrasts. The cited Results 4.1 passage is not supplied and the target Authorea text was unavailable.",
+        "change": "Label the current calculation as symmetric percent difference, print both complete contrasts and their denominators, and distinguish release-script agreement from agreement with the paper wording.",
+        "acceptance": "Show both comparator means and complete computed contrasts. Provide the cited Results 4.1 passage and reconcile its wording with the denominator, or withdraw the exact paper-claim reproduction statement."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          31
+        ],
+        "evidence": "The thumbnail meaningfully shows labeled trajectories in days and millimeters. The attached boxplots show treatment comparisons, counts and physical units, and the PCA labels explained variance. The saved Figure One PNG was omitted after preflight could not safely decode it, not missing from the notebook. Paper panels are unavailable for exact comparison.",
+        "change": "Supply a safely decodable export of the saved trajectory plot and compare the regenerated panels with the released or paper figures, identifying which reference was used.",
+        "acceptance": "Provide legible saved panels and verify variable selection, units, treatment and day labels, uncertainty displays, and PCA variance against identified references. Narrow the figure claim if the paper panels remain unavailable."
+      }
+    ]
+  }
+}

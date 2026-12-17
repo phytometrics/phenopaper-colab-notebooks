@@ -1,0 +1,36 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-10c7f2e0c70e087a0029288ab48c985d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "b3ae844616be6f4d0ca33271e3952189b5bc7200a205e41384b2a2bd0d082cd7",
+  "preview_sha256": "d30af79543cff403aca4101923402e64e0ee8bed3c2947114ca8bb542512ee3b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The saved logs and figures support a single-sample CPU run of the pinned author pipeline, not reproduction of a paper result or benchmark. The thumbnail meaningfully shows the mask and midline over raw input. The kymographs show qualitative patterns but cannot be read quantitatively as displayed.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          15,
+          17
+        ],
+        "evidence": "Cell 9 has overlapping titles and independently scales each frame, obscuring intensity changes. Cell 17 distinguishes the channels and ratio but shows no ticks or color scales. The clipped cell 15 log does not establish the kymograph shape or value range.",
+        "change": "Use readable labels and a shared intensity scale across frames within each channel. Plot the kymographs from verified numeric exports with frame and midline sample indices unless calibrated units are available. Label the channel intensity scales and the dimensionless ratio scale.",
+        "acceptance": "Saved figures have legible labels, consistent within-channel preview scaling, and kymograph axes and colorbars tied to the exported data. A complete log reports the plotted array shapes and value ranges."
+      }
+    ]
+  }
+}

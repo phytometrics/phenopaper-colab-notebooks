@@ -1,0 +1,113 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-0088eaaef3e6c224537cd74e56b13f8c",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1870a2d6ae92f488e70a5ca36adf227ddd46277c4f59cc8e6d740e2823243c0a",
+  "preview_sha256": "d9a3dd827ba9a5b134abe3e7082e77522d92eef10ff25d5aeec3ba5029ed5ba9",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook reports subvoxel elastix error on one linear control, but it scores dry material rather than the deformed reference bulk it describes. The OptFlow runs do not reproduce the reported accuracy. This is a partial reproduction, not a Table 2 performance reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          8,
+          22,
+          30,
+          34,
+          38,
+          40,
+          44,
+          46,
+          50
+        ],
+        "evidence": "The code downloads data and computes errors from solver fields rather than hardcoding run results. Saved outputs show extraction and computed metrics, but the download log ends before checksum verification, the GPU solver cells have no captured logs, and the final table is clipped.",
+        "change": "Save a clean T4 run with complete download and build logs, effective solver settings, fresh output directories, and the full results table. Record resolved package and backend versions.",
+        "acceptance": "Saved outputs show size and checksum assertions passing, the pinned build completing, and both GPU solves producing fresh fields that feed the complete metrics table."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          10,
+          13,
+          14,
+          17,
+          18
+        ],
+        "evidence": "The thumbnail identifies the dry CT sample and its derived air mask, but cell 14 plots the masked volume in the top row that cell 13 calls pre-mask. Cell 18 labels the manufactured references as wet analogues. The header and code disagree on crop size, and the thumbnail gives no full-volume crop context.",
+        "change": "Correct the pre-mask label or plot the actual unmasked input. Reconcile crop dimensions and show where the analyzed crop lies in the source reconstruction.",
+        "acceptance": "The preview labels match the arrays shown, distinguish measured CT from the derived mask and synthetic references, and locate the deterministic crop without implying it represents the full sample."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          18,
+          27,
+          28,
+          46,
+          48
+        ],
+        "evidence": "The control difference maps lack a signed gray-value scale. The Figure 6 analogue plots all three displacement components but labels only the x component in its legend. The final error map lacks a colorbar unit, and the bar chart omits quartiles and the separately transcribed Table 2 references.",
+        "change": "Label the signed difference scale and each displacement component. Give the error map voxel units and identify whether it shows the scored region. Add quartiles and distinguish notebook results from paper references.",
+        "acceptance": "Saved figures make the sign, units, component identities, scoring region, and distinction between this run and the paper clear without reading the code."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          16,
+          20,
+          23,
+          24,
+          26,
+          30,
+          36,
+          40,
+          46,
+          49
+        ],
+        "evidence": "There is no learned model or train-test split. Noise is seeded and elastix iteration caps are set, but the optimizer seed and actual iterations are not shown. Cell 24 scores dry material inside a border, not deformed reference bulk as described for Section 2.8 and Table 2. No zero-displacement baseline is reported.",
+        "change": "Warp the material mask into the reference frame and report scores on that mask, or explicitly call the dry-mask scores a different metric. Report mask counts, actual optimizer iterations and seed behavior, and a zero-displacement baseline.",
+        "acceptance": "Both controls report median, quartiles, voxel count, and baseline on a documented mask. The subvoxel linear claim is supported by the corrected result or narrowed to the metric actually computed."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          19,
+          20,
+          31,
+          35,
+          36,
+          38,
+          40,
+          44,
+          46,
+          49
+        ],
+        "evidence": "Cell 36 passes a scale above one, which cell 49 says the solver does not support. A sign-flip comparison does not establish correct field alignment. The diagnostic result is not shown, and Section 2.5, SM1, and Table 2 are unavailable for checking exact settings and reference values.",
+        "change": "Report effective pyramid settings and verify field alignment with a runnable known-transform check. Supply the cited excerpts or qualify the fidelity claims. Remove the undocumented diagnostic and full elastix reproduction claims unless supported.",
+        "acceptance": "Saved outputs establish which settings the solver used and verify field direction and component order. The conclusion separates the linear elastix result from the sinusoidal and OptFlow discrepancies and makes no unsupported paper-level claim."
+      }
+    ]
+  }
+}

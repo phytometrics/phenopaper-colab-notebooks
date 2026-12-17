@@ -1,0 +1,82 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-0079f3af520982f860372bd618c99b5e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2abcf9ae393357005bd58d04b1cf9e3cab49a31dfa38fb5409e711499546509a",
+  "preview_sha256": "1b4fe3c71deb72dceb47f0d51ea7625f5d6ac94eead7fab533b7f9f635671438",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved results support real R execution, but the clipped record does not verify the complete combined-season rerun. The first mixture's computed relative yield does not round to the cited value. The Fig. 1 thumbnail is visible, but its saved notebook PNG was omitted after preflight could not safely decode it.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          5,
+          7,
+          17,
+          19,
+          21,
+          22
+        ],
+        "evidence": "Checksum checks, computed tables and saved plots support actual execution. The combined-season log is clipped before the completion check and file inventory. Running extracted R code does not by itself establish equivalence to rendering the Rmd.",
+        "change": "Save a concise clean CPU run record after exit checks, with the verified download count, extracted chunk coverage and a fresh artifact inventory. Describe the run as extracted R execution unless render equivalence is checked.",
+        "acceptance": "Saved outputs confirm verified downloads, successful completion of all in-scope scripts and creation of the expected combined-season artifacts in a fresh workspace."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          18,
+          19
+        ],
+        "evidence": "The attached Fig. S4A and harvest violins are derived plots, not image inputs, annotations or predictions. The Fig. 1 thumbnail represents the reaction-norm analysis. The saved Fig. 1 notebook PNG was present but omitted after preflight could not safely decode it, so it was not inspected.",
+        "change": "Attach a safely decodable export of the saved Fig. 1 panel and retain its caption and generated-file provenance.",
+        "acceptance": "The review can inspect the notebook's Fig. 1 output directly, with its source and analytical role distinguished from those of the thumbnail."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The thumbnail labels grain weight in grams and Fig. S4A labels both rank axes. In the attached violin preview, stand labels and Tukey letters are difficult to read. The thumbnail displays RYT as signed percentages, while the text reports ratios without explaining the convention.",
+        "change": "Display the violin panels at a readable scale, explain the Tukey letters separately from bootstrap significance, and state how the thumbnail's signed percentages relate to RYT ratios and which inputs each uses.",
+        "acceptance": "Stand labels, gram units and Tukey letters are readable at the displayed size, and captions explain the two tests and the RYT display convention."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          20,
+          21,
+          22
+        ],
+        "evidence": "No predictive training or split is needed. The mean test declares a seed and nine hundred ninety-nine resamples; the separate CV demo has no explicit seed. The pooled first-mixture RYT rounds to zero point nine four, not the cited zero point nine two. The second rounds to the cited zero point eight three. No paper passage was supplied.",
+        "change": "Report both computed RYTs beside the cited references, flag the first mismatch and supply a source locator or mark the references unverified. Seed the CV demo separately, show all cultivar results, and label nonsignificance as no detected difference rather than equality.",
+        "acceptance": "Saved outputs show both pooled ratios, the complete cultivar table and resampling settings. Reference values are traceable or explicitly unverified, and the first-mixture discrepancy is explained with evidence or left explicitly unresolved."
+      }
+    ]
+  }
+}

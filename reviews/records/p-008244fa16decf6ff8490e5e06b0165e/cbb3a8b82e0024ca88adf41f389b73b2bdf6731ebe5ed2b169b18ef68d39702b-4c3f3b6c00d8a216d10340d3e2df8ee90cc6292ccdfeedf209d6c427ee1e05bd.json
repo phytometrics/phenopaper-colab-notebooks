@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-008244fa16decf6ff8490e5e06b0165e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "cbb3a8b82e0024ca88adf41f389b73b2bdf6731ebe5ed2b169b18ef68d39702b",
+  "preview_sha256": "e0d66e9fa006fe90cf169e009a6c8934fd8fcae00cfaadcf1809bbb5655ccf02",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook targets a single-image reproduction with pretrained models, not paper-level performance. The supplied figures show the input and six pipeline stages, but clipped logs do not verify all twelve tests, completed inference, or the nine-row export. The depth gate visibly excludes several seeds, so nine predictions should not be read as a verified count.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          8,
+          12,
+          14,
+          16,
+          20
+        ],
+        "evidence": "The code calls the author engine and builds the table from its results rather than hardcoding rows. The supplied logs stop before depth checkpoint validation, the unittest total and status, inference diagnostics, and the CSV confirmation. The stage figure alone does not verify those steps.",
+        "change": "Save a clean-runtime run with concise completion records for checkpoint validation, the author tests, inference, and CSV export.",
+        "acceptance": "One fresh run shows both checkpoints validated, all twelve author tests passing, real inference returning six stage views, and the exported CSV containing nine model-derived rows."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          16,
+          18,
+          21
+        ],
+        "evidence": "The author demo input is identified. The stage figure shows several visible seeds removed by the gate, and the thumbnail shows nine predicted IDs, including one at the right edge that merits inspection. The thumbnail is not the cell 18 attachment. The skipped PNG was not inspected.",
+        "change": "Provide a decodable saved overlay and label it as model predictions, not manual annotations. Explain the visible omissions and flag the right-edge prediction as unverified.",
+        "acceptance": "The saved overlay is viewable and matches the input and table IDs. The interpretation distinguishes predictions from reference annotations and does not present this one demo as representative or its predicted count as ground truth."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          16,
+          19,
+          20,
+          21
+        ],
+        "evidence": "The stage grid supports side-by-side comparison and the thumbnail shows the result. The depth panel names the colormap but not its scale. The table headers omit units, and the prose groups area with linear measures under pixels.",
+        "change": "Explain the relative depth display and its color direction. Put units in the table headers and distinguish linear, area, and dimensionless traits.",
+        "acceptance": "The depth panel identifies a relative, nonphysical scale and explains the color direction. Length, width, and perimeter are labeled in pixels, area in square pixels, and circularity and length-to-width ratio as dimensionless."
+      }
+    ]
+  }
+}

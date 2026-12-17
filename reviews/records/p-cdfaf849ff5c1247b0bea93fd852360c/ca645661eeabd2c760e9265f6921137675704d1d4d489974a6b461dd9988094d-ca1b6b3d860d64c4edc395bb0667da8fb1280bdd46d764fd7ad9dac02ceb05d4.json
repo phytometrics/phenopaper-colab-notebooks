@@ -1,0 +1,48 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-cdfaf849ff5c1247b0bea93fd852360c",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ca645661eeabd2c760e9265f6921137675704d1d4d489974a6b461dd9988094d",
+  "preview_sha256": "c82592f31cfc1003c3b8d7423a5a936bedb6a6d8707af858785304b4ebe432bc",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support an end-to-end retraining run and a same-split optimizer and baseline comparison. The three-input Adam run falls short of the reported paper anchor. The five-input run rounds to that anchor, but numerical agreement under a different setup does not establish paper performance reproduction.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "insufficient_evidence"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          9,
+          23
+        ],
+        "evidence": "The attached input plots summarize the downloaded records, and the thumbnail meaningfully shows predicted versus measured rates. The first saved PNG in cell 23 was present but omitted after preflight could not safely decode it. The thumbnail is consistent with the code but does not verify that saved output.",
+        "change": "Attach a safely decodable export of the first saved plot from cell 23 and identify how the thumbnail was derived.",
+        "acceptance": "The attached export shows Adam predictions against measured validation targets, with the axes, sample count, and R squared consistent with the executed results."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          8,
+          9,
+          20,
+          23
+        ],
+        "evidence": "The heatmap shows the germination rate and tube length correlation as zero point eight four, not the stated zero point nine six. The temperature plot fits a straight line that cannot show the described peak. The learning curves start at epoch zero and label MAE as percent rather than percentage points.",
+        "change": "Correct the correlation narrative, show per-temperature summaries if discussing a peak, and label the learning curves with one-based epochs and percentage-point MAE.",
+        "acceptance": "Regenerated plots and captions agree with the computed correlation, distinguish the highest observed rates from an aggregate peak, and use correct epoch numbering and error units."
+      }
+    ]
+  }
+}

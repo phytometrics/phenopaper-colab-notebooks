@@ -1,0 +1,67 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-5a1c70c555b80c86b1dc518aac2584c5",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "8024768f7804eb25258be6dcdc74e8aaef96b0e55baa56e9b1a6e0eb43124500",
+  "preview_sha256": "93512c2610dddc17a3927d7be7c7692306b7dd590a5920c87b60755fd35cbec3",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows data downloads, model fitting, and results from both reduced grids. It does not establish paper-level performance: the test split is used for tuning, the Table 2 comparison is clipped, and no paper excerpt was supplied. The attached thumbnail is informative, but the notebook's own diagonal PNG was not inspected.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          12,
+          13
+        ],
+        "evidence": "The download cell checks the MD5 in Zenodo metadata, not the MD5 of the downloaded bytes. It computes a SHA-256 without comparing it to a trusted value, then prints md5 OK.",
+        "change": "Compare the MD5 of each downloaded file against its expected digest before loading it. Describe the computed SHA-256 as a fingerprint unless it is checked against a trusted digest.",
+        "acceptance": "Fresh-run output confirms that both downloaded files passed byte-level digest checks before loading."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          16,
+          17,
+          28,
+          29
+        ],
+        "evidence": "The attached thumbnail clearly distinguishes measured and predicted SPAD, training and test points, and the identity line. The notebook diagonal PNG was present but not attached and was not inspected. The spectra plot labels raw intensity without stating whether its units are known.",
+        "change": "Attach a safely decodable export of the notebook diagonal plot. Identify the spectral quantity and units if documented, or explicitly mark them as unspecified.",
+        "acceptance": "The notebook plot is inspectable and agrees with the reported best configuration. The spectra axis states the documented quantity and units or explicitly acknowledges that they are unspecified."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          32
+        ],
+        "evidence": "Both tiers rank configurations on data called test, and the diagonal plot reuses the Tier Two selection split. The matched-setting Table 2 comparison is clipped and the paper passage was not supplied. No train-mean baseline is shown.",
+        "change": "Label selection scores and plotted points as tuning results rather than independent test performance, or tune within training data and reserve an untouched test set. Show a train-mean baseline on the same evaluation split and the complete matched-setting comparison. Cite Table 2 directly if available, or label its values unverified.",
+        "acceptance": "Outputs show the split roles, seed, completed grid counts, baseline and model metrics, and an unclipped matched-setting comparison. The interpretation makes no independent performance claim from data used for selection."
+      }
+    ]
+  }
+}

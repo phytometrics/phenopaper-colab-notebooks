@@ -1,0 +1,78 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6bfbd9d8cc2c3a07d17c29e6e80bf1fa",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "58c17d5693868f4e6f4d881e457959085b46413de1e58bfe9ed721c55286ffae",
+  "preview_sha256": "20df487a662fadc340dc6f3064966d5e4213d64965efb19ec5a7c9283f3b3df7",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The outputs support a pinned deposit reconstruction and a one-trait model rerun, not a paper-level performance reproduction. The archive audit does not enforce complete coverage, and the clipped comparison does not substantiate agreement for all five refits. No paper sections were supplied for verification.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          10,
+          12
+        ],
+        "evidence": "The pinned checkout and image hash audit report success. The author verifier reports only an AssertionError, so its exact stopping point is not shown. In notebook section six, duplicate prediction rows can be overwritten, the inner join can drop missing groups, and only the R squared tolerance is enforced.",
+        "change": "Show the verifier traceback. Require unique prediction keys, exact test membership, and a one-to-one match to all expected trait and model groups. Assert tolerances for all three metrics.",
+        "acceptance": "Saved output shows the verifier stopping point, the stale carotenoid label discrepancy, and all thirty-six groups checked against current manifest labels with no dropped or duplicate keys and all three metric tolerances enforced."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          1,
+          8,
+          13,
+          14
+        ],
+        "evidence": "The attached thumbnail shows deposited leaf inputs and red preprocessing contours, not annotations or trait predictions. The first two IDs per split do not establish coverage of image variation. Notebook sections one and seven give different image sizes. Cell fourteen reports a saved PNG, but its output bytes were not separately available for inspection.",
+        "change": "Label the current examples as illustrative, report decoded source dimensions separately from any processing resize, and add a compact preview sampled across splits, acquisition folders, and target ranges.",
+        "acceptance": "An inspectable preview identifies sample IDs and selection criteria, distinguishes raw inputs from computed contours, and pairs the stated source and processing dimensions with decoded image evidence."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          14,
+          21,
+          22
+        ],
+        "evidence": "The thumbnail conveys the preprocessing task. The attached scatter distinguishes measured and predicted values, rerun and archive points, and the identity line. Only the measured axis states the source-unit caveat, and overlapping points and rounded R squared labels cannot establish agreement.",
+        "change": "Apply the unverified source-unit note to both axes and add a paired prediction difference or a clearly labeled metric delta for the plotted model.",
+        "acceptance": "The rendered comparison makes the shared unit and its uncertainty explicit and quantifies the difference between archive and rerun without relying on point overlap."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          8,
+          16,
+          19,
+          20,
+          22,
+          24,
+          25
+        ],
+        "evidence": "The seed is logged and notebook section ten describes the full grid, but per-split group counts do not prove disjointness and the frozen folds are not checked in the visible outputs. The rerun metrics are visible for five models, but the archived baseline columns are clipped. The SVR scatter alone does not support the all-model agreement claim.",
+        "change": "Verify frozen test and fold membership and group separation, report realized search fit counts and fresh model outputs, and display unrounded archive and rerun metrics with deltas and explicit tolerances for all five models. Qualify any mismatch.",
+        "acceptance": "Outputs show the seed, split and fold checks, completed search counts, and all five models against their archived baselines for R squared, root mean squared error, and mean absolute error. The conclusion claims agreement only for comparisons that meet the stated tolerances."
+      }
+    ]
+  }
+}

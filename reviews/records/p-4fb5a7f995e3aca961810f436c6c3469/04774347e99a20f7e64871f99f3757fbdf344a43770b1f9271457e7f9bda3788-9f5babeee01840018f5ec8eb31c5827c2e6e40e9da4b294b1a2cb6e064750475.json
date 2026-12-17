@@ -1,0 +1,51 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4fb5a7f995e3aca961810f436c6c3469",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "04774347e99a20f7e64871f99f3757fbdf344a43770b1f9271457e7f9bda3788",
+  "preview_sha256": "2889f8dc8f8ea31d45a11cdde1db175cfefe9b75804a50f6ba85e57670dee98e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real CPU run of the pinned R script on verified clean data, producing SVGs and a correlation table rather than hardcoded results. The thumbnail conveys the analysis, but some saved plots are hard to read and the full mapping to the published figures remains unverified. This is not a performance reproduction.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          12,
+          13,
+          14,
+          15,
+          18
+        ],
+        "evidence": "The inputs are measured tables. Cell 15 renders generated SVGs, so the previews are analysis outputs, not input images or ground truth annotations. The skipped PNG was saved in the notebook but not inspected. The thumbnail does not verify that output, and no paper figures were supplied to confirm the full mapping.",
+        "change": "Attach a safely decodable export of the skipped PNG and provide a figure manifest mapping each generated SVG to its published figure or identifying it as an extra output. Supply the reference panels used for comparison.",
+        "acceptance": "Every claimed paper figure has a readable generated export and a traceable reference comparison. Extra outputs are identified, and figure captions distinguish measured observations from fitted results."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          15
+        ],
+        "evidence": "The intensity thumbnail is meaningful and shows units on the axes. In the attached S2 preview, several PCA loading labels overlap. In the attached Figure 5 preview, panel letters crowd the p value text and the left edge is clipped.",
+        "change": "Keep the original SVGs unchanged and add readable display copies with full margins, separated PCA labels and panel annotations, and captions explaining the points, fitted lines, bands, and reference lines where present.",
+        "acceptance": "At notebook display size, loading labels and panel annotations are legible, axes and units are visible where applicable, and captions explain the visual encodings."
+      }
+    ]
+  }
+}

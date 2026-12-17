@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4e448c3f7412bc04c5a91fc86de20dfe",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "3280ac7a0df190d29852acd81fe34ed62d3c5b6054602dbaabb545978358f16d",
+  "preview_sha256": "cccbe9ab908e713c548fca0d73b029f92e6eeaeeab6784e64b89143dc29ab72f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows pretrained inference and a results table computed from evaluator objects. Clipped logs leave both full split runs incompletely documented, and no paper passages were supplied to verify the benchmark comparison. Training and hardware are out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          17,
+          18,
+          19,
+          20,
+          22,
+          23
+        ],
+        "evidence": "Both metric rows are computed from model validation, not hardcoded. The saved logs are clipped, so they do not establish which files the evaluator actually scored or confirm the CSV export. The Abstract and evaluation section are unavailable, and cell 23 notes a split count discrepancy with Table 1.",
+        "change": "Save a clean run with the full commit hash, resolved evaluator paths, effective settings, scored image totals, final metrics, and CSV confirmation. Supply the cited paper excerpts and explain the split count discrepancy.",
+        "acceptance": "An unclipped run confirms that the pinned checkpoint scores all forty-three field and seventy-four synthetic images, and the exported metrics match the run. The cited passages establish which paper comparisons are valid."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "evidence": "The attached field inputs and reference overlay are clearly distinguished. The previews are the first two files alphabetically, not a representative sample, and no synthetic example is shown. Repository paths support split provenance, but Sec. 3.3.3 and Table 1 were not supplied to verify the acquisition and split claims.",
+        "change": "Keep the field previews labeled as examples, add an identified synthetic validation example, and support the acquisition and split descriptions with repository metadata or the cited paper passages.",
+        "acceptance": "Both evaluated splits have traceable examples, the selection rule and its limits are stated, and the notebook separates repository provenance from verified paper claims."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          16,
+          22
+        ],
+        "evidence": "The attached thumbnail meaningfully shows input, reference annotations, and predictions side by side. Cell 16 has a figure record, but its inline PNG was not available for inspection. The table distinguishes measured and reference values but does not define the IoU threshold or metric scale.",
+        "change": "Attach a decodable copy of the saved inline comparison and define mask mAP50, its IoU threshold, and the metric scale in the results caption.",
+        "acceptance": "The inline figure can be inspected with legible panel labels and distinct overlays, and the results caption makes the metric and its scale unambiguous."
+      }
+    ]
+  }
+}

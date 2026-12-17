@@ -1,0 +1,62 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-db071a48749a434ce258f958a2488330",
+  "source_commit": "bd6078c967d6d26d3f0e6cd8b17a49f51d5d584b",
+  "notebook_sha256": "0d0c9aadc7ecd085a6b4dcb233161fd7d51129cc698cb6c5e56c5470a2410f7c",
+  "preview_sha256": "62b2bc4e7386b9cd42ff042bd7f661143dfb5cb863e463c24f784db93246b537",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved log records a successful run of the pinned, patched R workflow. The Table S1 validation selects the wrong shared fits for all three species. The input preview is visible, but the regenerated Figure 2 and thumbnail could not be inspected. This is not a performance reproduction.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          13,
+          15,
+          18,
+          19
+        ],
+        "evidence": "Within each model block, the shared fit lookup selects the third, fifth, and seventh records for grapevine, almond, and olive. The parameter table labels the seventh, eighth, and ninth records as their shared fits. The saved log is clipped before the Table S1 comparison, and no supplement passage was supplied.",
+        "change": "Use a single fit registry keyed by model, species, and treatment or shared scenario. Rerun the comparison, attach the full metrics and convergence outputs and the relevant Table S1 excerpt, and revise the qualitative claim based on the corrected results.",
+        "acceptance": "All shared predictions use the matching species fit. Outputs show every scenario and baseline, metric formulas, sample counts, observed differences from Table S1, and optimizer status and limits. State that the metrics are in sample and document any seed dependence. Do not claim numerical parity."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          7,
+          11,
+          16,
+          17
+        ],
+        "evidence": "The visible input preview shows measured points for all three species and both treatments. The regenerated Figure 2 PNG was saved in cell 17 but omitted from the review attachment after preflight. The Methods 2.5 and Results 3.2 passages cited by the notebook were not supplied.",
+        "change": "Attach a decodable copy of the regenerated output and the relevant source figure and caption. Keep the measured input preview separate from the figure that overlays model predictions.",
+        "acceptance": "The attached output is traceable to the logged run and can be checked against the source for species, treatments, fitting scenarios, measured means, uncertainty bars, and prediction lines."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          16,
+          17
+        ],
+        "evidence": "The visible input preview labels time in hours GMT and conductance in moles per square metre per second. Cell 16 describes the comparison encodings, but the saved Figure 2 PNG and the GitHub thumbnail were unavailable for inspection.",
+        "change": "Attach a legible rendering of Figure 2 and a decodable thumbnail that identifies the model comparison.",
+        "acceptance": "At normal viewing size, the figure shows readable units, panel labels, and keys for treatments and models, with measured means and uncertainty distinguishable from predictions. The thumbnail conveys the comparison at preview size."
+      }
+    ]
+  }
+}

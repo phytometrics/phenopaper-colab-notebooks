@@ -1,0 +1,82 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-1e8e6dc75c3ab58b3156310330d65d7c",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "5f078fda68a1524ac83b6c04c41b4673a273ef513e5deff393e66e0664db6ef7",
+  "preview_sha256": "4bc38dfc19bf0b22be8fdafb38aac089b247c0277254dd6d23f03302bb14e80b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes a spectral-only result rather than hardcoding it. The clipped table shows a total root length score near the stated paper value, but Fig. 5 s: raw is unavailable for independent comparison. The input preview shows no spectra, and the prediction thumbnail compares raw lengths with standardized predictions.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          5,
+          6,
+          7,
+          12,
+          13,
+          17,
+          19,
+          22
+        ],
+        "evidence": "The supplied record shows three of four checksum lines and clips the R run before its exit status. The results cell reads existing files, so it does not establish that this run created them. The package snapshot in code differs from the prose, and the author scripts are not fetched or verified by the shown code.",
+        "change": "Align the package snapshot and runtime notes with the code. Verify the pinned author scripts or provide a source diff. Run from a fresh CPU session and print a compact completion record.",
+        "acceptance": "The record shows all four input checks, the author source verification and edits, package versions, a successful R exit, and fresh result files from that run."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          11
+        ],
+        "evidence": "The attached input preview has a legend but no visible spectral curves. The code selects the first scan for each of the first four sorted plant IDs without showing representativeness. The histograms depict measured targets, not predictors or predictions, and root length is shown per scan rather than per modeled plant.",
+        "change": "Validate the wavelength and reflectance values before plotting. Explain the example selection or show cohort coverage. Separate measured target summaries from predictor examples and distinguish scan-level from plant-level values.",
+        "acceptance": "An attached render shows finite curves across the modeled wavelength range for both sources, explains how examples were selected, and identifies the source, role, and sampling level of each panel."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          15,
+          20,
+          21
+        ],
+        "evidence": "The supplied thumbnail places predictions near zero while observed lengths span hundreds of thousands of millimeters. The regression predicts fold-standardized values, but the plot labels them as millimeters and draws an equality line. Squared correlation does not measure agreement with that line.",
+        "change": "Back-transform each prediction with its training fold mean and standard deviation before plotting in millimeters. Distinguish the paper-style squared correlation from agreement and correct the caption and thumbnail.",
+        "acceptance": "The regenerated plot and thumbnail use millimeters on both axes, show a valid equality line, and label the metric for the predictions actually plotted."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          13,
+          14,
+          15,
+          18,
+          19,
+          22
+        ],
+        "evidence": "Regression holds out plants, but spectral filtering and PCA precede the split. The clipped table and unavailable Fig. 5 s: raw evidence do not establish cohort or trait-level equivalence. There is no baseline, and pooled squared correlation is not out-of-sample variance explained.",
+        "change": "Disclose the global preprocessing and verify it against the reference before calling it paper-faithful. Publish the full plant-by-trait fold audit and metric table, document determinism or seeds, and report physical-unit error against a training-fold mean baseline. Use fold-local preprocessing for any inductive performance claim.",
+        "acceptance": "The audit confirms sixty-eight unique held-out plants for each of thirty-one traits, reports complete metrics and the baseline on identical folds, and supports paper comparisons with accessible evidence or explicitly leaves them unverified."
+      }
+    ]
+  }
+}

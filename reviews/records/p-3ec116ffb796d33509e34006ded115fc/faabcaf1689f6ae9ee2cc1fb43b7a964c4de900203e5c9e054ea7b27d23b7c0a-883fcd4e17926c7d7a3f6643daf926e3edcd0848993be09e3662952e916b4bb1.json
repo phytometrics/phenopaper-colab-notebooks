@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-3ec116ffb796d33509e34006ded115fc",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "faabcaf1689f6ae9ee2cc1fb43b7a964c4de900203e5c9e054ea7b27d23b7c0a",
+  "preview_sha256": "4949bae4112ba2bfec067379fdb65fb51e9d62fda62d6b553dfcabecca154520",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes SCIP profiles on four public samples. The saved Parquet readback supports execution, but clipped logs and unavailable paper evidence limit verification of the full run and its fidelity to the paper. This is not a performance reproduction, and training is out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          7,
+          9,
+          11,
+          17,
+          19,
+          23
+        ],
+        "evidence": "The code downloads inputs, invokes SCIP and reads computed profiles rather than hardcoding results. The saved readback reports profiles for all four samples, but install, download and CLI logs are clipped, and the CLI output directory is reused.",
+        "change": "Run from a fresh CPU runtime into an empty output directory and print a compact completion record.",
+        "acceptance": "Saved output confirms the installed SCIP revision, all four downloaded archives, successful CLI exit and new Parquet files. Per-sample exported rows reconcile with input event counts or documented exclusions."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          14,
+          15,
+          18,
+          19,
+          24
+        ],
+        "evidence": "No excerpt from Methods, Morphological Profiling With SCIP, was supplied. The seven stored channels versus six described and the feature-count discrepancy are disclosed, but the stated version explanation is not established by the saved evidence.",
+        "change": "Supply the relevant Methods excerpt and a schema audit for both masks, or narrow the claim to a SCIP demonstration without asserting paper equivalence. Treat the cause of the feature-count difference as unverified unless supported.",
+        "acceptance": "The notebook separates verified paper settings, implementation choices and unresolved differences, and saved output identifies the exported feature families and counts for both masks."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          12,
+          13,
+          20,
+          21
+        ],
+        "evidence": "The attached raw preview shows first events from one infected and one control sample, not a representative survey. The meaningful thumbnail labels computed masks, not annotations. Cell 21 had a saved figure, but its PNG was omitted and not inspected.",
+        "change": "Attach a safely decodable rendering of the saved overlay and label the selection as illustrative. Identify the sample and event in both the raw preview and the overlay.",
+        "acceptance": "The attached outputs make raw inputs and computed masks distinguishable for the named events, and the notebook does not generalize mask quality from the first-event examples."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          21,
+          22,
+          23
+        ],
+        "evidence": "The attached chart identifies the samples and masking method, but labels area in pixels without defining the combined statistic. The table counts nonmissing area values as valid masks, and the raw preview uses independent intensity scaling without disclosing it.",
+        "change": "Document the combined-area definition and use square pixels if confirmed. Rename the mask count to match its computation or validate mask presence directly. Disclose intensity scaling and show sample counts alongside the medians.",
+        "acceptance": "The saved chart and table state the area statistic, units and denominator. Image captions explain intensity scaling, and the sample comparisons remain descriptive rather than implying a treatment effect."
+      }
+    ]
+  }
+}

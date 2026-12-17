@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-d3395c0d7f496aed30afb199fc994c4c",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "d6851657775bb1add4b257006b841d19f0db6f23ab9f9a06df49b94a2153b03e",
+  "preview_sha256": "48949138e6b015cbbd3431869d5358cb272e5fd8980cc9dee227d15e23083b31",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and generated tables support execution of the deposited winter TGW example, not reproduction of the paper's broader performance. The clipped comparison does not verify the claimed maximum difference, and bootstrap standard errors do not establish BGLR Monte Carlo variability.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          14,
+          22
+        ],
+        "evidence": "The attached cell 14 PNG shows deposited phenotype summaries: training responses and held-out evaluation targets, not predictions. The thumbnail shows aggregate prediction metrics. The cell 22 saved PNG was present but omitted after preflight could not safely decode it, so its rendering was not inspected.",
+        "change": "Re-export and attach a decodable copy of the cell 22 saved figure, and identify whether the thumbnail derives from that output.",
+        "acceptance": "The attached cell 22 figure can be inspected and matches its stated provenance and role as a comparison of aggregate prediction metrics."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          14,
+          21,
+          22
+        ],
+        "evidence": "The TGW preview labels grams and accession counts, but different bin edges and unequal cohort sizes hinder shape comparison. Phenotype overlap does not establish genomic connectivity. The thumbnail is meaningful, but cell 21 describes both error-bar series as reference errors while cell 22 uses each run's own bootstrap errors.",
+        "change": "Use shared bin edges and within-cohort proportions for the distribution comparison. Describe it as phenotype overlap. Label each error-bar series by its source.",
+        "acceptance": "Rendered figures use comparable bins and clearly labeled units, distinguish training responses from held-out targets, and identify the bootstrap errors for each series."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          15,
+          16,
+          18,
+          19,
+          20,
+          25
+        ],
+        "evidence": "The bank-level split, seed, sampler settings, correlation metric and deposit reference are declared. The seed precedes the whole script, not just bootstrapping. Clipped tables omit the maximum difference and full error comparison. Bootstrap errors do not quantify sampler variability, and no passage from Results, Accurate prediction, was supplied.",
+        "change": "Show the effective split and target masking, complete paired metrics and bootstrap errors, and the computed maximum difference. Describe the seed and script changes precisely. Use repeated seeds to support the noise attribution or remove it. Supply the cited Results passage or remove the paper interpretation.",
+        "acceptance": "Unclipped outputs verify the held-out split and all reported comparisons against the deposit. Any claim about sampler variability is supported by repeated runs, and any retained paper interpretation is traceable to a supplied passage."
+      }
+    ]
+  }
+}

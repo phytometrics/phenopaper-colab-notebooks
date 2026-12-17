@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-be2829a128c16ec7eab3724f43f42ece",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "3f97f87f43ed70ce990ccd5d654c880caa9468ecbf8e3fc92ab8ac3d9c79239f",
+  "preview_sha256": "ef2a444cad2ba7babc37ff7258f903d4eb08dcc2c75ef1d4aff689736c68fd4d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The notebook shows released-checkpoint inference through runnable code, with scores read from evaluator outputs rather than hardcoded. It does not repeat a paper experiment or reproduce benchmark performance. The held-out claim is unsupported, the run record is clipped, and the prediction legend contradicts the rendered overlays. No paper passages were supplied for verification.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          14,
+          21,
+          23,
+          25,
+          27
+        ],
+        "evidence": "The code downloads assets, invokes the evaluator, and reads its JSON, but the supplied logs are clipped. Run directories are reused and result case IDs are not checked against the selected cases. The archive reader raises on an unsupported range request despite documenting a full-download fallback.",
+        "change": "Use fresh run directories, verify both evaluators return exactly the selected cases, and state that HTTP Range support is required unless a fallback is implemented. Save a complete clean-run record.",
+        "acceptance": "A clean Run all records the evaluator download and both successful invocations, with six matching case IDs per checkpoint and a complete per-patch table derived from the new JSON files. The archive behavior matches the documentation."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          0,
+          6,
+          13,
+          14,
+          17,
+          18,
+          27,
+          29,
+          32
+        ],
+        "evidence": "The six patches are selected by stride from the released synthetic archive, not from a verified checkpoint split. This establishes neither holdout status nor representativeness. The thumbnail shows paired mask overlays, not mask-only panels. The separate cell eighteen PNG was not attached and was not inspected.",
+        "change": "Call the patches selected synthetic examples unless checkpoint-specific training membership can be ruled out. Describe the lower row as annotation overlays. Remove the above-chance and domain-gap claims unless supported by appropriate comparisons.",
+        "acceptance": "Every holdout claim is backed by a checkpoint-specific split manifest or removed. Captions distinguish inputs, paired annotations, and predictions, and conclusions are limited to what this small synthetic sample shows."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          29,
+          30,
+          31
+        ],
+        "evidence": "The attached score chart provides a labeled common scale for both checkpoints. The attached prediction panel separates input, annotation, and predictions, but the overlays render blue while the legend says red, and the main title crowds the panel labels.",
+        "change": "Correct the overlay color or legend and give the prediction panel titles more space. Keep the shared score scale and the note that the chart is not a paper figure.",
+        "acceptance": "A regenerated attached panel has readable, nonoverlapping labels, and its legend matches the visible root overlays in the annotation and both predictions."
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-e3aa1ae0e04d8345a62cb9b261a3aa58",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "af2140306b5e3d58ffb8f29b710872511dd3ebddd267153fdc44437997d2c3b9",
+  "preview_sha256": "13089c117e6a7aee9e3eae20b5723f90f49d0cd6b9a7205e97703f87d7f0b756",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook demonstrates single-class preprocessing with a generated crosswalk and matching before-and-after previews. Clipped logs leave download verification and the JPEG check outcomes unconfirmed, and the supplied material does not independently establish agreement with Table 1 or Section 4.2. No modeling is claimed.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          7,
+          9,
+          15,
+          22
+        ],
+        "evidence": "The code streams and hashes the archive and invokes the pinned JPEG checker. The saved download log stops at progress, and the checker output is clipped before either final result. Cell 22 claims verification and checker outcomes that the supplied logs do not establish.",
+        "change": "Save a compact fresh-run summary with observed and expected archive size and MD5, checker exit status, and scanned and flagged counts for each folder. Keep progress output out of the summary.",
+        "acceptance": "Saved output shows that the observed size and MD5 match Zenodo metadata, both checks exit successfully, no released JPEGs are flagged, and every excluded AppleDouble file is flagged. Describe this as an end-marker check, not full JPEG validation."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          11,
+          14,
+          16,
+          17,
+          18,
+          19,
+          22
+        ],
+        "evidence": "Cell 11 reports twenty thousand five hundred sixty-eight images against a notebook constant, but Table 1 and Section 4.2 are unavailable. Cells 17 and 19 show a generated crosswalk and matching destination names, not a byte-level round-trip or a link to ODK metadata.",
+        "change": "Supply the relevant Table 1 and Section 4.2 excerpts and the pinned renaming logic. Describe the CSV as mapping released names to regenerated names, distinguish the Zenodo checksum from the paper count, and verify file contents through the crosswalk.",
+        "acceptance": "The supplied excerpts substantiate the count and preprocessing rule. Saved checks establish a one-to-one mapping to the dense destination names and matching pre- and post-rename hashes for every mapped file. No ODK metadata linkage is claimed without evidence."
+      }
+    ]
+  }
+}

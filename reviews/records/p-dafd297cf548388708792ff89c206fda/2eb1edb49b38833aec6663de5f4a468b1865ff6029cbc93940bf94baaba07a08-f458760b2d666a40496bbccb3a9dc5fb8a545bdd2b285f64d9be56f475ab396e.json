@@ -1,0 +1,71 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-dafd297cf548388708792ff89c206fda",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2eb1edb49b38833aec6663de5f4a468b1865ff6029cbc93940bf94baaba07a08",
+  "preview_sha256": "88156ea77108949fa1a62dfbecec802f579f1116258d7ac1b7bcbdae71754088",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support real pretrained scoring and export of four thousand two hundred fifty-five traces, not retraining or paper performance. The input preview shows a different cohort from the scored data, and several paper comparisons are unsupported or conflict with the notebook outputs.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          14,
+          15,
+          21,
+          23,
+          25
+        ],
+        "evidence": "The input PNG displays all six labelled groups before the surface filter and divides traces by their first value. Scoring uses a filtered cohort and row-sum normalization. The scatter plots use computed coordinates colored by existing population labels, not predicted classes.",
+        "change": "Show the scored cohort in the input preview, or label the existing plot as an unfiltered overview and add a scored-cohort panel. Identify display normalization, source labels, and model-derived coordinates in the captions.",
+        "acceptance": "The saved preview clearly distinguishes the overview from the scored inputs. Scored-cohort panel counts agree with the scoring table, and captions distinguish measurements, source annotations, and inferred scores."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          23,
+          24,
+          25,
+          28
+        ],
+        "evidence": "An extreme Pop-qI trace stretches the shared preview scale and obscures typical traces. The minute axis is nominal, and the 3D axes omit units. The wt4 overlay is more negatively correlated than cc124, but cc124 is also negative. Figure 4 equivalence is unverified.",
+        "change": "Show typical traces on a readable scale without hiding extremes. Label time as nominal elapsed minutes from the first plotted sample unless using recorded timestamps, add arbitrary units to the 3D axes, and describe both correlations as pooled estimates.",
+        "acceptance": "Saved plots make typical traces readable and disclose extremes, timing, and score units. The interpretation reports both negative correlations and does not claim that cc124 lacks correlation or that Figure 4 was reproduced."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          15,
+          16,
+          17,
+          18,
+          19,
+          28
+        ],
+        "evidence": "No retraining is expected. The notebook conflates the four thousand two hundred fifty-five scored traces with the two thousand three hundred two traces from training-labelled populations. Paper passages are unavailable to verify the count match or error metric. Pop-qI has the lowest dedicated-axis mean, not the highest as cell 28 says.",
+        "change": "Separate the scored cohort from the training-labelled subset and do not imply verified fit membership. Remove the paper threshold comparison unless the metric and cohort are shown to match. Correct the Pop-qI direction and describe the axis checks as inference sanity checks.",
+        "acceptance": "Scope text and outputs consistently distinguish both cohorts. Paper count and error claims are either backed by the relevant passages and matching definitions or removed. The interpretation agrees with the observed Pop-qI minimum and makes no training performance claim."
+      }
+    ]
+  }
+}

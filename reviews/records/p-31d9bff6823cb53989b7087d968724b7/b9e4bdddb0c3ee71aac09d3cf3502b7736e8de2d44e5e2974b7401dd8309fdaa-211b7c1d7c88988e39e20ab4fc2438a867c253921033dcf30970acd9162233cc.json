@@ -1,0 +1,90 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-31d9bff6823cb53989b7087d968724b7",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "b9e4bdddb0c3ee71aac09d3cf3502b7736e8de2d44e5e2974b7401dd8309fdaa",
+  "preview_sha256": "b2573d8049ae28001b6c31c2d4648733474e1eb2123d7eabd02538b50844f9a6",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook recomputes hold-out metrics for all eighteen released XGBoost models and reports agreement with the released CSV within floating-point tolerance. Sorting uses archived predictions and checks only one species and modality against a stated paper value. No paper passages were supplied, and the saved sorting PNG was omitted from the attachments, not missing from the notebook.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          4,
+          5,
+          7,
+          14,
+          15,
+          17,
+          29,
+          30
+        ],
+        "evidence": "The saved logs show cached files only, and the cache branch does not check byte size despite the verification message. Cell 15 reports that no shim was needed, while cells 14 and 30 call it required. The saved inference outputs do not establish that acquisition and model loading work in a clean runtime.",
+        "change": "Run from an empty Colab CPU runtime, check hash and size on both download and cache paths, and document the runtime versions and whether the shim was actually used.",
+        "acceptance": "Saved clean-run logs show successful downloads, verification, model loading, inference and export, with compatibility notes that agree with the log."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          11,
+          12,
+          13,
+          26,
+          27
+        ],
+        "evidence": "The attached germination chart shows the pooled group as another species, and the trait chart uses column names as axis labels without explaining the measurement scale. The thumbnail conveys the sorting comparison, but the omitted full-size saved PNG was not inspected.",
+        "change": "Label the pooled group separately, explain the colour coordinate and X-ray grey scale without guessing units, and supply a decodable full-size sorting chart with accepted counts or retention rates.",
+        "acceptance": "Rendered charts distinguish pooled and species-level data, identify trait scales, and show both accepted-batch composition and the number or share of seeds retained."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          8,
+          9,
+          16,
+          17,
+          18,
+          19,
+          29,
+          30
+        ],
+        "evidence": "The released Set column fixes the hold-out split, so new seeds for randomization and training iterations are not required. The metric comparison uses an inner join and maxima that skip missing values. Eighteen merged rows do not by themselves prove unique key coverage or a complete comparison.",
+        "change": "Assert unique keys and identical coverage on both sides, finite metric values, and confusion totals matching the reported hold-out count for each model. Distinguish repeated scoring from unique held-out seeds.",
+        "acceptance": "All eighteen expected species and feature-set keys match one to one, every metric is checked, and per-model confusion counts reconcile with the fixed split."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          30
+        ],
+        "evidence": "Figure 4 composition is recalculated from archived predictions against an unsorted baseline, not from inference in this run. The displayed table is clipped, and the only coded check is the Alnus X-ray germinated fraction against a value stated in the notebook. No supplied paper passage verifies that reference or the full aggregation.",
+        "change": "Keep the archived-prediction scope explicit. Validate condition mappings, exclusions, batch sizes and all composition values against the pinned author script or reference output. Supply the cited paper evidence for any retained paper-level claim.",
+        "acceptance": "An unclipped comparison accounts for every in-scope species, modality and outcome, reports exclusions and denominators, and separates agreement with released artifacts from any verified paper claim."
+      }
+    ]
+  }
+}
