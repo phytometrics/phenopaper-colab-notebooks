@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4cfdc15d302e98f865ed40ef0d60c000",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f6dba921bcb52764338fa9f79ab691418f41499e4dba7894fb5ca5e2b41ff3fb",
+  "preview_sha256": "7cfeecf6c99b42dd3782c7ca4d4354f8dc8b762ae5cbdd25b66b82a6520595db",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support end-to-end execution of the fitting pipeline, but the prediction plot can pair different datasets and the fit totals count parameter rows. Clipped outputs and unavailable Results/Discussion passages prevent verification of the claimed aggregate agreement.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          13,
+          17,
+          21
+        ],
+        "evidence": "The input image identifies dataset 1a, a disclosed first-label choice rather than a verified representative sample. The prediction export selects the first sorted R label, but the run starts with 10a. The thumbnail labels the overlay 1a, while the saved plot PNG was present but omitted after preflight and was not inspected.",
+        "change": "Pass the explicit dataset ID into R, include it in the prediction export, and describe 1a as a deterministic example rather than a verified representative sample.",
+        "acceptance": "A fresh run confirms the fit, prediction grid and observed points share dataset ID 1a. Attach a decodable regenerated plot and matching thumbnail."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          19,
+          21,
+          23,
+          25
+        ],
+        "evidence": "The fitted-curve code labels both axes with units and distinguishes observations from model curves. The example table repeats metrics and gives all models one parameter-order header, which mislabels MRHM. RMSE tables lack units, and the Results/Discussion comparison output is clipped.",
+        "change": "Show one row per model for the example, use named parameters and RMSE units, and provide the complete aggregate comparison with denominators.",
+        "acceptance": "The saved outputs show five clearly labeled model rows for 1a, correctly named parameters, RMSE units, and an unclipped comparison that identifies missing reference values."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          12,
+          13,
+          17,
+          19,
+          23,
+          24,
+          25,
+          28
+        ],
+        "evidence": "The deterministic in-sample fit needs no split or seed, and Methods settings are disclosed. Selection checks finite RSS but not convergence. Fit counts use parameter rows, missing curvature is counted as not below Kc, and intrinsic curvature is not aggregated. Skewness output is clipped and Results/Discussion reference values lack supplied passages.",
+        "change": "Store one row per dataset and model, record convergence and failures, and report both curvature comparisons and skewness with valid and missing counts. Cite exact Results/Discussion locations and explain deviations without assuming they come from starting values.",
+        "acceptance": "A fresh run accounts for forty-two attempted datasets per model and reports converged fits and valid denominators for each metric. Complete tables distinguish notebook estimates from traceable paper values and flag unsupported comparisons."
+      }
+    ]
+  }
+}

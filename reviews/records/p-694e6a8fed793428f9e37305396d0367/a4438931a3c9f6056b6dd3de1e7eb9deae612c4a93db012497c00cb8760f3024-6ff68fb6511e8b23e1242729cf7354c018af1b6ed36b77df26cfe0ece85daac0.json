@@ -1,0 +1,83 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-694e6a8fed793428f9e37305396d0367",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a4438931a3c9f6056b6dd3de1e7eb9deae612c4a93db012497c00cb8760f3024",
+  "preview_sha256": "19fe077c9705e156711d1b9471174bdce4faebb271375e2efb4abfae9343907b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook attempts a partial reproduction from deposited landmarks. It includes executable analysis code and a saved CCR table, but both visible PCA plots disagree with the variance totals quoted in the notebook. Clipped logs, unavailable paper passages, and unviewable figures limit verification of the full run and the exact CCR match.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          4,
+          6,
+          8,
+          12,
+          18,
+          20
+        ],
+        "evidence": "Saved output reports checksum checks and a successful supplementary process. The install and main run logs are clipped before final versions and completion. The main runner counts matching filenames without clearing old ones, so the count alone does not establish that the current run generated the figures.",
+        "change": "Run in an empty output directory and retain a compact completion manifest with installed versions, verified input hashes, exit status, and newly generated figures and tables. Document the R version difference from the notebook's account of Methods 4.3.",
+        "acceptance": "A fresh CPU run records package versions, verified downloads, successful completion of both scripts, and newly generated figures and tables, including the symmetry and Procrustes ANOVA results."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          0,
+          8,
+          9,
+          10
+        ],
+        "evidence": "The preview is traceable to the deposited TPS inputs and distinguishes fixed from sliding landmarks. Both visible panels show the same specimen ID, despite the caption saying two specimens. They are raw landmark annotations used as inputs, not microscopy images or predictions.",
+        "change": "Describe the panels as a paired view of one illustrative specimen. Explain its selection and add examples across species if the preview is intended to show dataset diversity.",
+        "acceptance": "Captions identify the specimen, structure, and selection rule, distinguish input annotations from source images and predictions, and do not imply that one specimen represents the dataset."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          15,
+          16,
+          21
+        ],
+        "evidence": "The calyx PCA thumbnail is meaningful and the visible plots are labeled. The two PC labels sum to ninety-five point three zero percent for calyx and eighty-five point seven four percent for combined, both above the Results 2.1 to 2.3 values quoted in cell 21. Only the calyx dendrogram was viewable. An omitted saved PNG is not a missing output and was not inspected.",
+        "change": "Export PCA variance by component and reconcile it with the cited Results 2.1 to 2.3 passages. Supply viewable copies of the saved plots and explain the PC score scale and dendrogram linkage height.",
+        "acceptance": "The displayed axis percentages agree with the exported values at the stated precision, any differences from the paper are quantified, and all claimed figures are available for inspection."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          8,
+          11,
+          12,
+          17,
+          18,
+          20,
+          21
+        ],
+        "evidence": "The code computes CCR rather than substituting the reference constants, and the saved table matches those constants at the displayed precision. Results 2.3 is unavailable. The saved evidence does not establish prediction field semantics, specimen pairing and fold membership, or the effective seed and iteration settings in the main run.",
+        "change": "Provide the Results 2.3 excerpt, verify the Morpho prediction field and TPS ID pairing, and export held-out labels and predictions with correct counts and denominators. Record seeds and iterations, and report a majority-class baseline for context without treating specimen-level validation as a test on unseen plants.",
+        "acceptance": "Auditable leave-one-out predictions recreate each CCR at the paper's reported precision. The run records pairing, fold unit, seed, and iterations, and clearly separates the excluded Mahalanobis permutation test from the reproduced analyses."
+      }
+    ]
+  }
+}

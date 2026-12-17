@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-bde0a7104bab137904d9bd10c04ae1d6",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "95c2f019e18ffd874b2d01de0e0bcd7b99105a6eed20e49b8031a45278e6095c",
+  "preview_sha256": "70f313928bae2b42f590232fdbf0683df04bf18874fc674ee1b2c4c47f88da7a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The supplied code and logs support execution of both R workflows, with no evident hardcoded results. The attached input plot and loading heatmap are inspectable, and the thumbnail is relevant. The cell 23 network image, complete fit diagnostics, and paper references needed to verify the claimed partial reproduction were not available for inspection.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          11,
+          19,
+          21,
+          22,
+          23
+        ],
+        "evidence": "Cell 11 shows the released imputed input distribution, not raw annotations or predictions. Cell 19 shows fitted loadings. Cell 21 logs a saved network PNG, but the cell 23 image was not inspectable. The thumbnail alone does not establish that it came from that run or that the released sample represents the full matrix.",
+        "change": "Attach a safely decodable export of the cell 23 network, identify how the thumbnail was derived, and describe the released network sample without implying population representativeness.",
+        "acceptance": "The run network can be inspected and traced to the released sample and author script. The thumbnail provenance is documented, and captions distinguish imputed inputs, fitted outputs, and the scope of the sample."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "evidence": "The input chart labels fractions and the heatmap labels loadings. The thumbnail shows phylum groups, but it does not verify the labels, edge encoding, or readability of the cell 23 render. Paper Figure 2 and its caption were not supplied for comparison.",
+        "change": "Provide the readable run render with a caption explaining node colors, edge weights, and layout. Supply paper Figure 2 and its caption and compare the graph encodings, noting any layout or rendering differences.",
+        "acceptance": "The run figure has readable labels and an interpretable legend, and comparison with paper Figure 2 supports the claimed correspondence without requiring identical layout."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          7,
+          12,
+          13,
+          14,
+          15,
+          17,
+          24
+        ],
+        "evidence": "The visible script calls a fourteen-factor promax fit, and the score table has the reported shape. The script and fit logs are clipped, successful-run warnings are not shown, and the scoring seed is described but not visible in the script excerpt. Section 2.5, Methods, Factor analysis and score construction, was not supplied.",
+        "change": "Provide the relevant Section 2.5 passage, the complete executed factor script, and compact fit output covering all factors, solver status, warnings, and effective package versions. Document where the seed applies and compare the method and output structure against the declared scope.",
+        "acceptance": "Complete run evidence verifies the fit settings and score construction and addresses material warnings. No supervised split, predictive baseline, or performance metric is required for this full-matrix exploratory fit."
+      }
+    ]
+  }
+}

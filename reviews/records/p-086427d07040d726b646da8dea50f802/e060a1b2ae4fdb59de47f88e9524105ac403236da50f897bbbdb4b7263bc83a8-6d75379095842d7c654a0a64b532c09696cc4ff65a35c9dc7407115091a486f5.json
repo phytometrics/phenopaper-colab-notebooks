@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-086427d07040d726b646da8dea50f802",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "e060a1b2ae4fdb59de47f88e9524105ac403236da50f897bbbdb4b7263bc83a8",
+  "preview_sha256": "95af514941c42b20e50e69dc21631383855adfe0ec5c8acb8ed4010c5e498f57",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a hash-checked download and a real five-class XGBoost retrain. Its accuracy of 88.6 percent comes from a split used for early stopping, not an independent test. Treat the 92.4 percent attributed to the Abstract as context, not a verified comparison. Full SHAP execution is not established by the supplied evidence.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          5,
+          23,
+          26
+        ],
+        "evidence": "The saved outputs show archive verification and a SHAP array, but cell 23 ends at a figure placeholder. That does not establish completion of all five waterfall exports. An omitted or undecodable PNG is not evidence that the notebook failed to generate it.",
+        "change": "Record a clean CPU run with pinned dependency versions. Print a completion record that checks each expected SHAP export after saving it, and attach inspectable examples.",
+        "acceptance": "A fresh run reaches the final metrics and records successful export checks for all five waterfalls. Any PNG unavailable to the reviewer is identified separately from an output the notebook did not generate."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          17,
+          19,
+          21,
+          22,
+          23
+        ],
+        "evidence": "The learning curve marks a boosting round, but the log calls it a tree count and labels final validation accuracy as training accuracy. The confusion matrix formats cell counts as decimals and leaves the colorbar unit unnamed. Importance labels overlap. The SHAP code captions waterfalls with probabilities without explaining that attributions are in raw margin units.",
+        "change": "Correct the learning diagnostics, use integer cell counts and a labeled colorbar, enlarge the importance plot and label its axis as split count, and distinguish SHAP margin units from the separately displayed class probability.",
+        "acceptance": "Rendered plots have legible labels and explicit units. The learning report identifies the selected boosting round and the split and round behind each metric. A rendered waterfall distinguishes the explained class margin from its probability."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          11,
+          13,
+          15,
+          17,
+          19,
+          24,
+          25,
+          26
+        ],
+        "evidence": "Both fits use the reported test split for early stopping. The baseline has no comparable classification metrics. The second grid selects a learning rate of 0.15, but the final fit uses the stated author setting of 0.13. No supplied paper passage establishes that the local split or features match the protocol behind the Abstract figure.",
+        "change": "Use a seeded validation split within training for early stopping and keep the test set out of fitting and search. Explain the fixed author setting versus the local grid winner. Audit the blank-named numeric column for an identifier and report baseline and final metrics on the same untouched test set.",
+        "acceptance": "Outputs show split counts, seeds, feature inclusion rationale, CV scores, selected settings and boosting rounds, plus comparable baseline and final metrics from an untouched test set. Any retained author-style test reuse is labeled exploratory, and the Abstract figure is not presented as reproduced."
+      }
+    ]
+  }
+}

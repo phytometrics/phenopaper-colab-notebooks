@@ -1,0 +1,63 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-9e13c83653f8919d8460c0a1a259e8bb",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a2f56ec3ccf2263c8f82581c79374e684a10b24bd85e11f9ed1f160b38a86ab4",
+  "preview_sha256": "75be2ee6d319bb271d1ab3ef8662eae97faeb416adc192e0adff011d7bac841f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs support an end-to-end run on the pinned NDVI sample, yielding 463 computed regions and a CSV. They do not establish MATLAB equivalence or detection accuracy. The adapted connectivity and box geometry need correction or disclosure. Severity-model training and paper performance are outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          15,
+          20
+        ],
+        "evidence": "SciPy uses four-neighbor connectivity by default, while MATLAB regionprops on a binary image defaults to eight. This can change region counts, boxes, and NDVI summaries. Cell 10 also implies perimeter equivalence, but no perimeter is computed.",
+        "change": "Match MATLAB connectivity or document four-neighbor labeling as a separate adaptation. Remove the perimeter equivalence claim unless perimeter is implemented and checked.",
+        "acceptance": "Show refreshed outputs comparing both connectivity choices on the pinned sample, state which generated the exported table, and report any change in the count or box coordinates."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          14,
+          16,
+          20
+        ],
+        "evidence": "Materials and methods, Late blight severity estimation is cited for equating the notebook's positive-pixel NDVI mean with the paper's severity-linked quantity. No paper passage was supplied to verify that equivalence.",
+        "change": "Supply the relevant passage and reconcile the averaging rules, or describe the mean only as a statistic added by the notebook.",
+        "acceptance": "The notebook supports the claimed equivalence with a supplied passage and matching definitions, or no longer asserts it."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          12,
+          13,
+          15,
+          17
+        ],
+        "evidence": "The attached thumbnail shows detections, and the input preview and histogram are labeled. Cell 13 uses inclusive pixel centers as rectangle edges, so its boxes do not enclose the full pixels summarized in cell 15. The supplied record shows only a figure representation for the inline overlay.",
+        "change": "Draw boxes on the outer pixel edges, label the area cutoff in pixels squared, and attach a decodable inline overlay with a readable detail crop alongside the input.",
+        "acceptance": "An inspected overlay and crop show boxes enclosing the same pixel extents used in the table, with computed detections clearly distinguished from the input and from any ground truth."
+      }
+    ]
+  }
+}

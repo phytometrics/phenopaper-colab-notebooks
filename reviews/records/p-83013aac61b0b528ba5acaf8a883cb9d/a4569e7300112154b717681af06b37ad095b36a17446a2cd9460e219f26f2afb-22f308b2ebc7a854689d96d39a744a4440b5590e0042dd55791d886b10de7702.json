@@ -1,0 +1,49 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-83013aac61b0b528ba5acaf8a883cb9d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a4569e7300112154b717681af06b37ad095b36a17446a2cd9460e219f26f2afb",
+  "preview_sha256": "cc1019b849fe81ba8f39d28dce9d37393377a4a8dfec075e24a7406238f6c50c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real converter run on three released ash gourd test inputs, not a classifier benchmark. The visual comparisons need clearer labels, consistent display scales, and an accurate account of which pixels were analyzed. No paper passages were supplied for verification.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          19,
+          20,
+          22
+        ],
+        "evidence": "HSV and CIELAB panels are round trips back to RGB. The Nutrispace composite uses joint percentile scaling per image, not per-channel min–max scaling as described. The channel grid scales each panel independently, so equal shades need not represent equal values.",
+        "change": "Label the round trips and the Nutrispace false-color composite. Use shared limits and labeled colorbars per channel across conditions, and document clipping and display scaling.",
+        "acceptance": "Figures and thumbnail distinguish inputs, round trips, and false-color outputs. The channel grid uses a shared labeled scale within each channel, and captions match the plotted transforms."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          24,
+          25,
+          26,
+          28
+        ],
+        "evidence": "The histogram claims leaf pixels but samples all finite pixels, including background where finite. Each series has independently chosen bin edges. The statistics also lack a leaf mask, and the supplied table and CSV printout are clipped.",
+        "change": "Use a documented leaf mask or label the analyses as whole-image summaries. Use shared histogram edges, label the channel scale and probability density, and show the complete statistics table.",
+        "acceptance": "The saved histogram uses shared bin edges and states the pixel population and scale. The full table shows all three channels for all three inputs, with the population and scale defined."
+      }
+    ]
+  }
+}

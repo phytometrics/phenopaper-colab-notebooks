@@ -1,0 +1,52 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-5aeedf6098e65b2f3d1a58919eeb639b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a2c3af28d337fe32e16b51070ed672597ed1091cf3685473e7df030c7d5ab650",
+  "preview_sha256": "beceb4b5788b45073938050039f422edba63ac34be7dd57436cd6429e5a76635",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a pinned, unseeded sorghum quickstart run that reports held-out heritability for ten linear traits. They do not establish paper-level performance. The closing comparison needs evidence, and the saved result PNG could not be inspected.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          20,
+          21,
+          22
+        ],
+        "evidence": "The thumbnail is a readable train and test comparison, and the attached input preview shows measured spectra with clone metadata. The saved result PNG was present but omitted because preflight could not safely decode it. The thumbnail does not verify that saved artifact.",
+        "change": "Re-export and attach a decodable copy of the saved result figure from the same run as the results table.",
+        "acceptance": "The attached saved figure shows all ten traits with readable labels, a unitless ANOVA heritability axis, and train and held-out bars that agree with the table."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          10,
+          14,
+          16,
+          18,
+          20,
+          24,
+          25
+        ],
+        "evidence": "The code configures clone folds, train-only noise selection and ten thousand steps per trait, and discloses no seed. Both ten-trait metric arrays are visible, but the training log, table and author excerpt are clipped. Cell 24 prints a qualitative match without testing it. Cell 25 compares held-out trait scores with raw-band scores computed on all plants.",
+        "change": "Show clone disjointness and retain complete run outputs. Compare all traits with the pinned author record under a stated descriptive criterion. Either score the same raw bands on the held-out split or remove the improvement claim. Limit interpretation to the quickstart.",
+        "acceptance": "Outputs show no shared clone labels, completed training, and complete current and author metrics. The stochastic comparison states its criterion and any deviations. Any raw-band improvement claim uses the same held-out split and does not imply paper-level performance."
+      }
+    ]
+  }
+}

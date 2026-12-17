@@ -1,0 +1,53 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6f9a8b620ab0a416e1940e9bd5f3ca85",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "59962d5091fb472ebd807fae81c9e9cca6f9adf2fc693db2657eb6530233fe0e",
+  "preview_sha256": "1ea968ae4a1d7641221c754e02a4cd41ab67386b1b080ffa456046757b7f3219",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The notebook demonstrates released-tool inference, not paper performance. A fresh run fails in the download cell because os is used before import. The attached previews, thumbnail, and chart support the intended presentation, but paper equivalence and detection accuracy are unverified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          0,
+          4,
+          5,
+          9,
+          13,
+          16
+        ],
+        "evidence": "Cell 5 calls os.makedirs before importing os, so it fails in a fresh runtime. Its clipped log does not establish verification of all five files. Cell 9 invokes the CLI and reads its CSV rather than hardcoding counts, but the saved outputs do not establish that this version ran top to bottom.",
+        "change": "Move the os import before first use, make the working directory explicit, correct the download description to five files, and rerun from a fresh CPU runtime without preexisting outputs.",
+        "acceptance": "Show verification of all five downloads, successful CLI exit, three newly generated overlays, and a CSV reporting twenty-two, thirty-seven, and thirteen detections for mi_13.tif, sp_5.tif, and wm_0.jpg, respectively."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          5,
+          6,
+          7,
+          10,
+          11
+        ],
+        "evidence": "The attached input preview and prediction thumbnail distinguish raw inputs from model overlays, not ground truth. The samples illustrate different backgrounds but do not establish dataset representativeness. The cell 11 PNG was saved but omitted from the attachments and was not inspected.",
+        "change": "Provide a decodable copy of the cell 11 PNG from the clean run and retain the bundled-sample provenance and prediction-only labels.",
+        "acceptance": "All three output panels are inspectable, match the named inputs and generated CSV, and clearly identify red boxes as predictions without implying ground truth or dataset representativeness."
+      }
+    ]
+  }
+}

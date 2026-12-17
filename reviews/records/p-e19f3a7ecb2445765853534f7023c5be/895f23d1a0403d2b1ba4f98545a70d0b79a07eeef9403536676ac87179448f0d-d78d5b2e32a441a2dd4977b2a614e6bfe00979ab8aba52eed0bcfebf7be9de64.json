@@ -1,0 +1,84 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-e19f3a7ecb2445765853534f7023c5be",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "895f23d1a0403d2b1ba4f98545a70d0b79a07eeef9403536676ac87179448f0d",
+  "preview_sha256": "edab7972e6516e148abd70fd939be596d3fee1cbf9429687dc98493b6c7dbd81",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes a two-treatment analysis from archived cytometry CSVs and discloses that Dark is absent. It does not run the host-level Kruskal-Wallis tests promised in the published scope. Clipped logs, unattached figure bytes, and unavailable paper passages limit independent verification. This is not a performance reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          12,
+          13,
+          14,
+          17
+        ],
+        "evidence": "The published scope promises Kruskal-Wallis and Dunn at both levels. Cell 12 runs both on gated events, but cell 14 runs Wilcoxon, Levene, and Dunn on host means, with no host-level Kruskal-Wallis call.",
+        "change": "Either run and report the promised host-level Kruskal-Wallis tests or revise the scope to name the tests actually run. Explain that cells are nested within hosts and cell-level p-values do not establish host-level effects.",
+        "acceptance": "The published scope, executable code, and complete test tables agree on the tests and analysis unit for all four channels. The interpretation distinguishes event-level results from host-level evidence."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          6,
+          8,
+          11,
+          12,
+          14,
+          16,
+          17
+        ],
+        "evidence": "The supplied logs are clipped before full download verification, complete test tables, and package versions. Cells 0 and 11 give different three-treatment reference counts without reconciling them. No passages from paper Sections 2.4 or 4.1 are supplied.",
+        "change": "Supply a compact clean-run record and a comparison with the pinned author script. Cite the relevant passages from Sections 2.4 and 4.1 and identify which reported counts come from the paper versus the script, or remove unsupported claims.",
+        "acceptance": "The candidate shows verification of all fourteen files, successful exits, package versions, complete statistical outputs, and PCA results. Each retained reference count and method-fidelity claim has a checkable source."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          8,
+          10,
+          12,
+          14,
+          16
+        ],
+        "evidence": "The attached raw density, gated density, and cell panels are plots derived from measured events, not annotations or predictions. The PCA thumbnail is representative of the stated analysis, but the host, PCA, and combined notebook PNGs are reported saved and are not attached for direct inspection.",
+        "change": "Attach safely decodable copies of the saved host, PCA, and combined figures. Identify the notebook output used for the thumbnail and caption each figure with its data stage and represented treatments.",
+        "acceptance": "Each saved figure can be inspected and matched to its generating cell. Captions distinguish raw events, gated events, and host summaries, and identify the thumbnail source."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          8,
+          10,
+          12,
+          14,
+          16
+        ],
+        "evidence": "The attached gated-density title is clipped before the scatter cutoff. Density plots use scale limits that can exclude events before estimation, and channel labels do not explain the instrument scale. Host violins can imply more distributional detail than two Light hosts support.",
+        "change": "Move gate details into an unclipped caption, explain log-channel units and density normalization, and distinguish display zoom from event exclusion. Show individual host points and group sizes rather than relying on host violins.",
+        "acceptance": "Rendered figures show both gate criteria, readable channel scale labels, and how the raw and gated densities can be compared. Host plots show all seven individuals, and the PCA caption explains which group has an ellipse and why."
+      }
+    ]
+  }
+}

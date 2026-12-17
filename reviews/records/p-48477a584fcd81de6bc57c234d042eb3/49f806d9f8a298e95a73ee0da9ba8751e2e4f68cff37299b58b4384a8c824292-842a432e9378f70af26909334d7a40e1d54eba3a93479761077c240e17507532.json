@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-48477a584fcd81de6bc57c234d042eb3",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "49f806d9f8a298e95a73ee0da9ba8751e2e4f68cff37299b58b4384a8c824292",
+  "preview_sha256": "d0130bbcf4fdd3d3ac1c97a8199e977290e083c0e40c51e1c97420fbe21d073e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows selective data access and a same-image blur comparison. The saved ground-truth preview and the completed untrained forward pass cannot be verified from the supplied evidence. No paper passages were supplied to establish method fidelity. Training and paper performance are explicitly out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          21,
+          22,
+          23,
+          26
+        ],
+        "evidence": "Cell 23 contains runnable forward-pass code, but the supplied output stops at import warnings. It does not show the input shape, computed output shape, or parameter count claimed in cell 26. The forward-pass code also does not use the device reported in cell 3.",
+        "change": "Attach a complete clean-runtime run and report the device actually used by the model and input tensor.",
+        "acceptance": "An unclipped run shows the selected configuration loading and the forward call completing, with the actual device, input and output shapes, and computed parameter count."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          18,
+          19,
+          22,
+          26
+        ],
+        "evidence": "Cell 19 reports outputs from two author blur methods, but no paper passage or section label was supplied to verify the exact blur-stage claim or the relationship between the chosen detector configuration and the paper model.",
+        "change": "Supply the relevant paper passages with section labels and map them to the blur methods and detector configuration, or narrow the claims to the demonstrated author-code paths.",
+        "acceptance": "Each paper-fidelity claim is supported by a supplied passage with a section label, or is explicitly limited to what the notebook runs."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          15,
+          16,
+          17,
+          19
+        ],
+        "evidence": "The attached thumbnail distinguishes ground truth from predictions, and cell 19 shows the original and blur variants. Cell 17 reports saving a preview, but its PNG was unavailable for inspection. Cell 15 clips the last annotation row. Both chosen examples use class zero, so they do not illustrate both classes.",
+        "change": "Attach a decodable copy of the saved preview and complete annotation rows. Describe the two examples as illustrative rather than representative of both classes.",
+        "acceptance": "The saved preview can be checked against complete annotations for both named test images, and the notebook clearly states the limited class coverage and that the overlays are ground truth."
+      }
+    ]
+  }
+}

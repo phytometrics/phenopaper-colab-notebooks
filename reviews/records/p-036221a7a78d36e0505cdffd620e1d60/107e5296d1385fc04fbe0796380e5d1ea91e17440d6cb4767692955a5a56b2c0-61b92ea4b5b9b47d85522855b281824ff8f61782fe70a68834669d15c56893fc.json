@@ -1,0 +1,53 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-036221a7a78d36e0505cdffd620e1d60",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "107e5296d1385fc04fbe0796380e5d1ea91e17440d6cb4767692955a5a56b2c0",
+  "preview_sha256": "8f6e69dca77adb70599ae68482a32f29aa6f07cae0f026b580ef18aa5a9f4e2b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook recomputes metrics from released predictions without rerunning models or benchmark images. The locked analysis reports completion, but its checks do not establish full agreement, and the verifier logs are clipped. The attached thumbnail is readable; the saved notebook PNG was omitted and not inspected.",
+    "axes": {
+      "execution": "revise",
+      "images": "not_applicable",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          15,
+          16,
+          21
+        ],
+        "evidence": "The locked analysis reports success, but the comparison can skip missing contrasts and columns. The wide table check pools splits and reduces crop means to one number per column. Intervals, adjusted statistics, and other panels are not checked, despite the final claim of agreement.",
+        "change": "Check key and column coverage in both directions. Compare the wide tables by query identifier and check all in-scope statistics, or narrow the agreement claim and list what was not checked.",
+        "acceptance": "Show coverage counts and comparison results for all claimed outputs. Missing keys, columns, or queries must fail the checks. Report any allowed numerical differences and explain why they are acceptable."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          8,
+          10,
+          20,
+          21
+        ],
+        "evidence": "The supplied outputs show download and verifier excerpts, but not the complete integrity summary, verifier success messages, or all fifteen follow-up contrasts and the post hoc contrast. No paper passages were supplied to corroborate the reported values independently.",
+        "change": "Provide a fresh CPU run with compact, unclipped check summaries and complete contrast results. Supply the relevant paper passages with section labels, or describe the comparison as verification against the release rather than independent agreement with the paper.",
+        "acceptance": "The outputs show that all pinned files passed integrity checks and both verifiers completed. All fifteen follow-up contrasts and the post hoc contrast show point estimate match status and recomputed intervals, with clear disclosure that interval endpoints were not checked for equality."
+      }
+    ]
+  }
+}

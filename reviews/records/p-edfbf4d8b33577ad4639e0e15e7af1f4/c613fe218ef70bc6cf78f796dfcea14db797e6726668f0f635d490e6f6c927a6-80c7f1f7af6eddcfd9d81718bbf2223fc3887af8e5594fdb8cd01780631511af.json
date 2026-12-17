@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-edfbf4d8b33577ad4639e0e15e7af1f4",
+  "source_commit": "b08aa22a78cf08b761c506918591e1f1e5c5ab37",
+  "notebook_sha256": "c613fe218ef70bc6cf78f796dfcea14db797e6726668f0f635d490e6f6c927a6",
+  "preview_sha256": "f08b901fe756f00e16a7dec11f7c104a005da3759422bbf46daf157ddd1e0702",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook contains runnable operator checks and reports both random-weight forwards. It does not reproduce trained performance. The timing thumbnail is meaningful, but the comparison needs clearer controls, and the denominator probe does not isolate cancellation. Clipped logs and unavailable paper passages limit verification.",
+    "axes": {
+      "execution": "revise",
+      "images": "not_applicable",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          10,
+          11,
+          12,
+          13,
+          18,
+          19,
+          23,
+          24
+        ],
+        "evidence": "The code computes the audit rather than hardcoding its answer, but the download log, audit output, Table 1 display and final summary are clipped. The mapping result is not visible, and the EX-194 procedure and Table 1 match cannot be verified against unavailable paper passages.",
+        "change": "Attach a complete fresh run. Verify the copied audit formula against the pinned source and supply the relevant paper excerpts, or narrow claims to what the notebook directly checks.",
+        "acceptance": "Show completed file verification, all audit cases and the mapping result, the full frozen table and the final export confirmation. Any retained claim of paper agreement is supported by the cited passage."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          24
+        ],
+        "evidence": "The EX-281 illustration compares the smallest signed sum to a global mean term magnitude. The minimum can come from tiny terms, including a first position with no history, rather than cancellation. The additive epsilon is not a floor on denominator magnitude.",
+        "change": "Report both terms and the resulting denominator at the same positions, include a local cancellation metric for positions with history, and describe epsilon as an offset.",
+        "acceptance": "Executed output distinguishes opposing terms that cancel from terms that are individually small and keeps the finding limited to synthetic inputs rather than the EX-281 training diagnosis."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          8,
+          9,
+          20,
+          21,
+          24
+        ],
+        "evidence": "The saved output reports a forward match and successful backward pass, not gradient agreement. Both model forwards report the expected shape, but checking the wrapper binding does not establish that each forward called it or returned finite logits.",
+        "change": "Trace pure scan calls during each forward and check finite logits. Describe backward as a smoke check unless gradients are compared with the reference.",
+        "acceptance": "Saved output shows that each model invokes the pure scan and emits finite logits of the expected shape. The backward claim matches the check actually run."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          14,
+          15,
+          24
+        ],
+        "evidence": "The attached timing thumbnail is meaningful and labels sequence length and CPU wall time in milliseconds. It does not show that channel counts, length ranges and repeat counts differ. The separate saved PNG was not inspected. This is not a Section 2.6 GPU latency reproduction.",
+        "change": "Put the timing conditions and fitted ranges on the figure or in its caption. Match workloads and repeat settings where feasible, or explicitly limit the comparison to within-series scaling.",
+        "acceptance": "The updated figure and caption disclose channel counts, length ranges, repeat counts and timing statistic, and do not imply a like-for-like speed comparison or a reproduction of Section 2.6."
+      }
+    ]
+  }
+}

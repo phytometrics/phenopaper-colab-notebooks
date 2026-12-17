@@ -1,0 +1,57 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-fab935ee321a2d668a5d689a8f28dd46",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "e6c8c1253a8996013f70bbad4f241e08ab921922e276dd36bac95b3ae90376e9",
+  "preview_sha256": "a9cfe487c32fff1c761732f4300062d715f0b223f9a49735db4a3122b83e8020",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real supervised run on a fixed split, not reproduction of paper performance. Correct the data and split descriptions, provide the full held-out scores, and substantiate claims of exact agreement with the author pipeline. The SSL omission is disclosed.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          11,
+          12,
+          13,
+          18,
+          19
+        ],
+        "evidence": "The notebook-generated previews distinguish class-averaged inputs from training labels. The training chart shows VH leading for N and High for K, not Proper. The score thumbnail conveys the comparison, but configuration labels are small and the claim equating MES with RAS is unsupported.",
+        "change": "Correct the class-count narration, make the score labels readable at thumbnail size, and describe observed changes against raw scores without equating MES and RAS. Clarify whether the workbook documents reflectance scaling.",
+        "acceptance": "Preview captions agree with the plotted counts, score labels are legible, and the interpretation separates measured comparisons from unverified paper claims."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          1,
+          7,
+          8,
+          9,
+          14,
+          15,
+          17,
+          21,
+          22
+        ],
+        "evidence": "Seeded splits, training-only resampling, raw baselines, forest size and the PLS iteration cap are explicit. The split prose disagrees with the printed fold sizes, and the runtime description disagrees with the observed band count. Both score tables clip before K; the CSV log confirms only the row count. No paper passages or section labels were supplied.",
+        "change": "Correct the band and split descriptions, distinguish workbook-wide class counts from modeled-subset counts, and state that validation is unused. Attach the complete run-generated table and supply pinned source excerpts for exact pipeline claims or qualify those claims.",
+        "acceptance": "Saved outputs show all eighteen held-out configurations and their three metrics. Documentation matches the observed dimensions and fold usage, and exact-match claims are supported by source evidence or explicitly left unverified."
+      }
+    ]
+  }
+}

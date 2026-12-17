@@ -1,0 +1,57 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-d1a241b02ba3cea65f6d14e696d1a4c7",
+  "source_commit": "1461712549982e2eb6006af92d3e44a7bbd18141",
+  "notebook_sha256": "800585f3420fa08fccea8ab8921cf28494d0e05e9f2132c64dae44ce33454a42",
+  "preview_sha256": "5c6a65216ce659fea504952e82dda4a58430dce336cef182fefd0423e2128036",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "Saved outputs support execution of the pinned calibration script on the released data. The calibration plots blur fitted and held-out performance, and the clipped results and unavailable paper passages prevent verification of exact agreement. Segmentation, feature extraction and counting are outside scope.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          10,
+          12,
+          13,
+          16,
+          17
+        ],
+        "evidence": "The thumbnail labels Figure 7 as LOOCV calibration fits but shows a fitted-line R squared of zero point five nine six for depth-scaled area, versus the stated Table 5 held-out value of zero point five zero zero. Figure 5 also shows a positive fitted-line value where the notebook cites a negative held-out value. The full cell 13 PNG was unavailable for inspection.",
+        "change": "Label fitted-line and pooled out-of-fold metrics separately. Use a readable thumbnail that preserves this distinction, and attach a decodable copy of the omitted Figure 7 output.",
+        "acceptance": "The thumbnail and full plots identify which observations and predictions are shown, label units, and clearly distinguish fitted-line R squared from the held-out R squared reported in Section 3.3.2 and Table 5."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          8,
+          10,
+          11,
+          14,
+          15,
+          18,
+          19,
+          24
+        ],
+        "evidence": "Table 5 and Table 6 outputs are clipped, and no paper passages were supplied. Cell 11 tests only selected rounded R squared differences, not MAE. Figure 8 thresholds match the notebook references, but the pinned run uses twenty thousand draws per size versus the two thousand attributed to Section 3.3.3.",
+        "change": "Supply complete run outputs and paper excerpts for Tables 5 and 6 and Figure 8. Verify cluster-level holdout, prediction pooling, seed, resampling counts and the count-only baseline. Compare all claimed metrics and intervals with explicit tolerances, and qualify the aggregation claim or rerun at the reported draw count.",
+        "acceptance": "Unclipped outputs and paper references establish which Table 5 metrics, Table 6 intervals and Figure 8 thresholds agree. The fold design and baseline are auditable, and any remaining difference in draw count is disclosed without calling the procedure exact."
+      }
+    ]
+  }
+}

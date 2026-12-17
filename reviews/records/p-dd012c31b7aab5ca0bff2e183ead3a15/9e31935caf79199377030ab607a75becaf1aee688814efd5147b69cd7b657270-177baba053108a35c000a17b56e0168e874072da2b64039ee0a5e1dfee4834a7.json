@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-dd012c31b7aab5ca0bff2e183ead3a15",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "9e31935caf79199377030ab607a75becaf1aee688814efd5147b69cd7b657270",
+  "preview_sha256": "46c794c4f57b821d7f4a7940c04b0f08a5123d280b11c6413c1621643656268e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs support a T4 run of the bundled oil demo and a comparison with the repository archive, not reproduction of paper performance. Correct the input description, rescale the prediction plots, and distinguish successful execution from method equivalence. No paper passages were supplied for verification.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          9,
+          10
+        ],
+        "evidence": "The attached input preview shows the bundled phenotype labels and SNP weights, plus a genotype heatmap for the first accession only. Cell ten gives an expected count of about one hundred forty-one, but cell nine reports fifty accessions.",
+        "change": "Correct the input dimensions and state that the first accession is illustrative, not evidence that its genotype pattern represents the whole subset.",
+        "acceptance": "The preview caption and printed dimensions agree on fifty accessions and sixty-six thousand eight hundred sixty-four SNP values per accession, and the heatmap is identified as a single input example."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          15,
+          17
+        ],
+        "evidence": "In the attached scatter plot, padding the identity line by one whole unit on each side compresses all ten points into tiny clusters. Prediction axes omit units. The training curves provide a relevant thumbnail, but the separate saved cell seventeen PNG was not attached and was not inspected.",
+        "change": "Use shared limits with modest padding based on the observed values, label both prediction and truth axes with the same oil units, and retain the identity line.",
+        "acceptance": "An attached scatter plot makes the spread and departures from identity readable across all three panels, with consistent scales and explicit oil units."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          13,
+          14,
+          16,
+          18,
+          19,
+          20,
+          22
+        ],
+        "evidence": "The split seed is documented and training is unseeded. Matching label values do not verify accession order. The run stopped after one hundred twenty-five epochs versus two hundred in the archive, logged an undefined test correlation, and had cross-run prediction correlation of about zero point three nine. The clipped checkpoint output does not establish a match.",
+        "change": "Verify accession IDs and order, report undefined correlations and test-based checkpoint selection, and compare checkpoint keys and shapes programmatically. Treat the archive as a reference run, not a baseline, and remove the equivalence claim.",
+        "acceptance": "Outputs show the split sizes, accession alignment check, checkpoint comparison, and handling of undefined correlations. The interpretation reports a single unseeded run and does not present best test correlation as an independent performance estimate."
+      }
+    ]
+  }
+}

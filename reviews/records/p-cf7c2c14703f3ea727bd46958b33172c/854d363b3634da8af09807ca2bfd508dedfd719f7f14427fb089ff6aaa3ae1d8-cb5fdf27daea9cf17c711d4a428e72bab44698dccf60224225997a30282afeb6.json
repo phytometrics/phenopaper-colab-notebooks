@@ -1,0 +1,54 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-cf7c2c14703f3ea727bd46958b33172c",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "854d363b3634da8af09807ca2bfd508dedfd719f7f14427fb089ff6aaa3ae1d8",
+  "preview_sha256": "9797c1ce916053c00f202a00d7e8aa44c9304cf1b081c9d5bc02fb77fea9cab3",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes statistics from released predictions, not from retraining, and does not reproduce the baseline comparisons in Section 5.2. Clipped outputs, unverified sample pairing, and unavailable source passages prevent confirmation of the declared partial reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "not_applicable",
+      "visualization": "pass",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          14
+        ],
+        "evidence": "The code downloads pinned CSVs, checks blob hashes and sizes, and computes results rather than hardcoding them. The supplied download log shows only Soybean, and the clipped results table does not expose all six pairs, complete intervals, or p-values.",
+        "change": "Save a clean CPU Colab run with a compact verification log and an unclipped results table.",
+        "acceptance": "Saved outputs show all six verified downloads and all six computed pair results, including both interval endpoints, both p-values, and the confirmation flag."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          3,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          17
+        ],
+        "evidence": "No retraining is claimed. The code fixes the bootstrap seed and uses one hundred thousand resamples, but matching labels cannot establish sample identity within a class. The protocol and paper Sections 4.3 and 5.2 are unavailable, and accuracy means use rounded per-seed values.",
+        "change": "Provide the cited source excerpts and sample IDs or pinned evaluator and manifest evidence for stable test ordering. Check correctness flags against labels and predictions, and round only after averaging.",
+        "acceptance": "Outputs verify test-row pairing and flag consistency, report means computed before rounding and their paper deltas, and distinguish source-backed protocol details from assumptions. Baseline comparisons remain explicitly out of scope."
+      }
+    ]
+  }
+}

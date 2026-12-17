@@ -1,0 +1,84 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-15c0a09df74975d3006fd962660447b8",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "aee6464fa2bf6e1ede3b7b1ecf50ebedaac69cd5402d022a9f1155d0af8837a5",
+  "preview_sha256": "19b83bce237e0c1ca293421417c4b70ab43575a2cfc10356bf2ca37cde736eba",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support execution of the pinned R analysis on the released NDVI workbook, but do not establish agreement with Table 1 or Figure 2. Figure 2 was saved but omitted from the review attachments after image preflight. The visible plots need readability fixes, and the patchiness interpretation needs to distinguish plotted trends from adjusted estimates.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          4,
+          5,
+          11,
+          12,
+          13,
+          21
+        ],
+        "evidence": "The saved run reports a successful exit and generated artifacts. The downloader enforces size and Git blob SHA-1 but only prints SHA-256. The R driver closes the log before printing the compact statistics and session information, so the saved log is not the full run record.",
+        "change": "Describe the checks actually enforced or compare SHA-256 with pinned expected digests. Save the full R output, including standard error, compact results and session information.",
+        "acceptance": "A fresh run shows the documented checks and a successful exit, and produces a complete transcript and a coefficient CSV generated from the fitted models."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          14,
+          15,
+          17,
+          19,
+          21
+        ],
+        "evidence": "Cell 9 is a workbook-derived input preview, not source imagery or predictions. The Figure 2 PNG is listed as saved but was omitted after preflight and was not inspected. The GitHub thumbnail cannot verify the saved Figure 2 output.",
+        "change": "Attach a decodable Figure 2 export from the same run and identify its plotted subset, observations, fitted trends and uncertainty marks. Identify the source panel and season used for the thumbnail.",
+        "acceptance": "The attached Figure 2 is inspectable and traceable to the run, with observations and model-derived marks clearly distinguished. The thumbnail has a documented source."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          16,
+          17,
+          18,
+          19,
+          22
+        ],
+        "evidence": "The thumbnail and visible Supplementary Figures S6 and S8 have crowded labels or clipped right edges. S8 lacks visible season headers and its area fits slope upward in the displayed panels, which does not support the unqualified claim that larger area is associated with lower patchiness.",
+        "change": "Keep the author exports and add readable display copies with full labels, units, season headers and an explanation of the uncertainty marks. Use a legible representative panel for the thumbnail. Explain any difference between plotted and adjusted area effects.",
+        "acceptance": "At notebook and thumbnail sizes, labels and legends are intact and the seasons are distinguishable. The patchiness caption agrees with the visible fits or explicitly cites an adjusted estimate that supports a different direction."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          11,
+          13,
+          20,
+          21,
+          22
+        ],
+        "evidence": "The classical inference workflow does not require a held-out split, seed, training iteration budget or predictive baseline. Clipped coefficient and test outputs and unavailable Table 1 and Figure 2 reference evidence prevent checking the stated agreement and all reported effects.",
+        "change": "Provide complete model and test summaries with sample counts, factor references, selected terms, estimates and uncertainty. Compare in-scope results with cited Table 1 and Figure 2 evidence, or narrow the claim to execution of the author workflow.",
+        "acceptance": "Unclipped outputs substantiate each reported effect and test. Any reproduction claim has a traceable comparison with Table 1 and Figure 2, with discrepancies explained. Otherwise the notebook claims only execution."
+      }
+    ]
+  }
+}

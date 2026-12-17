@@ -1,0 +1,78 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ff660465c52348dffd77cedd03bf4be5",
+  "source_commit": "d25310f7b09f96f244b6dcc9337cc1ded61e1b3e",
+  "notebook_sha256": "f4799d1190023a2b9b71116d0ee0f36dade4cd01622004d19e7b48dbf4a91a4c",
+  "preview_sha256": "e732be4d33a309fdc702b067c526663c78ee0130e5ab97900e468c89f06b6f60",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs support a CPU run of the Dataset S2 analysis with computed statistics, not hardcoded results. The embedded R script is not verified against the pinned source, and the paper comparison overstates agreement. The attached thumbnail is relevant but hard to read. The saved notebook PNG was not available for inspection.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          7,
+          9,
+          10,
+          11,
+          15,
+          17,
+          18
+        ],
+        "evidence": "The saved log reports a verified CSV download, and the ANOVA, group summary, and Tukey outputs support real computation. Cell 11 runs embedded R code rather than fetching or verifying the pinned script. The preview and main execution logs are clipped.",
+        "change": "Verify the pinned upstream R file and show the diff against the executed copy. Preserve the full input counts, ANOVA, Tukey results, and completion record.",
+        "acceptance": "A fresh CPU run verifies both pinned files, shows only the documented adaptations to the R script, and records complete computed results and successful output writes."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          11,
+          12,
+          13
+        ],
+        "evidence": "The GitHub thumbnail shows a statistical plot, not an input image or prediction. The notebook output listing records the generated PNG, but its bytes were not attached after image preflight. The thumbnail alone does not establish that it came from this run.",
+        "change": "Attach a decodable copy of the run-generated figure and document how the GitHub thumbnail was derived. Keep raw LATscan imagery out of scope.",
+        "acceptance": "The attached figure can be traced to the run and inspected for all five feature groups, measured points, sample colors, and Tukey letter annotations. The thumbnail is traceable to that figure."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          8,
+          11,
+          12,
+          13
+        ],
+        "evidence": "The attached thumbnail conveys the group distributions and compact letters, but the feature labels crowd together. The fluorescence axis omits the arbitrary intensity units stated in cell 8.",
+        "change": "Preserve the original-style export and provide a readable display and thumbnail with shortened or wrapped feature labels and explicit fluorescence units.",
+        "acceptance": "All five feature labels, fluorescence units, sample legend, and Tukey letters are legible at the intended display sizes without changing the plotted data or comparisons."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          18
+        ],
+        "evidence": "Against the notebook's quotation of Results, cell-wall fluorescence section, the boundary pair agrees only in nonsignificance, not in the reported p-value. The vessel pair is significant at five percent but does not meet the stated threshold of one thousandth. These checks do not confirm the label mapping. No independent paper passage or Fig. 9 reference was supplied.",
+        "change": "Separate numerical agreement, threshold agreement, and qualitative agreement in the comparison table. Treat the label mapping as an assumption unless sourced, and supply the Results passage and Fig. 9 reference or qualify the fidelity claim.",
+        "acceptance": "The notebook flags both numerical discrepancies, distinguishes them from qualitative agreement, and makes no unverified claim about the label mapping or figure fidelity."
+      }
+    ]
+  }
+}

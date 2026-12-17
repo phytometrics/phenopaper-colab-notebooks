@@ -1,0 +1,78 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-89e09ff527c47473394c9ad1d59467aa",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c87ad95afa5f1134c2e1ac9b7c9cadc013746891fb71b0107360a6f9405a6982",
+  "preview_sha256": "b96af33f211175a9031cc76cef767a2224e1afea5532a8daff27a2e5511eec9f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "The notebook attempts a full feature-level performance reproduction, not a smoke test. It reports matching rounded scores, but an invalid archive checksum blocks a clean run, the feature count does not reconcile, and the supplied evidence does not independently establish a match to Section 3.4 and Table 4.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          9,
+          11,
+          15,
+          21,
+          22
+        ],
+        "evidence": "The first image archive has a sixty-two-character expected SHA-256 digest, but the code compares it with a sixty-four-character digest. A clean runtime cannot pass that check. The clipped download log and later saved outputs do not establish that the supplied code ran end to end.",
+        "change": "Use the verified release digest and rerun from an empty CPU runtime without cached images or features. Distinguish the training archive digest from the baseline script digest.",
+        "acceptance": "One fresh run records verification and extraction of every archive, complete feature extraction, and computed metrics and exports from the same run."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          12,
+          13
+        ],
+        "evidence": "The thumbnail identifies two purposively chosen input photographs and labels the overlays as author annotations, not predictions. The canopy outlines are difficult to distinguish at thumbnail size, and the examples illustrate two growth stages rather than dataset-wide coverage.",
+        "change": "Use thicker, high-contrast contours and show the original inputs alongside their overlays. Retain the sample IDs and selection rule, and label the pair as illustrative.",
+        "acceptance": "The attached preview makes each raw input and author contour distinguishable at display size and explains how the examples were selected."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          20,
+          21
+        ],
+        "evidence": "The attached chart labels the unitless macro-F1 metric and the plant-holdout test split, but the six bars per trait extend into neighboring groups. The dummy baseline is absent from the chart, and its comparison table is clipped in the supplied evidence.",
+        "change": "Give each trait a nonoverlapping group and provide a complete companion table with the dummy baseline and explicit indicators for unavailable scores.",
+        "acceptance": "Every bar can be assigned unambiguously to a trait, model, and feature set, and the complete table supports the comparison against the dummy baseline."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          15,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22
+        ],
+        "evidence": "The merged frame has one hundred twenty-five columns, one more than the declared feature sets and image key imply. The code selects the highest test mean after excluding skipped rows, without showing that every mean covers all seven traits. Section 3.4 and Table 4 were not supplied.",
+        "change": "Identify the extra column and list the actual model inputs. Verify split integrity and document estimator seeds and fit budgets. Provide complete per-trait metrics, including skipped fits and dummy results, and compare the aggregation and model selection rules with Section 3.4 and Table 4.",
+        "acceptance": "A complete run shows the intended predictors, unique image joins, disjoint plant partitions, and traceable means with explicit trait counts. The supplied paper evidence supports the selection rule and score comparison, or the matching claim is withdrawn."
+      }
+    ]
+  }
+}
