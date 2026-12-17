@@ -25101,6 +25101,41 @@
         "revision_notes": "archive/p-57ec37c05a5ec64c43fccdc195ee50d5/README.md#revision-d474bb070f57",
         "initial_notebook_path": "archive/p-57ec37c05a5ec64c43fccdc195ee50d5/initial.ipynb"
       }
+    },
+    {
+      "public_id": "p-e34f18a99add0918bfffe0a1d246b1de",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Quantitative Assessment of the Pubescence of Soybean and Wheat Leaves Based on RGB Images Using Deep Learning Methods.",
+      "journal": "Plants (Basel, Switzerland)",
+      "authors": [
+        "Genaev MA, Menkov MT, Kruchinina YV, Rozanova IV, Khlestkina EK, Afonnikov DA."
+      ],
+      "doi": "10.3390/plants15233784",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-17",
+      "demonstration": "Runs the authors' released RF-DETR-Seg Small inference (infer.py, validation-selected threshold 0.37, leaf filter on) on the repository's six example leaf-fold images to reproduce per-image trichome counts and centerline lengths; a six-image demo that does not verify dataset-level benchmark accuracy.",
+      "semantic_tags": [
+        "crop:soybean",
+        "crop:wheat",
+        "organ:leaf",
+        "task:counting",
+        "task:segmentation"
+      ],
+      "preview": {
+        "alt": "Author example leaf-fold images with predicted trichome contours (numbered, per-instance colors) and measured centerlines from the released RF-DETR-Seg Small model; grey contours are leaf-filter-rejected detections (notebook-added overlay)",
+        "caption": "Author example leaf-fold images with predicted trichome contours (numbered, per-instance colors) and measured centerlines from the released RF-DETR-Seg Small model; grey contours are leaf-filter-rejected detections (notebook-added overlay)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
