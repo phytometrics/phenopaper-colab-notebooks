@@ -115,6 +115,31 @@ def thumbnail(raw):
     return "data:image/png;base64," + base64.b64encode(out.getvalue()).decode()
 
 
+def output_excerpts(chunks, priority, extra_text):
+    """Preserve late runtime evidence even when a cell emits many stream fragments."""
+    full = ["\n".join(parts) for parts in chunks]
+    limits = [450 * min(3, len(parts)) for parts in chunks]
+    needs = sorted((min(2750,max(0,len(full[i])-limits[i])),i)
+                   for i in priority if 0 <= i < len(full))
+    # Allocate scarce extra context fairly among the review-cited cells.
+    for position, (need,index) in enumerate(needs):
+        additional = min(need, extra_text // (len(needs)-position))
+        limits[index] += additional
+        extra_text -= additional
+    excerpts = []
+    for text,limit in zip(full,limits):
+        if not text:
+            excerpts.append([])
+        elif len(text) <= limit:
+            excerpts.append([text])
+        else:
+            marker = "\n[... saved output clipped ...]\n"
+            available = limit-len(marker)
+            head = available//2
+            excerpts.append([text[:head]+marker+text[-(available-head):]])
+    return excerpts
+
+
 def evidence(notebook, preview=None, send_images=False, *, priority=(), extra_text=0,
              asset_labels=None, image_groups=(), preferred_image_cells=(), inventory=None):
     doc = json.loads(notebook)
@@ -128,6 +153,7 @@ def evidence(notebook, preview=None, send_images=False, *, priority=(), extra_te
     rejected = set()
     covered_cells = set()
     candidates = []
+    output_chunks = []
 
     def add(raw, digest, base):
         if digest in rejected:
@@ -160,20 +186,18 @@ def evidence(notebook, preview=None, send_images=False, *, priority=(), extra_te
         for output in cell.get("outputs", []):
             data = output.get("data") or {}
             text = lines(output.get("text") or data.get("text/plain"))
-            if text and len(texts) < 3:
-                allowance = min(2750,extra_text,max(0,len(text)-450)) if index in priority else 0
-                if allowance:
-                    limit=450+allowance
-                    extra_text-=allowance
-                    texts.append(text if len(text)<=limit else text[:limit-360]+"\n[excerpt clipped]\n"+text[-330:])
-                else:
-                    texts.append(text[:450])
+            if text:
+                texts.append(text)
             if send_images and data.get("image/png"):
                 png_index += 1
                 # Decode lazily as the selection walks cells. Scanning metadata
                 # first keeps the usual review and its prompts at the same cap.
                 candidates.append((index, png_index, data["image/png"]))
-        rows.append({"cell": index, "type": cell["cell_type"], "source": lines(cell.get("source")), "outputs": texts})
+        output_chunks.append(texts)
+        rows.append({"cell": index, "type": cell["cell_type"], "source": lines(cell.get("source"))})
+
+    for row, texts in zip(rows,output_excerpts(output_chunks,priority,extra_text)):
+        row["outputs"] = texts
 
     if image_groups and candidates:
         # Prefer one distinct exhibit for each prior visual finding before

@@ -101,20 +101,57 @@ def enqueue(db, root, ids):
     return len(planned)
 
 
+def retry_output_evidence(db,root,version):
+    """Re-review the exact already executed pilot candidate with the new output excerpts."""
+    if not re.fullmatch(r"[a-f0-9]{64}",version):
+        raise ValueError("Choose an exact pilot version")
+    row = db.execute("""SELECT * FROM versions WHERE id=? AND active=1 AND review='revise'
+        AND revision='rereview_attention' AND record IS NOT NULL""",(version,)).fetchone()
+    if not row or not worker.agent_selected(db,row):
+        raise ValueError("No eligible pilot re-review failure")
+    folder = worker.candidate_path(root,row).parent
+    previous = release.load(folder/"rereview-cache.json")["directory"]
+    before_path = Path(row["record"])
+    commit = json.loads(before_path.read_text())["source_commit"]
+    entry,original,preview = quality.source(commit,row["pid"])
+    before = records.load_record(before_path,row["pid"],original)
+    # This revalidates the exact Colab execution, output and prior review.
+    if not worker.prior_candidate_findings(folder,row["pid"],entry,original,preview,before):
+        raise ValueError("No complete prior re-review evidence")
+    current = worker.rereview_cache(folder,worker.publication_evidence(root,row,entry,original)).name
+    key = f"review-output-retry:{version}:{current}"
+    if previous == current or (folder/current).exists():
+        raise ValueError("The updated evidence packet has already been attempted")
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        changed = db.execute("""UPDATE versions SET revision='validation_passed',defer_until=0,
+            message='Re-review exact executed candidate with complete bounded output excerpts'
+            WHERE id=? AND active=1 AND revision='rereview_attention' AND record=? AND message IS ?""",
+            (version,row["record"],row["message"]))
+        if changed.rowcount != 1:
+            raise ValueError("Pilot candidate changed before re-review enrollment")
+        db.execute("INSERT INTO meta VALUES(?,?)",(key,json.dumps({"previous":previous,"at":int(time.time())})))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state", type=Path, default=worker.DEFAULT_STATE)
     parser.add_argument("--limit", type=int, default=10)
-    parser.add_argument("--enqueue", nargs="+", metavar="VERSION")
-    parser.add_argument("--status", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--enqueue", nargs="+", metavar="VERSION")
+    mode.add_argument("--retry-output-evidence", metavar="VERSION")
+    mode.add_argument("--status", action="store_true")
     args = parser.parse_args()
     if not 1 <= args.limit <= 20:
         parser.error("Choose a cohort of 1–20 versions")
     path = args.state/"queue.sqlite3"
-    with sqlite3.connect(path.as_uri()+"?mode="+("rw" if args.enqueue else "ro"), uri=True, timeout=15) as db:
+    with sqlite3.connect(path.as_uri()+"?mode="+("rw" if args.enqueue or args.retry_output_evidence else "ro"), uri=True, timeout=15) as db:
         db.row_factory = sqlite3.Row
         if args.enqueue:
             print(json.dumps({"enrolled": enqueue(db, args.state, args.enqueue)}))
+        elif args.retry_output_evidence:
+            retry_output_evidence(db,args.state,args.retry_output_evidence)
+            print(json.dumps({"requeued_for_rereview":args.retry_output_evidence}))
         elif args.status:
             rows = db.execute("""SELECT v.pid,v.id,v.active,v.revision,v.message,m.value FROM versions v
                 JOIN meta m ON m.key='agent-revision:'||v.id ORDER BY v.pid""")
