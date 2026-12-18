@@ -1,0 +1,57 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-87f99fcb3020edf267e7508ca9a6efd0",
+  "source_commit": "d3e0d1375f8928539a244f59f4cd830410bac9d7",
+  "notebook_sha256": "2d12053fc6ee6ce870a9c78c99202fd89206d7a702fb9bc075d23f21ee35f5e0",
+  "preview_sha256": "fb9ab936377aedb8b6743be8e7df70a622be35b97c14fdf6bc1eab441d61d05b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a runnable subset workflow with computed fits, not reproduction of paper performance. The figures come from the packaged data and fitted models, but the model-comparison title conflicts with the displayed scale. Paper-method fidelity remains unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          15,
+          17,
+          19
+        ],
+        "evidence": "The input and fit panels label time as X, and the input panels omit trait units. The selection figure calls AICc and BIC rescaled, but the displayed values fall outside zero to one. Its outer edge cue does not explain how to read the line panels.",
+        "change": "Label time as days after planting and give trait units. Distinguish trial averages, observations, and fitted curves in the figures. Label the actual selection metric scales and mark the winning model for each plot.",
+        "acceptance": "Saved figures are legible at notebook display size, identify units and visual encodings, and show a metric scale, ranking direction, and winners consistent with the selection table."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          12,
+          13,
+          16,
+          17,
+          19,
+          20,
+          21,
+          23,
+          24
+        ],
+        "evidence": "No excerpts from Methods or Table 3 were supplied. The vignette and trait outputs are clipped, and the selection table shows winners only, not all candidate scores or fit status. The Table 2 full-trial shares are context, not a subset benchmark.",
+        "change": "Supply the relevant Methods and Table 3 excerpts and map them to the code, including whether canopy traits use the fixed plateau fit or selected GC model. Save complete vignette comparisons with tolerances, all candidate metrics and fit statuses, and the full trait table.",
+        "acceptance": "A reviewer can verify the fit constraints, ranking rule, and trait formulas against the cited passages, recalculate each subset winner, and check the vignette agreement against stated tolerances without treating in-sample fits as held-out performance."
+      }
+    ]
+  }
+}

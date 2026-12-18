@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-e34f18a99add0918bfffe0a1d246b1de",
+  "source_commit": "602cfa2e79f0b44c35b113829c7ac0d3e4bdb1eb",
+  "notebook_sha256": "ee2cbe11dae3d6c1820985235bceeb008ff603574516dbde38088ddaa0138c3f",
+  "preview_sha256": "d411470d06d697907b2b5eaa3da64e9376c3bf1b7e32e84e485f500e47a26c3c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved run shows the released inference workflow producing predictions for six repository examples, not reproducing benchmark accuracy. The logged environment disagrees with a dependency pin, the effective CLI settings and full length lists are not verified, and the full overlay PNG was not available for review.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          7,
+          17
+        ],
+        "evidence": "Cell 7 requests Pillow 12.2.0 but reports imported PIL 13.0.0. Cell 17 shows a completed CLI run, but the saved output does not establish that it used the declared dependency environment.",
+        "change": "Reconcile the dependency mismatch and rerun from a fresh Colab runtime. Log resolved package versions and versions imported by the inference subprocess.",
+        "acceptance": "Fresh outputs show verified downloads and a completed six-image run using dependencies that match the documented pins or explicitly disclosed substitutions."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          15,
+          16,
+          17,
+          22
+        ],
+        "evidence": "Cell 17 reads a generated CSV but clips the length lists and does not log the effective CLI checkpoint, threshold, or leaf filter state. Cell 15 loads a model separately. Paper Sections 4.5 and 4.7 are cited in the notebook, but the passages were not supplied.",
+        "change": "Record the effective CLI settings and expose the complete generated CSV. Check that the rows match the six manifest paths and that each length list has the reported number of finite positive measurements. Supply the cited evidence for the validation selection claim or qualify it.",
+        "acceptance": "Saved outputs identify the verified checkpoint, threshold 0.37, and enabled leaf filter, and show passing CSV checks for all six examples. Any claim about paper validation is supported by a supplied passage or clearly marked unverified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          18,
+          19,
+          20,
+          21
+        ],
+        "evidence": "The thumbnail shows a prediction montage, but the saved cell 19 PNG was not attached after image preflight, so its fine detail was not reviewed. The overlay skips some counted masks, and the micrometre table applies protocol presets without showing that they apply to the individual images.",
+        "change": "Provide a decodable overlay with a legible raw and prediction comparison and a legend explaining counted but unmeasured instances. Document which images the scale presets apply to, or label the conversions as preset-based estimates and keep pixel values primary.",
+        "acceptance": "A decodable saved figure makes contours, centerlines, and the treatment of unmeasured instances clear. The table labels units and distinguishes verified image calibration from preset-based estimates."
+      }
+    ]
+  }
+}

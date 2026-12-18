@@ -17356,7 +17356,12 @@
         "caption": "CellScore demo reproduction: manual clicks (blue) versus the adapted-run automated count (red rings) overlaid on the raw hemocytometer image, after the authors' annotate.ipynb."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-eb6567442d04f5abb15494e72d80a379/49f0d171ccaf781bf3f39e3a33c89a5b7407a9392752709ca0bbed4d0426345e-0fb57c296d64e168704f7752f2465f52baa13d1d166ae8837d7dbf41ccc3ce86.json",
+        "notebook_sha256": "49f0d171ccaf781bf3f39e3a33c89a5b7407a9392752709ca0bbed4d0426345e",
+        "preview_sha256": "37346ac7c68a25db73471d51483129b729a91411b9dc8daae06f3d4834544502"
+      }
     },
     {
       "public_id": "p-ed85d50666420edac69da00787da07d5",
@@ -17390,7 +17395,12 @@
         "caption": "Case study 2 posterior predicted severity curves with 95% posterior predictive intervals and the observed y* points (authors' Figure 8 chunk, executed on Colab CPU)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-ed85d50666420edac69da00787da07d5/5e2becf31ca5462e23699c55dc05260a507d236aa7c04a1f03ce1660b3dc5947-fa9cdb3891424b0144ee4444d4d16b0f4985ecee886fc6fa65a718f892e20d51.json",
+        "notebook_sha256": "5e2becf31ca5462e23699c55dc05260a507d236aa7c04a1f03ce1660b3dc5947",
+        "preview_sha256": "ee68502a2853c5c25f2c5c2e9357106ac5ee24a29fbb223ed89ed1d3237144e2"
+      }
     },
     {
       "public_id": "p-20f694bb8412bc0763b824c341bcfc56",
@@ -17472,7 +17482,12 @@
         "caption": "Original iPhone RGB inputs with MobileSAMv2 trunk masks (red tint) and estimated breast-height points (yellow dot) — model predictions from the authors' exporter, not reference annotations."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-aec37f88327392e2f4ed5f9765d59965/40048e963ffca0effa04cb24669d606cc3e90383c2c30f55218ad1f7c7e4c431-05ec563e79e2a3a26404f7913e7f2ad49d47c741b434c03e6055a6de8eaf2f89.json",
+        "notebook_sha256": "40048e963ffca0effa04cb24669d606cc3e90383c2c30f55218ad1f7c7e4c431",
+        "preview_sha256": "816cf93861ca3b028e5dd3827484652f609b130e611e2719f8e0e4383c10f780"
+      }
     },
     {
       "public_id": "p-adaab1acba5e07841a8eeb4070c437f5",
@@ -25135,7 +25150,12 @@
         "caption": "Author example leaf-fold images with predicted trichome contours (numbered, per-instance colors) and measured centerlines from the released RF-DETR-Seg Small model; grey contours are leaf-filter-rejected detections (notebook-added overlay)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-e34f18a99add0918bfffe0a1d246b1de/ee2cbe11dae3d6c1820985235bceeb008ff603574516dbde38088ddaa0138c3f-23c7ff0614e77563b4f28feba089649d4d0074c68e704bcd552160a3e43ed29d.json",
+        "notebook_sha256": "ee2cbe11dae3d6c1820985235bceeb008ff603574516dbde38088ddaa0138c3f",
+        "preview_sha256": "d411470d06d697907b2b5eaa3da64e9376c3bf1b7e32e84e485f500e47a26c3c"
+      }
     },
     {
       "public_id": "p-a6a9348fb8c2490374c65ade9bb7e226",
@@ -25172,7 +25192,12 @@
         "caption": "Input author image 69-01.jpg beside its naive Bayes pixel classification (plant=green, necrosis=red, chlorosis=gold, background=gray)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-a6a9348fb8c2490374c65ade9bb7e226/371f9a7b39cf84d43e9107bf064bfcbe9abad70e4c9e7302c78c15ff287f73a0-57b2e2d87aea6f150f4d9dc18072eb69bcea240b96e81dfa7f56d0219291157d.json",
+        "notebook_sha256": "371f9a7b39cf84d43e9107bf064bfcbe9abad70e4c9e7302c78c15ff287f73a0",
+        "preview_sha256": "8e77eaa7b02aee5f35bcbdf8289856282f2cf20a63cca06e041795228bdf55ef"
+      }
     },
     {
       "public_id": "p-d5c7e6db180a97031cdaa69f121526cd",
@@ -25326,7 +25351,12 @@
         "caption": "Ground cover (GC %) observed UAV points with the authors' linear-plateau fits for plots 40 and 195 (paper dataset dt_potato_22)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-87f99fcb3020edf267e7508ca9a6efd0/2d12053fc6ee6ce870a9c78c99202fd89206d7a702fb9bc075d23f21ee35f5e0-3f3255b0d63ff04894e7f971e8797999176f68f845cfd1f6378a7c980e072b65.json",
+        "notebook_sha256": "2d12053fc6ee6ce870a9c78c99202fd89206d7a702fb9bc075d23f21ee35f5e0",
+        "preview_sha256": "fb9ab936377aedb8b6743be8e7df70a622be35b97c14fdf6bc1eab441d61d05b"
+      }
     },
     {
       "public_id": "p-7c99e12e5b0bd9067a0133645e84afc2",
@@ -25360,7 +25390,12 @@
         "caption": "Bundled sample 4_nymphaeaceae.png with the computed TI symmetry centers: red circle = rotational center, cyan star = reflectional center, black triangle = intensity-weighted centroid (all matching the authors' MATLAB results exactly)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-7c99e12e5b0bd9067a0133645e84afc2/8f24e029d9dfca668869ed2fa4af8cb5cd50f29bc7bd2ee846cc7aa6ee97d7e5-02628b0ee6d4faa46cb73b6395ac5135a156aec7602dc0400238953bff7b5155.json",
+        "notebook_sha256": "8f24e029d9dfca668869ed2fa4af8cb5cd50f29bc7bd2ee846cc7aa6ee97d7e5",
+        "preview_sha256": "f1b24435aeaa75767f951cc6a7bc076c05218d8e4a4742f857d03476159ebb51"
+      }
     },
     {
       "public_id": "p-cce9f07cd1e787e0e707f291e9437ce1",
@@ -25393,7 +25428,12 @@
         "caption": "Reproduced author figure: min-max normalized excitation-LED spectrum (LED_4.txt, ~246-925 nm) plotted with the author's Elsevier-style spectrum_plot.py"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-cce9f07cd1e787e0e707f291e9437ce1/1bc7c69a3a382e28873f05f8edb0c3c0f4de600c4667f284d6ea21e766216e10-bcfb70b959256d82b79d8d7ff6d2cebb27215ad0720a8c2a1b86c3f366a6d3a1.json",
+        "notebook_sha256": "1bc7c69a3a382e28873f05f8edb0c3c0f4de600c4667f284d6ea21e766216e10",
+        "preview_sha256": "1e4c62a9772ad39380862564fcf7e6d674a8de5401526adf8ee5f003f1ad2659"
+      }
     }
   ]
 }
