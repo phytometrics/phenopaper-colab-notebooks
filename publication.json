@@ -25619,6 +25619,52 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-2922976c00ffd75741d4007705a69f4c",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "AerialYield-T2M: A Dual-Modality Greenhouse Tomato Dataset with Six-Stage Ripeness Masks and Fruit Counts",
+      "journal": "arXiv",
+      "authors": [
+        "Afeefa Azam",
+        "Iyyakutti Iyappan Ganapathi",
+        "Muhammad Owais",
+        "Bilal Boukoftane",
+        "Irfan Hussain",
+        "Yusra Abdulrahman"
+      ],
+      "doi": "10.48550/arxiv.2612.22096",
+      "compute": "CPU",
+      "validated_on": "2026-12-18",
+      "demonstration": "Reproduces the AerialYield-T2M v1.0.0 release-integrity and block-grouped split audit (677 frames, 14190 instances; recomputed mask-audit values match the released manifests) with real input previews; baseline trainings are out of scope because no checkpoints were released.",
+      "semantic_tags": [
+        "crop:tomato",
+        "environment:aerial",
+        "environment:greenhouse",
+        "organ:fruit",
+        "task:annotation_qc",
+        "task:classification",
+        "task:counting",
+        "task:morphology",
+        "task:object_detection",
+        "task:segmentation",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "Released mobile greenhouse frame with the released six-stage ripeness mask overlay and the authors' released YOLO reference boxes (Zenodo 22071809 v1.0.0)",
+        "caption": "Released mobile greenhouse frame with the released six-stage ripeness mask overlay and the authors' released YOLO reference boxes (Zenodo 22071809 v1.0.0)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
