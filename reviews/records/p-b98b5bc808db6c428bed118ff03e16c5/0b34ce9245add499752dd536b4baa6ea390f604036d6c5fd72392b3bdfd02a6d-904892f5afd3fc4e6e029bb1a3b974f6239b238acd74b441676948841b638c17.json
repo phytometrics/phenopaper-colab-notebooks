@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b98b5bc808db6c428bed118ff03e16c5",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "0b34ce9245add499752dd536b4baa6ea390f604036d6c5fd72392b3bdfd02a6d",
+  "preview_sha256": "e3b056284c910de9de4ee98d968900ef2234119c423312a143c8b9efc8c29c8a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real CPU run on all three bundled Eglin profiles, not a paper performance reproduction. The supplied record does not independently establish fidelity to paper §2.2–2.9. Pin and verify the runtime inputs, make breakpoint results repeatable, and supply inspectable final figures.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          4,
+          6,
+          8,
+          31
+        ],
+        "evidence": "The saved run reports LadderFuelsR 0.0.7, but the installer does not enforce that version. The download cell prints a SHA-256 digest without comparing it to an expected value, despite the checksum verification claim in cell 31.",
+        "change": "Enforce LadderFuelsR 0.0.7 on every install path and verify the download against the expected SHA-256 digest before use.",
+        "acceptance": "A fresh CPU run records the required package version and a matching input digest and stops before analysis if either check fails."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          27,
+          28
+        ],
+        "evidence": "The paper §2.9 fit uses unseeded jitter. The stated fallback rule also conflicts with the saved output: tree 1 retains the rounded breakpoint despite having less than 75 percent of LAD below it.",
+        "change": "Set and report an R seed before the per-tree fits without editing the package. Verify the fallback rule against the package source and correct the explanation.",
+        "acceptance": "Two fresh runs in the recorded environment yield matching breakpoint tables. The documented rule explains the retained and fallback CBH values shown for the three trees."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          12,
+          20,
+          24,
+          26,
+          28
+        ],
+        "evidence": "The attached input plot shows all three sample trees, and the visible gap and FBH lines are computed annotations, not field labels. Later cells report saved effective-layer and CBH plots, but their pixels are not inspectable here. An omitted or skipped attachment is not a missing notebook output.",
+        "change": "Attach decodable examples of the effective-layer, CBH-criteria and breakpoint plots, with captions tracing each to the sample tree and computed output.",
+        "acceptance": "The attached figures can be checked against the corresponding per-tree tables. Captions distinguish input profiles, algorithm annotations and CBH estimates without implying field validation."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          12,
+          19,
+          20,
+          24,
+          26,
+          28,
+          30
+        ],
+        "evidence": "The thumbnail depicts a real sample tree but has bare axis labels and no in-image key for gaps and FBHs. The input preview reverses the height axis relative to the annotated plots. The final display separates the criteria from breakpoint outputs and omits the below and above LAD percentages.",
+        "change": "Use a consistent height direction, label height in metres and state LAD units, and add a compact thumbnail key. Join the per-tree CBH summaries and label raw versus selected breakpoints.",
+        "acceptance": "The thumbnail is interpretable on its own. A single unclipped table compares all three CBH criteria, raw and selected breakpoint CBH in metres, and LAD percentages below and above the breakpoint for each tree."
+      }
+    ]
+  }
+}
