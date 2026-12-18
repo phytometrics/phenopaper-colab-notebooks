@@ -25552,6 +25552,41 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-bd00372223737bdd41402d27d929238c",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Tracking vegetation phenology across diverse biomes using Version 2.0 of the PhenoCam Dataset.",
+      "journal": "Scientific data",
+      "authors": [
+        "Seyednasrollah B, Young AM, Hufkens K, Milliman T, Friedl MA, Frolking S, Richardson AD."
+      ],
+      "doi": "10.1038/s41597-019-0229-9",
+      "compute": "CPU",
+      "validated_on": "2026-12-18",
+      "demonstration": "Runs the authors' pinned phenocamr R package (AGPL-3) in Colab to regenerate PhenoCam Data Records 4-5 post-processing (outlier flags, LOESS smoothing, rising/falling transition dates at 10/25/50% amplitude with CI columns) for one site/ROI (harvard DB 1000) from the live public web service, not the Earthdata-login-restricted 2019 ORNL archive.",
+      "semantic_tags": [
+        "environment:field",
+        "organ:whole_plant",
+        "task:object_detection",
+        "task:tracking",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "harvard DB ROI 1000, 2016: raw 3-day GCC vs LOESS-smoothed series with 95% band and estimated rising/falling transition dates at 10/25/50% amplitude (this run's phenocamr output)",
+        "caption": "harvard DB ROI 1000, 2016: raw 3-day GCC vs LOESS-smoothed series with 95% band and estimated rising/falling transition dates at 10/25/50% amplitude (this run's phenocamr output)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
