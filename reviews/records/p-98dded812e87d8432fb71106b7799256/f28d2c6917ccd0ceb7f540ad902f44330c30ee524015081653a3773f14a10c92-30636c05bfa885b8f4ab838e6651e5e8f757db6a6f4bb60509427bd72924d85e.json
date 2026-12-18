@@ -1,0 +1,62 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-98dded812e87d8432fb71106b7799256",
+  "source_commit": "dd56fd07fd528b35c2eef4960a09a8d9768953a0",
+  "notebook_sha256": "f28d2c6917ccd0ceb7f540ad902f44330c30ee524015081653a3773f14a10c92",
+  "preview_sha256": "5159cb8ffde6c39a53327dd41d26006db2ac52a7458c88f0ec4dc6bb438b55a7",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a pinned, table-based SVM rerun for both tasks, with one mutant test explicitly blocked by missing features. They do not establish paper-level performance. Correct the tuning and runtime descriptions, limit the biological interpretation to the observed comparisons, and clarify the figure baselines and tissue preview.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "insufficient_evidence"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          1,
+          6,
+          8,
+          16,
+          22,
+          30
+        ],
+        "evidence": "The saved outputs show a pinned checkout, table checks, real SVM fits, and a summary read from result files rather than hardcoded. The two training cells alone took about fifty minutes combined, exceeding the advertised upper bound of twenty-five minutes for Run all.",
+        "change": "Update the CPU runtime estimate using a fresh Run all or report the recorded training time separately from setup and testing.",
+        "acceptance": "The runtime guidance is consistent with the saved timings and distinguishes measured training time from any estimated end-to-end time."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          12,
+          13,
+          14
+        ],
+        "evidence": "The attached thumbnail shows one held-out WT tissue with manual annotations, not predictions. Its dividing fraction is higher than that of the pooled WT table. The connectivity header says wall area, while the code comment says wall length. The separately saved cell fourteen PNG was not inspected.",
+        "change": "Describe the graph as a single illustrative tissue, give its annotation counts alongside the pooled counts, and correct the edge-table description to wall area.",
+        "acceptance": "The preview identifies its plant, time point, source tables, and manual labels, and does not imply that one tissue represents the WT or mutant datasets."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          29,
+          30
+        ],
+        "evidence": "The attached accuracy chart labels percent units, both cohorts, and the blocked result. Its faint uniform three-class chance line spans the binary division-event groups as well, where it is not the relevant reference.",
+        "change": "Use separate task panels or confine the chance line to local topology and label it as uniform guessing. Make the blocked annotation readable at thumbnail size.",
+        "acceptance": "The saved chart makes each reference line's task and meaning clear. The unavailable mutant result is visibly marked as blocked, not zero."
+      }
+    ]
+  }
+}

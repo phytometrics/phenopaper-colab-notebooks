@@ -1,0 +1,88 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-650819c551206a400b5a5865a67bb67b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "dbf1963118c0ef7b4da48a04c0c73dc076ccc9f5cd72f39149be1f6abc2d4991",
+  "preview_sha256": "17052cd6d536d1068bc45cef0dd3e4691ed01a479141286d024a52b25228e450",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real CPU run on ten acquisitions of Plant 0 and machine-precision adaptive light-source vector agreement. They do not establish a continuous raw-to-traits chain or agreement beyond that calibration stage. This is a partial reproduction using pretrained weights, not a reproduction of paper performance.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          29,
+          33,
+          37,
+          41,
+          45,
+          52
+        ],
+        "evidence": "Leaf inference reads the shipped grayscale crops rather than regenerating them from the new photometric-stereo solve. Rosette traits use the foreground of the tracked leaf masks, not the rosette segmentation output. The code exercises the stages but does not support the stated continuous chain.",
+        "change": "Either connect the stages using the documented crop transform and intended trait masks, or describe the run as separate branches and identify each branch's inputs and outputs.",
+        "acceptance": "A fresh CPU run records per-session artifact lineage through both trait CSVs, and the published scope matches the demonstrated dependencies."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          16,
+          25,
+          27,
+          29,
+          31,
+          47,
+          49,
+          52
+        ],
+        "evidence": "Calibration agrees at machine precision, but the photometric-stereo table omits height and the y normal component. Mean absolute rosette surface-area error is sixty-six point five three square millimetres. The leaf CSV is displayed without a reference comparison. Ambient frames are treated as optional even when subtraction is configured.",
+        "change": "Validate required ambient inputs per session, retain the stage checks in saved output, and report component-wise photometric-stereo and session-keyed trait comparisons. Explain discrepancies and mark unavailable comparisons explicitly.",
+        "acceptance": "An unclipped fresh-run record confirms required inputs and stage checks for all ten sessions. The validation summary distinguishes demonstrated agreement, measured differences, and products not compared."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          21,
+          22,
+          23,
+          35,
+          36,
+          37,
+          39,
+          43,
+          50,
+          51
+        ],
+        "evidence": "The raw and crop previews distinguish inputs from references, but the rosette IoU code picks the first session match without checking plant ID. Equal dimensions do not establish alignment. The shown leaf mismatch is square reference versus rectangular prediction, which does not establish a bounding-box transform. The saved cell 51 PNG was not attached and could not be inspected.",
+        "change": "Join references by plant and session, document the crop and resize transforms, and label author masks as reference products unless annotation provenance is established. Attach a decodable comparison with early and late examples. Withhold IoU where alignment is unverified.",
+        "acceptance": "Inspectable panels identify the plant, session, coordinate frame, and source of each image. Every reported IoU uses verified alignment, and every skipped pair is accounted for."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          47,
+          50,
+          51
+        ],
+        "evidence": "The thumbnail meaningfully shows the masks and their roles. The area graph labels the entire vertical axis as projected area even though it includes surface area. It omits the reference projected-area curve and pairs acquisitions by row position rather than session key.",
+        "change": "Join the CSVs by session, plot both reference and reproduced series for each area type, and label the axis in square millimetres without calling surface area projected. Label the horizontal axis as acquisition index or show elapsed time.",
+        "acceptance": "The saved figure clearly distinguishes projected from surface area, shows both reference comparisons on matched sessions, and uses an unambiguous horizontal axis."
+      }
+    ]
+  }
+}
