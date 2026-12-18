@@ -25587,6 +25587,38 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-32d87bb2ef71cec9e207bae15a603396",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "nanite: using machine learning to assess the quality of atomic force microscopy-enabled nano-indentation data.",
+      "journal": "BMC bioinformatics",
+      "authors": [
+        "Müller P, Abuhattum S, Möllmert S, Ulbricht E, Taubenberger AV, Guck J."
+      ],
+      "doi": "10.1186/s12859-019-3010-3",
+      "compute": "CPU",
+      "validated_on": "2026-12-18",
+      "demonstration": "Retrains nanite's Extra Trees quality-rating regressor on the authors' ts_zef18 training set (1132 curves) and evaluates MSE/ROC on CPU, and fits+rates three real AFM curves matching the authors' asserted reference ratings; the paper's full 100-repeat benchmark and raw zef18.h5 re-preprocessing are out of scope.",
+      "semantic_tags": [
+        "modality:microscopy",
+        "task:classification"
+      ],
+      "preview": {
+        "alt": "ROC curve and test-MSE comparison of nanite's rating regressors measured on the ts_zef18 training set (Extra Trees AUC 0.955, accuracy 87.8% at threshold 4.5)",
+        "caption": "ROC curve and test-MSE comparison of nanite's rating regressors measured on the ts_zef18 training set (Extra Trees AUC 0.955, accuracy 87.8% at threshold 4.5)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
