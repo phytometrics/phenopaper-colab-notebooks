@@ -25746,6 +25746,44 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-6473985716c88129433bc596caafce10",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "PhenoGen: Per-Genotype 4D Plant Generation from Reconstructed Plants",
+      "journal": "arXiv",
+      "authors": [
+        "Jorge Vazquez",
+        "Alejandro Garcia",
+        "Zhongjie Ji",
+        "James Schnable",
+        "Bedrich Benes"
+      ],
+      "doi": "10.48550/arxiv.2612.25749",
+      "compute": "CPU",
+      "validated_on": "2026-12-19",
+      "demonstration": "Runs the authors' released grow.py B73 generator (arXiv:2612.25749) end to end on Colab CPU to grow two new maize plants from a real seedling with the last-step refine; the Windows-only L-system evaluator runs under Wine and the C++ mesh engine is rebuilt for Linux, so bit-level equality with the authors' Windows builds is not claimed.",
+      "semantic_tags": [
+        "organ:leaf",
+        "task:reconstruction",
+        "trait:leaf_traits",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Input vs generated: real seedling 85-480-B73-1 first scan (author mesh, left) and the new B73 plant grown by the released generator at seed 3001, last day (right)",
+        "caption": "Input vs generated: real seedling 85-480-B73-1 first scan (author mesh, left) and the new B73 plant grown by the released generator at seed 3001, last day (right)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
