@@ -25665,6 +25665,54 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-3148a9333970fc7042e2380a0e8a286d",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "MKProfiler: A deep learning-driven system for high-throughput 2D phenotyping of maize kernel morphology",
+      "journal": "bioRxiv",
+      "authors": [
+        "Guo, C.",
+        "Bahitwa, R.",
+        "Zhu, L.",
+        "Wang, Z.",
+        "Yu, Q.",
+        "Fan, S.",
+        "Azam, A. A.",
+        "Qian, Y.",
+        "Xu, M.",
+        "Yang, L.",
+        "Chen, X.",
+        "Wang, H."
+      ],
+      "doi": "10.64898/2026.12.09.771541",
+      "compute": "CPU",
+      "validated_on": "2026-12-19",
+      "demonstration": "Re-runs the authors' pinned MKProfiler stages 4 to 6 (ResNet-18 directed-axis measurements, 100-point width profiles, beta-VAE latents) on one released benchmark tray sample and all 500 released profiles, matching the released reference tables within 0.0001 mm and 1e-6 latent units; pipeline stages 0 to 3 (OCR, detection, SAM2) are out of scope.",
+      "semantic_tags": [
+        "crop:maize",
+        "organ:inflorescence",
+        "organ:seed",
+        "task:morphology",
+        "task:object_detection",
+        "task:segmentation",
+        "trait:architecture"
+      ],
+      "preview": {
+        "alt": "Released MKProfiler measurement overlay for the re-measured tray sample 20250420092011922.jpg (plant 24-HN-955-12): author pipeline output with directed main axes, bottom/top endpoints and centroids.",
+        "caption": "Released MKProfiler measurement overlay for the re-measured tray sample 20250420092011922.jpg (plant 24-HN-955-12): author pipeline output with directed main axes, bottom/top endpoints and centroids."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
