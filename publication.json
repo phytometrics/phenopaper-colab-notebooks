@@ -25784,6 +25784,40 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-56fee1ee51fdb2027214d934845aae81",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Transpiration and Photosynthesis of Scots Pine: Toward a Unified Model for Different Climatic Conditions",
+      "journal": null,
+      "authors": [
+        "Sokolov A, Bolondinskii V, Molchanov A, Afanasiev A, Voloshinov V."
+      ],
+      "doi": "10.20944/preprints202612.1491.v1",
+      "compute": "CPU",
+      "validated_on": "2026-12-18",
+      "demonstration": "Executed the authors' pinned SvF balanced-identification pipeline (distcomp/SvF @ 3d63ec15) to identify the coupled water-CO2 Scots pine model on the bundled single-site time series with 7-fold day-grouped cross-validation; single-site scope only, preprint full text unread (bot wall).",
+      "semantic_tags": [
+        "task:preprocessing",
+        "task:time_series",
+        "trait:photosynthesis",
+        "trait:water_status"
+      ],
+      "preview": {
+        "alt": "Measured vs modeled transpiration E(t) and net photosynthesis A(t) for the author-bundled single-site Scots pine record (Pine_Petr.xlsx), identified with the authors' SvF pipeline and 7-fold cross-validation in Colab.",
+        "caption": "Measured vs modeled transpiration E(t) and net photosynthesis A(t) for the author-bundled single-site Scots pine record (Pine_Petr.xlsx), identified with the authors' SvF pipeline and 7-fold cross-validation in Colab."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
