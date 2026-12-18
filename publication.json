@@ -25361,6 +25361,39 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-cce9f07cd1e787e0e707f291e9437ce1",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Modelling delayed luminescence decay kinetics in plant leaves:Balancing accuracy and robustness under experimental variability.",
+      "journal": "Spectrochimica acta. Part A, Molecular and biomolecular spectroscopy",
+      "authors": [
+        "Kulkarni T, Petenev Y."
+      ],
+      "doi": "10.1016/j.saa.2026.128923",
+      "compute": "CPU",
+      "validated_on": "2026-12-18",
+      "demonstration": "Executed the author's unmodified spectrum_plot.py on the repository sample LED_4.txt at pinned commit c32144ff, reproducing the Elsevier-style normalized LED spectrum (PDF + 600 dpi LZW TIFF) on a fresh Colab CPU runtime; the paper's central four-model AIC decay comparison remains unreproduced because its SPAD tick dataset is absent from the repository.",
+      "semantic_tags": [
+        "organ:leaf",
+        "task:physiology",
+        "trait:photosynthesis"
+      ],
+      "preview": {
+        "alt": "Reproduced author figure: min-max normalized excitation-LED spectrum (LED_4.txt, ~246-925 nm) plotted with the author's Elsevier-style spectrum_plot.py",
+        "caption": "Reproduced author figure: min-max normalized excitation-LED spectrum (LED_4.txt, ~246-925 nm) plotted with the author's Elsevier-style spectrum_plot.py"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
