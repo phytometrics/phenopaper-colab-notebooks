@@ -25428,6 +25428,37 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-b160e732ecd1263415fd3693ec80ae70",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Open-source hardware platform for automated, non-invasive plant phenotyping through combined RGB and thermal imaging",
+      "journal": "HardwareX",
+      "authors": [
+        "Bentancor M, Casaretto E, Borsani O, Quero G, Muñoz M."
+      ],
+      "doi": null,
+      "compute": "CPU + T4 GPU",
+      "validated_on": "2026-12-18",
+      "demonstration": "Reproduces the paper's full RGB leaf-area branch on the authors' published data (528 captures, 22 sessions, 24 plants): verbatim author pipeline from undistortion through U-Net segmentation to the irrigated-vs-drought leaf-area figure; thermal branch and retraining out of scope.",
+      "semantic_tags": [
+        "modality:thermal"
+      ],
+      "preview": {
+        "alt": "Original captures with U-Net model-prediction masks (green overlay): irrigated R_X1_Y1 and drought-stressed S_X1_Y2, first and last session, with per-frame leaf area in pixels.",
+        "caption": "Original captures with U-Net model-prediction masks (green overlay): irrigated R_X1_Y1 and drought-stressed S_X1_Y2, first and last session, with per-frame leaf area in pixels."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
