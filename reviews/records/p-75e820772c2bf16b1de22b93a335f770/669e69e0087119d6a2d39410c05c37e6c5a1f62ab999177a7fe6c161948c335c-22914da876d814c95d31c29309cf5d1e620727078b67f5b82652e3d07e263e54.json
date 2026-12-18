@@ -1,0 +1,91 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-75e820772c2bf16b1de22b93a335f770",
+  "source_commit": "e200df92b6789c1b0ea908ab8275cff862b246f5",
+  "notebook_sha256": "669e69e0087119d6a2d39410c05c37e6c5a1f62ab999177a7fe6c161948c335c",
+  "preview_sha256": "358a8060fd2180bcd8113615e2dcb77482199cffe0517bc756abb1f42b7762ef",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU execution check of the supplementary root-depth analysis, not a verified match to the paper or a performance reproduction. The counts come from runnable code, but the author excerpt is unverified, the interpretation overstates what the counts show, and the saved figure PNG was not available for inspection.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3
+        ],
+        "evidence": "If Rscript is absent, the first subprocess call raises a file-not-found error before the documented installation fallback can run. The saved output only shows the path where R was already installed.",
+        "change": "Check for Rscript before invoking it, install R when needed, then resolve and probe the executable again.",
+        "acceptance": "Show a fresh CPU run through the figure and count outputs and a separate check that the missing-R branch reaches installation and verifies R."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          7,
+          10,
+          12,
+          14,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The workbook download is checked against a pinned digest, and the saved counts are computed from it. The R excerpt is embedded, with no verified source download or diff. No paper supplement or reference output was supplied to check the claimed match.",
+        "change": "Verify the versioned author script and show a diff covering every adaptation. Compare the computed counts and depth summaries with a verified author reference, or limit the claim to execution of an adapted excerpt.",
+        "acceptance": "Saved outputs show the source digest and diff. Any reproduction claim identifies the reference and reports the comparison; otherwise the notebook explicitly states that agreement with the supplement was not verified."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          14,
+          17,
+          18,
+          19
+        ],
+        "evidence": "Only two of four treatments show a majority with a larger response in the deeper bin. That contrast does not measure a shift in rooting depth or test reliance on past precipitation. Cell 14 also labels record-by-depth rows as records.",
+        "change": "Report the treatment counts descriptively, define deeper as a larger treatment-to-control response in the deeper bin, and separate this result from the Abstract mechanism hypothesis. Relabel the diagnostic or count distinct records.",
+        "acceptance": "The output reports treatment-specific denominators and correctly identifies the counted units. The interpretation does not treat the descriptive contrast as a direct measure of rooting-depth change or a test of the Abstract mechanism."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          12,
+          14,
+          15,
+          16
+        ],
+        "evidence": "The attached GitHub thumbnail shows the four expected treatment panels and depicts computed summaries, not input images, annotations, or predictions. The saved cell 16 PNG was omitted after local decoding preflight and was not inspected. Its match to the thumbnail cannot be confirmed.",
+        "change": "Attach a safely decodable render from the saved analysis PDF and document how the GitHub thumbnail was derived.",
+        "acceptance": "The rendered output is inspectable, and its documented derivation establishes whether the thumbnail represents the same run."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          12,
+          15,
+          16
+        ],
+        "evidence": "The thumbnail has treatment titles, a labeled LnRR axis, and a shared scale. It does not show depth boundaries in centimeters or a color key. Blue includes ties, not just shallower responses. The code fixes the vertical range and omits boxes for groups with fewer than five observations.",
+        "change": "Label the nonoverlapping depth bins in centimeters and LnRR as dimensionless. Add a key for colors and box summaries, disclose the rule for small groups, and check whether the fixed scale clips values.",
+        "acceptance": "The figure or its accompanying caption explains the bins, units, ties, zero reference, and omitted boxes. Saved checks show no off-scale values, or the figure explicitly indicates them."
+      }
+    ]
+  }
+}

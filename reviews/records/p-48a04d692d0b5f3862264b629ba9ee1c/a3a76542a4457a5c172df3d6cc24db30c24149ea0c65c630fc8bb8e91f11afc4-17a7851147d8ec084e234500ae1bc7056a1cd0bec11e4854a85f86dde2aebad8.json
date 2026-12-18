@@ -1,0 +1,84 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-48a04d692d0b5f3862264b629ba9ee1c",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a3a76542a4457a5c172df3d6cc24db30c24149ea0c65c630fc8bb8e91f11afc4",
+  "preview_sha256": "9bb54cde4ab6f32d60e1564b69d372a15ccdae7347312bac0c0968480a375897",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs show a CSV download and real CPU regression code, but the notebook groups levitated Populus with levitated Lilium, invalidating the claimed four-group comparison and contaminating the Lilium tests. Agreement with the paper remains unverified. Image processing and predictive model training are outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          11,
+          15,
+          19,
+          23,
+          24,
+          25,
+          28
+        ],
+        "evidence": "Cell 11 reports one levitated Populus experiment, but cell 19 assigns its fit to levitated Lilium. The saved means have only three groups, and the Lilium levitated tests show six degrees of freedom for what should be six Lilium pairs. This contradicts the stated Section 3.4 grouping.",
+        "change": "Use an explicit experiment-to-group mapping and regenerate the endpoint table, group means, paired tests, and interpretation. Keep the singleton Populus group in descriptive outputs but exclude it from paired tests.",
+        "acceptance": "A clean CPU rerun shows four groups with five stationary Lilium, six levitated Lilium, three stationary Populus, and one levitated Populus experiment. The Lilium levitated tests have five degrees of freedom and no test includes the Populus singleton."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          5,
+          14,
+          18,
+          19,
+          23,
+          25,
+          28
+        ],
+        "evidence": "Saved output records a download and digest, but the code prints rather than verifies the digest. The endpoint, mean, and test outputs are clipped. No independent excerpts from Sections 2.4 or 3.4 establish the RH interval, filters, or claimed numerical agreement.",
+        "change": "Verify the CSV against a trusted expected digest or describe the digest as a run fingerprint. Provide complete outputs and compare them with locatable author evidence, or narrow the claim to what the rerun demonstrates.",
+        "acceptance": "Complete labeled endpoint, mean, and test outputs are available. Any retained claim of agreement is backed by locatable evidence for the interval, selections, and reference results, with discrepancies disclosed."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          18,
+          26,
+          27,
+          28
+        ],
+        "evidence": "Cell 27 adds one to the endpoint area-ratio difference before applying the power law. That is not generally the area ratio between endpoints when the lower endpoint prediction differs from one. The Section 3.5 benchmarks are printed as literals and were not independently verified.",
+        "change": "For mass change relative to the lower RH endpoint, use the upper fitted area ratio divided by the lower fitted area ratio before applying the power law. If Section 3.5 uses another normalization, document it with a locatable excerpt or remove the comparison.",
+        "acceptance": "The mass output uses an explicitly stated and justified reference area, retains all four descriptive groups, and clearly separates computed values from any verified paper benchmarks."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          17,
+          19,
+          20,
+          21
+        ],
+        "evidence": "The attached thumbnail shows only three groups, contradicting the Fig. 6 comparison claim. No cell 21 PNG was available for visual inspection; its figure representation is present. Cell 17 mixes levitated Populus into the Lilium panel, cycles markers, and removes all legends. Cell 13 omits the percent unit on RH.",
+        "change": "Correct group assignments and refresh the summary figure and thumbnail. Identify panels and distinguish measured points from fitted lines, label RH in percent and ratios as dimensionless, and show the singleton as one point rather than a distribution.",
+        "acceptance": "A viewable summary PNG and readable thumbnail show all four correctly labeled groups and the singleton. Regression views identify the groups, axes, measured points, and fitted lines without marker cycling."
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-0736002eac0c069ca8e9961802ae84b5",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "44264f07a7322752525aa5da0990edd7cf3f86a56013281ffc80208eee83395b",
+  "preview_sha256": "dd5d0ccaafb5749ac19a96571fb829f1e43b1eaca5a352d7a174368916427018",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU execution check of trait extraction on one released UNet prediction. They do not establish agreement with the paper for all claimed traits. The thumbnail shows extraction inputs, not annotations. UNet training, inference, and dataset-level performance are outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          7,
+          13,
+          15,
+          17,
+          22
+        ],
+        "evidence": "Hash checks, the extraction return, and parsed TSVs support a real run. The excerpts from Extraction of plant phenotypic traits from image stacks and Supplementary Table S1 were not supplied. The clipped record shows invalid tetrahedron warnings but does not establish their effect on per-grain surface areas.",
+        "change": "Supply the cited method and calibration excerpts, document the actual hash verification and exact patch diff, and save complete grain-level checks and warning totals. Compare volume and surface area with a same-sample reference or narrow the claim to execution.",
+        "acceptance": "A clean CPU run records verified downloads, confirms the stated calibration and patch behavior, and accounts for every grain and mesh warning. Any claim of trait agreement is backed by same-sample reference values and stated tolerances."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          19,
+          20,
+          21
+        ],
+        "evidence": "The generated plots label units and the author image is clearly marked as a reference. The count comparison uses distinct colors labeled as including black noise without establishing whether noise is present. Supplementary Table S2 group means are not same-spike reference measurements.",
+        "change": "Verify the point cloud color convention and report noise separately before comparing grain counts. Keep the point cloud span and group means labeled as plausibility checks and show their full comparison output.",
+        "acceptance": "The saved comparison reports the verified noise-excluded reference count or labels it unavailable. It shows the span and extracted length with units and clearly distinguishes group context from same-sample validation."
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-1ac9a74760da303db353fcccfe250a65",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "cd61512800c8b820805ae140fb69d2992022f207efc6b53d1d2992f3f6bb05f9",
+  "preview_sha256": "f989706d93113217a7ef837903870dd6a58f95ae853336e7e637f7262e3d01e2",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs support a single-fruit, pretrained inference run for Fig. 17: all six observations processed, with an estimated harvest weight of 8.06 g versus 7.28 g observed. This is not a performance reproduction. Fix the hidden notebook-state dependency and verify the result figures. Direct paper fidelity and CPU-GPU agreement remain unverified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          26,
+          34,
+          38,
+          40,
+          42,
+          44
+        ],
+        "evidence": "Verified download logs and computed results support the saved CPU run. But showRes returns an undefined underscore, which can resolve to a prior IPython display value. If the first match is skipped, a later call can index an empty GDD list. The final summary selects the last available row by position, not by harvest date.",
+        "change": "Return explicit match values. Either stop with a dated error when a required observation fails or handle skipped dates throughout. Select the harvest result by date before reporting it.",
+        "acceptance": "An unclipped fresh CPU run processes all six dates, writes the CSV, and computes the reported 8.06 g without prior display state. A forced first or last no-match yields a clear error or an explicit missing result, never a mislabeled harvest estimate."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          22,
+          27,
+          28,
+          38,
+          39,
+          40
+        ],
+        "evidence": "The attached preview shows all six dated inputs and green LabelMe boxes. The thumbnail shows red prediction boxes, but some inputs have multiple annotations and the code uses the first matched crop. The cell 40 log records a figure; its PNG was not inspectable here, so the actual prediction and target pairing cannot be verified.",
+        "change": "Provide a decodable candidate render and show which LabelMe box identifies fruit 12, which detection matched it, and which crop fed the trait model for each date.",
+        "acceptance": "All six dated panels trace to the extracted inputs and clearly distinguish the target annotation, matched prediction, and model crop, including dates with multiple boxes."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          30,
+          36,
+          40,
+          42,
+          44
+        ],
+        "evidence": "The thumbnail conveys the six-stage example and separates estimates from observations. Both attached corpus plots have phenology legends but lack axis labels and units. The curve code labels the fitted line but does not identify the model-estimated input points in a legend. The cell 42 composite is not available for inspection.",
+        "change": "Label both corpus plots with quantity, units, and GDD origin. Add curve legends distinguishing fitted lines from model-estimated inputs and show manual measurements as separate comparison points. Attach a readable results composite.",
+        "acceptance": "The candidate renders have legible axes, units, legends, and dated panels. Readers can distinguish estimated inputs, fitted curves, and manual measurements and verify the final weight comparison."
+      }
+    ]
+  }
+}

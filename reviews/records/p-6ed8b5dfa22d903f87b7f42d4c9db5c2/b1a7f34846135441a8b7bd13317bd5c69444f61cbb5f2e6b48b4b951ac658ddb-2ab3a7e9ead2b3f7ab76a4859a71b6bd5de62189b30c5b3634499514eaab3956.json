@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6ed8b5dfa22d903f87b7f42d4c9db5c2",
+  "source_commit": "874f5cffca3492906b6995c4080c3e889abe4d9a",
+  "notebook_sha256": "b1a7f34846135441a8b7bd13317bd5c69444f61cbb5f2e6b48b4b951ac658ddb",
+  "preview_sha256": "0fd2e668d540442246dcf7a6c9bf59a3ee26ed946e51ea4912026d2383a015cf",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The notebook calls the pinned CLI and derives its comparisons from returned predictions. The saved outputs do not establish a clean run: the genotype file size needs reconciliation with the reported shape, and the weather source coordinates conflict. This is a single-sample inference demo, not a partial reproduction or a performance reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          9,
+          11,
+          13,
+          15,
+          19
+        ],
+        "evidence": "The manifest reports about four megabytes for a CSV with about four million feature fields. A fully populated numeric CSV of that shape needs more than eight million bytes even before sample IDs and headers. The preview does not report missingness, so the saved CLI outputs do not resolve the discrepancy.",
+        "change": "Recheck the pinned manifest and rerun from a fresh CPU runtime. Report the verified file size and hash, the parsed shape and missingness, and whether every feature supplied for sample1 is finite.",
+        "acceptance": "Fresh outputs reconcile the downloaded bytes with the parsed data and show all three CLI runs and the ten-trait export completing without substituted predictions."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          8,
+          10,
+          12,
+          20,
+          21
+        ],
+        "evidence": "The notebook discloses that the repository-to-paper link is inferred, but also calls the CLI the authors' shipped implementation and identifies a CLI mode as the paper's genotype-only path. No paper section evidence was supplied to verify those claims.",
+        "change": "Provide primary evidence linking the repository and inference paths to the paper, or describe them consistently as behavior of the pinned repository.",
+        "acceptance": "Paper-specific implementation claims are supported by identifiable primary evidence or removed, and repository execution is distinguished from paper validation."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          15,
+          17
+        ],
+        "evidence": "The visible thumbnail shows predicted changes and the visible weather plot shows model inputs, not annotations or ground truth. Both are specific to the demo. The saved stress PNG was present in the notebook but omitted after preflight could not safely decode it, so it was not inspected.",
+        "change": "Attach a safely decodable copy of the saved stress output from the candidate run and identify its generating cell.",
+        "acceptance": "The saved stress figure can be inspected and its bars match the reported per-trait predictions and changes."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          12,
+          14,
+          15,
+          16,
+          17,
+          19
+        ],
+        "evidence": "The thumbnail is meaningful and the plots show units, but cell 12 says weather comes from the requested coordinates while cell 16 and the weather figure identify the matched station. The heat plot shows a modeled contrast for one genotype, not evidence of genotype-by-environment interaction.",
+        "change": "Show the coordinates and date window actually used, distinguish requested coordinates from the weather source, and label the stress comparison as a prediction relative to the unperturbed season for the same sample.",
+        "acceptance": "The weather data used in both inference runs agree with the coordinates and date window in the text and figure, and the stress figure and table identify the same unperturbed reference."
+      }
+    ]
+  }
+}
