@@ -25713,6 +25713,39 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-f4030e8375915123ea57e6b98e24503a",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Computer Vision-Based Phenotyping and Measurement Evaluation of Melanin-Based Opercular Spot Architecture in Farmed Atlantic Salmon",
+      "journal": "Journal of Animal Science",
+      "authors": [
+        "Talha Laique",
+        "Mikkel Gunnes",
+        "Øyvind Øverli",
+        "Habib Ullah",
+        "Marko Ocepek"
+      ],
+      "doi": "10.1093/jas/skag405",
+      "compute": "CPU",
+      "validated_on": "2026-12-18",
+      "demonstration": "Runs the author's paper-2 analysis branch (pinned commit f9a3df0) unmodified on the shipped 84 stressed-fish crops, labels, masks and biometrics on a Colab CPU runtime, reproducing the photometric/exposure, ICC repeatability, spatial, identity-matching, melanization and biometric tables; model training and segmentation validation are out of scope.",
+      "semantic_tags": [],
+      "preview": {
+        "alt": "Author measurement crop with the author's own YOLO polygon spot annotations overlaid (ground-truth labels, not predictions)",
+        "caption": "Author measurement crop with the author's own YOLO polygon spot annotations overlaid (ground-truth labels, not predictions)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
