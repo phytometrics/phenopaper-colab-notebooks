@@ -25459,6 +25459,56 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-6ed8b5dfa22d903f87b7f42d4c9db5c2",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "GAIN: A deep learning-based genotype-environment fusion framework for crop genomic prediction.",
+      "journal": "Plant Communications",
+      "authors": [
+        "Hao Wang",
+        "Yanjun Zan",
+        "Qiang He",
+        "Lu Gan",
+        "Jingpeng Hong",
+        "Yanqing Chen",
+        "Yongsheng Cao",
+        "Lijia Liu",
+        "Yaning Cao",
+        "Huan Si",
+        "Longzhi Han",
+        "Di Cui",
+        "Bin Han",
+        "Aiguo Yang",
+        "Fang Wei",
+        "Xiaoding Ma",
+        "Shen Yan"
+      ],
+      "doi": "10.1016/j.xplc.2026.102250",
+      "compute": "CPU",
+      "validated_on": "2026-12-18",
+      "demonstration": "Pretrained-inference demo of the authors' shipped GAIN CLI: genotype-only and genotype+environment (NASA POWER 2024 season) prediction of 10 rice traits for one built-in sample at the Wuhan station, plus a simulated heat-stress comparison; single-sample scope, paper benchmarks not re-derived.",
+      "semantic_tags": [
+        "crop:rice",
+        "environment:field",
+        "organ:whole_plant",
+        "task:reconstruction"
+      ],
+      "preview": {
+        "alt": "Predicted percent change per trait under the authors' high_temp stress scenario (+3C max/+2C min) versus the normal 2024-season prediction for built-in sample1 at the Wuhan station",
+        "caption": "Predicted percent change per trait under the authors' high_temp stress scenario (+3C max/+2C min) versus the normal 2024-season prediction for built-in sample1 at the Wuhan station"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
