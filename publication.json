@@ -25509,6 +25509,49 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-59621d38bd9a8209d690e4fc408e6ddc",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Litchi Detection, Controlled-Scene Mass Estimation, and Edge Deployment Based on High-Resolution P2-Extended YOLO11",
+      "journal": "Agriculture",
+      "authors": [
+        "Peng Fei Gao",
+        "Yijia Huang",
+        "Qianer Liang",
+        "Shilei Lyu",
+        "Songmao Gao",
+        "Junxing He",
+        "Leyuan Chen",
+        "Zhen Li"
+      ],
+      "doi": "10.3390/agriculture16242781",
+      "compute": "CPU + T4 GPU",
+      "validated_on": "2026-12-18",
+      "demonstration": "Full author-release integrity verification (2811 SHA-256 checksums) and exact recalculation of the 18-scene relative-scale mass result (MAE 26.62 g / MAPE 9.91 percent) from the authors' saved G05 detections, plus one-image released-G03-checkpoint inference with a single-image mass estimate; training, full test benchmark and Jetson edge benchmarks are out of scope.",
+      "semantic_tags": [
+        "organ:fruit",
+        "organ:seed",
+        "organ:stem",
+        "task:counting",
+        "task:object_detection",
+        "trait:reproductive_traits"
+      ],
+      "preview": {
+        "alt": "Controlled-scene litchi photo S13_FRO_01 with released ground-truth annotation (green) and the authors' saved G05 detections (red) used by the mass pipeline",
+        "caption": "Controlled-scene litchi photo S13_FRO_01 with released ground-truth annotation (green) and the authors' saved G05 detections (red) used by the mass pipeline"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
