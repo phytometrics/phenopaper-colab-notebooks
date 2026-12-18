@@ -25394,6 +25394,40 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-75e820772c2bf16b1de22b93a335f770",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Increase in plant reliance on past precipitation associated with greening and drying.",
+      "journal": "Nature ecology & evolution",
+      "authors": [
+        "Zhang H, Zhang Y, Miralles DG, Tai X, Koppa A, Yang H, Sitch S, O'Sullivan M."
+      ],
+      "doi": "10.1038/s41559-026-02997-4",
+      "compute": "CPU",
+      "validated_on": "2026-12-18",
+      "demonstration": "Reproduces the authors' supplementary root-depth meta-analysis (LnRR by depth class and deeper-rooting record counts, Zhang et al. 2026) from their figshare v6 code and data on Colab CPU; the beta_Pp pipeline itself is out of scope.",
+      "semantic_tags": [
+        "organ:whole_plant",
+        "task:physiology",
+        "task:time_series",
+        "trait:water_status"
+      ],
+      "preview": {
+        "alt": "Reproduced meta-analysis of experimental fine-root depth responses: log response ratios by depth class for eCO2, warming and precipitation treatments (authors' code and data, Colab CPU).",
+        "caption": "Reproduced meta-analysis of experimental fine-root depth responses: log response ratios by depth class for eCO2, warming and precipitation treatments (authors' code and data, Colab CPU)."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
