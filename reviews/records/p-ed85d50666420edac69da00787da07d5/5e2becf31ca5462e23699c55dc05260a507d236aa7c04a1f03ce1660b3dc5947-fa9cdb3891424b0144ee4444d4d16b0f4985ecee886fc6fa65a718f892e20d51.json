@@ -1,0 +1,63 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ed85d50666420edac69da00787da07d5",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "5e2becf31ca5462e23699c55dc05260a507d236aa7c04a1f03ce1660b3dc5947",
+  "preview_sha256": "ee68502a2853c5c25f2c5c2e9357106ac5ee24a29fbb223ed89ed1d3237144e2",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs support a computed Case study 2 fit, including four posterior summaries and full in-sample coverage. They do not establish agreement with the paper: no paper passages were supplied, sampler diagnostics are not visible, and the saved Figure 8 output was omitted from the attachments. Several visible labels are clipped or unclear.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          17,
+          23
+        ],
+        "evidence": "The input plot and Figures 1 and 7 are attached. Cell 23 output one, Figure 8, was saved in the notebook but omitted after image preflight could not safely decode it. The thumbnail conveys the intended comparison but does not verify that output.",
+        "change": "Re-export and attach a decodable Figure 8 from the same run, with a caption distinguishing workbook observations from posterior predictions.",
+        "acceptance": "The attached Figure 8 is readable, displays the Case study 2 observations depicted in cell 9, and distinguishes those points from the predictive mean and interval."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          9,
+          17,
+          23
+        ],
+        "evidence": "The supplied views clip the input title and Figure 7 legends. Figure 7 labels density with parameter symbols and does not give the rate unit. Figure 1 uses the same severity label for simulated observations and latent curves. The thumbnail shows the fit but does not identify the points or band.",
+        "change": "Adjust export margins, label density and rate units, distinguish the two Figure 1 panels, and explain the time origin, points, and predictive band in the fit and thumbnail.",
+        "acceptance": "At displayed size, titles and legends are intact, time and severity scales are clear, and observations, latent curves, predictive means, and predictive intervals are identified where shown."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          15,
+          19,
+          21,
+          24
+        ],
+        "evidence": "The code runs three chains and seeds the R prior simulation, but does not set JAGS chain seeds. The saved results show full coverage without a covered count or visible convergence diagnostics. No split is needed for this in-sample check. No Case study 2 paper passage or verified source comparison establishes agreement.",
+        "change": "Expose per-parameter convergence diagnostics and covered and total counts. Record JAGS chain seeds or document run-to-run variability. Verify the pinned chunks and compare the results with the Case study 2 passage and the prior baseline, or narrow the claim to executed outputs.",
+        "acceptance": "A fresh run reports chain settings, R-hat, effective sample sizes, and the coverage numerator and denominator. Any paper-agreement claim is supported by provided Case study 2 evidence and an explicit prior-to-posterior comparison, without implying held-out performance."
+      }
+    ]
+  }
+}

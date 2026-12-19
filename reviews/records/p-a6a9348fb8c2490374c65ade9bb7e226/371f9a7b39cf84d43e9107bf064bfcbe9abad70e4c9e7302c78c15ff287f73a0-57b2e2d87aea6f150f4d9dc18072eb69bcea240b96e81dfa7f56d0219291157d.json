@@ -1,0 +1,63 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a6a9348fb8c2490374c65ade9bb7e226",
+  "source_commit": "b48bc23272de1b8d9003bd5b01148c73ff2dee9a",
+  "notebook_sha256": "371f9a7b39cf84d43e9107bf064bfcbe9abad70e4c9e7302c78c15ff287f73a0",
+  "preview_sha256": "8e77eaa7b02aee5f35bcbdf8289856282f2cf20a63cca06e041795228bdf55ef",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real single-image inference run that matches the recorded NoWeight score at two decimal places. The human comparison uses one rating but calls it a mean. The RMSE calculation reruns on recorded ratings, but agreement with the paper is unverified. This is not a performance reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          9,
+          16,
+          17
+        ],
+        "evidence": "Cell 16 describes the Human value as the rater mean, but cell 17 selects the first matching estimate. Cell 9 shows multiple distinct human ratings.",
+        "change": "Compute the mean across the available human ratings for plant 69, or label the displayed value as a single rater's estimate and explain how it was selected.",
+        "acceptance": "The rerun table and exported CSV agree, and the Human label states the aggregation or selection actually performed."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          4,
+          5,
+          10,
+          11,
+          14,
+          15
+        ],
+        "evidence": "The pinned download and attached preview identify the input. The thumbnail distinguishes the photo from the prediction, but cell 15 has only figure text in the supplied evidence; its standalone PNG could not be inspected. One size-selected image does not establish representativeness.",
+        "change": "Attach a decodable saved prediction figure from cell 15 and retain the single-example limitation.",
+        "acceptance": "The attached cell output pairs the same input with its labeled model prediction, without presenting the prediction as a reference annotation."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          18,
+          19,
+          20
+        ],
+        "evidence": "The chart labels RMSE in percentage points, but Human pools individual rating rows while each model has one row per image. Three paper references are absent, and the printed N2 result rounds to twelve point seven at one decimal place, not the listed twelve point six.",
+        "change": "State the aggregation basis in the chart or caption. Supply the paper table or passage and reconcile the N2 discrepancy, or describe the result only as a recomputation from the released CSV.",
+        "acceptance": "The saved chart and table disclose the units, aggregation basis, and row counts. Every claimed paper match is supported at the stated precision, or the match claim is removed."
+      }
+    ]
+  }
+}

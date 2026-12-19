@@ -1,0 +1,49 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-9a58bdb409187db68c0bc4aca3b42431",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "7bb7fbb296dac3ea5beb0cf7a60b923f861d5e271dd5ecb42eb1b7c8b99fb257",
+  "preview_sha256": "a7c88859b4ff6a1570c453804f7c7e7605a5281ef78e2c8dc13a4bccbbc3378f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and CSV reads support a completed crop-level run of the pinned DIRT/mu pipeline, not reproduction of paper performance. The prediction comparison mislabels the full image as the executed crop, and the density figure could not be visually verified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          15,
+          17,
+          25
+        ],
+        "evidence": "The thumbnail labels its left panel as the executed crop, but cell 25 renders the full classified image from cell 15. Cell 17 shows the actual crop. The preclassified input is not independent ground truth for individual hairs.",
+        "change": "Use the actual crop in the comparison and regenerate the thumbnail. Identify the class map as preclassified input and the reconstructed curves as pipeline predictions.",
+        "acceptance": "The saved comparison and thumbnail show the same crop in both panels, with captions that correctly identify the input and predictions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          21,
+          23,
+          25,
+          27
+        ],
+        "evidence": "The attached histograms have units and count labels. The thumbnail compares unmatched fields of view. Cell 27 records a saved figure, but its image was not available for inspection. The clipped tables do not explain why the summary reports eighty-six hairs while the per-hair table reports one hundred eighteen inliers.",
+        "change": "Align the overlay comparison and make individual traces legible. Attach a decodable density figure and show the density definition, units, window size, and which hairs each reported count includes.",
+        "acceptance": "The comparison lets readers match visible traces to the same input region. The density figure is inspectable, and an unclipped caption or table reconciles the reported counts using the pipeline outputs."
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a3eca218d6b1924e7979bac50450edd3",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "3a326c7b89311d836ef885bcdd2319fdf23b1c0b6e0813b37b501869d09a9a19",
+  "preview_sha256": "bbf208e74b01933d70376519917f3b6fe156bc3fff614fb2681af61cedba88f6",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows code and saved results consistent with pretrained CPU inference on one field, not paper-level performance. The download checks need correction and the thumbnail clips the prediction label. The paper claims and physical units of Mat were not independently verified.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          6,
+          7,
+          11,
+          13,
+          17,
+          19
+        ],
+        "evidence": "The code computes Mat from loaded weights rather than hardcoding results, and saved outputs report one hundred predictions. But the LFS guard compares bytes with text and cannot reject a pointer itself. The sparse checkout also includes the entire data directory, not just the named weight file.",
+        "change": "Validate the weight file against its pinned Git blob and either narrow the checkout to the required files or document what the checkout actually retrieves.",
+        "acceptance": "A fresh CPU run records the pinned commit and successful weight verification, then exports one finite prediction for each of the one hundred expected plot IDs. The acquisition notes match the files retrieved."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          18,
+          21,
+          22,
+          23
+        ],
+        "evidence": "The supplied GitHub thumbnail clips the scale wording and obscures much of the UAV crop. The cell 23 text log confirms the intended label, not its rendering. The attached histogram appropriately labels Mat as model output; without ground truth it is not an accuracy comparison.",
+        "change": "Place the prediction beside or below the unobscured input image. Label it as a model prediction on the raw Mat scale with unverified physical units, then regenerate the notebook figure and thumbnail.",
+        "acceptance": "Attach a decodable regenerated cell 23 figure and thumbnail. At thumbnail size, the input, plot ID, flight date, and complete prediction label are legible, and the prediction matches the exported row."
+      }
+    ]
+  }
+}
