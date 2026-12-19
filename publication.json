@@ -26181,6 +26181,35 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-8453fd8445cd729f128fc828a9bb9646",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "instaGraminoid, a Novel Colorimetric Method to Assess Herbicide Resistance, Identifies Patterns of Cross-Resistance in Annual Ryegrass.",
+      "journal": "Plant phenomics (Washington, D.C.)",
+      "authors": [
+        "Paril JF, Fournier-Level AJ."
+      ],
+      "doi": "10.34133/2019/7937156",
+      "compute": "CPU",
+      "validated_on": "2026-12-20",
+      "demonstration": "Executed the authors' pinned ACTION=0 colorimetric extraction on 4 bundled test photographs and the ACTION=1 elastic-net logistic cross-validation on the authors' merged sample dataframe, reproducing the paper's ~95% overall and 92%+/23-100% transferability figures; full ~4 GB photo dataset and single-metric sweeps are out of scope.",
+      "semantic_tags": [],
+      "preview": {
+        "alt": "Original bundled test photograph (left) and the authors' ACTION=0 colorimetric extraction (right) with measured area and green metrics (instaGraminoid, pinned commit ddfc2ffe)",
+        "caption": "Original bundled test photograph (left) and the authors' ACTION=0 colorimetric extraction (right) with measured area and green metrics (instaGraminoid, pinned commit ddfc2ffe)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
