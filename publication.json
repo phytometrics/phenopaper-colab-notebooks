@@ -25818,6 +25818,44 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-5a41a357107f9062977449638e473faa",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Testing optical embolism tracking against cumulative water loss using mass conservation",
+      "journal": "bioRxiv",
+      "authors": [
+        "Wang, Z.",
+        "Jiangbo, X.",
+        "Hairong, Q.",
+        "Ye, L.",
+        "Wu, Q.",
+        "Shu, S."
+      ],
+      "doi": "10.64898/2026.12.12.773606",
+      "compute": "CPU",
+      "validated_on": "2026-12-19",
+      "demonstration": "Statistical-layer reproduction (ADAPTED PYTHON DEMONSTRATION) of the paper's NewXylem-vs-Cavitools coupling (C) and Psi(PEP,12) batch comparisons: all 29 runs verified positively coupled and all 10 headline statistics recomputed in Python from the authors' md5-verified deposited package match the reported values; the authors' MATLAB pixel pipeline itself is not re-executed.",
+      "semantic_tags": [
+        "organ:leaf",
+        "task:preprocessing",
+        "task:tracking"
+      ],
+      "preview": {
+        "alt": "Paired NewXylem-vs-Cavitools coupling coefficients C per batch (left) and dPsi(PEP,12) threshold differences (right), recomputed in Colab from the authors' deposited per-run outputs",
+        "caption": "Paired NewXylem-vs-Cavitools coupling coefficients C per batch (left) and dPsi(PEP,12) threshold differences (right), recomputed in Colab from the authors' deposited per-run outputs"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
