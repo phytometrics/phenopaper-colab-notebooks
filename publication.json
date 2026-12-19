@@ -26083,6 +26083,39 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-5b4b9299093c164a266cf26622784fc3",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "SpotCard: an optical mark recognition tool to improve field data collection speed and accuracy.",
+      "journal": "Plant methods",
+      "authors": [
+        "Symington HA, Glover BJ."
+      ],
+      "doi": "10.1186/s13007-019-0403-2",
+      "compute": "CPU",
+      "validated_on": "2026-12-20",
+      "demonstration": "Runs the authors' unmodified SpotCard_Analyse.ijm headless in Fiji on 8 of the 75 chrysanthemum images of Sample Data Set 1; spot values and flower perimeter match the authors' reference CSV exactly (flower area within 1 mm^2 on all 8), with a disclosed one-token ImageJ compatibility patch and per-image fresh-JVM execution.",
+      "semantic_tags": [
+        "environment:field",
+        "organ:flower",
+        "organ:whole_plant"
+      ],
+      "preview": {
+        "alt": "Image00001: input photo vs. the authors' flood-fill reference vs. the flower selection measured by this run",
+        "caption": "Image00001: input photo vs. the authors' flood-fill reference vs. the flower selection measured by this run"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
