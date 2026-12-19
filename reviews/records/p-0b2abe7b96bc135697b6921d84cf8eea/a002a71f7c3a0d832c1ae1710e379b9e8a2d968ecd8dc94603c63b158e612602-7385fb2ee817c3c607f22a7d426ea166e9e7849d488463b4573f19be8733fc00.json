@@ -1,0 +1,52 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-0b2abe7b96bc135697b6921d84cf8eea",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a002a71f7c3a0d832c1ae1710e379b9e8a2d968ecd8dc94603c63b158e612602",
+  "preview_sha256": "a0312de6fe26f535268ec5d93621030a121a39914141129f90530b130347e830",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs show inference over the full released test split, with metrics computed from predictions rather than hardcoded. The visible examples distinguish inputs, reference labels, and predictions. The reported values match the notebook's transcription of Table 1 at the displayed precision, but the paper protocol and loss equivalence remain unverified. No training was attempted.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          16,
+          25
+        ],
+        "evidence": "The results display mean natural-log cross-entropy only as a percentage, alongside accuracy. This obscures the loss scale and makes the comparison with Table 1 look more direct than the caveat in cell 25 supports.",
+        "change": "Report raw mean cross-entropy in nats and separate it from accuracy and the quoted Table 1 loss. Label any rescaled loss explicitly.",
+        "acceptance": "Saved output shows raw cross-entropy in nats, accuracy as a percentage, and the quoted Table 1 loss separately, with metric equivalence marked unverified unless documented."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          5,
+          6,
+          11,
+          14,
+          16,
+          25
+        ],
+        "evidence": "Training is out of scope. Saved outputs establish the repository split counts and the checkpoint evaluation, but no supplied Section 4 or Table 1 passage confirms the paper split, aggregation, or loss definition. Matching rounded values do not establish protocol equivalence.",
+        "change": "Supply the relevant Section 4 and Table 1 passages and cite the pinned author code for preprocessing and class order. If equivalence remains undocumented, describe the result as a released-checkpoint evaluation with a numerical comparison only.",
+        "acceptance": "The saved notebook documents each paper comparison with supporting evidence or labels it unverified, and does not claim to reproduce training or verify benchmark performance."
+      }
+    ]
+  }
+}

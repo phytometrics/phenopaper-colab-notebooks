@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-eb6567442d04f5abb15494e72d80a379",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "49f0d171ccaf781bf3f39e3a33c89a5b7407a9392752709ca0bbed4d0426345e",
+  "preview_sha256": "37346ac7c68a25db73471d51483129b729a91411b9dc8daae06f3d4834544502",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a headless Fiji run and an adapted comparison on one repository image, not paper performance. The adapted count differs by about seven tenths of a percent, with roughly eighty-seven percent bidirectional centroid agreement. The claimed threshold sweep, re-encoding explanation, and error interpretation are not established.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          16,
+          18
+        ],
+        "evidence": "The notebook says the chosen threshold maximizes centroid agreement in a sweep. The supplied code samples image intensities and runs one adapted threshold, with no executable sweep or saved sweep results. The final count and agreement are computed, not hardcoded.",
+        "change": "Either include the executable sweep and its results or remove the maximization claim and identify the threshold as a fixed demo setting assessed on the same reference.",
+        "acceptance": "Saved outputs show the threshold selection and comparison end to end, or the notebook reports only the measured agreement at the fixed threshold without claiming an optimum or independent validation."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          0,
+          6,
+          7,
+          8,
+          12,
+          13,
+          14,
+          23
+        ],
+        "evidence": "The pinned download and raw preview identify one repository demo image. The intensity samples and large detected regions support saturation but do not establish re-encoding. No passage from Materials and methods, Image collection establishes the magnification of this particular file.",
+        "change": "Describe saturation on the committed image as observed and re-encoding as a hypothesis. Source the file-specific acquisition details or omit them. Keep this image scoped to the repository demo.",
+        "acceptance": "Image provenance is tied to the pinned file, and acquisition or re-encoding claims are supported by file-specific evidence or clearly qualified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          18,
+          19,
+          20,
+          22,
+          23
+        ],
+        "evidence": "The thumbnail conveys manual clicks and adapted detections, but its legend obscures the field and the overlay axes omit pixel units. The saved PNG was present but omitted after preflight could not safely decode it, so it was not inspected. Unmatched automated centroids are not false positives or negatives, and the grid-line and aggregate claims are not demonstrated by the overlay or verified against Fig. 6B.",
+        "change": "Add pixel units and move the legend outside the field. Provide a decodable overlay and readable thumbnail. Report unmatched centroids as disagreements with the automated reference, distinct from manual clicks, and remove or substantiate claims about where disagreements occur.",
+        "acceptance": "The supplied figures visibly distinguish raw input, manual annotations, and adapted detections with readable labels. The summary identifies the automated comparator, states the pixel tolerance, and does not present reference disagreement as validated detection error."
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-183d5b4abeda554cbd985222856739a5",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "cc018419d833f3eaa7f9105c1a8ce48994c681e285dca43b22b1a274181f9b61",
+  "preview_sha256": "79ae3fcec18b9178fffee8d624e534e869db81a67fa345371b581010ec18460f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and generated archives support a single-volume run through segmentation and distance mapping, not reproduction of paper performance. The guard skipped vectorization, neighbor removal, and trait calculation. The notebook still claims an unmodified, complete run and shows only raw CT, not the computed segmentation. Paper passages were not supplied.",
+    "axes": {
+      "execution": "insufficient_evidence",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          12,
+          14,
+          18,
+          20,
+          32
+        ],
+        "evidence": "The supplied thumbnail and projection are raw CT from the named demo volume, not annotations or predictions. The slice caption gives conflicting scan dates. No inspectable mask or segmentation image is supplied. A saved PNG listed as omitted was present but not attached and could not be inspected. The vector overlay was not generated.",
+        "change": "Correct the scan date against volume metadata and attach freshly generated previews from the mask and segmentation archives at documented slice positions. Label raw CT, computed mask, and computed segmentation separately, and state that no reference annotations are shown.",
+        "acceptance": "Decodable images trace to the named input and generated archives, show multiple documented depths including a difficult region, and distinguish computed outputs from annotations without implying that one volume represents the study panel."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          12,
+          14,
+          20,
+          31,
+          32
+        ],
+        "evidence": "The raw CT thumbnail is meaningful as an input preview, but neither visible figure compares input with the executed outputs. The only planned overlay depends on skipped vectorization, so there is no visual check of spatial alignment, mask coverage, or the distance map.",
+        "change": "Add matched CT, mask, and segmentation views independent of vectorization. Use a spatial scale bar and label distance values with verified physical units or explicitly as encoded values. Use a comparison panel as the thumbnail.",
+        "acceptance": "Saved panels align the same slices or projections at a common scale, identify input and computed output with readable labels, and include a scale bar and a correctly labeled color legend where applicable. The thumbnail conveys the executed result without implying trait measurement."
+      }
+    ]
+  }
+}
