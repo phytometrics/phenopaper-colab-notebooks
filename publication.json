@@ -26015,6 +26015,39 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-36377dbf31f6c82f75c45b0cea1db90c",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "A Bayesian Approach to Hyperspectral Leaf Trait Prediction With Uncertainty Quantification.",
+      "journal": "Ecological applications : a publication of the Ecological Society of America",
+      "authors": [
+        "Kathuria D, Angel Y, Lang E, Shiklomanov AN."
+      ],
+      "doi": "10.1002/eap.70394",
+      "compute": "CPU",
+      "validated_on": "2026-12-19",
+      "demonstration": "Loads the authors' released Car_A brms horseshoe model, scores the CABO hold-out (1764 samples) with the authors' prediction code, and compares against the paper's PLSR baseline; single-trait partial run in standardized units, no refit and no projpred wavelength selection.",
+      "semantic_tags": [
+        "modality:spectral",
+        "organ:leaf",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "CABO hold-out: observed vs predicted Carotenoid-Area with posterior 10-90% intervals (released Bayesian horseshoe model)",
+        "caption": "CABO hold-out: observed vs predicted Carotenoid-Area with posterior 10-90% intervals (released Bayesian horseshoe model)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
