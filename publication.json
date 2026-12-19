@@ -25929,6 +25929,39 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-2765a41262772161b0c7489c7293281a",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Towards a global arctic-alpine model for Near-infrared reflectance spectroscopy (NIRS) predictions of foliar nitrogen, phosphorus and carbon content.",
+      "journal": "Scientific reports",
+      "authors": [
+        "Murguzur FJA, Bison M, Smis A, Böhner H, Struyf E, Meire P, Bråthen KA."
+      ],
+      "doi": "10.1038/s41598-019-44558-9",
+      "compute": "CPU",
+      "validated_on": "2026-12-19",
+      "demonstration": "Runs the authors' deposited ready-to-apply foliar-N PLS prediction script (k=17 model) on their deposited 100-sample test spectra in Colab CPU and compares predictions with the measured reference N (R2 0.930, RMSEP 0.366 %DW); P/C models, refitting and cross-region transfer are out of scope.",
+      "semantic_tags": [
+        "modality:spectroscopy",
+        "task:preprocessing",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "Predicted vs measured foliar nitrogen (% DW) for the authors' deposited model applied to their deposited 100-sample test dataset (1:1 line shown; notebook-created plot).",
+        "caption": "Predicted vs measured foliar nitrogen (% DW) for the authors' deposited model applied to their deposited 100-sample test dataset (1:1 line shown; notebook-created plot)."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
