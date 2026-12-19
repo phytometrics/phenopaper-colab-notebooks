@@ -25893,6 +25893,42 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-ddbeb0473f878ffc8e5eddd3ac822449",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "A segmentation method for disease spot images incorporating chrominance in Comprehensive Color Feature and Region Growing",
+      "journal": "Computers and Electronics in Agriculture.",
+      "authors": [
+        "Jothiaruna N, Joseph Abraham Sundar K, Karthikeyan B."
+      ],
+      "doi": null,
+      "compute": "CPU",
+      "validated_on": "2026-12-19",
+      "demonstration": "Partial reproduction: constructs the paper's Advanced Comprehensive Color Feature (ACCF) map (ExR + truncated-SVD chrominance decolorisation + DoG-filtered hue) for one bundled sample image with the pinned third-party implementation on CPU; region growing, morphology and the field-accuracy claim are not reproduced.",
+      "semantic_tags": [
+        "environment:field",
+        "modality:rgb",
+        "organ:leaf",
+        "organ:whole_plant",
+        "task:object_detection",
+        "task:segmentation"
+      ],
+      "preview": {
+        "alt": "Bundled sample mealybugs.jpg (input) beside its ACCF map computed in this run (no ground-truth annotations exist)",
+        "caption": "Bundled sample mealybugs.jpg (input) beside its ACCF map computed in this run (no ground-truth annotations exist)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
