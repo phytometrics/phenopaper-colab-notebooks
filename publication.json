@@ -25962,6 +25962,59 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-19c074b4341e797b2ec5c64a89c6d82e",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Multi-dimensional canopy structure enables cross-site scalability: a model development workflow for aboveground biomass estimation from terrestrial LiDAR",
+      "journal": "Plant Phenomics",
+      "authors": [
+        "Shaoti Sui",
+        "He Zhang",
+        "Yuhao Feng",
+        "Xiaoqiang Liu",
+        "Yanjun Su",
+        "Changhyun Choi",
+        "Yunsoo Nam",
+        "Youngryel Ryu",
+        "Alice Hughes",
+        "Derrick Yuk Fo Lai",
+        "Ying Ki Law",
+        "Tin Yan Siu",
+        "Nelson Pak Lun Mak",
+        "Esther Tsoi Tao Lee",
+        "Ricci Cheuk Kin Wong",
+        "Jin Wu"
+      ],
+      "doi": "10.1016/j.plaphe.2026.100280",
+      "compute": "CPU",
+      "validated_on": "2026-12-19",
+      "demonstration": "Re-runs the paper's leave-one-site-out transferability analysis on the authors' released ModelingData.mat with the documented RF parameters via an AI-adapted scikit-learn port (multisite OOB R2=0.791 vs paper 0.82); pretrained MATLAB model and point-cloud feature extraction are out of scope.",
+      "semantic_tags": [
+        "modality:point_cloud",
+        "organ:leaf",
+        "organ:whole_plant",
+        "task:segmentation",
+        "task:yield_biomass",
+        "trait:biomass",
+        "trait:leaf_traits",
+        "trait:plant_height"
+      ],
+      "preview": {
+        "alt": "Leave-one-site-out transferability: measured log(AGB) vs dS-model predictions per held-out site (TPK/CBS/DLS/DHS/SEL) with 1:1 lines",
+        "caption": "Leave-one-site-out transferability: measured log(AGB) vs dS-model predictions per held-out site (TPK/CBS/DLS/DHS/SEL) with 1:1 lines"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
