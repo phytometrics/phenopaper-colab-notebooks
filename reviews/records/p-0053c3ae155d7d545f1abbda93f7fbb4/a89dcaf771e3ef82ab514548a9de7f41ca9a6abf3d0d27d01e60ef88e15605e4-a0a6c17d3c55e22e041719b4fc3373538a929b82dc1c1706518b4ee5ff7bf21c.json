@@ -1,0 +1,50 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-0053c3ae155d7d545f1abbda93f7fbb4",
+  "source_commit": "bf91c72dd85215f1bad5e5234609a7e48ab67a85",
+  "notebook_sha256": "a89dcaf771e3ef82ab514548a9de7f41ca9a6abf3d0d27d01e60ef88e15605e4",
+  "preview_sha256": "997850cc46279eb3e4a90c43189141429916b5562ec4ab8afec67aa89bc2840f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "Saved logs and CSV show all nine regression families running on the bundled synthetic table. This is a tool execution check, not a reproduction of the paper method or performance. Section 2.5 and the Data Availability Statement were not supplied for verification. The thumbnail shows the refit plot, but the separate cell 18 PNG was not inspected.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "pass"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          1,
+          4,
+          5,
+          23
+        ],
+        "evidence": "The setup estimates about twelve kilobytes, but the listed downloads total about thirty-nine kilobytes. The code checks HTTP status and byte counts and prints SHA-256 prefixes. It neither prints full digests nor compares them with expected values.",
+        "change": "Correct the download estimate and distinguish size checks from checksum logging. If checksum verification is claimed, compare full digests against independently obtained expected values.",
+        "acceptance": "Setup text agrees with the listed byte counts, and the saved download output supports exactly the checks claimed in the validation record."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The thumbnail distinguishes synthetic observations from fitted predictions and shows an equality line. Only the observed axis names the arbitrary units. The thumbnail and family chart say full-file, but neither directly tells readers that model selection and scoring used the same rows.",
+        "change": "Use the same arbitrary-unit label on both scatter axes and label the scatter, thumbnail and family comparison as in-sample. Explain that the scores do not estimate prediction on new data.",
+        "acceptance": "The refreshed thumbnail and saved figures distinguish input values from fitted predictions, identify the shared scatter units and make clear that the comparison is based on in-sample fit."
+      }
+    ]
+  }
+}

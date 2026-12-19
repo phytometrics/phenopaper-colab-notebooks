@@ -1,0 +1,39 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-3911da5272e798d234428300d7198638",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "0eb4ca332ccad6a2f87259ea75d1a350cb69c14dab45d7b8450eb4cfa9ce1926",
+  "preview_sha256": "cb4bc6f92e776f69f46e701e79f6fb59c3e10aef8bc90219cc169a02797ddc4a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and CSV reads support one completed run of the reconstruction stage on a deliberately hair-dense crop, yielding eleven hairs in that run. This does not reproduce paper performance or pixel-classifier training. The input previews and length histogram are inspectable, but the saved overlay and density outputs cannot be fully assessed from the supplied attachments.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          13,
+          15,
+          17,
+          18,
+          19
+        ],
+        "evidence": "Cell 13 lists generated PNGs and cell 19 records their display, but its PNG bytes are unavailable for review. The thumbnail shows thin colored traces on the crop without a legend. The histogram repeats the length unit and uses fractional tick marks for hair counts.",
+        "change": "Attach safely decodable copies of the saved overlay, density, and outlier panels. Pair the overlay with the same crop and label input classes, reconstructed traces, and rejected candidates. Label the density axes and use a per-hair dot plot or integer count ticks with one length unit.",
+        "acceptance": "The attached panels let a reviewer distinguish classified input, accepted reconstructions, and rejected candidates. Density axes identify the measured quantities and units, the thumbnail makes reconstructed traces discernible at preview size, and the length plot accounts for all eleven hairs in the saved run."
+      }
+    ]
+  }
+}
