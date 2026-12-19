@@ -26048,6 +26048,41 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-19a73cd19c76ba9eb2383f17fef4a0dd",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Identifying ecologically relevant structural metrics from consumer-grade drone imagery for monitoring long-term forest recovery",
+      "journal": "Ecological Informatics",
+      "authors": [
+        "Rakan A. Zahawi",
+        "Leland Werden"
+      ],
+      "doi": "10.2139/ssrn.6767503",
+      "compute": "CPU",
+      "validated_on": "2026-12-19",
+      "demonstration": "Runs the authors' verbatim R pipeline (metric selection, mixed models, variance partitioning, year-specific semi-partial R2, LOSO) on their deposited 290-row metric table, verifies CHMcalcs metric derivation against two deposited CHMs, and demonstrates reduced-replicate bootstrap and power simulation; full-replicate runs and the imagery-to-CHM stage are out of scope.",
+      "semantic_tags": [
+        "environment:aerial",
+        "environment:field",
+        "modality:point_cloud",
+        "organ:whole_plant"
+      ],
+      "preview": {
+        "alt": "Deposited canopy height models (site SG): natural regeneration, applied nucleation and plantation treatments in 2013 and 2023 - the authors' Figure 1 inputs, rendered from the pinned repository data",
+        "caption": "Deposited canopy height models (site SG): natural regeneration, applied nucleation and plantation treatments in 2013 and 2023 - the authors' Figure 1 inputs, rendered from the pinned repository data"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
