@@ -25856,6 +25856,43 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-604b2b7a1eee367928f05ec8b1d49020",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "FOCRD: A 60 GHz Radar Dataset for Citrus Detection and Localisation Under Complete Front-View Visual Occlusion",
+      "journal": "Sensors",
+      "authors": [
+        "C. Beldek",
+        "Emre Sarıyıldız",
+        "Gürsel Alıcı"
+      ],
+      "doi": "10.3390/s26247951",
+      "compute": "CPU",
+      "validated_on": "2026-12-19",
+      "demonstration": "Ran the authors' released evaluate.py and image-only checkpoint (epoch 239) on the fixed 232-record FOCRD v2 test split in Colab CPU, reproducing Table 6 (accuracy 0.8664, occluded recall 79.1%); training and raw-signal map formation are out of scope.",
+      "semantic_tags": [
+        "crop:citrus",
+        "organ:fruit",
+        "organ:leaf",
+        "task:classification",
+        "task:object_detection"
+      ],
+      "preview": {
+        "alt": "Occluded-citrus test radar map: green solid box is the operator reference annotation, orange dashed box is the reproduced model prediction (median-IoU true positive).",
+        "caption": "Occluded-citrus test radar map: green solid box is the operator reference annotation, orange dashed box is the reproduced model prediction (median-IoU true positive)."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
