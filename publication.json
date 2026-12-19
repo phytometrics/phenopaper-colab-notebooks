@@ -26150,6 +26150,37 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-f2cbfdc27abbccf830a509f30533a99e",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Analyzing Intracellular Gradients in Pollen Tubes.",
+      "journal": "Methods in molecular biology (Clifton, N.J.)",
+      "authors": [
+        "Damineli DSC, Portes MT, Feijó JA."
+      ],
+      "doi": "10.1007/978-1-0716-0672-8_14",
+      "compute": "CPU",
+      "validated_on": "2026-12-20",
+      "demonstration": "Executed the chapter's gradient protocol (CHUKNORRIS tip-aligned YFP/CFP ratio kymograph, mixtools growth-arrest cut-off, loess mean gradient, steepest 15-pixel slope) on the authors' documented example pollen tube on CPU; one-tube demonstration only, slopes are uncalibrated ratio proxies and the chapter's Data S1 script remained unretrievable.",
+      "semantic_tags": [
+        "task:reconstruction"
+      ],
+      "preview": {
+        "alt": "Input YFP kymograph of Arabidopsis pollen tube 020813-A with the CHUKNORRIS smoothed tip track (red) and the derived growth-rate series",
+        "caption": "Input YFP kymograph of Arabidopsis pollen tube 020813-A with the CHUKNORRIS smoothed tip track (red) and the derived growth-rate series"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
