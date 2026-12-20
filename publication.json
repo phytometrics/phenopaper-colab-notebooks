@@ -26210,6 +26210,41 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-7456dfdca5bfc8d4bb3d0fbfab5e352a",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "The power of model-to-crop translation illustrated by reducing seed loss from pod shatter in oilseed rape",
+      "journal": null,
+      "authors": [
+        "Stephenson P, Stacey N, Brüser M, Pullen N, Ilyas M, O’Neill C, Wells R, Østergaard L."
+      ],
+      "doi": "10.1101/604769",
+      "compute": "CPU",
+      "validated_on": "2026-12-20",
+      "demonstration": "Headless reproduction of the podshatteR RIT50 analysis path (exponential-decay fitting with propagated-error CIs and the Shiny app's three views) on the author-documented example dataset; the paper's mutant RIT datasets are not public, so published mutant values are not reproduced.",
+      "semantic_tags": [
+        "crop:arabidopsis",
+        "crop:rapeseed",
+        "organ:fruit",
+        "organ:seed",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "RIT50 half-life plot from the pinned podshatteR code: fitted decay curves with 95% CI ribbons and half-life markers for the example lines 10722 and 10723.",
+        "caption": "RIT50 half-life plot from the pinned podshatteR code: fitted decay curves with 95% CI ribbons and half-life markers for the example lines 10722 and 10723."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
