@@ -26245,6 +26245,40 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-52d9eaac36379121dde45efcd2c51fa8",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Hydrothermal-time-to-event models for seed germination",
+      "journal": "European journal of agronomy.",
+      "authors": [
+        "Onofri A, Benincasa P, Mesgaran MB, Ritz C."
+      ],
+      "doi": "10.1016/j.eja.2018.08.011",
+      "compute": "CPU",
+      "validated_on": "2026-12-20",
+      "demonstration": "Fit the paper's HTTEM hydrothermal-time-to-event model to the hordeum assay (Example 2) with the authors' pinned R packages on CPU; single-example scope, not a full-paper benchmark.",
+      "semantic_tags": [
+        "modality:thermal",
+        "organ:seed",
+        "task:physiology",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "HTTEM fit to hordeum: observed cumulative germination (red) vs model prediction (black) across 6 temperatures x 6 water potentials",
+        "caption": "HTTEM fit to hordeum: observed cumulative germination (red) vs model prediction (black) across 6 temperatures x 6 water potentials"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
