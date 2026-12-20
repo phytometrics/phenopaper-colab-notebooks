@@ -26322,6 +26322,44 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-3ece9b7f2c5fc79ab10c45cebee6a435",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "FvCB-augmented machine learning surrogate for coupled C3 leaf gas exchange",
+      "journal": "Frontiers in Plant Science",
+      "authors": [
+        "Jiyong Lee",
+        "Kyungdahm Yun"
+      ],
+      "doi": "10.3389/fpls.2026.1924486",
+      "compute": "CPU",
+      "validated_on": "2026-12-20",
+      "demonstration": "Re-scores all 20 deposited replicate-1 CatBoost models on the deposited 1,000,000-row test design and runs the authors' unmodified NMAE/regime diagnostic scripts (Zenodo-only path); replicate 2-5 means and the field/ONNX chains remain out of scope.",
+      "semantic_tags": [
+        "environment:field",
+        "organ:leaf",
+        "organ:root",
+        "organ:whole_plant",
+        "trait:photosynthesis",
+        "trait:temperature",
+        "trait:water_status"
+      ],
+      "preview": {
+        "alt": "Measured NRMSE (%) of the FvCB-augmented surrogate versus training-set size for Anet, gs, Ci and Tleaf on the deposited 1M-row test design (replicate 1; notebook-created plot, paper Figure 2 counterpart).",
+        "caption": "Measured NRMSE (%) of the FvCB-augmented surrogate versus training-set size for Anet, gs, Ci and Tleaf on the deposited 1M-row test design (replicate 1; notebook-created plot, paper Figure 2 counterpart)."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
