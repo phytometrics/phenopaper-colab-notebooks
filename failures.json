@@ -2,6 +2,37 @@
   "schema_version": 1,
   "failures": [
     {
+      "public_id": "p-aa39f7253d3610a36cd5ccbb9a726505",
+      "title": "Phenomic and genomic prediction of agronomic and quality traits in bread wheat across contrasting environments.",
+      "journal": "Frontiers in plant science",
+      "authors": [
+        "Fania F, Esposito S, Puglisi D, Spadanuda P, Angione G, Colella I, Pecorella I, Moreau L, Rincent R, Pecchioni N, De Vita P."
+      ],
+      "investigation_run_id": "p-aa39f7253d3610a36cd5ccbb9a726505-20261220T192507Z-192310",
+      "run_id": "p-aa39f7253d3610a36cd5ccbb9a726505-20261220T194847Z",
+      "status": "failed",
+      "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-12-20T20:06:44.332Z] EOF | [2026-12-20T20:06:44.332Z] ls -la failed | [2026-12-20T20:06:44.332Z] Error: The user rejected permission to use this specific tool call. | Required queue-result.json is unavailable or invalid: FileNotFoundError",
+      "created_on": "2026-12-21"
+    },
+    {
+      "public_id": "p-ebee66314b246d259ca931085769ac0f",
+      "title": "An Offline-First Mobile Framework for Segmentation-Based Diagnosis of Solanaceae Crop Diseases",
+      "journal": "Journal of Imaging",
+      "authors": [
+        "Dunia Pineda Medina",
+        "Mino Sportelli",
+        "Ileana Miranda Cabrera",
+        "Stefano Giordano",
+        "Antonino Crivello"
+      ],
+      "investigation_run_id": "p-ebee66314b246d259ca931085769ac0f-20261218T160927Z-1401925",
+      "run_id": "p-ebee66314b246d259ca931085769ac0f-20261218T185953Z",
+      "status": "failed",
+      "reason": "Two full fresh-CPU runs completed; all scientific cells passed (TFLite Model B 62.2% accuracy = paper 62.2%, 97.6% argmax agreement with author pred_B_test.csv, author-CSV stats recompute matches Section 4.2 exactly). Remaining blocker: two cosmetic pandas column-name bugs ('true' vs 'true_tflite') in the comparison/export cells; repaired source built and statically validated but the three-session Colab budget for this invocation is exhausted, so a fresh top-to-bottom validation is still required (resume_run_dir:runs/p-ebee66314b246d259ca931085769ac0f-20261218T185953Z).",
+      "created_on": "2026-12-19",
+      "notebook_path": "notebooks/unverified/p-ebee66314b246d259ca931085769ac0f.ipynb"
+    },
+    {
       "public_id": "p-9411c460545ef2d8274df1d55e4b84e4",
       "title": "p-9411c460545ef2d8274df1d55e4b84e4",
       "journal": null,
@@ -2146,24 +2177,6 @@
         "Kalhari Manawasinghe",
         "Karen Tanino"
       ]
-    },
-    {
-      "public_id": "p-ebee66314b246d259ca931085769ac0f",
-      "title": "An Offline-First Mobile Framework for Segmentation-Based Diagnosis of Solanaceae Crop Diseases",
-      "journal": "Journal of Imaging",
-      "authors": [
-        "Dunia Pineda Medina",
-        "Mino Sportelli",
-        "Ileana Miranda Cabrera",
-        "Stefano Giordano",
-        "Antonino Crivello"
-      ],
-      "investigation_run_id": "p-ebee66314b246d259ca931085769ac0f-20261218T160927Z-1401925",
-      "run_id": "p-ebee66314b246d259ca931085769ac0f-20261218T185953Z",
-      "status": "failed",
-      "reason": "Two full fresh-CPU runs completed; all scientific cells passed (TFLite Model B 62.2% accuracy = paper 62.2%, 97.6% argmax agreement with author pred_B_test.csv, author-CSV stats recompute matches Section 4.2 exactly). Remaining blocker: two cosmetic pandas column-name bugs ('true' vs 'true_tflite') in the comparison/export cells; repaired source built and statically validated but the three-session Colab budget for this invocation is exhausted, so a fresh top-to-bottom validation is still required (resume_run_dir:runs/p-ebee66314b246d259ca931085769ac0f-20261218T185953Z).",
-      "created_on": "2026-12-19",
-      "notebook_path": "notebooks/unverified/p-ebee66314b246d259ca931085769ac0f.ipynb"
     }
   ]
 }
