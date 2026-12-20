@@ -26360,6 +26360,41 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-bae2d10531f4e7211983c0877eb08260",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Segmenting Crop Residue, Canopy, and Soil in Field Images: An Open Dataset and the Stover Tool",
+      "journal": "Wiley",
+      "authors": [
+        "Andres Patrignani",
+        "Mohammad Bisheh",
+        "Dishan Nahitiya"
+      ],
+      "doi": "10.22541/essoar.15010651/v2",
+      "compute": "CPU",
+      "validated_on": "2026-12-20",
+      "demonstration": "Runs the authors' stover Python inference with the paper's U-Net model v1.0 on 100 labeled sample images, comparing predicted residue/canopy/soil cover and pixel classes against ground-truth labels (97.43% pixel accuracy); not the paper's 526-image test split and uses revised labels.",
+      "semantic_tags": [
+        "environment:field",
+        "organ:whole_plant",
+        "task:classification"
+      ],
+      "preview": {
+        "alt": "Input field photos (image_0050/0100/0150) with their ground-truth labels colorized in the author palette (soil maroon, canopy green, residue yellow)",
+        "caption": "Input field photos (image_0050/0100/0150) with their ground-truth labels colorized in the author palette (soil maroon, canopy green, residue yellow)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
