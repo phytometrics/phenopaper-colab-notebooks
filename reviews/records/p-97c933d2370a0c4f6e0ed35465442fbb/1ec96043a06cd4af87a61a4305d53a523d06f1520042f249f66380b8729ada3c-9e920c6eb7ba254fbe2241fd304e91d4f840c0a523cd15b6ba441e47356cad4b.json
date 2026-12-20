@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-97c933d2370a0c4f6e0ed35465442fbb",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1ec96043a06cd4af87a61a4305d53a523d06f1520042f249f66380b8729ada3c",
+  "preview_sha256": "f58a5bc84e824dc02dfba8099438ae8a29b363f4e4cd2b43aa96e0aea474e6a4",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved Colab outputs support a real run of one author analysis branch, beyond an execution check but not a paper performance reproduction. All nine listed diagnostic references match at printed precision. The broader reference and inference claims remain unverified, and the thumbnail needs revision.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          15,
+          17,
+          19,
+          23
+        ],
+        "evidence": "The thumbnail and three present-island diagnostics are visible. The fourth PNG in cell 15 was saved but omitted from the attachments. Later cells report plots, but their image bytes are not supplied, so visual coverage of the palaeo and transformed models cannot be verified.",
+        "change": "Attach safely decodable outputs for both island configurations and the transformed refit, with captions naming the model and distinguishing observations, fitted values, residuals, and diagnostic labels.",
+        "acceptance": "Representative plots for all three Poisson fits are viewable and traceable to their generating cells, with plotted quantities and labels identified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          15,
+          18,
+          19,
+          22,
+          23
+        ],
+        "evidence": "The thumbnail titles are clipped, the count axes use variable names, and the visible residual scatterplots label the predictor x1. The thumbnail shows only SDP33 and uses the untransformed palaeo fit despite its RESET result. The lines alone do not establish non-significance.",
+        "change": "Shorten titles, label predictors and island counts explicitly, distinguish points from conditional fitted means, and show uncertainty. Include the transformed palaeo fit and clarify what the SDP33 panels do and do not show about SDP21.",
+        "acceptance": "The thumbnail is legible at preview size, identifies units and model variants, and distinguishes observations from fits. Any inference is supported by reported tests, not by visual slope alone."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          7,
+          15,
+          17,
+          19,
+          21,
+          24,
+          25,
+          26
+        ],
+        "evidence": "Nine listed diagnostic values and the Tukey power match the notebook references, but dispersion references are not shown and some model evidence is clipped. No paper passage is supplied to verify the conclusion. This is full-sample inference; a holdout split is not required.",
+        "change": "Inventory the pinned reference comments, pair each with its computed result, and publish unclipped coefficient tests, null and fitted deviances, and convergence for each model. Document any stochastic diagnostics and link the inference to a supplied paper passage or narrow the claim.",
+        "acceptance": "Every claimed reference is traceable and matches at stated precision, or the claim is limited to verified values. Complete outputs support the stated inference, and any claimed agreement with the paper is backed by a supplied passage."
+      }
+    ]
+  }
+}

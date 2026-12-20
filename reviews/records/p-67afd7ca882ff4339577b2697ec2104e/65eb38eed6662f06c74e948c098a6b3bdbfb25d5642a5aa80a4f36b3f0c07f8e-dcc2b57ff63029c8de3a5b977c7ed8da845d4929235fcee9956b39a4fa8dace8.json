@@ -1,0 +1,77 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-67afd7ca882ff4339577b2697ec2104e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "65eb38eed6662f06c74e948c098a6b3bdbfb25d5642a5aa80a4f36b3f0c07f8e",
+  "preview_sha256": "5c9b3117b80b5f0bf6b015fc5cfac342971fc85a0eda6cf1de4b1a12c107868c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support an inference demo on six author photos with one detailed example, not a paper performance reproduction. The download does not fetch the declared commit directly, the results are not tied to the current run, and the saved overlay could not be inspected. No paper passages were supplied to verify method fidelity.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          8,
+          12
+        ],
+        "evidence": "Cell 6 clones the branch tip and checks out main before asserting the expected commit, so a branch update can break setup. Cell 8 checks the tree blob identifier and local file size, not the hash of the local bytes passed to the legacy checkpoint loader. Detectron2 is fetched without a revision pin.",
+        "change": "Fetch and check out the exact author commit, verify the local checkpoint and photo bytes against their expected blob hashes before inference, and pin the Detectron2 revision.",
+        "acceptance": "A clean runtime fetches the exact revisions without relying on the current main branch tip, verifies the downloaded file bytes, and completes inference."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          2,
+          14,
+          16,
+          18,
+          23
+        ],
+        "evidence": "Cell 14 saves the command but no completion log or elapsed time. Cell 16 reads the last directory in lexicographic order, which can select prior artifacts. Workbook values are read by code rather than hardcoded, but the saved evidence does not establish a fresh run or substantiate both CPU and T4 timing claims.",
+        "change": "Use a fresh output directory for each run, read only its artifacts, and check that all six input names occur exactly once and that the detailed table agrees with its summary count. Save elapsed time per claimed runtime or narrow the validation claim.",
+        "acceptance": "Saved outputs tie all six summary rows and the detailed example to the current inference process, preserve photo names in the CSV, and substantiate each retained runtime claim."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          8,
+          10,
+          17,
+          19,
+          20
+        ],
+        "evidence": "The attached input montage shows all six author samples, and the first is selected deterministically for detail. The notebook distinguishes predictions from reference annotations. The saved cell 20 overlay was not available as a decodable attachment, so its rendering cannot be verified from the thumbnail.",
+        "change": "Attach a decodable copy of the saved cell 20 figure with a close view of the predicted boxes, and keep the sample selection and absence of reference annotations explicit.",
+        "acceptance": "The attachment visibly pairs the same author input with its run-generated prediction overlay, with rotated boxes distinguishable and no suggestion that they are reference annotations."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          20,
+          22
+        ],
+        "evidence": "The thumbnail identifies input and prediction, but at the supplied size the panels look nearly alike and rotated boxes are hard to distinguish. The histogram labels millimeters and seed counts, but separate automatic bin edges give the two series different bin widths.",
+        "change": "Use a legible prediction crop in the thumbnail and plot both histograms with shared bin edges or otherwise make the count comparison explicit.",
+        "acceptance": "At thumbnail size the prediction overlay is visibly different from the input, and the histogram compares seed counts on the same measurement intervals with units and series labels retained."
+      }
+    ]
+  }
+}
