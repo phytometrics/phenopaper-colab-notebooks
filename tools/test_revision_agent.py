@@ -38,6 +38,7 @@ class AgentRevisionTest(unittest.TestCase):
 
         def edit(root, opencode, prompt):
             calls.append(prompt)
+            self.assertEqual((root/"targets.txt").exists(), len(calls) == 1)
             (root/"cells"/"cell-0001.txt").write_text("print(2)" if len(calls)==1 else "print(3)")
 
         def check(candidate):
@@ -72,6 +73,10 @@ class AgentRevisionTest(unittest.TestCase):
         def edit(root, opencode, prompt):
             packet = json.loads((root/"findings.json").read_text())
             self.assertEqual(packet["current_from"], 1)
+            snapshot = (root/"targets.txt").read_text()
+            self.assertIn("Explain the sum.", snapshot)
+            self.assertNotIn("requests.get", snapshot)
+            self.assertNotIn("%%bash", snapshot)
             self.assertEqual(packet["cells"][1]["preserve_lines"], [[1, 1], [2, 3]])
             self.assertTrue(packet["cells"][2]["read_only"])
             (root/"cells"/"cell-0000.txt").write_text("Explain the example.")
