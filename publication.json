@@ -26279,6 +26279,49 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-bc60d74bef19068c8c1bddbf5dcbc647",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Multi Sensor High-Throughput Phenotyping Dataset of Hydroponic Lettuce under Variable Fertigation Conditions",
+      "journal": null,
+      "authors": [
+        "Rodrigues L, Terra F, Rodrigues P, Moreira G, Oliveira F, Moura P, Santos FNd, Cunha M."
+      ],
+      "doi": "10.21203/rs.3.rs-12152827/v1",
+      "compute": "CPU",
+      "validated_on": "2026-12-20",
+      "demonstration": "Compiles the Zenodo deposit's FAIR tabular reference records (SPAD, fluorometer JIP-test, manual morphology) for the 50G fertigation treatment and links them to plant-level AS7341 reflectance at 42 DAT via HTTP-range selective extraction of the 39.1 GB archive; single treatment only, nutritional composition is absent from the deposit.",
+      "semantic_tags": [
+        "crop:lettuce",
+        "environment:field",
+        "environment:greenhouse",
+        "environment:growth_chamber",
+        "modality:fluorescence",
+        "modality:multimodal",
+        "modality:spectral",
+        "organ:leaf",
+        "organ:whole_plant",
+        "task:morphology",
+        "trait:architecture",
+        "trait:photosynthesis",
+        "trait:pigment_color"
+      ],
+      "preview": {
+        "alt": "50G treatment: per-plant manual morphology (height, diameter) and SPAD index vs days after transplant, compiled from the deposited IoT4Lettuce tables",
+        "caption": "50G treatment: per-plant manual morphology (height, diameter) and SPAD index vs days after transplant, compiled from the deposited IoT4Lettuce tables"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
