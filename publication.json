@@ -26427,6 +26427,41 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-aa39f7253d3610a36cd5ccbb9a726505",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Phenomic and genomic prediction of agronomic and quality traits in bread wheat across contrasting environments.",
+      "journal": "Frontiers in plant science",
+      "authors": [
+        "Fania F, Esposito S, Puglisi D, Spadanuda P, Angione G, Colella I, Pecorella I, Moreau L, Rincent R, Pecchioni N, De Vita P."
+      ],
+      "doi": "10.3389/fpls.2026.1987458",
+      "compute": "CPU",
+      "validated_on": "2026-12-21",
+      "demonstration": "Scenario-1 within-environment GP vs PP vs GP+PP prediction of heading date (BBCH59, deposited as GDD) for 162 wheat RILs in 2022 with 80/20 CV x10: PP (r=0.66) and GP+PP (r=0.67) far exceed GP (r=0.24), matching the paper's qualitative finding; the paper's GPC/GPD traits are absent from its cited Figshare deposit, so those published accuracies remain unreproduced.",
+      "semantic_tags": [
+        "crop:wheat",
+        "modality:spectroscopy",
+        "organ:seed",
+        "trait:plant_height",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Scenario-1 prediction accuracy (Pearson r, mean+-sd over 10 paired 80/20 CV replicates) for heading date (HD) and BBCH30 in the RIL population, 2022: phenomic (PP) and combined (GP+PP) models clearly outperform genomic (GP).",
+        "caption": "Scenario-1 prediction accuracy (Pearson r, mean+-sd over 10 paired 80/20 CV replicates) for heading date (HD) and BBCH30 in the RIL population, 2022: phenomic (PP) and combined (GP+PP) models clearly outperform genomic (GP)."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
