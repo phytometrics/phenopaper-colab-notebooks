@@ -26395,6 +26395,38 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-2438ab145e3e5a208a6ee90bd39e7e9a",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "An LED-based multi-actinic illumination system for the high throughput study of photosynthetic light responses.",
+      "journal": "PeerJ",
+      "authors": [
+        "Serôdio J, Schmidt W, Frommlet JC, Christa G, Nitschke MR."
+      ],
+      "doi": "10.7717/peerj.5589",
+      "compute": "CPU",
+      "validated_on": "2026-12-21",
+      "demonstration": "Re-fits Eqs. (1)-(3) of Serodio et al. 2018 from the authors' released raw Fo/Fm workbook, recovering the published k_FvFm per species and the PSII photoinactivation yield Phi_PI (ratio 1.05-1.08 vs paper values); data analysis only, hardware and fluorescence measurement out of scope.",
+      "semantic_tags": [
+        "modality:fluorescence",
+        "trait:photosynthesis"
+      ],
+      "preview": {
+        "alt": "Fv/Fm recovery kinetics of 8 macroalgal species after 30-min high-light stress with Eq. (1) exponential fits, re-fitted from the authors' released raw data (Experiment 1)",
+        "caption": "Fv/Fm recovery kinetics of 8 macroalgal species after 30-min high-light stress with Eq. (1) exponential fits, re-fitted from the authors' released raw data (Experiment 1)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
