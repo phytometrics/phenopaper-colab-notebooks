@@ -62,6 +62,30 @@ class AgentRevisionTest(unittest.TestCase):
             with self.assertRaises(review_model.RevisionOutputError):
                 agent.read_edits(folder, {0:"old"})
 
+    def test_guidance_matches_gate_and_distinguishes_current_findings(self):
+        doc = json.loads(self.notebook())
+        doc["cells"][1]["source"] = ["!pip install example\nrequests.get(\n    url)\nprint(2)"]
+        doc["cells"].append({"cell_type": "code", "source": ["%%bash\ntrue"]})
+        data = json.dumps(doc).encode()
+        findings = [{"cells": [1]}, {"cells": [0, 2]}]
+
+        def edit(root, opencode, prompt):
+            packet = json.loads((root/"findings.json").read_text())
+            self.assertEqual(packet["current_from"], 1)
+            self.assertEqual(packet["cells"][1]["preserve_lines"], [[1, 1], [2, 3]])
+            self.assertTrue(packet["cells"][2]["read_only"])
+            (root/"cells"/"cell-0000.txt").write_text("Explain the example.")
+
+        agent.revise(data, findings, None, Path("/opencode"), current_from=1,
+            apply=quality.apply_edits, check=lambda candidate: None,
+            credential_pattern=quality.CREDENTIAL, run=edit)
+        cells, _, _ = quality.evidence(data)
+        prompt = quality.revision_prompt(cells, findings, current_from=1)
+        self.assertIn('"current_from": 1', prompt)
+        self.assertIn('"editable_cells": [0, 1]', prompt)
+        self.assertIn('"preserve_lines": [[1, 1], [2, 3]]', prompt)
+        self.assertTrue(prompt.endswith('"unresolved": []}'))
+
     def test_private_text_never_reaches_agent(self):
         with self.assertRaises(review_model.RevisionOutputError):
             agent.revise(self.notebook(), [{"cells":[1], "secret":"secret-fixture"}], None,

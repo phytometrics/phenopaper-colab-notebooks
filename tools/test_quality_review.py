@@ -237,6 +237,22 @@ class IndependentQualityTest(unittest.TestCase):
         self.assertEqual(edited, [1])
         self.assertEqual(json.loads(source)["cells"][1]["execution_count"], 1)
 
+    def test_large_review_keeps_sources_and_checks_before_clipping(self):
+        row = {"source": "print(42)", "outputs": ["start" + "a"*5000 + "end"]}
+        with patch.object(quality, "MAX_PROMPT", len(quality.RUBRIC_PROMPT.encode()) + 400):
+            packet = {"notebook": [row]}
+            text = quality.fit_review_prompt(packet)
+            self.assertIn("print(42)", text)
+            self.assertIn("start", text)
+            self.assertIn("end", text)
+            self.assertIn("saved output clipped", text)
+            row["outputs"] = ["x"*1000 + " Bearer " + "a"*20 + " " + "y"*1000]
+            with self.assertRaisesRegex(ValueError, "possible credentials"):
+                quality.fit_review_prompt(packet)
+            row.update(source="x"*1000, outputs=[])
+            with self.assertRaisesRegex(ValueError, "byte limit"):
+                quality.fit_review_prompt(packet)
+
     def test_numbered_patch_changes_the_selected_repeated_line(self):
         source = nb("print(1)\r\nprint(1)\r\nprint(3)")
         findings = result(True)["findings"]
