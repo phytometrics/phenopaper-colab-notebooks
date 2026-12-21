@@ -1,0 +1,85 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-739793d2399e728d5daa8a1b195b2269",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "056f56e5f07ae694b4375deb1dbc4db91459b8c89c6c2639d1d080a22d61ff06",
+  "preview_sha256": "2aee2b23bc573f2afafc612b12b7e6d90a44246c65be79318365cf5c0b1836f7",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a runnable single-plot workflow, not paper-level performance reproduction. Both crown-volume medians are zero after swapping reference columns, but individual values differ and the Hegyi values are not benchmarked. No paper passage was supplied to verify method fidelity. The hull and final map PNGs were saved but not attached for direct review.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          15,
+          19,
+          27,
+          28,
+          29,
+          34
+        ],
+        "evidence": "The pinned point cloud feeds real R calculations, and all 335 tree IDs overlap. The clipped comparison shows zero median absolute error in both volume metrics after swapping the reference labels, but visible rows differ. No paper passage verifies the method, and the zero medians do not establish per-tree agreement.",
+        "change": "Substantiate the reference column swap and cite the relevant paper section. Assert a complete one-to-one join and report finite error counts, upper-tail and maximum errors in cubic metres, and results against declared tolerances.",
+        "acceptance": "Saved results document the column mapping, show complete one-to-one coverage and error summaries against stated tolerances, and limit paper-fidelity claims to what the cited passage supports."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          30,
+          31,
+          34
+        ],
+        "evidence": "The Hegyi stage calculates values for 335 trees and retains 320. The prose says one outlier was removed, but the saved counts imply fifteen exclusions. The author GeoJSON has no Hegyi field, and matching the prefilter count does not validate the index values.",
+        "change": "Correct the exclusion narrative and report why each tree was dropped. Check per-tree Hegyi values against author output if available, or use an independent calculation and label it a functional check rather than author agreement.",
+        "acceptance": "Saved output reconciles the prefilter and postfilter counts and reports a value-level check with its comparator and tolerance. The notebook does not claim author agreement for unbenchmarked values."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          0,
+          10,
+          11,
+          13,
+          17,
+          21,
+          25,
+          33
+        ],
+        "evidence": "The attached plots show the bundled input and algorithm outputs, not field annotations or evidence of representativeness beyond one plot. The input count and density differ from the preview expectations. The hull and map PNG outputs were saved but not attached, so their renderings were not inspected. The thumbnail is separate evidence.",
+        "change": "Provide safely decodable copies of the saved hull and map outputs. Identify the source, plot, and role of each image, and reconcile the preview expectations with the observed count and bounding-box density.",
+        "acceptance": "Both saved figures are inspectable and traceable to the bundled plot. Captions distinguish input from derived output, state the single-plot limit, and explain the reported point counts and density."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          17,
+          21,
+          25,
+          32,
+          33
+        ],
+        "evidence": "The input height colors lack a scale, and the CHM color scale lacks height units. The relevant competition-map thumbnail clips its legend at the left edge. The hull code overlays convex triangles in the input panel and includes convex-selected triangles in the purported concave panel.",
+        "change": "Label height and coordinate scales in metres and keep the thumbnail legend fully visible. Make the first hull panel points only and verify each hull panel selects the intended alpha boundary. Use the same axis limits and aspect for all three panels.",
+        "acceptance": "Saved figures and the thumbnail have readable, unclipped labels and applicable units. The hull comparison visibly separates input points, convex boundary, and concave boundary on common scales, with boundary selection verified."
+      }
+    ]
+  }
+}

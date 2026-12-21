@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-aa39f7253d3610a36cd5ccbb9a726505",
+  "source_commit": "ee15649b88aef91699543de2a56157c93c306e45",
+  "notebook_sha256": "952db55c2b7b2617dd443c20876b02ec5304be19ba36a7f22108200178c188ac",
+  "preview_sha256": "0da38dae872dc888bdaaee44e554017cc3f8a90a073df19e10b19e8ff8833a0a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support an executed heading date comparison in growing degree days. PP and GP plus PP outperform GP in this run. This goes beyond an execution check but does not reproduce paper performance. The input preview is misleading, and the claimed agreement with Table 2 cannot be independently verified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          14
+        ],
+        "evidence": "The attached input preview plots the first rows of the unfiltered NIR file. A trace labeled genotype looks like wavelength metadata and dominates the scale. The displayed IDs are not restricted to the matched RIL cohort. This is a predictor preview, not annotations or predictions.",
+        "change": "Check the file structure, remove metadata rows from the preview, and select spectra from the same matched 2022 RIL cohort used for fitting. State how examples were selected.",
+        "acceptance": "An attached preview shows identifiable spectra from the matched cohort, excludes metadata traces, discloses the selection rule, and labels the curves as model inputs."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          21,
+          22
+        ],
+        "evidence": "The dominant trace flattens the actual spectra in the preview. The results thumbnail meaningfully shows model ordering and labels Pearson r, but does not define the whiskers or identify heading date as measured in growing degree days. The full size cell 22 PNG was not available for inspection.",
+        "change": "Use a scale that resolves the spectra and label the horizontal axis with verified wavelength units or as a feature index. Define the whiskers as across split standard deviations and identify the heading date outcome in the results figure.",
+        "acceptance": "Attach readable previews and results figures. The spectra are distinguishable, axis units are justified, and the thumbnail identifies the outcome, metric, spread, and notebook versus paper comparison."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          15,
+          16,
+          17,
+          18,
+          20,
+          22,
+          25
+        ],
+        "evidence": "Code uses ten seeded paired splits, masks held out outcomes, and compares held out Pearson r against GP. Kernels use predictors from the full cohort. The saved log is clipped, and Methods 2.3, 2.6, 2.7, Supplement Table S3, and Table 2 were not supplied to verify the claimed method or qualitative match.",
+        "change": "Supply the cited passages and complete per split results. Document the full cohort kernel construction and whether it matches the paper. Present the reported ordering as a notebook result unless the paper comparison can be verified.",
+        "acceptance": "The complete split results reconcile with the summary, cited excerpts substantiate the trait and model comparison, and the notebook clearly distinguishes the adapted analysis from paper performance and from the unreproduced quality traits."
+      }
+    ]
+  }
+}

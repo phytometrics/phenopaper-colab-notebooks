@@ -1,0 +1,72 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-91bdfd332c1f55db2a44b47f989ce995",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "66db342ae404d837962ea9994a3d01d5b4d178b625f7f8b6b8b654bcad71388a",
+  "preview_sha256": "a84a8a1f0c6ee7bb41c69635d570c6298ccdba103f6d0ce54cf390a174c9e9fc",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support an end-to-end didactic run with real training, inference, and clustering. They do not establish exact tutorial parity or paper performance. The prediction thumbnail is visible, but the final notebook overlay could not be inspected directly.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          0,
+          4,
+          8,
+          9,
+          11
+        ],
+        "evidence": "The attached patch grid and raw demo image are labeled and traceable to the archive. Cell 0 associates the checksum and size with the demo JPEG, but cell 4 verifies the ZIP. Some sampled negative patches include scale-bar fragments, and the balanced preview does not show the class imbalance.",
+        "change": "Attribute the checksum and size to the ZIP. Describe the grid as a class-balanced illustration and note the visible scale-bar fragments without inferring their prevalence.",
+        "acceptance": "Provenance distinguishes archive metadata from image metadata, and the preview caption states what the sample does and does not represent."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          21,
+          25,
+          26,
+          27
+        ],
+        "evidence": "The raw micrograph and loss plot are visible, and the thumbnail gives a meaningful preview on the same micrograph. Cell 27 has a saved figure record and CSV log, but its PNG is not attached for direct inspection. The thumbnail title counts stomata without explicitly calling them predictions.",
+        "change": "Supply a safely decodable copy of the saved overlay. Label the markers and count as model predictions, retain the input scale bar, and state that no ground-truth overlay is shown.",
+        "acceptance": "The attached cell output can be compared with the raw input and thumbnail. Its markers, count, and pixel coordinate convention agree with the exported predictions, and readers cannot mistake the markers for annotations."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          12,
+          13,
+          14,
+          15,
+          16,
+          18,
+          19,
+          21,
+          22,
+          28
+        ],
+        "evidence": "The split and generator seed are documented, but model randomness is not seeded. The loss plot supports the reported fifty-epoch run despite the clipped log. Validation accuracy has no majority-class baseline, the documented trainable count disagrees with the model summary, and no supplied source excerpt verifies exact tutorial parity.",
+        "change": "Report the majority-class baseline and observed validation metrics together, disclose or control model randomness, correct the parameter count, and supply pinned tutorial excerpts or qualify the parity claim.",
+        "acceptance": "A compact saved summary shows split counts, seed coverage, completed epochs, validation metrics beside the baseline, and the correct trainable count. Any retained parity claim is source-backed, and patch accuracy is not presented as detection accuracy."
+      }
+    ]
+  }
+}

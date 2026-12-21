@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2922976c00ffd75741d4007705a69f4c",
+  "source_commit": "43ee44c1e3403b4067cc318d66bfef0620c21b25",
+  "notebook_sha256": "3034251a1a26540ef7a0e79ea8fae4f403dae2ec5e41fd3c67fcf6ff521f499a",
+  "preview_sha256": "4cff04e66e5197f58abd1ecf95ce95200413a332dde643cc412051974c69bba9",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes a release audit and a six-frame mask check, not a performance reproduction. Saved outputs document useful checks, but split totals do not establish partition integrity, and the paper claims cannot be verified from the supplied material. Baseline training is out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          12,
+          14,
+          32,
+          34
+        ],
+        "evidence": "The split audit checks row totals, distinct stem count, and block exclusivity, but not exact manifest membership or whether instance and crop rows follow their parent frames. The YOLO export repeats three hundred twelve stems across directories and is not equivalent to the canonical split.",
+        "change": "Check exact manifest coverage and unique split membership, reconcile instance and crop rows with their parent frames, and make the distinction between canonical tables and the YOLO export explicit in the final summary.",
+        "acceptance": "An unclipped clean-run report shows no missing, extra, or multiply assigned canonical frame IDs and no misplaced instance or crop rows. Report YOLO directory overlap separately."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          10,
+          13,
+          14,
+          20,
+          34,
+          35
+        ],
+        "evidence": "The code recomputes mask metrics and checks them against the release table, but the per-frame output is clipped. No passages from Methods – Recommended data split or Technical Validation were supplied, so agreement with the paper is unverified.",
+        "change": "Provide the cited passages and an unclipped audit report with computed and reference values. If the passages remain unavailable, limit the claims to checks against the release artifacts.",
+        "acceptance": "All six sampled frames show computed and manifest values side by side, with checksum coverage stated accurately. Any retained paper claim is supported by a supplied passage and a matching recomputation."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          16,
+          24,
+          25,
+          26,
+          28
+        ],
+        "evidence": "The thumbnail and attached UAV preview show deterministic examples from both modalities. The yellow boxes are released annotations, not predictions. The middle panels are labeled as released semantic maps, but the code reconstructs them from binary masks. The separate mobile PNG was not inspected.",
+        "change": "Label the overlays as reconstructions from released binary masks, or verify them against the distributed semantic maps before claiming equivalence. Keep both previews labeled as examples, not representative samples.",
+        "acceptance": "Both previews identify the released input, the source of the semantic overlay, and the reference boxes. Any claim of equivalence to a released semantic map is backed by a comparison."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          22,
+          26,
+          28,
+          30
+        ],
+        "evidence": "The class chart labels counts and splits, and the thumbnail is relevant to the audit. At the supplied size, preview headings run together and the mask colors have no class key. The image-quality table does not explain its scales or units.",
+        "change": "Shorten panel headings, move frame details into a caption, add a ripeness color key, and document the scales and units for the image-quality metrics.",
+        "acceptance": "At thumbnail size, the input, mask overlay, and reference boxes are easy to distinguish. Full-size previews identify the mask colors, and the quality table states the scales and units needed to compare the two frames."
+      }
+    ]
+  }
+}

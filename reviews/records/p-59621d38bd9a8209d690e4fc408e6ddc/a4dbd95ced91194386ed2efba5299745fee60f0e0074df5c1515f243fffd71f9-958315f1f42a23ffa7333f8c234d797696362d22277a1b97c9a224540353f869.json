@@ -1,0 +1,69 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-59621d38bd9a8209d690e4fc408e6ddc",
+  "source_commit": "9778bfb26d98c88d819577cd0ec783ffeb9536f6",
+  "notebook_sha256": "a4dbd95ced91194386ed2efba5299745fee60f0e0074df5c1515f243fffd71f9",
+  "preview_sha256": "b2111f0d5a93b6ff4954327afa4386ebcea493bbb45d60bbe1608f2ecbecbefa",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs report a complete manifest download, a checksum count, a data-driven 18-scene mass recalculation, and one G03 inference. This goes beyond an execution check but is not a detector performance reproduction. Fix image provenance and run reporting, and supply the paper evidence needed to verify the claimed match.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          8,
+          10,
+          20,
+          26
+        ],
+        "evidence": "The saved CPU run reports no missing downloads and a zero verifier exit code. The downloader still extracts a fallback key before it is needed, prediction does not receive the selected device, and the exported checksum result is a fixed string rather than a value parsed from the verifier.",
+        "change": "Initialize the fallback only when needed, pass the selected device to prediction and record the actual device, and populate the checksum record from the verifier output.",
+        "acceptance": "A fresh Run all saves a complete download and verifier report. The exported count matches the verifier and manifest, and the logged device matches the device used for inference."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          17,
+          18,
+          19,
+          23,
+          27
+        ],
+        "evidence": "Cell 18 computes metrics from release data rather than printing only constants. Cell 10 is clipped, the imported verifier source is not supplied, and the paper passages are unavailable. The saved results do not independently establish agreement with Table 6, Section 2.4, Section 3.2, or the claimed inference protocol.",
+        "change": "Supply the verifier source and full saved report, plus the relevant paper excerpts and locators. Otherwise describe the result as a match to notebook-stated reference values and qualify the unverified protocol and paper claims.",
+        "acceptance": "The supplied evidence supports each retained claim about checksum coverage, estimator behavior, protocol, and paper agreement. The scene metrics are described as matching at the reported precision."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          15,
+          16,
+          21,
+          22,
+          24
+        ],
+        "evidence": "Cell 14 pairs sorted lists and checks label counts for nine photos, not all 162. Equal counts cannot establish image identity. The selected frame is far and unoccluded, so fruit count alone does not establish that it is hardest or representative. The G03 overlay is attached, but no cell 16 PNG was supplied for inspection.",
+        "change": "Join release images, labels, and saved detections using authoritative identifiers. Show the raw frame beside labeled annotation, saved G05, and live G03 views. Describe the frame as one deterministic example and report detection count separately from any matched fruit count.",
+        "acceptance": "Saved outputs demonstrate unambiguous joins for the claimed coverage and include decodable, labeled views of the same frame. The notebook makes no unsupported difficulty, representativeness, or detection matching claims."
+      }
+    ]
+  }
+}

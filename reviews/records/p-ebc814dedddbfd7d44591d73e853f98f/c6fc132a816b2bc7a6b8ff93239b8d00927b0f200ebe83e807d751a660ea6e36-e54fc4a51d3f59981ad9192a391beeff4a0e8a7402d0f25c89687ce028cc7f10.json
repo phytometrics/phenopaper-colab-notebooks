@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ebc814dedddbfd7d44591d73e853f98f",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c6fc132a816b2bc7a6b8ff93239b8d00927b0f200ebe83e807d751a660ea6e36",
+  "preview_sha256": "5ba3b9b94c58b440136ed2ec7d14ef7dd848bfdeda6a7fcf4ba4774fa7e1c16a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook applies released coefficients without retraining and shows computed metrics consistent with its stated vignette reference. This is not a reproduction of paper performance. The Angers row check does not establish correct pairing, the spectra band is mislabeled, and the supplied evidence does not independently verify the vignette reference or the saved validation plot.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          14,
+          16,
+          20
+        ],
+        "evidence": "Cell 10 drops incomplete Angers spectra and metadata separately, then checks only that the row counts match. Different rows can be dropped from each table without failing that check, pairing predictions with the wrong observed values.",
+        "change": "Apply one shared filter to spectra and metadata, or explicitly match them by a unique source row identifier before prediction.",
+        "acceptance": "Saved output verifies identical source row identifiers in the same order before prediction and reports the recomputed sample count, RMSE, and R squared."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          4,
+          6,
+          8,
+          10,
+          14,
+          16,
+          19,
+          20,
+          21
+        ],
+        "evidence": "Real download and inference code is present. Cell 20 reads computed metrics rather than printing a fixed result, but setup and download logs are absent, cell 16 is clipped, and the author vignette reference is quoted without an inspectable source excerpt.",
+        "change": "Retain the clean CPU run logs and include the relevant pinned vignette excerpt with its locator. Keep the computed result distinct from the fixed reference.",
+        "acceptance": "The supplied outputs show successful setup and downloads, parsed dimensions, retained sample counts, and computed metrics. The vignette excerpt confirms the reference values and metric definitions used in the comparison."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          12,
+          17,
+          18
+        ],
+        "evidence": "The attached spectra figure summarizes pooled inputs. The thumbnail compares observations with predictions, but its source is not established by its appearance. The saved cell 18 PNG was present but omitted after preflight could not safely decode it, so it was not inspected.",
+        "change": "Attach a safely decodable copy of the saved validation plot and identify whether the thumbnail comes from this run or from the author vignette.",
+        "acceptance": "The validation plot is inspectable and traceable to the candidate run. The thumbnail source is explicit, and the figures distinguish input spectra, observed LMA, and predicted LMA."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          12
+        ],
+        "evidence": "The spectra plot labels wavelength and reflectance units, but its legend calls the shaded band a confidence interval and the English text calls it an interquartile range. The code draws the central ninety-five percent of observed reflectance values at each wavelength.",
+        "change": "Label the band as a pointwise central ninety-five percent empirical interval in the legend and both language descriptions.",
+        "acceptance": "The regenerated plot and accompanying text consistently distinguish the empirical spread of input spectra from uncertainty in the mean or in model predictions."
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-3ece9b7f2c5fc79ab10c45cebee6a435",
+  "source_commit": "13c11f0f368351ad21275aebcc0e5614560e9d58",
+  "notebook_sha256": "267edbd46da5ca19f2c4824379be75668730d1f996899fc27da552394fcfe88f",
+  "preview_sha256": "2d5323178cc012100cad474de11a3ff130888c84ec705766ab2262966bc5723e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support re-scoring all twenty deposited models and generating diagnostic tables for replicate one. This is more than an execution check, but it does not reproduce five-replicate performance. The Figure Four panel b summary is mislabeled, and exact agreement with the author evaluator remains unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          22,
+          26,
+          27
+        ],
+        "evidence": "Cell 27 labels its printed summary as regime composition and per-regime assimilation error by temperature, but prints only unweighted means grouped by regime. The visible temperature plot also has its highest assimilation error at the hottest plotted bin, distinct from the peak attributed to Sec. 3.3.",
+        "change": "Show the regime-by-temperature table with row counts or fractions and explicitly selected assimilation NMAE. Describe the observed replicate-one pattern separately from the reported paper pattern.",
+        "acceptance": "Saved output retains temperature bins, identifies the target and units, reports regime composition with a stated denominator, and accurately describes the visible peak."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          9,
+          12,
+          13,
+          16,
+          17,
+          19,
+          25
+        ],
+        "evidence": "Retraining and iteration matching are out of scope. The saved scores use the full test design, but the stated seed and exact Python-to-Julia equivalence are not independently demonstrated. The Sec. 3.1 comparison covers one five-replicate mean, and the deposited NMAE comparison for Sec. 3.2 is clipped. No paper passages were supplied.",
+        "change": "Verify the test split and seed against deposited metadata. Compare all model scores with a matching replicate-one reference or the author evaluator, and save the complete NMAE comparison with aggregate references clearly labeled.",
+        "acceptance": "Saved outputs identify the final-test split and seed, show per-model metric differences against a like-for-like reference with stated tolerances, and show all recomputed and deposited NMAE values without clipping."
+      }
+    ]
+  }
+}

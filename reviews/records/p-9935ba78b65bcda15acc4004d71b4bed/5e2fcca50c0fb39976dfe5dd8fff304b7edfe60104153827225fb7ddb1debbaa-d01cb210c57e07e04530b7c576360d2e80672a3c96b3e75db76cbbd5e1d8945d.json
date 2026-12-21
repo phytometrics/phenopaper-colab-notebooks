@@ -1,0 +1,61 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-9935ba78b65bcda15acc4004d71b4bed",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "5e2fcca50c0fb39976dfe5dd8fff304b7edfe60104153827225fb7ddb1debbaa",
+  "preview_sha256": "a6fdef0318dc82355e829f309401fa46b2254971f8f85a98c431e2a7c201391d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support execution of the pinned author scripts on released data. The thumbnail is meaningful, and the saved plots for Figures 5 and 6 are readable. The omitted Figure 2 PNG, clipped statistics, and unavailable paper passages prevent verification of the full declared subset.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          11,
+          13,
+          15
+        ],
+        "evidence": "Cell 15 records three rendered PNGs. The Figure 2 PNG was saved in the notebook but omitted from the attachments after preflight could not safely decode it. The thumbnail shows the air temperature comparison but does not establish that it came from that saved run.",
+        "change": "Attach a safely decodable export of the run-generated Figure 2 and identify the trial subset and the roles of the reported and independently measured temperatures.",
+        "acceptance": "The rendered Figure 2 is inspectable and traceable to the run, with the empty-chamber selection and plotted measurement roles documented for both instruments."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          0,
+          15
+        ],
+        "evidence": "The thumbnail has Celsius labels and identity and zero references. The attached Figure 5 and Figure 6 plots show labeled instrument comparisons, with Celsius and percent units respectively. The saved Figure 2 render and paper references for panel-by-panel comparison are unavailable.",
+        "change": "Supply the run-generated Figure 2 and compare all three renders with the corresponding paper figures, documenting any differences in panels, units, series, or reference lines.",
+        "acceptance": "Each generated plot can be checked against its paper counterpart for panel content, labels, units, and instrument comparisons, with any differences explained."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          13,
+          17,
+          18
+        ],
+        "evidence": "Cell 13 invokes the author routines, but the clipped statistics do not establish the Figure 5 mixed-model results or the claimed temperature-error maxima. Cell 17 shows reported versus corrected medians, not agreement with paper values. No predictive training claim requires a split or seed.",
+        "change": "Provide the complete statistics and a concise comparison to the paper for Figures 2, 5, and 6. Document trial selection, the mixed-model specification and fit status, and the error sign and correction reference.",
+        "acceptance": "Run outputs identify the observations used, show the mixed-model fit and key estimates, and match the cited paper values for the declared figures within stated tolerances or explain discrepancies."
+      }
+    ]
+  }
+}

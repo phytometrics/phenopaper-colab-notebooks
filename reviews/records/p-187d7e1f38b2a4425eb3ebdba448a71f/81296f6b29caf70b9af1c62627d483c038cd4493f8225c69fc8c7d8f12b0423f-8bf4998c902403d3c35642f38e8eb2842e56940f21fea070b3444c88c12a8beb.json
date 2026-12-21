@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-187d7e1f38b2a4425eb3ebdba448a71f",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "81296f6b29caf70b9af1c62627d483c038cd4493f8225c69fc8c7d8f12b0423f",
+  "preview_sha256": "2ba07c2c59a546d5d52858f739a25a82c8a948361e27f700d9dc6e68a06153a1",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The saved outputs support a CPU execution check of the estimator on synthetic inputs. They do not reproduce a paper experiment or verify its accuracy claims. The thumbnail clips the outside tree it is meant to illustrate, and the supplied evidence does not establish that the treelist matches the pinned documentation.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          3,
+          4,
+          5,
+          6,
+          10,
+          14
+        ],
+        "evidence": "The saved tables and CSV pipeline support actual computation rather than hardcoded results. The setup text says installation logs are streamed and both digests are verified, but cell 4 captures and truncates logs, and cell 6 only prints the SHA-256 digest.",
+        "change": "Describe the actual logging and digest checks, or implement the behavior the notebook promises.",
+        "acceptance": "Setup prose matches the runnable code, and saved outputs show the pinned source check and all three computed estimates."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          7,
+          8,
+          10,
+          12
+        ],
+        "evidence": "The thumbnail depicts synthetic inputs with tree IDs as annotations. Cell 12 shows computed detectabilities, not observed detections. No excerpt from the pinned HTest documentation is supplied to verify the example match. Cell 8 has a saved figure marker, but its output image is not separately attached for inspection.",
+        "change": "Include the pinned documentation excerpt and an inspectable copy of the cell 8 preview.",
+        "acceptance": "The excerpt matches all six plotted input rows, and the preview clearly distinguishes input geometry and tree labels from estimator outputs."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          7,
+          8,
+          11,
+          12
+        ],
+        "evidence": "The thumbnail shows part of the outside crown but clips its center and T6 label. The result graph compares all three alpha settings and labels crown radius in metres. Its table shows that at alpha minus zero point seven five the smallest crown is more detectable than the next-smallest, contrary to a blanket size trend.",
+        "change": "Expand the preview limits to include T6 and its whole crown. Qualify the size trend and describe the plotted points as estimates for individual trees.",
+        "acceptance": "The saved preview and thumbnail show T6 and its crown relative to the window, and the interpretation agrees with the plotted values for each alpha."
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-7365d85cbd51c482521196de28642c80",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "9ed5e30ac6adeb1aa1edf4cfc18ee7b8caef2f02cbeaf8d75d0c5ea7da0c5435",
+  "preview_sha256": "083013b4cb972d2fd107df07207a6aeba34063bfae4a8d8f3018c0bb86a858a5",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real five-cloud HSV rerun, not paper-wide performance reproduction. Released-point coverage is not point-set agreement, and the adapted IoU scores differ materially from the released-cloud baseline. The paper protocol cannot be verified from the supplied evidence.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          11,
+          22,
+          23
+        ],
+        "evidence": "The attached input preview and thumbnail show only Big Beef. The thumbnail calls a proximity overlay ground truth, does not distinguish annotated nonplant from unlabeled points, and highlights neighbors of predicted points. Cell 23 had a saved PNG, but it was omitted after preflight could not decode it safely. It was not inspected.",
+        "change": "Show annotated plant, annotated nonplant, and unlabeled points separately. Plot exact prediction membership or label the proximity overlay explicitly. Attach a decodable comparison PNG and add a watermelon example or state why the preview is limited to one tomato.",
+        "acceptance": "Inspectable figures distinguish input, annotation status, and prediction, identify their source samples, and disclose which trial samples the visuals represent."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          21,
+          23
+        ],
+        "evidence": "The attached cloud plots show metre units but put y on the vertical plotting axis despite describing z as up. The raw preview has crowded ticks and a large coordinate offset. The chart legend covers part of the comparison, and its axis calls the adapted score plant IoU without qualification.",
+        "change": "Plot z vertically or explain the orientation. Use readable local-coordinate ticks, move the chart legend clear of the bars, and label the score as tolerance-adapted. Make these distinctions legible in the thumbnail.",
+        "acceptance": "Rendered plots use consistent orientation and readable units, the chart leaves all bars unobscured, and the thumbnail is legible at its intended size."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          16,
+          17,
+          24
+        ],
+        "evidence": "Cell 17 rounds coordinates before matching and divides overlap only by the released count. Visible rows already show extra recomputed points. Height equality is shown only at printed precision, and the saved table is clipped. No model is trained.",
+        "change": "Report both directions of coverage, symmetric set overlap, unmatched counts, and height differences for every cloud. State the matching precision and revise the published point-exact and identical-height claims accordingly.",
+        "acceptance": "An unclipped five-cloud table distinguishes released-point coverage from set agreement and supports the stated height precision."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          18,
+          19,
+          20,
+          21,
+          24
+        ],
+        "evidence": "Radius matching can count multiple predictions against one annotation or count a prediction against both annotation classes. At five millimetres, the nonplant-to-plant term is positive for every rerun and zero for every released baseline. The cause is not established, the radius sweep is clipped, and no paper passage was supplied.",
+        "change": "Label this a custom score unless equivalence is demonstrated. Publish the full radius sweep, check match multiplicity and frame alignment, and compare the nonplant inputs before attributing the gap to a code version. Cite the paper protocol if claiming fidelity.",
+        "acceptance": "Complete per-sample results show both baselines at each radius, define how ambiguous matches are handled, and separate verified observations from unresolved causes and paper claims."
+      }
+    ]
+  }
+}

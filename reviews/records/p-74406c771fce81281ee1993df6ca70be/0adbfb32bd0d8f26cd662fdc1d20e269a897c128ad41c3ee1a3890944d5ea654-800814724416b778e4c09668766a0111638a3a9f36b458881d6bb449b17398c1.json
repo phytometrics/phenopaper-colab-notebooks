@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-74406c771fce81281ee1993df6ca70be",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "0adbfb32bd0d8f26cd662fdc1d20e269a897c128ad41c3ee1a3890944d5ea654",
+  "preview_sha256": "9a92c1d0514ef107cd98ad16d42b9d885637e932f9125931504e1ae5edcb503d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a computation on the released tables, not an independent rerun or a paper performance reproduction. Only the 45 and 60 minute periods pass the notebook's filter. Figure 1 fidelity and agreement with Section 3.1 and Table 2 remain unverified. The thumbnail and cross-period plot need revision.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          0,
+          5,
+          7,
+          8,
+          10,
+          12,
+          14,
+          16
+        ],
+        "evidence": "The input is a spreadsheet; the attached plots are derived visualizations, not input images, annotations, or predictions. The saved workbook checks support pinned input provenance but do not verify verbatim author code or fidelity to the paper's Figure 1. Neither reference is supplied.",
+        "change": "Supply the pinned author cells and the paper's Figure 1 with its caption. Identify the source table for each plot and keep the eight-panel extension distinct from the reproduction.",
+        "acceptance": "A reviewer can compare the author cells directly and verify the reproduced panel's data coverage, curves, units, and shading against Figure 1."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          10,
+          12,
+          14,
+          16
+        ],
+        "evidence": "The thumbnail has overlapping time labels and no legend or units. Cell 14 retains a malformed flux unit. The extension labels row indices as half-hourly despite differing panel lengths and uses independent axis limits, making time and amplitude comparisons unreliable.",
+        "change": "Keep any verbatim panel as a reference and add a readable version. Plot the extension using actual clock times on shared axes with correct flux units. Use a labeled result as the thumbnail.",
+        "acceptance": "The thumbnail identifies both curves and their units. The eight panels align by clock time and share a flux scale, so peaks and deficits can be compared directly."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "evidence": "The saved ranking computes the two passing periods, but the plot colors are keyed to the reported pair rather than the computed filter. The full metrics table is clipped, and only a text figure representation is supplied for cell 20. Section 3.1 and Table 2 are unavailable for comparison.",
+        "change": "Supply the complete metrics table and a viewable ranking figure. Distinguish computed passes from paper-reported periods. Provide Section 3.1 and Table 2 and explain differences in EBR, data coverage, and filtering.",
+        "acceptance": "All eight rows and their day counts are inspectable. The figure distinguishes computed passes from paper references, and the cited material supports the claimed agreement or the claim is narrowed to the notebook's own filter."
+      }
+    ]
+  }
+}

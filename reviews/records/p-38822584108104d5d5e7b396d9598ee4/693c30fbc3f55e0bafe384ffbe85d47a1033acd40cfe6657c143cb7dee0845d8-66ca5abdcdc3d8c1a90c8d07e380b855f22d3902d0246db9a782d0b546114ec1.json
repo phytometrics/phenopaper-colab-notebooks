@@ -1,0 +1,61 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-38822584108104d5d5e7b396d9598ee4",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "693c30fbc3f55e0bafe384ffbe85d47a1033acd40cfe6657c143cb7dee0845d8",
+  "preview_sha256": "7b691d654980bc6b813e8c99a31a4a5f44b20cfecd44f51c0d8fedea7b0db9a9",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support real single-image inference with the pinned fork and downloaded weights. The orientation arrows can point away from the calyx, and the promised reference comparison is incomplete. This is not a reproduction of paper performance; the paper text was unavailable for independent verification.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          9,
+          15,
+          19,
+          21
+        ],
+        "evidence": "The input and label pass the recorded pinned-file checks. The thumbnail separates input from reference, and the attached prediction panels show the same scene. Cell 15's saved PNG was present but omitted after preflight could not safely decode it, so that output was not inspected. One demo image does not establish dataset representativeness.",
+        "change": "Attach a safely decodable copy of the saved input and reference figure, and retain the single-demo limitation.",
+        "acceptance": "The attached cell 15 figure visibly separates the unmodified pinned input from the repository annotation, with discernible boxes, contours, and keypoints."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          20,
+          21
+        ],
+        "evidence": "The code folds angles modulo one hundred eighty degrees before drawing directed arrows, so an arrow can point away from the calyx. The per-fruit panel also includes a flower. The Abstract excerpt quoted in cell 20 describes the centroid and calyx but does not establish this angle convention.",
+        "change": "Draw the actual centroid-to-calyx vector, or use an undirected line for an axial angle. Label the degree convention and image axes, and exclude flowers from the per-fruit result or label them separately.",
+        "acceptance": "A saved rerun shows each fruit arrow pointing toward its plotted calyx, or an explicitly undirected axis. The table and figure agree on units, angle convention, and included classes."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          18,
+          19,
+          22,
+          23
+        ],
+        "evidence": "Cell 23 does not draw the separate reference and prediction panels promised in cell 22, and the saved table is clipped. Matching uses Manhattan distance, reports Euclidean distance, and can reuse a prediction. Cell 19 describes red calyx markers but draws blue markers in the displayed RGB image.",
+        "change": "Provide aligned, labeled reference and prediction crops and a complete match table. Use a disclosed, class-aware, one-to-one matching rule, respect reference visibility, and make marker colors agree with the legend.",
+        "acceptance": "Saved outputs show both panels at a readable scale, all match rows and unmatched instances, pixel distances with a documented matching rule, and marker colors that match their labels."
+      }
+    ]
+  }
+}

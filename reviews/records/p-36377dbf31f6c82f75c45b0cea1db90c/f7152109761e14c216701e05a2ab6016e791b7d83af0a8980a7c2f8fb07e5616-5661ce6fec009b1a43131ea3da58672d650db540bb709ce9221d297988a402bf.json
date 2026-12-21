@@ -1,0 +1,83 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-36377dbf31f6c82f75c45b0cea1db90c",
+  "source_commit": "b55e9e9ef22f8f3c977a9d3d749fa8753909e889",
+  "notebook_sha256": "f7152109761e14c216701e05a2ab6016e791b7d83af0a8980a7c2f8fb07e5616",
+  "preview_sha256": "af42d243d2d219eb7bab998b22651ff2c0d59a67ec15cf7f4d11b70433c331b3",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real Car_A scoring run on the CABO hold-out, not hardcoded results or a reproduction of paper performance. The PLSR component selection, common evaluation scale, and figure labels need correction. The paper's claims and the full interval PNG could not be verified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "evidence": "The download log reports successful archive and model checksum assertions, but both logged byte counts differ from the documented sizes. The training CSV checksum is printed, not compared with an expected value as claimed.",
+        "change": "Reconcile the documented sizes with the verified downloads. Assert the training CSV checksum against the cited record, or describe it as a reported checksum rather than a verified one.",
+        "acceptance": "A clean run shows successful downloads and checksum assertions, with measured sizes matching the documentation and the training CSV check matching what the notebook claims."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          12,
+          18,
+          22
+        ],
+        "evidence": "The attached spectra PNG summarizes deposited inputs by split. The comparison PNG plots measured traits against predictions, not image annotations. Cell 18 had a saved interval PNG, but preflight skipped it. The attached thumbnail does not verify the full output.",
+        "change": "Re-export and attach a safely decodable cell 18 PNG from the saved predictions.",
+        "acceptance": "The full output is viewable and shows the held-out observations, predictive means, and horizontal predictive intervals with their roles clearly identified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          10,
+          12,
+          17,
+          18,
+          22,
+          25
+        ],
+        "evidence": "The input figure labels visibly centered spectra with negative values as percent reflectance, without establishing that scale. The result axes omit trait units, and the clipped trait summary does not establish them. The thumbnail conveys the task but crops its title and subtitle and has dense interval overlap.",
+        "change": "Verify the deposited spectral and trait scales and label them explicitly. Keep shared scales for the method comparison. Describe the intervals by their quantile endpoints and make the thumbnail readable at its displayed size.",
+        "acceptance": "Rendered figures and the thumbnail have legible, uncropped labels, verified units, and clear distinctions between input summaries, observations, predictions, and interval endpoints."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          10,
+          14,
+          16,
+          19,
+          20,
+          21,
+          22,
+          24,
+          25
+        ],
+        "evidence": "The fixed CABO hold-out and saved posterior draws fit the no-refit scope. PLSR uses seeded training-only cross-validation, but its RMSEP sequence includes the intercept-only entry, so the minimum's position is not the component count. Bayesian prediction is unseeded and rescales observations while PLSR scores them unchanged. No paper passage substantiates the accuracy or calibration claim.",
+        "change": "Select components by their actual counts, seed posterior prediction, and score both methods against the same observations on a documented scale. Supply supporting paper passages for claims about the original recipe and results, or qualify those claims.",
+        "acceptance": "Rerun outputs show the selected component count and its cross-validation error, reproducible Bayesian scoring, and metrics on the same hold-out rows and scale. The interpretation separates notebook coverage from any supported paper claim."
+      }
+    ]
+  }
+}

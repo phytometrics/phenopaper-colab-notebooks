@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-e537263e974a487a9b585dabfaba613e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ea654d45f5d730e274f6c16c6bbfdcf4a6b94c83fbdaa28ad028ddec7ad4ec68",
+  "preview_sha256": "3e0d6961204274b9c7ef506554278b911f27b2ce37c09de8f8fecf2816bd9f25",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a real headless run on one shipped embryo, not a paper performance reproduction. The input previews compare different planes, and the projection shape and finite coverage do not establish correct seam handling. No paper passages were supplied to verify fidelity to the paper.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          23,
+          24,
+          26,
+          30,
+          31
+        ],
+        "evidence": "The pinned downloads feed real meshing and projection code. The run reports flipped UV triangles and a self-intersection warning, but does not show that fallback preserves seam geometry. Finite coverage is reported only for the central layer, and the export record is clipped.",
+        "change": "Validate the cylindrical seam against the source mesh, report the interpolation mode actually used and coverage for every layer, and read back the exported files in a clean run.",
+        "acceptance": "An unclipped run shows that triangles do not interpolate across the longitude wrap, reports finite coverage for all five layers, and verifies the exported stack, coordinates, normals, textures, and metadata."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          7,
+          9,
+          13,
+          14,
+          15,
+          16
+        ],
+        "evidence": "Provenance is documented for the shipped membrane TIFF and ilastik prediction, which is an input to meshing, not ground truth. The preview claims matching sections but slices the raw volume and probability map along different spatial axes.",
+        "change": "Show the same physical plane in both inputs using the documented voxel sizes, and label the probability panel as a shipped prediction rather than an annotation.",
+        "acceptance": "The paired views show the same plane and physical extent and clearly distinguish raw fluorescence from the shipped probability prediction."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          22,
+          27,
+          28,
+          30
+        ],
+        "evidence": "The thumbnail previews the projection but is dark and uses different intensity scales for the two offsets. The overlay has no axis units. The export log lists the projection PNG, but no separate reviewable copy was attached, so the thumbnail is the only inspected projection view.",
+        "change": "Use a shared, labeled intensity scale for the offset comparison, label UV and overlay axes with units, mark invalid samples, and attach a readable projection PNG and thumbnail.",
+        "acceptance": "The attached projection shows membrane detail at thumbnail size, and the full-size figure lets readers compare the two offsets using a shared scale and distinguish invalid pixels from low intensity."
+      }
+    ]
+  }
+}

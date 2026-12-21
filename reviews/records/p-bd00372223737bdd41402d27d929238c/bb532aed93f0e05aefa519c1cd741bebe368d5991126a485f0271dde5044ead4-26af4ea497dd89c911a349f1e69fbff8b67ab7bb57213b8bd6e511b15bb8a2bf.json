@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-bd00372223737bdd41402d27d929238c",
+  "source_commit": "6853b85c95b4663ce86a377d797b6da8c71ae832",
+  "notebook_sha256": "bb532aed93f0e05aefa519c1cd741bebe368d5991126a485f0271dde5044ead4",
+  "preview_sha256": "6b60f233c233b68b28345141bd34f5c75335bee8dd7a881046b95a61e316fc66",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and runnable code support a single ROI run on live data, not reproduction of the frozen archive or paper performance. Two plots misrepresent or obscure their data, the transition overlay is mislabeled, and the reported confidence intervals need verification.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          27,
+          28,
+          29,
+          36
+        ],
+        "evidence": "Saved logs show download and processing, but the table preview is clipped and the ten percent interval brackets its estimate in only half of rows. The explanation is unsupported by the supplied evidence. No passages from Data Records 4 and 5 were supplied to verify paper fidelity.",
+        "change": "Show compact interval diagnostics for every threshold and direction, separating missing, reversed, and nonbracketing bounds. Verify their meaning against the pinned source and provide relevant Data Records 4 and 5 passages or narrow the fidelity claim.",
+        "acceptance": "Fresh outputs show dates and bounds for both directions at all three thresholds, explain anomalies with source evidence or correct verified errors, and support or narrow the claimed correspondence to Data Records 4 and 5."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          14,
+          15,
+          30,
+          31
+        ],
+        "evidence": "The notebook distinguishes live GCC input, provider snow annotations, and computed outputs. The raw panel shows no visible observations, and the saved cell 31 PNG was not attached after image preflight. The thumbnail is an illustrative year, not evidence of full series representativeness.",
+        "change": "Attach a decodable copy of the saved overlay and a readable full series input plot. State that the fixed year illustrates the method output and that no camera imagery is processed.",
+        "acceptance": "Attached figures are readable and distinguish observations, provider annotations, and computed estimates. The full series view shows input coverage and the fixed year is identified as illustrative."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          15,
+          30,
+          31,
+          33
+        ],
+        "evidence": "Cell 15 shows axes but no visible input trace. Cell 31 reads only the ten percent date column for each direction while labeling from a list of three thresholds. The thumbnail shows one marker per direction. Cell 33 uses date strings as categories, creating an artificial rising diagonal.",
+        "change": "Plot finite raw observations and preserve gaps. Draw markers from each actual threshold column. Plot transition timing on a numeric seasonal scale, such as day of year, against year. Regenerate the thumbnail from the corrected overlay.",
+        "acceptance": "Rendered outputs visibly show raw observations with unitless GCC labels, correctly labeled markers matching the table for each available threshold and direction, and a year comparison that reflects seasonal timing rather than category order."
+      }
+    ]
+  }
+}

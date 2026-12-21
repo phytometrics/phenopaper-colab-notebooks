@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a61f290c567c7bbcfc79e8a0f69a3255",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "17ed896d888f240784bd314712ab0cfa42bb483b4c1356a638202c90a782351e",
+  "preview_sha256": "13476a9766833589efbea51e31b4cecf492222e5f316e5145adecfa9c73be4ca",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a run of the pinned author workflow on one rice demo and show a pooled comparison with the released reference. This is more than an execution check, not a reproduction of paper performance. Figure evidence and convergence evidence are incomplete, and the thumbnail lacks units.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          14,
+          20,
+          22,
+          23
+        ],
+        "evidence": "The attached input scatter shows all four replicates at saturating light. Cells 14 and 20 had saved PNGs that were omitted after preflight could not safely decode them. Cell 22 supplies only an image object placeholder here. The thumbnail shows a replicate one overlay but does not verify the rasterized cell output.",
+        "change": "Attach decodable exports of the raw curves, marginal posteriors, and rasterized predictions. Label measured points and posterior draws, and state which replicates and light levels each figure covers.",
+        "acceptance": "The attached raw curves cover all four replicates and all light levels, the marginal plot distinguishes pooled and individual fits, and the rasterized replicate one output clearly distinguishes observations from predictions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          18,
+          22,
+          23
+        ],
+        "evidence": "The input scatter labels Ci and An with units. The thumbnail gives a meaningful observed versus predicted view, but Ci and An lack units and the top row does not identify its light level. The pooled reference table reports a maximum absolute difference across parameters with different units.",
+        "change": "Add units, light level labels, and an observed versus predicted key to the displayed prediction figure and thumbnail. Report reference differences by parameter with units or use a defined dimensionless comparison.",
+        "acceptance": "The figure and thumbnail are interpretable on their own, and the reference comparison makes the scale of each discrepancy clear without relying on a maximum across unlike units."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          12,
+          16,
+          18,
+          24
+        ],
+        "evidence": "The notebook declares a seed and sampling schedule and shows posterior summaries and a pooled author reference comparison. Clipped logs show only some diagnostics and do not substantiate convergence across all five fits. A held out split is not required for this demo parameter estimation.",
+        "change": "Save a compact runtime record of the seed, chain count, iterations, burn in, and thinning, plus convergence diagnostics for each fit. State how pooled agreement with the released reference is judged and limit the convergence claim to what the diagnostics support.",
+        "acceptance": "Unclipped outputs document the sampling settings and report Rhat and effective sample size for every fit, identifying any exceptions. The pooled comparison is interpreted against a stated criterion without extending the claim beyond the demo."
+      }
+    ]
+  }
+}

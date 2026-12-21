@@ -1,0 +1,72 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-51129a1dd360cad6da8a7b15817ed28d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1e58d1beaa287ac8da94c9e6bc255d042c0e0491668e62e8d4c64e5cdadaa918",
+  "preview_sha256": "a4129ae73f521c50eb48f3365c2528517da30744609d7db3bc86a7050403ac2f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and tables support a real pretrained CPU inference run on one patch, not a dataset-level F1 reproduction. The patch comes from the example archive's test folder, but its exclusion from training the released weights is unverified. The matching code does not establish four distinct reference matches.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          3,
+          5,
+          7,
+          9,
+          11,
+          16,
+          17,
+          21
+        ],
+        "evidence": "Saved outputs report downloads, an OpenCV import, four computed detections and an XML export. The inference is not hardcoded. The verbatim claim conflicts with the disclosed indexing changes, and no upstream excerpt or paper passage was supplied to verify exact equivalence.",
+        "change": "Describe the implementation as a headless adaptation. Supply a pinned source comparison for any retained inference or XML equivalence claims.",
+        "acceptance": "The notebook retains fresh CPU run outputs and either documents the relevant upstream differences or removes unsupported claims of exact equivalence."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          22
+        ],
+        "evidence": "The selector and log identify a deterministic annotated positive from the example archive's test folder. The attached preview shows reference boxes, not predictions. The folder name does not prove exclusion from pretrained model training, and the selector can fall back to train.",
+        "change": "Require a test-folder sample without fallback. Describe it as one positive example, not a representative sample, and qualify held-out status unless the released weights' training split can be documented.",
+        "acceptance": "A fresh run identifies the test image and its paired XML, and the text distinguishes archive split membership from verified exclusion from model training."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          18,
+          19,
+          22
+        ],
+        "evidence": "The thumbnail meaningfully shows reference and prediction overlays. The preview hides the promised pixel axes, and the table omits coordinate units. The count of four allows reuse of a reference box. The full-size results PNG was not inspected.",
+        "change": "Show distinct prediction and reference pairs with their IoUs. Label box coordinates in pixels, correct the preview's axis description, and attach a decodable full-size comparison with both overlay colors labeled.",
+        "acceptance": "The saved output documents four distinct pairs at IoU of at least one half and one unmatched reference, or updates the claim to the computed result. The full-size figure is inspectable and the coordinate units are explicit."
+      }
+    ]
+  }
+}

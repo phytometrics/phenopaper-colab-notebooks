@@ -1,0 +1,86 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-1fd15ec6e451611d0b5a9604964bc00d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ce70bd344b93507493184c9ae320950c221ab707f6b7f949b2d2c95eddddef8f",
+  "preview_sha256": "c968312962cb2587b3c68ff46ce094a8613a57eb7e8b293fb4170416f134f9f4",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support execution of the single-camera post-processing stages on archived VGG16 predictions, but the after evaluation has zero scored support and the thumbnail does not show a valid comparison. This is not a reproduction of paper performance.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          20,
+          22,
+          27
+        ],
+        "evidence": "Cell 20 shows date-only final predictions. Cell 22 joins them to image timestamps and then drops unmatched predictions. Its saved output shows undefined after scores and division by zero in all three categories, contradicting the end-to-end evaluation claim.",
+        "change": "Join on a validated camera and calendar-day key. Check final key uniqueness, report unmatched and excluded annotations by category, and fail explicitly if no annotations can be scored.",
+        "acceptance": "A fresh run shows join counts, nonzero scored support, and finite overall before and after F1 for every category, with no division warnings."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          17,
+          18,
+          27
+        ],
+        "evidence": "The notebook claims exact decoder equivalence, but cell 18 adds a small constant before taking emission logs, giving zero probabilities finite scores. No comparison with the original decoder is supplied, and Methods §2.3 was not available for review.",
+        "change": "Describe the implementation as an adapted port unless exact parity is demonstrated. Document zero handling and compare decoded paths with the original decoder.",
+        "acceptance": "The claim matches the evidence. Any retained exactness claim is backed by path parity on the camera sequences and tests covering zero emissions and ties."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          23,
+          24
+        ],
+        "evidence": "The attached thumbnail shows before bars but no meaningful after comparison. Cell 24 turns missing after scores into zeros and shares a class axis across categories with different labels, so one panel can overwrite the labels for the others.",
+        "change": "Use independent class axes, label the horizontal axis F1 on a zero-to-one scale, distinguish unscored values from zero, and regenerate the thumbnail from the corrected results.",
+        "acceptance": "The attached chart and thumbnail show legible category-specific labels and genuine before and after values. Unscored entries are marked and never rendered as measured zeros."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          14,
+          25,
+          26
+        ],
+        "evidence": "Both attached time-series plots omit raw flowers probabilities even though the final band includes flowers. Cell 14 plots a raw timestamp-level preview labeled as daily HMM input, and cell 26 shows crop status rather than crop type.",
+        "change": "Label raw traces as archived classifier outputs, state their time aggregation, and plot all relevant classes or disclose omissions. Describe the final band as crop status only unless crop type is plotted separately.",
+        "acceptance": "The rendered figures distinguish raw scores, actual HMM inputs if shown, and decoded labels. Time granularity, class coverage, and the final band are accurately labeled."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          9,
+          12,
+          21,
+          22,
+          27
+        ],
+        "evidence": "CNN training is out of scope, but the validation claim relies on Methods §2.2, whose passage is unavailable. Before and after use different matching and exclusion rules, and the metric table drops support, so it cannot establish a fair baseline comparison.",
+        "change": "Supply direct evidence that arsmorris2 was held out. Score raw argmax and post-processed predictions on the same eligible annotations, retaining per-class support and reporting exclusions and coverage separately.",
+        "acceptance": "Holdout status is traceable to Methods §2.2 or an author split artifact. Matched-cohort metrics disclose support, exclusions, and coverage, and claims remain limited to one camera."
+      }
+    ]
+  }
+}

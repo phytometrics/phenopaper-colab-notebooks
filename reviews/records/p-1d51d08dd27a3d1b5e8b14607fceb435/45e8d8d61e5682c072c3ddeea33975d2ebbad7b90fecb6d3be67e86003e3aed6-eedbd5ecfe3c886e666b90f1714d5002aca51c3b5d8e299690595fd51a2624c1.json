@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-1d51d08dd27a3d1b5e8b14607fceb435",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "45e8d8d61e5682c072c3ddeea33975d2ebbad7b90fecb6d3be67e86003e3aed6",
+  "preview_sha256": "30e9bd3f4e5eeda0d4c7934d9f4fd5c924c2b67a44933815bd4c7db1a535ca29",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a single-image pretrained inference demo with computed measurements and CSV exports, not a paper performance reproduction. The checkpoint loader and plot-to-table identifiers need fixes. Paper passages were not supplied, so fidelity to the paper remains unverified.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          10
+        ],
+        "evidence": "Cell 10 changes the default for torch.load across the notebook process and never restores it. Checking the pinned blob hashes verifies file identity but does not make legacy checkpoint deserialization safe.",
+        "change": "Use a safely loadable checkpoint format. If legacy loading is unavoidable, disclose the trust requirement and confine it to the verified checkpoints in an isolated conversion step.",
+        "acceptance": "A fresh CPU run loads both detectors and regenerates the predictions and CSVs without globally disabling the safe loading default."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          13,
+          14,
+          17,
+          21
+        ],
+        "evidence": "The notebook claims a faithful port for both classes, but no paper passages or pinned source excerpts were supplied. The cited vessel script alone does not establish parity for the fibre path or the combined inference settings.",
+        "change": "Provide the relevant pinned source excerpts and any available paper passages with section labels. Check settings, ordering, and formulas for each class, or narrow the fidelity claim.",
+        "acceptance": "Each retained fidelity claim is backed by a located reference and a parity check, or the notebook explicitly describes the relevant behavior as a demo adaptation."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          16,
+          18,
+          19,
+          20
+        ],
+        "evidence": "Tables number sorted detections, but overlays number raw model boxes, so labels can point to the wrong rows. The tables label box proxies as diameter and area and do not show the assumed 20X calibration alongside the values.",
+        "change": "Assign IDs once and reuse them in plots and exports. Label diameter and area as bounding-box proxies and display the assumed calibration with the measurements. Add a readable detail crop for dense fibre detections.",
+        "acceptance": "A saved detail view and matching CSV rows show that displayed IDs map to the same boxes, and the figures and exported measurements clearly distinguish box geometry from anatomical measurements."
+      }
+    ]
+  }
+}

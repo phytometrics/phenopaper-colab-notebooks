@@ -1,0 +1,62 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-8ab44259e0d2d9499fae14862ff64d29",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "815e436c0a7c0949ca3434cad5053cb4bda74ba3736dbc3c6769988451e6fea6",
+  "preview_sha256": "54f9a59428b8476b9002908d56c62fa00a528beacd5198f36407c0aaa94eb37e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support local stack startup, transaction replay, and live SPARQL queries. They do not show the claimed valid empty BrAPI responses. This is a partial reproduction of the deployment workflow, not a reproduction of the poster datasets or a performance claim. The supplied thumbnail shows the inventory plot; the saved PNG was not inspected.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          19,
+          20,
+          21,
+          22,
+          27
+        ],
+        "evidence": "The version one point three trial request goes to the admin service. The public-facing Node service is tested only with a version two programs request. Both return empty JSON objects, not envelopes with metadata and an empty result data array. The serverInfo output is a clipped call definition, not an endpoint response.",
+        "change": "Exercise a documented version one point three data route through the BrAPI service. Check the status and response structure in code, and align the interpretation with the observed response.",
+        "acceptance": "Saved output shows a live version one point three request through the BrAPI service, its complete response, and passing checks for the expected envelope and an empty data array."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          16,
+          17,
+          18,
+          27
+        ],
+        "evidence": "The named-graph inventory is clipped. No bindings from one graph-specific pattern do not establish that the graph is absent. The species checks search object text without explicit named-graph coverage, and the observation count accepts any predicate rather than checking type.",
+        "change": "Report an explicit named-graph membership check, use a type-specific observation query or relabel the count, and qualify dataset conclusions to the graphs and identifiers actually searched.",
+        "acceptance": "Unclipped saved checks show which graphs and identifiers were tested, distinguish graph absence from no matching rows, and support the revised inventory claims without relying on unavailable poster passages."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          25,
+          26
+        ],
+        "evidence": "The thumbnail has a labeled triple-count axis and shows the relative graph sizes, but the code plots only the ten largest graphs and the title does not say so. The graph labels are hard to read at thumbnail size.",
+        "change": "State that the plot shows the ten largest named graphs. Use short, distinct labels that remain legible in the thumbnail and provide the full identifiers in an accompanying table.",
+        "acceptance": "The updated thumbnail makes the selection and count units clear, its labels are readable at preview size, and each bar can be matched to an unclipped inventory row."
+      }
+    ]
+  }
+}

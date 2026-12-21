@@ -1,0 +1,89 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-d09aaac1e54e7ace6bc2213351a11bb3",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ab7d11a8e8539d116956c1373a3671da136168fcebf90d11a66dec399f8e1ca7",
+  "preview_sha256": "33d7d9547b4725c9891b8826ad291b801da8eca21b8f911b99403c424a516b8e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a single-image inference run, not a reproduction of paper performance. The saved results do not establish an exact match to the deposited predictions, and the human comparison mistakes an unparsed annotation field for zero stomata. Fresh downloads and paper-specific claims were not independently verified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          8,
+          12,
+          14,
+          15,
+          16,
+          18,
+          20,
+          33
+        ],
+        "evidence": "The code calls the author inference path and computes results rather than printing fixed answers. The install log is clipped, all asset checks were cache hits, and the printed pooler resolution differs from the prose. Inference reports five valid detections, while measurement retains four.",
+        "change": "Save a clean Colab run with a pinned Detectron2 revision and uncached asset retrieval. Align the setup description with the printed config and explain the count at each processing stage.",
+        "acceptance": "Saved outputs show dependency installation, fresh verified downloads, model setup, and inference through export. The pooler values agree with the prose, and the count change is explained."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          24,
+          25,
+          26,
+          30,
+          33
+        ],
+        "evidence": "The matcher guesses the box format and allows reuse of any deposited record, including invalid ones. Rounded mean box IoU of one and rounded length errors of zero do not establish exact equality or agreement in width, area, density, masks, or keypoints.",
+        "change": "Verify the box format, match valid detections one to one, and report unmatched records on both sides. Compare the claimed measurements directly and either verify exact equality or narrow the claim to the tested metrics and tolerances.",
+        "acceptance": "Saved outputs identify the valid populations and pairings, report unmatched records and measurement differences, and support the stated precision without relying on rounded averages."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          12,
+          14,
+          28,
+          31,
+          32
+        ],
+        "evidence": "The attached raw image is labeled with its deposit and is suitable as one illustrative field, not evidence of dataset representativeness. Cell 28 finds an annotations key but reads detections. The visible thumbnail labels its right panel as human annotations even though it reports no fields used.",
+        "change": "Verify that the annotation record belongs to the exact input image, parse its schema, and render human marks separately from model predictions. If annotations cannot be verified, label the panel as raw input or remove it.",
+        "acceptance": "The input, predictions, and any human annotations are visibly distinct, correctly attributed, and aligned to the same image. The caption limits the example to a single field."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          20,
+          22,
+          24,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "evidence": "The table compares four valid run detections with all five deposited records and reports zero human density from a field it did not parse. The thumbnail text is tiny and the human panel has no marks. Cell 32 supplies a figure representation in the record; its rendered notebook figure was not inspected.",
+        "change": "Compare like-for-like counts and densities, mark unparsed human values as unavailable, and label length in micrometres, area in square micrometres, and density per square millimetre. Publish a legible thumbnail and provide a decodable full-size figure.",
+        "acceptance": "Saved tables use comparable populations and correct units. The figure and thumbnail make the input and overlays distinguishable at their intended sizes, and any unavailable comparison is clearly labeled."
+      }
+    ]
+  }
+}

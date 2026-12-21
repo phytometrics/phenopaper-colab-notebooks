@@ -1,0 +1,37 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a9033d538e3dfdc0c43a119e64732590",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "79d1f5d10d57b349d6bdf551349ac6a11cccdb9db485810e8b227dabe7d3b9b8",
+  "preview_sha256": "93ce2813f25ac05480abb936bd710256a3e2b81c30425b16d7956b965d8de316",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and tables support a run of the pinned, patched MTLS code on one sample. The input preview and output thumbnail are distinct and labeled. No separate cell 19 PNG was inspected. Paper passages were unavailable, and neither SLAM nor accuracy evaluation was run.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          17,
+          21
+        ],
+        "evidence": "Cell 15 reports a zero exit code and twenty frames, but it does not enforce the exit status or isolate fresh outputs. The author entry point can swallow exceptions, and the check accepts any nonempty set of matching files. A failed rerun could therefore export stale or incomplete results.",
+        "change": "Clear or isolate the frame outputs and log before each run. Enforce subprocess success and check the fresh completion log, expected frame IDs derived from the input, and valid parsed point rows before exporting the table.",
+        "acceptance": "A clean Colab run shows fresh completion and exactly the expected frame IDs with valid parsed rows. A failed or incomplete run stops before export even when prior output files exist."
+      }
+    ]
+  }
+}

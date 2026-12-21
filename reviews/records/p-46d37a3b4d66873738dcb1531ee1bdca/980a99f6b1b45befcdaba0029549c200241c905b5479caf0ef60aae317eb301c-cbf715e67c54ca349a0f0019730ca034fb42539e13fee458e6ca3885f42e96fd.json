@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-46d37a3b4d66873738dcb1531ee1bdca",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "980a99f6b1b45befcdaba0029549c200241c905b5479caf0ef60aae317eb301c",
+  "preview_sha256": "67e4bec00ecbb9b4c53213b85186379fe29de7c39e1e43a1689bd23747526d59",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a pinned split membership check and real inference on the exported model. They do not establish full paper performance reproduction. The leakage audit is clipped, the metric narrative conflicts with the downloaded reference, and the saved Grad-CAM PNG was present but not attached for review.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "evidence": "The saved logs show downloads, checkpoint loading, and matching split membership. The overlap output is clipped, and the code checks only the keys it receives before printing success for all four audit categories.",
+        "change": "Assert the complete set of overlap categories and partition pairs and print the full audit in a compact table. Record the dataset version and model revision used.",
+        "acceptance": "A fresh Run All records the artifact versions, confirms membership in all three partitions, and shows every required overlap count as zero in an unclipped output."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          16,
+          21,
+          22
+        ],
+        "evidence": "The attached input grid shows one named test image per class. Grad-CAM selects only correct predictions, so it is illustrative rather than representative of errors. The saved Grad-CAM PNG was present but not attached after image preflight and was not inspected.",
+        "change": "Attach a decodable copy of the saved Grad-CAM output and show the source filenames beside the overlays. State the selection rule and its limits.",
+        "acceptance": "The saved grid is viewable and traceable to grouped test inputs. Dataset labels, predicted labels, and model heatmaps are clearly distinguished, and the selected examples are not presented as representative of all outcomes."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          16,
+          21,
+          22,
+          24,
+          25
+        ],
+        "evidence": "The thumbnail conveys the Grad-CAM task but lacks a heat scale. Some visible heat extends into the background, and no lesion annotations support the localization claim. The benchmark table gives units but does not state clearly that preprocessing is excluded.",
+        "change": "Pair inputs with overlays, label the relative heat scale, and describe attention qualitatively without claiming validated lesion localization. Label what the benchmark times and identify the CPU.",
+        "acceptance": "The thumbnail and figures remain legible at their displayed sizes, the heat scale and confidence labels are clear, and latency in milliseconds and throughput in images per second are explicitly identified as hardware-specific measurements."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          14,
+          17,
+          18,
+          23,
+          24,
+          25
+        ],
+        "evidence": "The grouped split and seed are disclosed, and inference covers all five hundred ninety-nine test images. Accuracy and weighted F1 match the package reference at the displayed precision, but the prose cites a different target and speculates about decoding. No paper passages were supplied to verify the metrics or latency protocol.",
+        "change": "Reconcile the metric narrative with the package reference, report exact scores and the correct prediction count, and distinguish package references from paper claims. Keep retraining and cross-validation out of scope.",
+        "acceptance": "The candidate reports test support, exact accuracy and weighted F1, and the reference denominator if known. It cites supplied paper sections for any paper comparisons or marks them unverified, and presents CPU timings as a local benchmark rather than a reproduced paper result."
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-8453fd8445cd729f128fc828a9bb9646",
+  "source_commit": "2f493d0cd6c6a524f5ad9def63acd929fa67816b",
+  "notebook_sha256": "53054036ffc53d32cf37015b69e600662e616ab6622030777e6573ca9d844e39",
+  "preview_sha256": "3547621b8a9fd19067bf43a684584325a6a80b6ce09ab6cd4a6c75fa0f05b9f5",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a run of the pinned extraction and sample cross-validation code, with reference values kept separate from computed results. The reported 95.1 percent overall accuracy and reduced-repeat transfer results are sample checks, not verified paper performance. The cited paper passages were not supplied.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "insufficient_evidence"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          8,
+          12,
+          13,
+          18,
+          19,
+          20
+        ],
+        "evidence": "Cell 13 shows four repository inputs, and the thumbnail contrasts one input with an extraction, not a ground-truth annotation or mortality prediction. Study provenance and representativeness are undocumented. Cell 19 has a figure text record but no attached PNG in the supplied evidence.",
+        "change": "Attach a decodable notebook output showing matched inputs and extractions for both tray and population framing. Keep the photos labeled as unlabeled repository examples unless study provenance is documented.",
+        "acceptance": "Saved panels visibly identify each source photo and its computed extraction, distinguish metric labels from ground truth, and state that the examples do not establish study representativeness."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          28,
+          31,
+          32,
+          33,
+          34
+        ],
+        "evidence": "The ROC uses the same rows for training and evaluation but is not labeled in-sample in the figure. The transfer chart labels accuracy in percent but mixes within-domain and transfer results and silently drops unavailable trifluralin training pairs.",
+        "change": "Label the ROC as in-sample or replace it with a held-out ROC. Separate within-domain results from transfer results and explicitly mark unavailable pairs.",
+        "acceptance": "The saved plots state the ROC evaluation protocol and distinguish within-domain, transfer, and unavailable results. Accuracy units and the direction of each train and test pair are readable."
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c055c0ddae4b1c4e56db07964736b38d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "d1a55cea3b08441c9e324e185f9c4a8a424873256a42c9ee1b7023b3f7cf3801",
+  "preview_sha256": "11d67134da58eb315b88f8ce6090b7a8f16941602e69d34ee1a5b4c53ae9c114",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The code and saved logs support a computed growth-rate match against the pinned repository reference at one fixed condition, not paper-level performance reproduction. Compartment validation is only partly visible, the solver equivalence claim is stronger than the evidence, and the thumbnail labels overlap. No paper passages or section locators were supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          3,
+          5,
+          12,
+          13,
+          15,
+          25
+        ],
+        "evidence": "The notebook downloads a commit-checked model and computes the result rather than hardcoding it. The package version does not prove engine commit identity, and the port treats every nonzero HiGHS status as infeasible. A matching endpoint does not establish exact solver equivalence.",
+        "change": "Describe the HiGHS port consistently, distinguish confirmed infeasibility from other solver outcomes, and either verify engine commit identity and solver equivalence or narrow those claims to what was checked.",
+        "acceptance": "A clean run records actual engine provenance, stops on unexpected solver outcomes, and reports the computed growth rate and final feasibility bracket without claiming untested equivalence."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          12,
+          22,
+          23,
+          26
+        ],
+        "evidence": "The stored growth rates match. The compartment table is clipped, and the two percent gate does not establish the tighter maximum deviation claimed. Repository agreement does not establish the paper claim about prediction without empirical constraints.",
+        "change": "Report matched compartment counts, missing or duplicate keys, and the worst deviation with its compartment. Justify and enforce tolerances that match the claims. Limit interpretation to agreement with the pinned repository reference unless paper evidence is supplied.",
+        "acceptance": "Unclipped saved output confirms complete one-to-one matching and reports the maximum deviation against the stated tolerance. The conclusion distinguishes repository agreement from empirical or paper validation."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          8,
+          18,
+          19
+        ],
+        "evidence": "The attached thumbnail shows a prediction versus repository reference, not a medium input or an annotation image. It is consistent with the plotting code for the declared single condition. The notebook PNG bytes were unavailable for inspection, which does not establish that the saved output was missing.",
+        "change": "Attach a decodable copy of the saved notebook figure and identify how the thumbnail was derived from it.",
+        "acceptance": "The saved plot and thumbnail can both be inspected and traced to the displayed prediction and pinned reference for the single default-medium condition."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          17,
+          18,
+          19,
+          23
+        ],
+        "evidence": "The thumbnail legend distinguishes the two series, but compartment names overlap and the vertical axis says model output without defining a unit. Near-identical bars show the broad allocation pattern but make deviations difficult to see.",
+        "change": "Use readable horizontal labels, document the native unit or plot defined fractions of total, and add a compact deviation view or summary. Regenerate the thumbnail from the revised plot.",
+        "acceptance": "The thumbnail is legible at its displayed size, the full figure identifies compartments and units or normalization, and the comparison shows deviations as well as overall allocation."
+      }
+    ]
+  }
+}

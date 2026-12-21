@@ -1,0 +1,56 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-939ca4b128a99e45d521ca0a1dd63255",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "5f2897010e948a8b62808e2a5003967daa2ab46fe53fbf9c964e8e530217525a",
+  "preview_sha256": "72b7bf47f5174ba909124795f6e5f9bd922967cb7675a819950faf56baf8420f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved logs and attached images support a real Python run producing 568 crops from two pinned repository inputs. They do not establish C++ parity or reproduce the paper’s accuracy or Jetson TX2 timing. The overlay labels and per-crop timing need correction.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          10,
+          13,
+          14,
+          16,
+          22,
+          25
+        ],
+        "evidence": "The pinned input checks, processing logs, and file counts support execution rather than a hardcoded result. The port changes the enhancement rate calculation and crop handling, but no C++ reference outputs establish parity. The paper body is unavailable, and the Abstract is not a parity reference.",
+        "change": "Describe the run as an adapted Python demo of the pinned repository. Remove exact-equivalence claims unless validated, and distinguish verified input provenance from unverified repository authorship.",
+        "acceptance": "The scope and implementation notes consistently describe an adapted demo, or a runnable C++ reference with documented fixes is compared on both inputs using intermediate images, region counts, and crop outputs."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          18,
+          22,
+          23,
+          24
+        ],
+        "evidence": "Cell 18 draws boxes on enhanced images, not originals as cell 17 says. The meaningful attached thumbnail shows accepted regions before erosion, not final crop locations. Cell 18 had a saved PNG that was not attached after image preflight. Timing divides by the next crop ID rather than the number of saved crops.",
+        "change": "Label the original and enhanced panels and identify the boxes as regions before erosion. Show one touching region alongside its resulting crops. Divide wall time by the verified saved crop count and report seconds per crop.",
+        "acceptance": "The revised figure and thumbnail identify the image stages and box meaning, a touching-region example links the input to final crops, and the printed timing and CSV both use the verified crop count as the denominator."
+      }
+    ]
+  }
+}

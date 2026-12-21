@@ -1,0 +1,47 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2765a41262772161b0c7489c7293281a",
+  "source_commit": "443ff1b672c2890e768fba179df4a2fbb49c6350",
+  "notebook_sha256": "87de66c3be07f2087985836e741d46f25fcc4e5ac0be26ebd52e8d2d24ca36de",
+  "preview_sha256": "caa275f68d88e0e4a312b6d2adfdfc0d18c9360ee34ce0320a040645fd40adbe",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs show a checksum-verified download, successful R inference, and metrics computed from one hundred deposited samples rather than hardcoded. This supports frozen-model evaluation, not reproduction of paper performance. The prediction thumbnail is visible, but the notebook scatter PNG and the evidence for the stated split and metric equivalence could not be verified.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          16
+        ],
+        "evidence": "The thumbnail is a meaningful measured-versus-predicted plot with dry-weight units and an identity line. Cell 16 has a figure record, but its saved PNG was not available for inspection. The thumbnail does not establish that the saved cell output renders the same comparison.",
+        "change": "Attach a decodable export of the saved prediction scatter from cell 16.",
+        "acceptance": "The saved scatter is inspectable and agrees with the same-run metrics. Its axes distinguish measured and predicted nitrogen, give dry-weight units, and show the identity line."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          10,
+          15,
+          16,
+          17
+        ],
+        "evidence": "The frozen-model scope does not require refitting, a seed, training iterations, or a baseline. Cell 16 computes squared correlation, RMSEP, and signed bias, but clipped deposit excerpts and unavailable paper passages do not establish calibration-set separation or equivalence to the authors' validation metrics.",
+        "change": "Provide the relevant deposit excerpts or paper section evidence for the split and metric definitions, or remove those claims and report the notebook's formulas and what is known about the test file.",
+        "acceptance": "The notebook labels squared correlation explicitly and states the bias direction and units. It documents any claimed separation from calibration and metric equivalence, or clearly leaves both unverified."
+      }
+    ]
+  }
+}

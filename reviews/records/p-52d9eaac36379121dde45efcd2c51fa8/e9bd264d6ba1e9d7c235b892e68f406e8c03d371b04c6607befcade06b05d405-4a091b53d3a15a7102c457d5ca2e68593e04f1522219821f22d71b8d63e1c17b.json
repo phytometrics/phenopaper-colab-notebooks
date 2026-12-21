@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-52d9eaac36379121dde45efcd2c51fa8",
+  "source_commit": "c7ede79ea462d2881aa2e1775b8a15a78a0cf7b9",
+  "notebook_sha256": "e9bd264d6ba1e9d7c235b892e68f406e8c03d371b04c6607befcade06b05d405",
+  "preview_sha256": "0a38066aa714fd5021e058840f9fe3f26d985d9d911c7d45a704326014303910",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs support a real HTTEM fit for Example 2, not a full-paper performance claim. The plots label hourly values as days, the cell 15 PNG was not available for inspection, and the reported agreement with Table 4 cannot be verified from the supplied paper evidence.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          14,
+          15
+        ],
+        "evidence": "The attached cell 9 PNG shows observed data across the assay grid, and the thumbnail distinguishes observations from predictions. Cell 15 records a saved PNG, but that output was not attached after preflight. The thumbnail does not verify the cell 15 output. Paper Figure 3 was not supplied.",
+        "change": "Attach a decodable cell 15 PNG from a clean run, identify the thumbnail source, and explain which rows the input preview excludes.",
+        "acceptance": "The cell 15 image is inspectable and shows observed points and fitted curves across all assay conditions. The input preview remains clearly identified as observed data, and any excluded rows are accounted for."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          6,
+          7,
+          9,
+          15
+        ],
+        "evidence": "Cell 7 shows daily intervals advancing by twenty-four in the raw time column. Cell 9 plots that column unchanged but labels it as days. Cell 15 also labels time as days without showing a conversion, and the thumbnail displays the same apparent hour scale.",
+        "change": "Verify the time units in the assay and both plotData layers. Label the axes in hours or convert both observed and fitted times consistently to days, then regenerate the plots and thumbnail.",
+        "acceptance": "In the regenerated plots and thumbnail, one daily inspection interval spans twenty-four hours or one day, as labeled. Observed points and model curves use the same time units."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          12,
+          13,
+          16
+        ],
+        "evidence": "The fit computes estimates from assay data, but the saved evidence does not establish optimizer convergence. Cell 13 can accept missing coefficients because it checks only the maximum available relative error. Neither Table 4 nor the companion output was supplied to verify the reference values.",
+        "change": "Report optimizer status and available iteration and likelihood diagnostics. Require all seven coefficients to be present and finite before applying a justified tolerance. Supply the Example 2 and Table 4 excerpts and distinguish paper values from companion values.",
+        "acceptance": "Unclipped outputs show convergence and a complete coefficient comparison against attributable references at a disclosed tolerance. State that the fit uses the full assay in sample and does not claim held-out performance."
+      }
+    ]
+  }
+}

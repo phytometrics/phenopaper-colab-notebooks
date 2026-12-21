@@ -1,0 +1,87 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-bd188ccc5984126025c70ae096dbe58e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "262da51e904464b885ee084dcceb9b6b8c86498331bbf772c0665447fd0152b0",
+  "preview_sha256": "48f5966613aec8791a275c373e0e962fc7c291313aa54387c6155e03f333b63b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs report successful renders of all five R pipelines, and the launcher reads results from files rather than hardcoding them. Preexisting artifacts prevent confirming a clean run, and the supplied evidence does not establish a match to the paper. CNN training and inference are out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          11,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28
+        ],
+        "evidence": "All five renders report successful exits, but the work directory already contains HTML reports and intermediate CSVs before the first render. The saved package check also skips installation. These outputs do not show that a clean Colab run regenerates every required artifact.",
+        "change": "Run all cells in a fresh CPU runtime with a new work directory. Check each pipeline's expected outputs immediately after it renders.",
+        "acceptance": "Saved outputs show dependency checks, verified downloads, no preexisting analysis artifacts, and successful renders that create the expected intermediate tables and final outputs in order."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          30,
+          32,
+          35,
+          36,
+          37
+        ],
+        "evidence": "Cell 35 paraphrases the Abstract, but no paper passage is supplied. Cell 36 computes means and lists entries with any zero row by method. It does not compute the severity range or establish that its zero rule matches the Abstract. The zero lists are clipped.",
+        "change": "Supply the relevant Abstract passage and any needed Methods or Results passages with locators. Compute the range and zero severity results using the paper's definitions, and report matches and discrepancies. If the passages remain unavailable, narrow the claim to an execution check.",
+        "acceptance": "Unclipped outputs show the computed range, zero severity entries, and three method results beside independently supplied paper values or statements with matching definitions, or the notebook makes no claim of matching paper results."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          8,
+          9,
+          33,
+          34
+        ],
+        "evidence": "The attached input plot shows CSV ratings, including precomputed CNN ratings, not raw images or fresh predictions. Two per-method plots are attached. Cell 34 records the detached-leaf and correlation PNG displays, but their bytes are not attached for inspection. The thumbnail's exact source is not identified.",
+        "change": "Identify the source artifact and any edits for the thumbnail. Supply safely decodable copies of the two unreviewed plots and label input ratings separately from statistical outputs.",
+        "acceptance": "The thumbnail is traceable to a named artifact, and all in-scope plots are inspectable and labeled by provenance and role. No raw image, annotation, or fresh CNN inference is implied."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          14,
+          19,
+          25,
+          29,
+          31,
+          33,
+          34
+        ],
+        "evidence": "The input plot labels percent severity and counts, and the thumbnail gives a meaningful three-method overview. The attached per-method plots label significance against a susceptible control, while the notebook describes Dunnett contrasts against resistant checks. The saved correlation plot itself is not inspectable.",
+        "change": "Explain which control, contrast, points, and arrows each figure uses. Include a legible correlation plot or a computed table with method pairs, correlation type, and paired sample counts.",
+        "acceptance": "Captions distinguish plotted contrasts from table contrasts and explain the visual encodings. The three pairwise comparisons are readable and specify the severity scale, time point, correlation type, and paired sample counts."
+      }
+    ]
+  }
+}
