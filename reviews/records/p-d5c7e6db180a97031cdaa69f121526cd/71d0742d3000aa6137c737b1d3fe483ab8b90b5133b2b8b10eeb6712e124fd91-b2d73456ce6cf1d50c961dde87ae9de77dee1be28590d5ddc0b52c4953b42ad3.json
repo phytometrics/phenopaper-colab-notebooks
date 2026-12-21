@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-d5c7e6db180a97031cdaa69f121526cd",
+  "source_commit": "756eb2d0a411448e045ce3f65f6d7781f1b15344",
+  "notebook_sha256": "71d0742d3000aa6137c737b1d3fe483ab8b90b5133b2b8b10eeb6712e124fd91",
+  "preview_sha256": "a42eca9c5cac91f0fc5376bc5eca3e52aef26b94dd4edc5f1c9121187c2ee8aa",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU rerun of the Objective 1 pipeline on all twelve sites, not an independent performance reproduction. The preview misstates its inputs, the habitat plot drops interval marks, and clipped diagnostics and unavailable paper evidence prevent verification of the full agreement claim.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          16,
+          32
+        ],
+        "evidence": "Cell 13 calls the preview recalculated model input, but cell 14 plots instrument values with assigned treatment labels from one coastal site. The thumbnail shows posterior summaries, not input data. The cell 32 PNG was saved in the notebook but omitted from the attachments after preflight could not decode it safely; it was not inspected.",
+        "change": "Label the preview as a single instrument-log example, or plot the actual recalculated model inputs. Identify treatment labels as assignments and distinguish observations from posterior estimates. Provide a decodable copy of the saved habitat plot.",
+        "acceptance": "The preview caption matches its data source and processing stage, states that it covers one coastal site, and distinguishes measurements and treatment assignments from predictions. The saved habitat plot is viewable and its source is identified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          28,
+          31,
+          32,
+          34
+        ],
+        "evidence": "The thumbnail conveys the habitat contrast but shows points without visible interval bars. Cell 32 imposes scale limits and reports two removed segments; cell 34 includes a lower interval bound below the plotted minimum. The attached preview has axis units and a treatment legend, but its subtitle is clipped.",
+        "change": "Use a range that displays every interval. Label AA as a dimensionless log ratio and explain the site medians, interval level, and habitat bars. Shorten or wrap the preview subtitle and regenerate the thumbnail.",
+        "acceptance": "The rendered habitat plot and thumbnail show all twelve site intervals without dropped marks, explain the habitat bars, and identify the AA scale. The preview title, subtitle, units, and treatment legend are fully readable."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          19,
+          20,
+          22,
+          27,
+          30,
+          33
+        ],
+        "evidence": "The seeded full-data MCMC fit is appropriate for this scope; no held-out split is needed. The saved diagnostic and habitat contrast outputs are clipped, the fit reports treedepth hits, and the draw count per chain is not verified. The paper values are notebook transcriptions attributed to Results Obj 1, with no supplied passage to verify them.",
+        "change": "Show uncut warmup and retained draw counts, convergence diagnostics, and sampler warnings. Attach the Results Obj 1 excerpt for the cited version and compare the two habitat medians and their contrast against explicit paper interval criteria.",
+        "acceptance": "The saved fit verifies the seed, iteration settings, retained draws, and diagnostics, with sampler warnings quantified and interpreted. An uncut table checks all three estimates against verified Results Obj 1 values and identifies the paper version and site set."
+      }
+    ]
+  }
+}
