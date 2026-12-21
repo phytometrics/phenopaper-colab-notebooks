@@ -1,7 +1,7 @@
 # PhenoPaper Colab notebooks
 
 <!-- publication-summary:start -->
-<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 661 AI-verified notebooks" /></a></p>
+<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 662 AI-verified notebooks" /></a></p>
 <!-- publication-summary:end -->
 
 AI-verified Google Colab demonstrations for selected plant phenotyping papers. Each notebook runs a small, documented part of a paper’s workflow; it does not establish paper-wide performance or reproduce every experiment.
@@ -35,11 +35,11 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 
 ### Review status
 
-**レビュー結果公開済み / Published reviews**　459 / 661 (69.4%)　·　**合格合計 / Passed**　8
+**レビュー結果公開済み / Published reviews**　459 / 662 (69.3%)　·　**合格合計 / Passed**　8
 
 | Current notebook status / 公開版のレビュー状態 | Count / 件数 |
 | --- | ---: |
-| レビュー記録未公開 / No published review | 202 |
+| レビュー記録未公開 / No published review | 203 |
 | 初回合格 / Passed on first review | 0 |
 | 改訂後に再レビュー合格 / Passed after revision | 8 |
 | 要改訂 / Revision requested | 451 |
@@ -51,7 +51,7 @@ Each notebook counts once. Pending reviews and unpublished results appear under 
 
 ### Notebook index
 
-Browse all 661 AI-verified notebooks in the alphabetical catalog pages below.
+Browse all 662 AI-verified notebooks in the alphabetical catalog pages below.
 
 #### Detailed catalog with previews
 
@@ -68,7 +68,7 @@ Browse all 661 AI-verified notebooks in the alphabetical catalog pages below.
 - [Page 11: notebooks 501–550](catalog/page-011.md)
 - [Page 12: notebooks 551–600](catalog/page-012.md)
 - [Page 13: notebooks 601–650](catalog/page-013.md)
-- [Page 14: notebooks 651–661](catalog/page-014.md)
+- [Page 14: notebooks 651–662](catalog/page-014.md)
 
 <!-- notebook-index:end -->
 
@@ -84,12 +84,12 @@ Browse all 661 AI-verified notebooks in the alphabetical catalog pages below.
 
 <!-- publication-table:start -->
 
-Showing the 2 most recently published notebooks of 661.
+Showing the 2 most recently published notebooks of 662.
 
 | Paper and run details | Preview |
 | --- | --- |
+| **Non-intersecting leaf insertion algorithm for tree structure models.**<br><sub><b>Journal:</b> Interface focus<br><b>Authors:</b> Åkerblom M, Raumonen P, Casella E, Disney MI, Danson FM, Gaulton R, Schofield LA, Kaasalainen M.</sub><br><sub>public_id: <code>p-e4b072580408394b2887551aed4840b8</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-e4b072580408394b2887551aed4840b8) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1098/rsfs.2017.0045) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-e4b072580408394b2887551aed4840b8.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-e4b072580408394b2887551aed4840b8.ipynb) ![Validated 2026-12-21](https://img.shields.io/badge/validated-2026--12--21-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Runs the authors&#x27; pinned MATLAB FaNNI implementation unmodified on Octave 8.4 in Colab, inserting 10 m2 of non-intersecting leaves into the repository&#x27;s embedded example QSM; oak-tree validation is out of scope (request-only data) and leaf placements differ from MATLAB due to Octave&#x27;s random stream.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> modality:point_cloud, organ:leaf, task:morphology, trait:leaf_traits</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-e4b072580408394b2887551aed4840b8.ipynb"><img src="assets/previews/p-e4b072580408394b2887551aed4840b8.png" width="400" alt="FaNNI result: example QSM (brown) with the 209 accepted non-intersecting leaves (green), side and top views" /></a><br><sub>FaNNI result: example QSM (brown) with the 209 accepted non-intersecting leaves (green), side and top views</sub> |
 | **Digitization of natural objects with micro CT and photographs.**<br><sub><b>Journal:</b> PloS one<br><b>Authors:</b> Ijiri T, Todo H, Hirabayashi A, Kohiyama K, Dobashi Y.</sub><br><sub>public_id: <code>p-cf1cafa8d933e957dcad2b03c1ab5396</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-cf1cafa8d933e957dcad2b03c1ab5396) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1371/journal.pone.0195852) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-cf1cafa8d933e957dcad2b03c1ab5396.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-cf1cafa8d933e957dcad2b03c1ab5396.ipynb) ![Validated 2026-12-21](https://img.shields.io/badge/validated-2026--12--21-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Verifies the released silhouette-based camera calibration for one photo of the gViola specimen with an exact Python port of the paper&#x27;s matching cost (0.577 vs author-reported 0.360, both below the 0.7 discard threshold), refines it with the ported steepest-descent search, and back-projects the photo into a 5000x5000 texture atlas; single-specimen single-photo scope, no graph-cut stitching or occlusion synthesis.</sub><br><sub><b>Review:</b> [要改訂 / Revision requested](reviews/records/p-cf1cafa8d933e957dcad2b03c1ab5396/d0167ca5b97fccd471a899bbff21156529f1d3d4a1b4bed625f5f0c2ff2917d1-eee6ab7babf02aaeeb6a1585a95bef3a02e588505ff1026b18e0ceb5659431df.json)</sub><br><br><sub><b>Semantic tags:</b> modality:xray_ct, task:reconstruction</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-cf1cafa8d933e957dcad2b03c1ab5396.ipynb"><img src="assets/previews/p-cf1cafa8d933e957dcad2b03c1ab5396.png" width="400" alt="Silhouette matching at the author-released camera: red = photo silhouette boundary (input), blue = CT mesh rendered at the released camera parameters" /></a><br><sub>Silhouette matching at the author-released camera: red = photo silhouette boundary (input), blue = CT mesh rendered at the released camera parameters</sub> |
-| **Quantifying cell densities and biovolumes of phytoplankton communities and functional groups using scanning flow cytometry, machine learning and unsupervised clustering.**<br><sub><b>Journal:</b> PloS one<br><b>Authors:</b> Thomas MK, Fontana S, Reyes M, Pomati F.</sub><br><sub>public_id: <code>p-ec0f9815ab243c0db92cca2d60680d80</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-ec0f9815ab243c0db92cca2d60680d80) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1371/journal.pone.0196225) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-ec0f9815ab243c0db92cca2d60680d80.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-ec0f9815ab243c0db92cca2d60680d80.ipynb) ![Validated 2026-12-21](https://img.shields.io/badge/validated-2026--12--21-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Executed the authors&#x27; R Scripts 1, 2, 5 and 8 on their Zenodo example data (biovolume and data-cleaning random forests, 100k subset rebuild, flowPeaks functional-group clustering with per-cluster densities and biovolumes); Script 4 raw-data cleaning is represented by the authors&#x27; cleaned example files and cluster-to-taxon naming is out of scope.</sub><br><sub><b>Review:</b> [要改訂 / Revision requested](reviews/records/p-ec0f9815ab243c0db92cca2d60680d80/6a1c334a3d066b94673528b52756fc1819814c9d21f6512342afc7c3f014d4a2-ebaa0fa63dd5411695cd9242418a9703c05d85cb75d37b9a17d5ee2b718ce515.json)</sub><br><br><sub><b>Semantic tags:</b> environment:laboratory, task:morphology, trait:architecture</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-ec0f9815ab243c0db92cca2d60680d80.ipynb"><img src="assets/previews/p-ec0f9815ab243c0db92cca2d60680d80.png" width="400" alt="Lab-culture training data: SFCM forward-scatter length versus microscopy biovolume (log-log), coloured by the authors&#x27; functional-group labels (Zenodo 977773 example)." /></a><br><sub>Lab-culture training data: SFCM forward-scatter length versus microscopy biovolume (log-log), coloured by the authors&#x27; functional-group labels (Zenodo 977773 example).</sub> |
 
 <!-- publication-table:end -->
 

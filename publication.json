@@ -27850,6 +27850,40 @@
         "notebook_sha256": "d0167ca5b97fccd471a899bbff21156529f1d3d4a1b4bed625f5f0c2ff2917d1",
         "preview_sha256": "e6a337d63f51dc12b253c1095bf8b898bb530e84125ccc159c0aaa4e24c060f2"
       }
+    },
+    {
+      "public_id": "p-e4b072580408394b2887551aed4840b8",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Non-intersecting leaf insertion algorithm for tree structure models.",
+      "journal": "Interface focus",
+      "authors": [
+        "Åkerblom M, Raumonen P, Casella E, Disney MI, Danson FM, Gaulton R, Schofield LA, Kaasalainen M."
+      ],
+      "doi": "10.1098/rsfs.2017.0045",
+      "compute": "CPU",
+      "validated_on": "2026-12-21",
+      "demonstration": "Runs the authors' pinned MATLAB FaNNI implementation unmodified on Octave 8.4 in Colab, inserting 10 m2 of non-intersecting leaves into the repository's embedded example QSM; oak-tree validation is out of scope (request-only data) and leaf placements differ from MATLAB due to Octave's random stream.",
+      "semantic_tags": [
+        "modality:point_cloud",
+        "organ:leaf",
+        "task:morphology",
+        "trait:leaf_traits"
+      ],
+      "preview": {
+        "alt": "FaNNI result: example QSM (brown) with the 209 accepted non-intersecting leaves (green), side and top views",
+        "caption": "FaNNI result: example QSM (brown) with the 209 accepted non-intersecting leaves (green), side and top views"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
