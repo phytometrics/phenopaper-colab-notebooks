@@ -443,8 +443,8 @@ class IndependentQualityTest(unittest.TestCase):
                 quality.stage_reviews([candidate])
 
             detail = records.record_path(repo, checked).relative_to(repo).as_posix()
-            self.assertIn(f"[レビュー通過 / Review passed]({detail})", readme.read_text())
-            self.assertIn("| レビュー通過 / Review passed | 1 |", readme.read_text())
+            self.assertIn(f"[初回合格 / Passed on first review]({detail})", readme.read_text())
+            self.assertIn("| 初回合格 / Passed on first review | 1 |", readme.read_text())
             self.assertIn(detail.removeprefix("reviews/"), (repo / "reviews" / "index.md").read_text())
             manifest, = json.loads((repo / "publication.json").read_text())["notebooks"]
             self.assertEqual(manifest["notebook_version"], 1)

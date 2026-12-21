@@ -69,12 +69,22 @@ class PublicationTests(unittest.TestCase):
         for row in notebook_rows:
             self.assertEqual(sum(label in row for label in publication.REVIEW_LABELS.values()), 1)
 
+    def test_progress_separates_first_and_revised_passes(self):
+        rows = publication.load_manifest()["notebooks"][:5]
+        reviews = {row["public_id"]: (status, "record") for row, status in
+                   zip(rows, ("pass", "revised", "revise", "insufficient_evidence"))}
+        text = publication.render_notebook_index({"notebooks": rows}, reviews, inline=False)
+        self.assertIn("4 / 5 (80.0%)", text)
+        self.assertIn("Passed**　2", text)
+        for label in publication.REVIEW_LABELS.values():
+            self.assertIn(f"| {label} | 1 |", text)
+
     def test_readme_links_to_the_exact_review_or_revision_details(self):
         entry = publication.load_manifest()["notebooks"][0]
         paper = entry["public_id"]
         for status, label, target in (
-            ("pass", "レビュー通過 / Review passed", f"reviews/records/{paper}/pass.json"),
-            ("revised", "レビュー後改訂 / Revised after review", f"archive/{paper}/README.md#revision-123456abcdef"),
+            ("pass", "初回合格 / Passed on first review", f"reviews/records/{paper}/pass.json"),
+            ("revised", "改訂後に再レビュー合格 / Passed after revision", f"archive/{paper}/README.md#revision-123456abcdef"),
             ("revise", "要改訂 / Revision requested", f"reviews/records/{paper}/revise.json"),
             ("insufficient_evidence", "根拠不足 / Insufficient evidence", f"reviews/records/{paper}/evidence.json"),
         ):
@@ -83,7 +93,7 @@ class PublicationTests(unittest.TestCase):
                 output = publication.render_notebook_index({"notebooks": [entry]}, reviews)
                 self.assertIn(f"[{label}]({target})", output)
                 self.assertIn(f"| {label} | 1 |", output)
-                self.assertIn("| 未レビュー / Not yet reviewed | 0 |", output)
+                self.assertIn("| レビュー記録未公開 / No published review | 0 |", output)
                 with patch.object(publication.review_records, "current_reviews", return_value=reviews):
                     full_readme = publication.render({"notebooks": [entry]})
                 self.assertIn(f"<b>Review:</b> [{label}]({target})", full_readme)
