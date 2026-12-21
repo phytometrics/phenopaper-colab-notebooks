@@ -24172,51 +24172,6 @@
       }
     },
     {
-      "public_id": "p-04ca851111a51eb295bbbbc1d7977147",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.19.6",
-        "model": "spark-local/GLM-5.3-Flash",
-        "parameters": {
-          "variant": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "Elapsed irrigation time improves morpho-kinematic classification of lettuce irrigation-stress histories",
-      "journal": "Frontiers in Plant Physiology",
-      "authors": [
-        "Walter Polilli",
-        "Cristiano Platani",
-        "Maria Assunta Dattoli",
-        "Fabio Stagnari",
-        "Angelica Galieni"
-      ],
-      "doi": "10.3389/fphgy.2026.1937739",
-      "compute": "CPU",
-      "validated_on": "2026-12-10",
-      "demonstration": "Reruns the authors' archived Zenodo pipeline (standard profile, audit+refit+report) on the 140-observation lettuce MK dataset in Colab, reproducing the primary M0→MT Δt contrast (0.0425, 95% CI 0.0034-0.0807) exactly; secondary validation/permutation/RDA stages and raw-image MK extraction are out of scope.",
-      "semantic_tags": [
-        "crop:lettuce",
-        "environment:growth_chamber",
-        "organ:whole_plant",
-        "task:classification",
-        "trait:stress_response",
-        "trait:water_status"
-      ],
-      "preview": {
-        "alt": "Primary Task-H log-loss contrasts from the authors' pipeline rerun in Colab: adding elapsed irrigation time Δt (M0→MT) improves prediction, the nominal schedule alone (M0→MS) does not (95% cluster-bootstrap CIs)",
-        "caption": "Primary Task-H log-loss contrasts from the authors' pipeline rerun in Colab: adding elapsed irrigation time Δt (M0→MT) improves prediction, the nominal schedule alone (M0→MS) does not (95% cluster-bootstrap CIs)"
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-04ca851111a51eb295bbbbc1d7977147/a662b971ca5fe20270ec207177900eedcd8234a61d6e744cdba0dbedca3091f5-883f0fd2a02b46f9901ad5128baa39c5eb49a872b5f2dc4ea179e286814e170e.json",
-        "notebook_sha256": "a662b971ca5fe20270ec207177900eedcd8234a61d6e744cdba0dbedca3091f5",
-        "preview_sha256": "71d6dcaa0ad2f927532b368ea3c737f23d542ef288de2f5491d21b776af0bc90"
-      }
-    },
-    {
       "public_id": "p-c12c5a29bcc1480ee857d9bdc1043da9",
       "generation": {
         "harness": "OpenCode",
@@ -27073,6 +27028,53 @@
         "preview_sha256": "6c1c7535cd02c25f81cca385eae3a7c64c88546ae7422f5e582119d1676ff1af",
         "revision_notes": "archive/p-0053c3ae155d7d545f1abbda93f7fbb4/README.md#revision-72fead651279",
         "initial_notebook_path": "archive/p-0053c3ae155d7d545f1abbda93f7fbb4/initial.ipynb"
+      }
+    },
+    {
+      "public_id": "p-04ca851111a51eb295bbbbc1d7977147",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Elapsed irrigation time improves morpho-kinematic classification of lettuce irrigation-stress histories",
+      "journal": "Frontiers in Plant Physiology",
+      "authors": [
+        "Walter Polilli",
+        "Cristiano Platani",
+        "Maria Assunta Dattoli",
+        "Fabio Stagnari",
+        "Angelica Galieni"
+      ],
+      "doi": "10.3389/fphgy.2026.1937739",
+      "compute": "CPU",
+      "validated_on": "2026-12-17",
+      "demonstration": "Reruns the authors' archived Zenodo pipeline (standard profile, audit+refit+report) on the 140-observation lettuce MK dataset in Colab, reproducing the primary M0→MT Δt contrast (0.0425, 95% CI 0.0034-0.0807) exactly; secondary validation/permutation/RDA stages and raw-image MK extraction are out of scope.",
+      "semantic_tags": [
+        "crop:lettuce",
+        "environment:growth_chamber",
+        "organ:whole_plant",
+        "task:classification",
+        "trait:stress_response",
+        "trait:water_status"
+      ],
+      "preview": {
+        "alt": "Elapsed irrigation time by lettuce treatment, plotted from Polilli and Galieni, Zenodo 21358200 (CC BY 4.0). The source does not specify the time unit.",
+        "caption": "Elapsed irrigation time by lettuce treatment, plotted from Polilli and Galieni, Zenodo 21358200 (CC BY 4.0). The source does not specify the time unit."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-04ca851111a51eb295bbbbc1d7977147/9e8b18daf832bbc1557230702cd0aee23303942e56ded81e5f79cdba366889d1-df36307665251c79b77e26e4cd4152f6670c8ed04ce4e5efc759349a90225e1e.json",
+        "notebook_sha256": "9e8b18daf832bbc1557230702cd0aee23303942e56ded81e5f79cdba366889d1",
+        "preview_sha256": "7489cca8e5bdb5509a21e088f5a34dd94c1c28c9ae1bbc62611cb593138f8493",
+        "revision_notes": "archive/p-04ca851111a51eb295bbbbc1d7977147/README.md#revision-9e8b18daf832",
+        "initial_notebook_path": "archive/p-04ca851111a51eb295bbbbc1d7977147/initial.ipynb"
       }
     }
   ]
