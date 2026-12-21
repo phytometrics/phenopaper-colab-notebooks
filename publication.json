@@ -28064,6 +28064,41 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-2e16a9e8447593fc99adde92ed634552",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Performance of stem denoising and stem modelling algorithms on single tree point clouds from terrestrial laser scanning",
+      "journal": "Computers and Electronics in Agriculture.",
+      "authors": [
+        "de Conto T, Olofsson K, Görgens EB, Estraviz Rodriguez LC, Almeida G."
+      ],
+      "doi": "10.1016/j.compag.2017.10.019",
+      "compute": "CPU",
+      "validated_on": "2026-12-21",
+      "demonstration": "Author's TreeLS v2.0.6 Hough stem denoising plus IRLS circle fitting on the author-shipped pine.laz single-tree TLS cloud; validated against the author's field-measured diameters (single-tree RMSE 0.75 cm), not the paper's full 3x3 benchmark.",
+      "semantic_tags": [
+        "environment:field",
+        "modality:point_cloud",
+        "organ:stem",
+        "organ:whole_plant",
+        "task:object_detection"
+      ],
+      "preview": {
+        "alt": "Hough-transform stem points (red) overlaid on the Scots pine TLS sample cloud (plan and front views)",
+        "caption": "Hough-transform stem points (red) overlaid on the Scots pine TLS sample cloud (plan and front views)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }

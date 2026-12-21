@@ -1,7 +1,7 @@
 # PhenoPaper Colab notebooks
 
 <!-- publication-summary:start -->
-<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 667 AI-verified notebooks" /></a></p>
+<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 668 AI-verified notebooks" /></a></p>
 <!-- publication-summary:end -->
 
 AI-verified Google Colab demonstrations for selected plant phenotyping papers. Each notebook runs a small, documented part of a paper’s workflow; it does not establish paper-wide performance or reproduce every experiment.
@@ -35,11 +35,11 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 
 ### Review status
 
-**レビュー結果公開済み / Published reviews**　462 / 667 (69.3%)　·　**合格合計 / Passed**　8
+**レビュー結果公開済み / Published reviews**　462 / 668 (69.2%)　·　**合格合計 / Passed**　8
 
 | Current notebook status / 公開版のレビュー状態 | Count / 件数 |
 | --- | ---: |
-| レビュー記録未公開 / No published review | 205 |
+| レビュー記録未公開 / No published review | 206 |
 | 初回合格 / Passed on first review | 0 |
 | 改訂後に再レビュー合格 / Passed after revision | 8 |
 | 要改訂 / Revision requested | 454 |
@@ -51,7 +51,7 @@ Each notebook counts once. Pending reviews and unpublished results appear under 
 
 ### Notebook index
 
-Browse all 667 AI-verified notebooks in the alphabetical catalog pages below.
+Browse all 668 AI-verified notebooks in the alphabetical catalog pages below.
 
 #### Detailed catalog with previews
 
@@ -68,7 +68,7 @@ Browse all 667 AI-verified notebooks in the alphabetical catalog pages below.
 - [Page 11: notebooks 501–550](catalog/page-011.md)
 - [Page 12: notebooks 551–600](catalog/page-012.md)
 - [Page 13: notebooks 601–650](catalog/page-013.md)
-- [Page 14: notebooks 651–667](catalog/page-014.md)
+- [Page 14: notebooks 651–668](catalog/page-014.md)
 
 <!-- notebook-index:end -->
 
@@ -84,12 +84,12 @@ Browse all 667 AI-verified notebooks in the alphabetical catalog pages below.
 
 <!-- publication-table:start -->
 
-Showing the 2 most recently published notebooks of 667.
+Showing the 2 most recently published notebooks of 668.
 
 | Paper and run details | Preview |
 | --- | --- |
+| **Performance of stem denoising and stem modelling algorithms on single tree point clouds from terrestrial laser scanning**<br><sub><b>Journal:</b> Computers and Electronics in Agriculture.<br><b>Authors:</b> de Conto T, Olofsson K, Görgens EB, Estraviz Rodriguez LC, Almeida G.</sub><br><sub>public_id: <code>p-2e16a9e8447593fc99adde92ed634552</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-2e16a9e8447593fc99adde92ed634552) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1016/j.compag.2017.10.019) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-2e16a9e8447593fc99adde92ed634552.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-2e16a9e8447593fc99adde92ed634552.ipynb) ![Validated 2026-12-21](https://img.shields.io/badge/validated-2026--12--21-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Author&#x27;s TreeLS v2.0.6 Hough stem denoising plus IRLS circle fitting on the author-shipped pine.laz single-tree TLS cloud; validated against the author&#x27;s field-measured diameters (single-tree RMSE 0.75 cm), not the paper&#x27;s full 3x3 benchmark.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> environment:field, modality:point_cloud, organ:stem, organ:whole_plant, task:object_detection</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-2e16a9e8447593fc99adde92ed634552.ipynb"><img src="assets/previews/p-2e16a9e8447593fc99adde92ed634552.png" width="400" alt="Hough-transform stem points (red) overlaid on the Scots pine TLS sample cloud (plan and front views)" /></a><br><sub>Hough-transform stem points (red) overlaid on the Scots pine TLS sample cloud (plan and front views)</sub> |
 | **An Automated Confocal Micro-Extensometer Enables in Vivo Quantification of Mechanical Properties with Cellular Resolution.**<br><sub><b>Journal:</b> The Plant cell<br><b>Authors:</b> Robinson S, Huflejt M, Barbier de Reuille P, Braybrook SA, Schorderet M, Reinhardt D, Kuhlemeier C.</sub><br><sub>public_id: <code>p-69f139c9640f4d2059950c9973c63e1b</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-69f139c9640f4d2059950c9973c63e1b) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1105/tpc.17.00753) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-69f139c9640f4d2059950c9973c63e1b.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-69f139c9640f4d2059950c9973c63e1b.ipynb) ![Validated 2026-12-21](https://img.shields.io/badge/validated-2026--12--21-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Tracks the authors&#x27; two 64px landmarks through all 63 example bright-field frames with their GPL norm_xcorr tracker (py3-patched) and extracts a mean oscillation strain of 0.038 +/- 0.002 (ADAPTED strain extraction; no force log or calibration ships with the example, so no paper-level comparison is claimed).</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> crop:arabidopsis, modality:microscopy</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-69f139c9640f4d2059950c9973c63e1b.ipynb"><img src="assets/previews/p-69f139c9640f4d2059950c9973c63e1b.png" width="400" alt="Real input frame (images.zip, InstallPackage aee24a0e) with the two landmark ROIs used by the reproduced ACMEtracker tracking." /></a><br><sub>Real input frame (images.zip, InstallPackage aee24a0e) with the two landmark ROIs used by the reproduced ACMEtracker tracking.</sub> |
-| **RAPTOR: Row and position tracheid organizer in R**<br><sub><b>Journal:</b> Dendrochronologia.<br><b>Authors:</b> Peters RL, Balanzategui D, Hurley AG, von Arx G, Prendin AL, Cuny HE, Björklund J, Frank DC, Fonti P.</sub><br><sub>public_id: <code>p-a4a043880c43a15c12bdd8e9d93cacb0</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-a4a043880c43a15c12bdd8e9d93cacb0) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1016/j.dendro.2017.10.003) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-a4a043880c43a15c12bdd8e9d93cacb0.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-a4a043880c43a15c12bdd8e9d93cacb0.ipynb) ![Validated 2026-12-21](https://img.shields.io/badge/validated-2026--12--21-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Executed the authors&#x27; full RAPTOR v1.0.1 R workflow (is.raptor, graph.cells, align, first.cell, pos.det and batch.mode) on the bundled LOT_PICEA example (years 2007-2013) on a fresh Colab CPU runtime; single-sample demonstration, not a validation of the paper&#x27;s multi-species statistics.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> task:annotation_qc</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-a4a043880c43a15c12bdd8e9d93cacb0.ipynb"><img src="assets/previews/p-a4a043880c43a15c12bdd8e9d93cacb0.png" width="400" alt="pos.det row/position overlay for LOT_PICEA ring year 2010 (RAPTOR 1.0.1, author defaults): 1075 cells detected, 915 assigned to rows and positions." /></a><br><sub>pos.det row/position overlay for LOT_PICEA ring year 2010 (RAPTOR 1.0.1, author defaults): 1075 cells detected, 915 assigned to rows and positions.</sub> |
 
 <!-- publication-table:end -->
 
