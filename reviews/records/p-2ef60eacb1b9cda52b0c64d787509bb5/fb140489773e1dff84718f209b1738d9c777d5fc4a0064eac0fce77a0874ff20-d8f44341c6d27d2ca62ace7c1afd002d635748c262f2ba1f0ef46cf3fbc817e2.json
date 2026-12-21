@@ -1,0 +1,83 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2ef60eacb1b9cda52b0c64d787509bb5",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "fb140489773e1dff84718f209b1738d9c777d5fc4a0064eac0fce77a0874ff20",
+  "preview_sha256": "2a384e78b0f2a191a5579622b16d722350dcc9cc6175af738ecf7cab7d884a5b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook runs a reduced single-plot pipeline in its saved outputs, not a paper performance reproduction. The recorded mask counter does not establish the declared seed budget, and the reported overlap scores depend on an unverified mask decoding rule.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          13,
+          15,
+          19,
+          23,
+          25,
+          27,
+          29
+        ],
+        "evidence": "Saved outputs show downloaded data, training progress, and computed metrics. Training and projection can continue to file listings after a command fails, and fixed output paths can reuse old artifacts. The segmentation log even reports an already saved mask.",
+        "change": "Make each stage fail immediately on error, validate downloaded inputs, and use a fresh run directory. Save a compact stage summary with exit status and artifact paths rather than relying on clipped progress logs.",
+        "acceptance": "A fresh T4 run records successful downloads and stage exits, a newly written final checkpoint, segmentation artifacts, projections for all six test cameras, and metrics computed from those same artifacts."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          17,
+          26,
+          27,
+          29,
+          30
+        ],
+        "evidence": "The thumbnail clearly depicts training input and released YOLO and SAM annotations. The result figure instead pairs a colored prediction overlay with a binary human mask, so readers cannot inspect the exact pixel comparison used for scoring. The printed Table 2 values are unverified.",
+        "change": "Keep the labeled overlay for context and show aligned binary prediction and human masks together, with an error legend and pixel dimensions. Remove the Table 2 numbers unless the source passage is supplied and the protocol difference is clear.",
+        "acceptance": "The saved figure identifies the camera and resolution, distinguishes prediction from human annotation, and displays the same masks used for scoring. The table labels the scores as unitless and the instance total as a count."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          23,
+          25
+        ],
+        "evidence": "The patch seeds the shuffle before truncation, but the saved log reports eight hundred eighty-one processed against a budget of one hundred twenty. It does not distinguish seed masks from cross-view matches or cache hits. The preview seed also does not establish the training subprocess seed.",
+        "change": "Record the training subprocess seed and exact camera split. Sort seed candidates before shuffling, log selected seed IDs, and report seed attempts separately from matched views and cache hits.",
+        "acceptance": "A fresh run logs the seven-thousand-iteration checkpoint, confirms disjoint training and held-out camera sets, and records exactly one hundred twenty selected seeds with an explanation of the larger processed-mask count."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          26,
+          27,
+          29,
+          30
+        ],
+        "evidence": "The metric cell computes scores rather than hardcoding them, but converts both PNGs to grayscale and thresholds above one hundred twenty-seven without establishing foreground encoding. A dark instance color could be counted as background. Sec. 5.2 and Table 2 are unavailable for checking metric equivalence.",
+        "change": "Decode each mask using its documented background and foreground representation. Check pixel alignment and print confusion counts. Label the scores as single-view binary foreground metrics unless paper equivalence is verified.",
+        "acceptance": "The run verifies mask encoding and alignment for the one annotated held-out camera. Confusion counts reproduce all four reported scores, and the notebook separates the six projected views from the one scored view without implying a baseline comparison."
+      }
+    ]
+  }
+}

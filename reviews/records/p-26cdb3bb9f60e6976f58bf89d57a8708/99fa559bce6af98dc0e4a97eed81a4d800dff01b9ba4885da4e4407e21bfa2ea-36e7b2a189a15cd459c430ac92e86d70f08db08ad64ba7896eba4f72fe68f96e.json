@@ -1,0 +1,63 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-26cdb3bb9f60e6976f58bf89d57a8708",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "99fa559bce6af98dc0e4a97eed81a4d800dff01b9ba4885da4e4407e21bfa2ea",
+  "preview_sha256": "cec374327dd0c4328bbde4e8e0a1067f271e12ac4d6128414d7117149d8b13eb",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs show a pinned build, verified downloads, and a computed result for one scan. The reported perfect scores are rounded and exclude unassigned reference points, so they do not establish exact recovery. The attached thumbnail shows reference annotations, while the attached result plot renders all predicted trees in the same color. The skipped PNG was not inspected.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          22,
+          23
+        ],
+        "evidence": "Cell 23 assigns colors by the last digit of each predicted ID. All three IDs end in two, so all predicted trees appear green despite cell 22 promising distinct colors. The reference panel draws uncategorised points last, obscuring much of the annotated canopy.",
+        "change": "Give each predicted tree a distinct color, match reference colors using an explicitly labeled mapping, and draw grey background points first. Distinguish reference ground from unassigned predictions and retain shared axes in metres.",
+        "acceptance": "An attached rerun plot shows three distinct predicted trees, visible reference canopies, and readable legends that distinguish annotation, prediction, ground, and unassigned points."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          15,
+          19,
+          20,
+          21,
+          25
+        ],
+        "evidence": "Cells 21 and 25 discard unassigned annotated points and round scores before display. The clipped label counts do not establish coverage. Matching input and output record counts does not verify point correspondence. No model is trained; the evaluation is a single scan seeded with supplied trunk locations.",
+        "change": "Verify point correspondence and that reference tree labels do not influence prediction. Report per-tree reference totals, unassigned counts, coverage, a full contingency table, and unrounded scores. State how unassigned points are handled and narrow the recovery claim if needed.",
+        "acceptance": "Rerun outputs account for every annotated tree point. Exact recovery is claimed only if none are unassigned and the contingency table shows zero mismatches under a one-to-one label mapping; otherwise the claim names the scored subset and its coverage."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          0,
+          18,
+          20,
+          26
+        ],
+        "evidence": "Cell 20 describes v-measure as a product rather than a harmonic mean at the default setting. The notebook cites paper sections II-B and II-D, but no paper passages were supplied to verify protocol equivalence or the quoted aggregate as a baseline.",
+        "change": "Correct the metric definition. Keep the experiment framed as a single-scan demonstration with supplied trunks and script defaults. Provide the relevant paper passages for any retained protocol or aggregate comparison, or remove that comparison.",
+        "acceptance": "The notebook defines v-measure correctly and does not present the paper aggregate as a comparable baseline without evidence of matching evaluation conditions."
+      }
+    ]
+  }
+}

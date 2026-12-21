@@ -1,0 +1,63 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-907e1df7e3c1fa6fcd55ff01f69cfba9",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "b098ebf7042c80cc0c1688f9368bbe5f27d58d1e457f0d0631f77139b4471586",
+  "preview_sha256": "fb30f350979e53c3ec78c9bf18b05491e680d485c93260e839701dc71929562c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support an end-to-end synthetic example run with 46 epochs and computed held-out metrics, not reproduction of field-data performance. The input preview and thumbnail are visible, but the full-size results PNG and the claimed match to the paper's uncertainty protocol could not be verified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          11,
+          21
+        ],
+        "evidence": "The attached input preview shows synthetic biomass targets and spectral inputs across all four selected stages. The thumbnail shows predictions and loss history. Cell 21 records a figure, but its full-size PNG was not available for inspection; this is not evidence that the notebook failed to produce it.",
+        "change": "Attach a safely decodable export of the saved results figure from the reviewed run.",
+        "acceptance": "The full-size export is readable and identifies synthetic targets, held-out predictive means, and training and validation histories as distinct quantities."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          19,
+          20,
+          21
+        ],
+        "evidence": "The thumbnail has labeled biomass axes and an equality line, but the initial loss spike obscures most of the later history. The scatter shows predictive means, not interval calibration, despite cell 20 saying the plots help assess calibration.",
+        "change": "Use a scale or inset that reveals later losses. Add a held-out interval diagnostic or narrow the caption to point-prediction fit and loss history.",
+        "acceptance": "Later training and validation losses are readable, and any calibration claim is supported by interval evidence that distinguishes nominal from empirical coverage."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          9,
+          12,
+          13,
+          17,
+          18,
+          19,
+          24
+        ],
+        "evidence": "Saved outputs report the seed, split sizes, early stopping after 46 epochs, and all declared metrics. Split sizes alone do not establish year membership or training-only scaler fitting. No paper passage supports cell 18's protocol match. A baseline is not required for this noncomparative demo.",
+        "change": "Show actual year membership by split and the pinned preprocessing excerpt that establishes scaler fit scope. Cite a supplied paper passage for the protocol match or describe evaluation as the example script's protocol only.",
+        "acceptance": "Run evidence confirms disjoint chronological splits and training-only scaler fitting. The evaluation description matches the available source evidence and does not imply paper equivalence without a cited passage."
+      }
+    ]
+  }
+}

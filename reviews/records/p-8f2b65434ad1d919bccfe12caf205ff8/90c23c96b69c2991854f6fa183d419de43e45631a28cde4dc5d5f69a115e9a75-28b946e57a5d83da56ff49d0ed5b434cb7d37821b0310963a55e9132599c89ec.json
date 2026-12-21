@@ -1,0 +1,86 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-8f2b65434ad1d919bccfe12caf205ff8",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "90c23c96b69c2991854f6fa183d419de43e45631a28cde4dc5d5f69a115e9a75",
+  "preview_sha256": "df17cf17e64dc95e0a12678d2e3eeee5f80ac63aa6d202a390f893b78b9e7e15",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a full two-phase retraining run with computed validation results, not just a smoke test. They do not establish paper-level performance reproduction. Clarify the two validation scores, qualify the paper comparison, and distinguish mirror provenance from verified dataset identity.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          2,
+          4,
+          20,
+          22,
+          30
+        ],
+        "evidence": "Saved outputs show a completed mirror download and downstream computation. Cell 2 reports a generic GPU, while cell 30 labels any GPU as a T4. The recorded training alone exceeds the upper end of the stated total runtime estimate.",
+        "change": "Detect and print the actual GPU model, use that result in the comparison, and update the runtime estimate using the recorded download and training times.",
+        "acceptance": "Saved outputs identify the actual GPU or report its model as unknown. The runtime guidance accounts for the observed mirror download and both training phases."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          3,
+          6,
+          8,
+          9,
+          10
+        ],
+        "evidence": "The attached thumbnail illustrates original and resized inputs for all four folder labels, not annotations or predictions. The first file per class illustrates coverage, not representativeness. Matching paths, counts and spot-checked dimensions do not establish that the mirror matches the canonical images described under Section 4.1.",
+        "change": "Pin the mirror version, record source filenames for the preview, and describe it as illustrative. Verify canonical equivalence with a per-file manifest or explicitly limit the claim to the identified mirror.",
+        "acceptance": "Saved outputs identify the mirror version and preview files. Canonical equivalence is supported by a manifest comparison or no longer claimed. No conclusion relies on the skipped PNG."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          12,
+          24,
+          26,
+          28,
+          30
+        ],
+        "evidence": "The attached thumbnail is meaningful, the class chart labels image counts, and the confusion matrix separates actual from predicted labels. Cell 24 labels binary file sizes as MB. Cell 28 labels zero-based history indices as epochs without stating the indexing convention.",
+        "change": "Label binary sizes as MiB or compute decimal MB. Compare file sizes with the paper only after checking its unit convention. Use one-based epoch labels or explicitly identify zero-based indexing.",
+        "acceptance": "Saved size outputs use the units actually computed and note any unknown paper unit convention. The saved training plot makes epoch numbering and the phase boundary unambiguous."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          13,
+          16,
+          20,
+          22,
+          25,
+          26,
+          28,
+          29,
+          30,
+          31
+        ],
+        "evidence": "The split and no-seed setup are disclosed. The clipped logs and saved curves support a twenty-epoch frozen phase and a thirty-epoch fine-tune phase. The roughly ninety-seven percent report and roughly ninety-five percent final fit metric come from separate passes over augmented validation inputs. Table 5.4 was not supplied, and one run cannot establish agreement within run-to-run variation.",
+        "change": "Label the two validation passes separately and retain the author-style run. Add a fixed, non-augmented evaluation of both the frozen-phase baseline and fine-tuned model on the same held-out files. Supply the Table 5.4 excerpt or mark its value as unverified, and remove the unsupported agreement claim.",
+        "acceptance": "Saved outputs show completed epoch counts and sample counts, distinguish the two augmented scores, and report both models on the same fixed validation inputs. The paper comparison cites a supplied Table 5.4 excerpt or is explicitly unverified. Conclusions remain limited to one run."
+      }
+    ]
+  }
+}

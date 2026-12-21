@@ -1,0 +1,55 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6588323e0dafad2ced934b8fd8513b39",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "3791d3efcf8bbaade8552037c30fe24ac85f68716b228682333266c2a5824700",
+  "preview_sha256": "a0f4d587eea12f35011f03430f8a76b8aa9afa19784f8ba5e3205ed62689fd6e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real training run on the pinned spectra, not a reproduction of Section 5 performance. Fruit-level separation is unverified, SVM kernel selection reuses evaluation scores, and the accuracy chart is crowded. The unavailable PNG was not inspected.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          20,
+          21,
+          22
+        ],
+        "evidence": "The attached accuracy chart has overlapping feature labels and values crowded against the upper edge. Its bars follow the training loop order, not the sorted table order claimed in cell 21.",
+        "change": "Group bars by input with a model legend, give value labels enough room, and align the chart and table order or describe the difference.",
+        "acceptance": "The saved chart is legible at its displayed size, identifies every input and model, and matches the stated comparison order."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          7,
+          8,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          24,
+          25
+        ],
+        "evidence": "The fixed-seed run uses four folds and twenty-five repeats, but splits spectra without checking fruit overlap. SVM reports the best kernel on the same folds used to compare kernels, not a per-fold choice. There is no explicit majority baseline. The class tables are clipped and Section 5 and Table 1 passages were not supplied.",
+        "change": "Audit fruit overlap and add grouped evaluation if fruit IDs are available. Fix the SVM kernel in advance or tune it within training folds, and label the existing sweep exploratory. Add a same-fold majority baseline and attach the complete results and cited Section 5 and Table 1 excerpts.",
+        "acceptance": "Outputs show the seed, split unit, overlap audit or explicit grouping limitation, kernel protocol, baseline, and complete per-class and overall metrics. Section 5 and Table 1 claims are supported by supplied excerpts or marked unverified, with no claim of performance reproduction."
+      }
+    ]
+  }
+}

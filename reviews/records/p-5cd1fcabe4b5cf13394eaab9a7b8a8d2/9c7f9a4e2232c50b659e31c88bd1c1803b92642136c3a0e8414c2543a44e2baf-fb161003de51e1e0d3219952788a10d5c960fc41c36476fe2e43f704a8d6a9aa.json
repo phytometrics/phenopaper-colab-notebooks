@@ -1,0 +1,69 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-5cd1fcabe4b5cf13394eaab9a7b8a8d2",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "9c7f9a4e2232c50b659e31c88bd1c1803b92642136c3a0e8414c2543a44e2baf",
+  "preview_sha256": "aa425068f71419e8613f021a8ee0efd52ef2fb03e5acb2ed29d4b7f8185d962d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs show the deposited script returning height and canopy width for all eight clouds, with no hardcoded trait results. This does not reproduce the accuracy reported in Section 3.4. Cache verification and plot errors need correction, and the claimed link to the paper's validation set remains unverified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          12,
+          14,
+          20,
+          21
+        ],
+        "evidence": "Fresh downloads are checked, and saved subprocess output reports eight successful extractions that feed the CSV. The shared download helper accepts same-size cached files without checking their checksum, contrary to the verification claim. The printed script source is clipped.",
+        "change": "Check cached clouds and archives against the record checksum before use. Preserve the full verified script and an unclipped run log.",
+        "acceptance": "Fresh and cached runs log checksum verification for every input and produce exactly one parsed row per expected cloud. The full script used for the run is available for inspection."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          0,
+          4,
+          9,
+          10,
+          17,
+          19,
+          20
+        ],
+        "evidence": "The thumbnail identifies V1 heading as a deposited point-cloud input. Its labels show computed traits, not manual annotations or segmentation predictions. No separate decodable cell 10 PNG is supplied. The clipped inventory and unavailable Section 3.4 do not establish validation-set membership or the broader claim that no public input image exists.",
+        "change": "Supply a decodable copy of the saved preview and the full record inventory. Cite evidence linking the eight clouds to the Section 3.4 validation set or remove that claim. Limit the image availability claim to the deposit inspected.",
+        "acceptance": "The preview is inspectable and distinguishes the deposited input from computed overlays. The inventory supports the stated limits on input availability, and validation-set membership is either documented or left unclaimed."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          12,
+          15,
+          16
+        ],
+        "evidence": "The thumbnail is informative and shows centimeter units, but cell 10 sorts heights without sorting the matching coordinates and does not draw the promised PCA axis. The attached chart shows V1 through V4, while current code would add a second V. Extracted widths decrease at maturity for three cultivars, contradicting the caption.",
+        "change": "Keep each point paired with its own height. Draw the axis corresponding to the reported PCA width or remove the promise. Use cultivar IDs as stored, describe the mixed stage patterns without generalizing from one cloud per group, and regenerate both figures and the thumbnail.",
+        "acceptance": "Regenerated visuals match current code and extracted values. Colors encode the plotted points' heights, cultivar labels are correct, annotations describe what is shown, and the caption reports the observed stage differences without claiming a general effect."
+      }
+    ]
+  }
+}

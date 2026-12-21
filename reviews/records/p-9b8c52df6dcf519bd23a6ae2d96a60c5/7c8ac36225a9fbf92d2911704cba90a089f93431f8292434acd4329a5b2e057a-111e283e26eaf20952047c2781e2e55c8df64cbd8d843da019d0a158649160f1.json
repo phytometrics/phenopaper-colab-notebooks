@@ -1,0 +1,35 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-9b8c52df6dcf519bd23a6ae2d96a60c5",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "7c8ac36225a9fbf92d2911704cba90a089f93431f8292434acd4329a5b2e057a",
+  "preview_sha256": "740a1f709743e03ad85b2417329eee23285dfa73c40e68c35f5f3043af5efde3",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a Colab T4 run on one released Drosophila test volume. The notebook computes F1 of zero point six four three using its own greedy matcher at an IoU threshold of one half. This is not a paper performance reproduction, and the paper Methods passage was not supplied to verify paper alignment.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          21
+        ],
+        "evidence": "The thumbnail identifies the input and released annotation, and the attached result adds a labeled prediction. Neither has a physical scale. Maximum projection of integer labels can hide overlapping nuclei, and colors in the ground truth and prediction panels do not establish instance correspondence.",
+        "change": "Add a scale bar in micrometers and a same-slice comparison of input, ground truth, and prediction. Explain the projection limitation and label instance colors as independent unless they are aligned using the computed matches.",
+        "acceptance": "Saved figures show a calibrated scale bar and a clearly labeled comparison at the same depth and field of view, with a caption explaining what the colors and projections can and cannot show."
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2a008c1d33407a4fc692d3f464b17bc5",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "9fef3053f8cbf6961706191861e287ab373f7bac7617d67ddc83931bb2104894",
+  "preview_sha256": "beaf3c371a4fc719a39418bf2c4880d925915858e0281f7231f5002330ac3341",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved T4 outputs support a single-scan inference run with computed mask comparisons, not a training or paper performance reproduction. The held-out assignment is unverified, and panel labels overlap in the supplied previews.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          6,
+          13,
+          15
+        ],
+        "evidence": "The pinned file checks and input preview distinguish the scan, ROI input, manual annotation, and released prediction. They do not establish validation membership. The cited training split and the paper passages behind the validation scores were not supplied.",
+        "change": "Provide the pinned author split excerpt and show how its validation index maps to this filename. Cite the paper section for the reported validation scores or remove those scores from the interpretation.",
+        "acceptance": "The supplied split evidence identifies this exact scan as held out, or the scope no longer claims it is held out. Any retained paper scores have a section citation and are not attributed to this scan without evidence."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          6,
+          12
+        ],
+        "evidence": "The thumbnail conveys the comparison, but panel titles collide in both supplied previews. The thumbnail probability panel has no visible scale. The saved PNG for cell 12 was present in the notebook but omitted from the attachments after preflight could not safely decode it, so it was not inspected.",
+        "change": "Shorten or wrap panel titles, add a labeled foreground probability colorbar, and attach a decodable export of the results figure.",
+        "acceptance": "The attached results figure and thumbnail have readable, nonoverlapping labels, and the results figure shows a unitless probability scale from zero to one."
+      }
+    ]
+  }
+}

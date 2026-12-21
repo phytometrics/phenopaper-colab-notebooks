@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-efdfc8711913b8cea420633b3f6bd7b6",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c04df0718d8c408148f1d0c8e34bdfc48392a5e12e483a1cddca233b6d02d832",
+  "preview_sha256": "77602b1f2a5f9b27cb61931148f9613220ba67e569a0b3d8c4a8c7ef0dc771ea",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook contains data-driven code and saved results consistent with a reported CPU run. The regional masks and raster alignment need correction, and the time-series plot mixes units. This is a reduced-window adaptation, not quantitative confirmation of Sect. 3.3, whose text was not supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          4,
+          18,
+          20,
+          22,
+          27
+        ],
+        "evidence": "Cell eighteen applies a south-up latitude selector to north-up country masks, shifting the bounding boxes used for the regional means. Cell twenty reports a polygon-only fallback for Region two, so the saved output does not establish a grassland comparison there. The code reads WorldCover 2021, but the notebook says 2020.",
+        "change": "Use north-up latitude centers for the box masks, recheck land-cover coverage after that fix, and document the actual WorldCover vintage. If a valid grassland mask remains unavailable, label Region two as polygon-only throughout.",
+        "acceptance": "Show final masks on the geographic grid and verify that selected cells fall inside the declared country and box. Report class coverage and any fallback, then regenerate the regional tables and plots."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          15,
+          16,
+          22
+        ],
+        "evidence": "The raster helper trims pixels without updating the coordinate offsets and can fail to align blocks to the source origin. CHIRPS is regridded daily before summing, contrary to the documented order, and skipped downloads can produce a partial sum labeled as a full period total.",
+        "change": "Anchor aggregation blocks and coordinates to the source transform. Sum complete CHIRPS periods before regridding, or document and validate an alternative with an explicit missing-data policy.",
+        "acceptance": "Show a georeferencing test against a source-aligned reference, report daily completeness for each CHIRPS period, and regenerate the regional outputs. Include the unclipped table so all regions and periods can be checked."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          12,
+          20
+        ],
+        "evidence": "The attached thumbnail is a derived TROPOSIF input preview, not a prediction. Its red rectangles are annotations, not the final masks. Cell ten plots a north-up array against ascending latitude edges, flipping the data relative to those annotations. The unavailable PNG was not inspected.",
+        "change": "Correct the map orientation and distinguish the bounding boxes from the actual analysis masks. Replace the thumbnail and attach a decodable preview and a final-mask overlay.",
+        "acceptance": "Verify the orientation against a recognizable coastline or a known grid cell. The updated thumbnail shows a real input period, and the overlay matches the masks used for the regional statistics."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "evidence": "The attached time-series figure puts precipitation bars in millimeters on the SIF axis, flattening both SIF curves, and the NIRv legend call produces a warning. The scatter plot separates units, but its negative Region one correlations do not support the blanket claim that rain co-varies with SIF spikes.",
+        "change": "Give precipitation a separate aligned panel or a clearly labeled scale. Use consistent SIF limits across regions, fix the NIRv legend, and describe the scatter associations by region as illustrative rather than confirmatory.",
+        "acceptance": "Updated figures make both SIF products readable and label each quantity with its units. The interpretation matches the regenerated values and does not present four periods as confirmation of Sect. 3.3 or Figs. 4–7."
+      }
+    ]
+  }
+}

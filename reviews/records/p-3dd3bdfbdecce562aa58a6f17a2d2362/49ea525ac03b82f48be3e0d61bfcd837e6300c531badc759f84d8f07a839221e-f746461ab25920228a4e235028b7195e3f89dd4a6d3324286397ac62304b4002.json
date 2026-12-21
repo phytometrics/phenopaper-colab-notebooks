@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-3dd3bdfbdecce562aa58a6f17a2d2362",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "49ea525ac03b82f48be3e0d61bfcd837e6300c531badc759f84d8f07a839221e",
+  "preview_sha256": "49e89aee7bb4fff39b4352715b0cf4ec8bf6828136c7ee0d4d7aae46236223ff",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support real pretrained inference and close agreement with the authors' stored predictions on one Danish tile. This is not a reproduction of paper-level accuracy. Revise input verification and visual comparisons. The cell 21 PNG was saved but not attached and was not inspected.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          7,
+          9,
+          17,
+          19
+        ],
+        "evidence": "The saved log reports matching raster hashes, but cell 7 only prints a warning on mismatch and labels the unchecked license note as verified. Cell 19 compares pixel arrays without checking that the raster grids match.",
+        "change": "Stop on a raster size or hash mismatch, distinguish unchecked files from verified files, and check raster dimensions, coordinate reference systems, and transforms before pixelwise comparison.",
+        "acceptance": "A fresh run logs successful checks for the input and both reference rasters before computing metrics. A deliberately altered raster and a mismatched grid each stop the comparison."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          1,
+          3,
+          5,
+          15,
+          24
+        ],
+        "evidence": "The logs show a GPU, an archive download time, and an inference time. They do not identify the GPU as a T4 or measure total runtime, so they do not establish the advertised end-to-end timing.",
+        "change": "Measure and report the GPU model and elapsed time for a fresh Run all, including setup and downloads, or qualify the timing claim.",
+        "acceptance": "Saved output identifies the GPU and reports elapsed time from setup through final output, or the scope clearly labels the T4 timing as unverified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          19,
+          21,
+          23
+        ],
+        "evidence": "The thumbnail meaningfully distinguishes the input and both predictions. Cell 21 downsamples the reference and run masks differently, so the overlays need not sample the same pixels. The attached density plots omit units, and the metric table does not label the reference self-comparison values as such.",
+        "change": "Render both masks on the same display grid. Label density axes and colorbars with the stored quantity and units, label difference-map coordinates, and identify the ideal agreement values as reference self-comparisons.",
+        "acceptance": "Attach a decodable regenerated segmentation panel and density plots. The panels use a common grid, the density plots identify their units and coordinates, and the table distinguishes measured agreement from reference self-comparison."
+      }
+    ]
+  }
+}

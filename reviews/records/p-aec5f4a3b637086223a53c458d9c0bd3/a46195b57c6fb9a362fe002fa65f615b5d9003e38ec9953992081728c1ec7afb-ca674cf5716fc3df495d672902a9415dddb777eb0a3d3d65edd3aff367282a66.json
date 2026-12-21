@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-aec5f4a3b637086223a53c458d9c0bd3",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a46195b57c6fb9a362fe002fa65f615b5d9003e38ec9953992081728c1ec7afb",
+  "preview_sha256": "6cfd47a139198aefaacc41be32fe5e779b124fa2eba9fdaae262daa610a1d414",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support dataset download, annotation processing, and real inference. The size statistics cover only the test split and do not verify the cited paper claims. The baseline is an evaluation smoke test, not a performance reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "pass",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          24
+        ],
+        "evidence": "Split and box totals use both annotation files, but size statistics use test annotations only. The mean square root of annotation area is an equivalent square side, not a mean width and height. The cited Sections III and V were not supplied.",
+        "change": "Supply the exact passages and match their split and size definitions, or narrow the claim to descriptive statistics for the released archive. Keep paper, project-site, and research-flow claims separate.",
+        "acceptance": "Saved outputs identify the split and size definition for every statistic. Any claimed agreement cites a supplied passage and compares like with like."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          14,
+          15,
+          19
+        ],
+        "evidence": "The thumbnail and cell 19 show dataset scenes with distinct reference and prediction overlays. Cell 15 has a figure repr and sample IDs, but no attached PNG or explicit omission listing for that cell. The first three IDs meeting a both-class filter are illustrative, not representative of the split.",
+        "change": "Attach a decodable copy of the saved cell 15 preview and describe the selection as illustrative rather than representative.",
+        "acceptance": "The attached preview shows the logged image IDs with a legible ground-truth legend, and the caption explains the both-class selection bias."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          16,
+          17,
+          19,
+          20,
+          21,
+          23,
+          24
+        ],
+        "evidence": "The model uses trained COCO weights and has no CitDet fine-tuning. Cell 23 reports AP computed from five score-filtered detections mapped to one class on three selected test images. Cell 21 is clipped, and neither the pinned evaluator nor the cited Table II was supplied.",
+        "change": "Call the model COCO-pretrained and not fine-tuned on CitDet. State the subset, class mapping, and score cutoff next to AP. Verify the pinned evaluator match or describe the code as an adapted COCOeval smoke test. Supply Table II or remove the quoted values.",
+        "acceptance": "Saved outputs identify the model and complete scoring protocol alongside the computed AP. Any author-path or paper metric claim has inspectable support. No training seed or iteration count is required for this inference-only scope."
+      }
+    ]
+  }
+}

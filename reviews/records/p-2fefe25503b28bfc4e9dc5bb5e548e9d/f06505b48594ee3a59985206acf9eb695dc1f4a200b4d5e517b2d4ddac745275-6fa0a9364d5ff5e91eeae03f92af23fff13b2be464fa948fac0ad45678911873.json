@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2fefe25503b28bfc4e9dc5bb5e548e9d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f06505b48594ee3a59985206acf9eb695dc1f4a200b4d5e517b2d4ddac745275",
+  "preview_sha256": "16486fc421de96d70abd32f6c2f08d011db32706a2b900e3ecc54787dc1b1fd5",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook fits seven regressors from spreadsheet data and compares computed metrics with its transcription of Table 4. The saved run supports a partial rerun, not a performance reproduction: unripe rankings differ, scoring includes training rows, and neither the paper passages nor the skipped PNG could be independently verified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          7,
+          9,
+          11,
+          13,
+          19,
+          25
+        ],
+        "evidence": "Saved outputs report the expected workbook and generated metrics. The code fits models rather than substituting the hardcoded Table 4 reference values. However, the byte count, digest, and author-array checks do not stop execution on mismatch, so a stale or incorrect workbook can reach training.",
+        "change": "Stop before parsing if the workbook size or digest differs, and stop before fitting if the declared author-array tolerance is exceeded.",
+        "acceptance": "A fresh CPU run downloads and validates the workbook, fits all seven models for each cohort, and writes both exports. A deliberately mismatched input stops before fitting."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          21,
+          23
+        ],
+        "evidence": "The attached thumbnail shows the semi-ripe comparison, and the attached unripe PNG shows the other cohort. These are plots, not model inputs. The code uses all rows and distinguishes measured targets from predictions. The saved PNG omitted after preflight was not inspected; omission from the attachments does not mean the notebook output was missing.",
+        "change": "Attach a safely decodable copy of the omitted saved PNG and identify its generating cell separately from the thumbnail.",
+        "acceptance": "Both saved cohort figures can be inspected and matched to their generating cells, with measured targets and model predictions clearly distinguished."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          20,
+          21,
+          22,
+          23
+        ],
+        "evidence": "The thumbnail is relevant, and both attached plots distinguish observations from predictions. The oil-volume axes omit units, the sample axis says Seedling No. although the notebook describes fruit samples, and the titles do not say that the plots mix training and held-out rows.",
+        "change": "Use the verified oil-volume unit, label the horizontal axis Fruit sample ID, and state that the comparison includes training and held-out rows. Regenerate the thumbnail from the corrected plot.",
+        "acceptance": "Both plots and the thumbnail show readable cohort and sample labels, a sourced oil-volume unit, and a clear distinction between measured values and predictions without implying held-out validation."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          12,
+          13,
+          15,
+          17,
+          18,
+          19,
+          26
+        ],
+        "evidence": "The split is seeded, but tree fitting is not fully seeded, boosting budgets are implicit, and no explicit mean baseline is reported. Scoring includes training rows. Random Forest has the lowest saved unripe MSE, not XGBoost as in the notebook's Table 4 reference. Sections 2.8–2.10 are unavailable, and the saved comparison is clipped.",
+        "change": "Keep the mixed-sample scores as a labeled historical comparison. Document effective fit budgets and versions, show seeded reruns and a training-mean baseline, and provide full MSE, MAE, and R squared comparisons. Report rank changes and treat their causes as unverified unless tested.",
+        "acceptance": "Provide the Table 4 and method evidence plus unclipped outputs for both cohorts, with split and seed details, effective fit budgets, baseline scores, and rank differences. Describe the result as partial unless agreement meets a stated tolerance; label any held-out scores separately."
+      }
+    ]
+  }
+}

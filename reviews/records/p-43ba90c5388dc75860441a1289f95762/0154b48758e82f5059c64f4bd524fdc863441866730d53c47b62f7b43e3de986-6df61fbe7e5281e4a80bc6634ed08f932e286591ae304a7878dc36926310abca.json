@@ -1,0 +1,93 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-43ba90c5388dc75860441a1289f95762",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "0154b48758e82f5059c64f4bd524fdc863441866730d53c47b62f7b43e3de986",
+  "preview_sha256": "2737d0e3eb4986e1a34c1e81f37f1bdb93f5d0eb912438bafeb5e43a7c751f3f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a selective archive and annotation demonstration, not paper performance. The download accounting, split and class map checks, and morphometric claims need revision. The supplied thumbnail and figures show one illustrative position. The paper passages were not supplied, and the YOLO baseline is out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          13,
+          31
+        ],
+        "evidence": "Range responses are buffered before validation, so an ignored Range request could download the full archive before failing. Cell 31 totals selected decompressed members, excluding directory and split reads, so it does not measure bytes fetched from Zenodo.",
+        "change": "Stream range responses, validate status and exact Content-Range before reading the body, and count actual response bytes for every archive request, including retries.",
+        "acceptance": "A clean run reports total archive response bytes and shows that a response ignoring Range is rejected before its body is read."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          14,
+          18,
+          19,
+          30
+        ],
+        "evidence": "Cell 13 checks split counts but only prints the YAML map. Cell 18 uses a hardcoded map. The count checks do not establish disjoint splits or focal-plane grouping, and the supplied evidence does not independently confirm the match to Data Records or Table 5.",
+        "change": "Parse and use the archived class map. Check unique split membership, archive coverage, and focal-plane grouping if retaining the leakage-safe claim. Supply the cited paper evidence or distinguish archive checks from paper checks.",
+        "acceptance": "Fresh output shows the parsed map and split checks, with each paper-match claim supported by the cited passage or removed."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          30
+        ],
+        "evidence": "Cell 23 describes two grains, but cell 22 shows one with different values. Table 6 has no supplied spread for equivalent diameter. The Table 6 row and Methods, Morphometric Characterization of the Annotations, are quoted by the notebook but not independently available.",
+        "change": "Generate the comparison from computed outputs, distinguish the single grain from the pooled subset, and mark equivalent diameter as a mean-only comparison. Supply the paper row and methods passage or qualify the reference as unverified.",
+        "acceptance": "The narrative matches the fresh grain counts and values, applies spread checks only where a spread is available, and makes no dataset-level reproduction claim."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          16,
+          28,
+          29
+        ],
+        "evidence": "The saved output supports equality of nonblank lines. Cell 29 reads regenerated text with newline normalization, so the claimed raw byte difference is not established by that comparison. The script provenance output in cell 16 is clipped.",
+        "change": "Run the retrieved script in a fresh directory, report its full digest, compare raw bytes, and separately compare all lines with only line endings normalized.",
+        "acceptance": "Fresh output identifies the retrieved script and separately reports raw byte equality, normalized line equality, and any line-ending differences."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          17,
+          18,
+          26,
+          27,
+          29
+        ],
+        "evidence": "The thumbnail meaningfully shows input beside annotations, but the box is solid and drawn from the distributed label, not the later regenerated file. The Table 6 chart omits subset error bars despite the caption and substitutes a zero error bar for an unavailable spread.",
+        "change": "Label the solid box as distributed reference data. Show both sets of spreads where available, mark unavailable spread explicitly, and label units per descriptor or panel.",
+        "acceptance": "Updated rendered figures and captions agree on overlay source and style, identify units, and distinguish unavailable spread from zero spread."
+      }
+    ]
+  }
+}
