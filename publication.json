@@ -27962,7 +27962,12 @@
         "caption": "Nz_001 leaf scan with our Octave-run binary outline overlay (left), our labeled leaflet partition (middle), and the authors' MATLAB reference partition (right)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-76a1c461b8400787e2219a136d828a14/5f14ef043aecfc93643ab7cb6d5001170c755a9fa87747ea2779470e131fd234-3e7720dbb9a0d17b787cd53cb6b721262240839d9811c0870278e39761eb270d.json",
+        "notebook_sha256": "5f14ef043aecfc93643ab7cb6d5001170c755a9fa87747ea2779470e131fd234",
+        "preview_sha256": "87da3dfc8080862ff2a162087df0d8abd6633096cefb4a54322d8f4488349c35"
+      }
     }
   ]
 }

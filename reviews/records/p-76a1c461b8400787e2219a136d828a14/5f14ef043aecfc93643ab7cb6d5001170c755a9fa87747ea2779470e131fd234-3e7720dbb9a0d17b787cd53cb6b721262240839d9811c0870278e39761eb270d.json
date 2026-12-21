@@ -1,0 +1,86 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-76a1c461b8400787e2219a136d828a14",
+  "source_commit": "4300fe6501f1e73fc610e052ad538d86441baaa1",
+  "notebook_sha256": "5f14ef043aecfc93643ab7cb6d5001170c755a9fa87747ea2779470e131fd234",
+  "preview_sha256": "87da3dfc8080862ff2a162087df0d8abd6633096cefb4a54322d8f4488349c35",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved logs support a real single-leaf Octave run of a modified MowJoe pipeline, not paper-level performance reproduction. A shim check contradicts its success marker, unequal foreground counts rule out an exact mask match, and red-channel agreement does not establish leaflet partition agreement. Figure 2 was cited, but the paper passage was not supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          3,
+          8,
+          9,
+          11,
+          13,
+          15,
+          19,
+          26
+        ],
+        "evidence": "The connectivity check expects two components and reports one, yet the success marker prints. The Octave version is absent from the log, the run sets no seed, and the executed code includes replacement EM and a guard despite being described as unmodified.",
+        "change": "Make shim checks enforce verified MATLAB behavior or document intentional differences. Record runtime versions, control random initialization, and describe the run as an Octave port with explicit modifications.",
+        "acceptance": "A clean CPU run records versions and seed, passes enforced shim checks, and generates fresh outputs. The published scope and notebook both accurately describe what was modified."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          21,
+          23,
+          25,
+          26
+        ],
+        "evidence": "The reported foreground counts differ by one, and no direct mask equality test is shown. The partition score compares one color channel of a diagnostic image rather than matched region IDs from the displayed output. Only four table rows match, and center coordinates do not validate the landmark export.",
+        "change": "Compare the two binary masks directly. Match regions independently of color and report foreground overlap and per-region discrepancies for the displayed partition. Report unmatched rows and missing values, and compare the landmark export or narrow the claims.",
+        "acceptance": "Fresh outputs show mask mismatch counts, metrics for the displayed partition after label matching, and coverage for every reported table or landmark comparison. The interpretation claims only what those checks support."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          5,
+          7,
+          16,
+          17,
+          20,
+          21
+        ],
+        "evidence": "The pinned paths and readable preview distinguish the raw scan from author-generated references, which are not independent annotations. One worked example does not establish dataset representativeness. The thumbnail is readable, but no cell twenty-one PNG is attached for direct inspection.",
+        "change": "Attach a safely decodable final comparison from the same run and keep the raw scan, author reference, and Octave output explicitly labeled. State that the scan is a worked example, not a representative sample.",
+        "acceptance": "The final comparison can be inspected directly and traced to the pinned input, author reference, and fresh run artifacts."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          16,
+          17,
+          21,
+          22,
+          23
+        ],
+        "evidence": "The thumbnail conveys the comparison, but its magenta overlay includes a long border line. One attached cell seventeen figure contains only empty axes. The raw preview and reference panels use different orientations, and the comparison text does not distinguish area units from length units.",
+        "change": "Keep only populated figures, explain or remove the border artifact, and align comparison panels or label the orientation change. Label areas in square analysis pixels and lengths and coordinates in analysis pixels.",
+        "acceptance": "The preview, final comparison, and thumbnail are populated and clearly labeled, with orientation and analysis scale explained, the border artifact addressed, and measurement units stated."
+      }
+    ]
+  }
+}
