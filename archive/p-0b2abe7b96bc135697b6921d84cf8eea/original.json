@@ -1,0 +1,7 @@
+{
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a002a71f7c3a0d832c1ae1710e379b9e8a2d968ecd8dc94603c63b158e612602",
+  "preview_sha256": "a0312de6fe26f535268ec5d93621030a121a39914141129f90530b130347e830",
+  "validated_on": "2026-10-31",
+  "preview_caption": "Deterministic test samples per class with ground-truth label vs model prediction and confidence (green correct, red wrong)"
+}

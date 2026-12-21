@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-0b2abe7b96bc135697b6921d84cf8eea",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "d17a749064b62d29408e8a92484e1eea19d9e2d2a344d81be2426d5521b476db",
+  "preview_sha256": "a0312de6fe26f535268ec5d93621030a121a39914141129f90530b130347e830",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "a002a71f7c3a0d832c1ae1710e379b9e8a2d968ecd8dc94603c63b158e612602",
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The fresh CPU run evaluated the released CNN checkpoint on all 1,100 repository test images and computed accuracy and mean cross-entropy from its predictions. The attached figures distinguish inputs, reference labels, and predictions. Loss is reported in nats, separate from the quoted Table 1 value. The numerical match does not establish equivalence to the paper’s Section 4 protocol. Training and benchmark performance reproduction are out of scope.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": []
+  }
+}
