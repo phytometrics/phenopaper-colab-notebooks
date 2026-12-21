@@ -27813,6 +27813,38 @@
         "notebook_sha256": "6a1c334a3d066b94673528b52756fc1819814c9d21f6512342afc7c3f014d4a2",
         "preview_sha256": "f870a2b26abf469196a9779b9c4d1caa74139cc6748b8674d8264b1ee18c50f2"
       }
+    },
+    {
+      "public_id": "p-cf1cafa8d933e957dcad2b03c1ab5396",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Digitization of natural objects with micro CT and photographs.",
+      "journal": "PloS one",
+      "authors": [
+        "Ijiri T, Todo H, Hirabayashi A, Kohiyama K, Dobashi Y."
+      ],
+      "doi": "10.1371/journal.pone.0195852",
+      "compute": "CPU",
+      "validated_on": "2026-12-21",
+      "demonstration": "Verifies the released silhouette-based camera calibration for one photo of the gViola specimen with an exact Python port of the paper's matching cost (0.577 vs author-reported 0.360, both below the 0.7 discard threshold), refines it with the ported steepest-descent search, and back-projects the photo into a 5000x5000 texture atlas; single-specimen single-photo scope, no graph-cut stitching or occlusion synthesis.",
+      "semantic_tags": [
+        "modality:xray_ct",
+        "task:reconstruction"
+      ],
+      "preview": {
+        "alt": "Silhouette matching at the author-released camera: red = photo silhouette boundary (input), blue = CT mesh rendered at the released camera parameters",
+        "caption": "Silhouette matching at the author-released camera: red = photo silhouette boundary (input), blue = CT mesh rendered at the released camera parameters"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
