@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a9054ee37fbd531f77ffafad5cc8674e",
+  "source_commit": "f9c10b00b9f1c5bfe156597b253f0850eaa268cc",
+  "notebook_sha256": "3f511e6fb43b20ba7cb9d9ff6de530b53bcd47ed44aacdc6234ba2ea2caf3263",
+  "preview_sha256": "727d15cdb4a0620aa65ea6072f55c29eb3452b55922187293b3e5577ddfe780e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "c2804eba8784c1d4faeacd1072b62e12a4a4c2acf3f288bbf47bad7402d3ec88",
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "execution_check",
+    "summary": "The verified fresh CPU run satisfies the earlier acceptance condition: the release download completed, the intended SavedModel loaded, and the exported CSV contains model-generated class and severity predictions for all eight images. The hash-checked repository photos are a demonstration sample, not a representative test set. The preview and thumbnail distinguish folder labels from predictions and make clear that severity has no reference annotation. Training and performance reproduction are out of scope; the paper’s Table 1 figures were not independently verified.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": []
+  }
+}
