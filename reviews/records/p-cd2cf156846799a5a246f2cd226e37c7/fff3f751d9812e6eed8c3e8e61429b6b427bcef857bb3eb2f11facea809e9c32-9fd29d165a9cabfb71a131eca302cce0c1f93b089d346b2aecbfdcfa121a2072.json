@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-cd2cf156846799a5a246f2cd226e37c7",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "fff3f751d9812e6eed8c3e8e61429b6b427bcef857bb3eb2f11facea809e9c32",
+  "preview_sha256": "988c5326cb77658d1001a3ac4ffc0cffd4f3c919177c91da62d9c4b18cc382eb",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a two-leaf rerun of four reconstruction methods, not reproduction of paper-level performance. The declared input origin conflicts with the code, the area evidence is clipped, and no paper passages were supplied to verify protocol fidelity.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          6,
+          7,
+          9,
+          10,
+          11,
+          15,
+          17
+        ],
+        "evidence": "The declared scope and checkout narrative describe one sample folder. The code selects one benchmark leaf from each of two folders, and the saved reconstruction logs show both leaves running. The file inventory covers only one of the two input folders.",
+        "change": "Align the published scope and checkout narrative with the actual selection. Save a compact manifest showing each selected leaf ID, source folder, input file, and selection rule.",
+        "acceptance": "The published scope, saved manifest, and method logs agree on which leaves were processed and where their input clouds came from."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          18,
+          19,
+          22,
+          24
+        ],
+        "evidence": "The area cell logs a nonzero released-mesh discrepancy and calls for near-zero agreement without defining a tolerance. Both saved table views are clipped, and the interpretation does not discuss the visible adaptive Poisson deviation of about four percent from its archived value.",
+        "change": "Save the full comparison table in a compact format, define a justified absolute tolerance for the released-mesh check, and report fresh-run deviations separately without attributing them to platform variation without evidence.",
+        "acceptance": "All eight leaf-method comparisons are visible with fresh, archived, and measured areas and signed errors. The released-mesh check reports its tolerance and outcome, and the interpretation addresses the adaptive Poisson deviation."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          12,
+          13,
+          15,
+          17,
+          21
+        ],
+        "evidence": "The attached thumbnail shows one leaf's raw cloud and released PCA vertices, not a fresh mesh. The attached area chart shows fresh results only as scalar areas. Neither attachment shows the second input cloud or the geometry produced by this run.",
+        "change": "Attach a compact visual comparison for both demo leaves showing each input cloud and the fresh meshes from all four methods. Label released geometry separately from fresh output and measured area.",
+        "acceptance": "Inspectable attachments identify both demo leaves and distinguish raw inputs, released reconstructions, fresh reconstructions, and measured scalar references."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          21
+        ],
+        "evidence": "The attached thumbnail has overlapping titles and does not state coordinate units. The attached area chart labels units and comparison series, but its legends sit inside the plotting region near the measured reference lines.",
+        "change": "Use shorter thumbnail titles and labeled coordinate units or explicitly state raw point units. Move the area chart legend clear of the data and use a shared area scale.",
+        "acceptance": "At thumbnail size the input and released reference labels do not overlap. The area chart uses a common scale and keeps method labels, bars, reference lines, and legend readable."
+      }
+    ]
+  }
+}

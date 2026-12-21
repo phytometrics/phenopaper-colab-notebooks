@@ -1,0 +1,71 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f886fa233758b7d0b4c68aeb3f819dd6",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "e1256e4ec9ba8726e6ffdf98f26a01739b37c0c465dd53f3f32de732455c01a5",
+  "preview_sha256": "66555e218d7cb267e2dd3aeb15be7e07994ab972895e7454d94cec42e8860c45",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs support a real single-stack inference run with Dice about zero point six seven, not held-out or paper-level performance. The training split and exact preprocessing are unverified, and no paper passages were supplied. Resolve spatial alignment, fix the plot coordinates, and provide complete evidence for the sensitivity claims.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          2,
+          6,
+          11,
+          14,
+          16,
+          18,
+          19,
+          20,
+          24,
+          25
+        ],
+        "evidence": "The notebook logs downloads, strict checkpoint loading, a forward pass and computed scores. Installation reports Colab dependency conflicts. The sensitivity table is clipped, and no shown run supports the normalization or second-stack claims.",
+        "change": "Use Colab-compatible dependency versions, rerun from a fresh CPU runtime, and save the full sensitivity table. Show runnable evidence for the normalization and second-stack claims or remove them.",
+        "acceptance": "A fresh CPU run logs downloads, inference, computed metrics and CSV export without dependency conflicts. All retained sensitivity claims have complete saved outputs."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          10,
+          16,
+          18,
+          20,
+          22
+        ],
+        "evidence": "Archive paths identify the input, expert masks and checkpoints. The figures distinguish annotations from predictions and show selected slices from one stack. Equal array shapes do not establish spatial alignment, and the resampled grids are not checked.",
+        "change": "Verify that the input and both expert masks share a voxel grid and orientation before scoring. Resample masks onto the input-derived target grid or verify that the separately resampled grids match.",
+        "acceptance": "Saved checks establish matching shapes, affines and orientations for every scored input and label pair. If alignment changes, regenerate the metrics and overlays. Keep the examples labeled as views of one stack."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          8,
+          10,
+          22
+        ],
+        "evidence": "The thumbnail is a meaningful input and annotation preview, and the paired panels show disagreement on matching slices. The header spacing is labeled in millimeters without checking spatial units. Default contour and image coordinates place voxel centers half a pixel apart.",
+        "change": "Use the same voxel-center coordinates for images and contours. Label slices as voxel indices, derive orientation labels from verified metadata, and report physical spacing only if its units are verified.",
+        "acceptance": "Regenerated plots align contours to voxel centers, identify matching slices, and distinguish expert masks from predictions. Any physical units are documented, and the thumbnail is clearly labeled as an annotation preview."
+      }
+    ]
+  }
+}

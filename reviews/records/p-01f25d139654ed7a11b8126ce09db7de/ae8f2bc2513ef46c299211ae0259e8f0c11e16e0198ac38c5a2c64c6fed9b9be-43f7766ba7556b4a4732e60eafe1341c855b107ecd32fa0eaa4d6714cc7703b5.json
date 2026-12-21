@@ -1,0 +1,78 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-01f25d139654ed7a11b8126ce09db7de",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ae8f2bc2513ef46c299211ae0259e8f0c11e16e0198ac38c5a2c64c6fed9b9be",
+  "preview_sha256": "44195cc7823675d58c16401de76bdb7e12b546033175cd6dce5bb9e29b11a82e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real CPU solve on one deterministic synthetic instance, not paper-level performance. The source check and solver results are visible, but the model does not forbid off-graph edges as claimed. The plots need clearer input and result labeling. Paper passages were not supplied, so exact fidelity could not be verified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          15,
+          19,
+          23,
+          24
+        ],
+        "evidence": "The saved log reports Gurobi OPTIMAL with a nonzero gap within tolerance. Off-graph arcs remain selectable at a large penalty, despite being described as forbidden. The coverage table prints the total target count as both numerator and denominator rather than computing the numerator from the route.",
+        "change": "Fix off-graph arcs to zero, derive coverage from the returned route, and report solver status, bound and gap alongside the objective.",
+        "acceptance": "A fresh CPU run verifies that every real hop is a graph edge, every target is covered, the exploration quota is met, and the reported cost matches the sum of hop costs. The saved summary qualifies optimality by solver tolerance."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          5,
+          14,
+          16,
+          24
+        ],
+        "evidence": "The pinned download has a saved size and digest check, but its clipped excerpt only shows part of the coverage code. Neither that excerpt nor the solver log establishes the claimed exact model and callback port.",
+        "change": "Provide the relevant paper passages and complete pinned source excerpts with a short model and callback crosswalk, or narrow the fidelity claims to what the evidence supports.",
+        "acceptance": "Each retained equivalence claim is traceable to supplied evidence, and proxy inputs and deliberate modeling differences remain explicit."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          7,
+          8,
+          9,
+          20,
+          21
+        ],
+        "evidence": "The attached input preview is clearly synthetic, but it plots leaf cluster centers rather than the occupied leaf and stem voxels used in visibility checks. The attached result thumbnail distinguishes scene inputs from planner outputs. Cell 21 has a figure record, but no standalone PNG was available to inspect.",
+        "change": "Plot the occupied voxels used by the visibility check or label the markers as schematic and disclose what is omitted. Supply an inspectable saved result PNG.",
+        "acceptance": "The input figure either represents the actual occluder geometry or clearly identifies its omissions. The saved result figure is inspectable and distinguishes target inputs, sampled candidates and solver-selected views."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          9,
+          21
+        ],
+        "evidence": "The attached thumbnail meaningfully shows the planned route and selected versus unselected views, but the height label is clipped in both attachments. The result legend repeats the leaf entry, and the input rail proxy has no legend label.",
+        "change": "Adjust plot margins and export framing, use one occluder legend entry, and label the rail proxy. Keep the coordinate and proxy cost units explicit.",
+        "acceptance": "At thumbnail size, all axis labels and units are legible, the legend has no duplicate entries, and the input geometry and solved route are easy to tell apart."
+      }
+    ]
+  }
+}

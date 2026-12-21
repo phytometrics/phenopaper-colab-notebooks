@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c6af16665dcb52b411df4d86a9bb7ce1",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "24371754b25411a630f191fafc76476a2e2a5845dd2822eeaf475f9e42520258",
+  "preview_sha256": "5517495287b0ef775f886b57497a13ea76af28014c5a7f23b2f4ac114b13ddc2",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved logs support an end-to-end single-image zero-shot run, not a paper performance claim. The exact match to the authors' pipeline is unverified. The reference overlay is visible, but its parser is permissive and the notebook does not show a directly aligned reference-to-prediction comparison.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          6,
+          8,
+          15,
+          17,
+          19,
+          21,
+          23,
+          28
+        ],
+        "evidence": "The code runs inference and computes stage counts rather than hardcoding results. Saved logs report installation, checkpoint loading and mask generation, but no author source excerpt or diff is supplied to verify the verbatim claim. No paper section evidence was supplied.",
+        "change": "Provide the relevant source from the pinned author commit and a diff for preprocessing, generator settings, filter functions and filter order. Distinguish notebook glue from algorithm changes.",
+        "acceptance": "The supplied source comparison confirms the claimed match or documents each deviation and narrows the claim. Fresh runtime logs show downloads, checkpoint loading and generated mask outputs."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          7,
+          8,
+          10,
+          11,
+          12
+        ],
+        "evidence": "The Zenodo files and checksum checks are identified, and the visible overlay is labeled as reference rather than prediction. The parser accepts arbitrary nested coordinate lists and does not check shape types, leaf labels or annotation dimensions. One chosen image is illustrative, not representative.",
+        "change": "Read the documented annotation fields directly, validate the image identity, dimensions, shape types and coordinates, and state why this sample was selected without implying dataset coverage.",
+        "acceptance": "The notebook reports validated reference leaf polygons for the named input and shows that the overlay uses those polygons. The sample is explicitly described as illustrative."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          12,
+          24,
+          25,
+          27
+        ],
+        "evidence": "The thumbnail meaningfully shows raw versus filtered predictions, and cell 12 shows the reference separately at native resolution. Cell 25 writes a prediction PNG, but its full-size output was not attached for inspection. The stage table reports counts, not agreement with the reference.",
+        "change": "Show the unmodified input, reference contours, raw SAM masks and filtered masks at the same scale and crop. Attach the full-size comparison and use a thumbnail with legible panel labels.",
+        "acceptance": "The attached figure clearly distinguishes inputs, annotations and predictions and allows direct visual comparison. Counts are labeled as masks or reference polygons and are not presented as accuracy metrics."
+      }
+    ]
+  }
+}

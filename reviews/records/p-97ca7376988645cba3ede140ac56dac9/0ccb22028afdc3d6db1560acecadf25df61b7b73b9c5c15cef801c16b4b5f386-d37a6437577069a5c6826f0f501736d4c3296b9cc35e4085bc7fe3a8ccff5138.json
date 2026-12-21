@@ -1,0 +1,81 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-97ca7376988645cba3ede140ac56dac9",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "0ccb22028afdc3d6db1560acecadf25df61b7b73b9c5c15cef801c16b4b5f386",
+  "preview_sha256": "54f1f32e48c0b947c218dc24edcc3f8c9f528fb29528a40c28a9b7c881a995fd",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a full single-seed training run for each of the three feature-based splits, not just a smoke test. Both blocked splits scored below the random split in the final evaluation. The evaluation-mode bug, unverified MATLAB model parity, and unavailable paper passages prevent a paper performance claim.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "evidence": "The attached plots show dataset counts and feature norms derived from the released inputs. Class labels are dataset annotations, not predictions. The sequence panel picks the lowest-index episode per class, which does not establish that the profiles are typical.",
+        "change": "Label the profiles as illustrative first examples in both languages and identify their class labels as dataset annotations. Add a class-level distribution if claiming typicality.",
+        "acceptance": "Rendered captions distinguish input-derived norms from annotations and predictions, and either limit the claim to illustrative examples or support typicality with aggregate evidence."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          16,
+          20,
+          25,
+          26
+        ],
+        "evidence": "The attached history labels held-out accuracy but plots evaluations made with dropout active. The attached thumbnail meaningfully shows all three splits on a common accuracy scale. Cell 26 reports a saved PNG, but that output was not attached and was not inspected.",
+        "change": "Regenerate the history with dropout disabled during evaluation. Attach a decodable comparison output and distinguish the single run from the reported Abstract means and any verified uncertainty.",
+        "acceptance": "The history matches the evaluation-mode logs, and a decodable comparison figure labels the split directions, accuracy scale, and verified reference values or clearly identifies them as unverified context."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          16,
+          18,
+          22,
+          24
+        ],
+        "evidence": "The saved logs show one hundred epochs per split with disclosed split seeds. No-gradient evaluation leaves dropout active, while final prediction disables it. Taking the last sequence output does not return the terminal reverse state, so the claimed exact MATLAB port is not established.",
+        "change": "Evaluate in eval mode and restore the prior mode afterward. Verify the bidirectional readout and focal loss against the pinned MATLAB implementation, or describe the model as an adaptation and remove exact-equivalence claims.",
+        "acceptance": "Fresh outputs show all three full runs with explicit training seeds and disjoint split checks. Final history and final prediction accuracy agree for the same checkpoint and examples. Model parity is demonstrated or the adaptation is explicitly documented."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          25,
+          26,
+          28,
+          29,
+          30
+        ],
+        "evidence": "The notebook cites the Abstract, but no paper passage was supplied to verify the reference means, feeder direction, or ResNet-50 match. The saved metrics table is clipped, and no training-majority baseline is shown.",
+        "change": "Provide the Abstract and feature-based methods and results passages with section labels. Report complete confusion matrices and per-class metrics, and add a training-majority baseline evaluated on each held-out split.",
+        "acceptance": "Unclipped outputs reconcile with the reported accuracies and show each baseline. Paper references are verified for the relevant scope or explicitly treated as unverified context. Conclusions stay limited to the observed single-seed comparison."
+      }
+    ]
+  }
+}

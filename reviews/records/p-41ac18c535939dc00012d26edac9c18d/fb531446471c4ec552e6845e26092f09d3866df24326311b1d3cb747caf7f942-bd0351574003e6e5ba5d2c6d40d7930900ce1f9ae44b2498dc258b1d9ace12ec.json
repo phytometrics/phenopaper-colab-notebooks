@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-41ac18c535939dc00012d26edac9c18d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "fb531446471c4ec552e6845e26092f09d3866df24326311b1d3cb747caf7f942",
+  "preview_sha256": "d4cc1705a849401cf02b37bae9c7fefbde3d20a29a0f7116ccfdefc0548e997f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support real pretrained inference with a bicubic baseline on eight test images, not reproduction of Table 1 performance. The thumbnail compares different images under one filename. Exact protocol fidelity remains unverified, and training is out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          8,
+          12,
+          13,
+          14,
+          16,
+          20,
+          24
+        ],
+        "evidence": "Download and checkpoint logs and computed PSNR support execution. The per-image SSIM output is clipped, the cited run report is not supplied, and the pinned author test cells and Table 1 are unavailable for independent verification. The subset guard also accepts fewer than eight images.",
+        "change": "Require exactly eight images and supply the fresh run record, complete metric table, pinned author test excerpts, and the cited Table 1 excerpt.",
+        "acceptance": "A fresh run logs acquisition and strict loading, evaluates exactly eight identified test images, and exports complete per-image metrics that reproduce the reported means. The supplied sources substantiate the claimed protocol and reference values."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          16,
+          18,
+          20,
+          21,
+          22
+        ],
+        "evidence": "The input preview identifies img001.jpg. Cell 22 combines that input with the baseline, prediction, and reference left over from img072.jpg, then labels all four as img001.jpg. The attached thumbnail visibly mixes scenes. The saved cell 22 PNG was present but omitted after preflight could not safely decode it, so it was not inspected.",
+        "change": "Generate all four panels from one named test image and document that the example is the first size-eligible file, not a representative sample of the full split.",
+        "acceptance": "The regenerated thumbnail and a decodable saved panel show one verified test image across all four roles: network input, bicubic baseline, model prediction, and high-resolution reference."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "evidence": "The thumbnail cannot support a sharpness comparison because its input shows a different scene. PSNR is labeled in decibels, but both subset PSNR means are about five decibels below the listed Table 1 values, not within the few tenths suggested by the interpretation.",
+        "change": "Use aligned views of the same scene in the panel and thumbnail, keep labels readable at thumbnail size, and report the observed gap without implying agreement with Table 1.",
+        "acceptance": "The panel and thumbnail permit a like-for-like comparison with readable role labels. The results distinguish PSNR in decibels from unitless SSIM and present the subset and Table 1 values as separate, non-equivalent summaries."
+      }
+    ]
+  }
+}

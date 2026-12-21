@@ -1,0 +1,51 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-79c33e167e16a3ee77f188c7ec1a8d3d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "beeb7f3ebec1f18f888077114d97aab61158be2150dc5d3c6324ea77bd46077d",
+  "preview_sha256": "7097091da75484221373a011f2f38e358cfa519881e3008881f5777988f3eacc",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The saved logs support execution of the pinned author trial and generation of prediction outputs without hardcoded results. This checks execution, not paper performance. Figure labeling needs revision, and the parental plot displayed by the notebook could not be inspected directly.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          12,
+          14
+        ],
+        "evidence": "Cell 10 reports a generated parental PNG and cell 12 records an image display. The review attachments contain the GitHub thumbnail and the cell 14 prediction PNG, not the cell 12 image. The parental display is unverified, not shown to be missing from the run.",
+        "change": "Attach a decodable copy of the parental PNG from the recorded run and identify its relationship to the thumbnail.",
+        "acceptance": "The parental output can be inspected directly and matched to the downloaded example inputs, with measured-fruit contours and parental averages clearly distinguished from F1 predictions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "evidence": "The attached prediction panel has red and black contours but no visible view or panel labels or scale explanation. The caption explains the colors but does not state whether sizes are comparable. The thumbnail shows contours without identifying their role.",
+        "change": "Label the view rows and red reference panels, explain the coordinate units or normalization and whether scales are shared, and label the thumbnail as parental input or use a labeled prediction thumbnail.",
+        "acceptance": "A reader can identify each view, distinguish parental inputs and averaged-parent predictions from replicate-pair predictions, and tell which size comparisons are valid without mistaking any prediction for observed F1 ground truth."
+      }
+    ]
+  }
+}

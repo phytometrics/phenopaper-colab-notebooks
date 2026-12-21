@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b72c635278b9713daa70b49a32b1a3b9",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "5f369b37823f9c542fde9c1e4ff581cdac11e06486feadaf29acd34542691c98",
+  "preview_sha256": "f96a14688f53386d16a206c26d405cf020178d2cac06eadbb06ad5a00f142336",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real ten-fold, two-model run on North 2018 grain yield, not reproduction of Fig. 7 performance. The attached thumbnail shows held-out prediction correlations, not input imagery or annotations. The unavailable PNG was not inspected.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          12,
+          24
+        ],
+        "evidence": "The thumbnail labels folds zero through nine, while the actual fold IDs run from one through ten. The dashed model means are not identified in the legend.",
+        "change": "Label tick positions with the actual fold IDs and identify the dashed lines as model means. Regenerate the plot and thumbnail from the results table.",
+        "acceptance": "The saved plot and thumbnail show all ten actual fold IDs, distinguish both models and their means, and match the results table."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          12,
+          18,
+          20,
+          22
+        ],
+        "evidence": "The fit code uses the precomputed folds and compares both models on held-out yield, but it does not set an MCMC seed or verify that no genotype appears on both sides of any split.",
+        "change": "Set and report deterministic seeds for each fit, verify genotype disjointness for every fold, and rerun both models.",
+        "acceptance": "Saved outputs report the seeds and verify zero train-test genotype overlap in each fold, with one finite correlation per model per fold."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          8,
+          10,
+          14,
+          16,
+          18,
+          25
+        ],
+        "evidence": "The notebook claims to launch the authors' pipeline and run get_folds.R. The code instead runs adapted component and CV scripts, calls author tensor utilities and BGLR, and reads folds directly from the phenotype table. The clipped author script and unavailable paper passages do not establish equivalence or verify the Fig. 7 claims.",
+        "change": "Describe what is executed versus adapted, provide focused source comparisons for claimed equivalences, and substantiate or remove unverified paper-specific accuracy and sampling claims.",
+        "acceptance": "The notebook identifies the scripts and helpers actually called, documents the scoped adaptations with inspectable evidence, and makes no unsupported claim about Fig. 7 accuracy or manuscript settings."
+      }
+    ]
+  }
+}

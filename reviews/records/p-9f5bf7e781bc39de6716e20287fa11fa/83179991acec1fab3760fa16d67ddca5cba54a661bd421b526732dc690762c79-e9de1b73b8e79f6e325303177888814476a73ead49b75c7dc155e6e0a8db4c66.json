@@ -1,0 +1,93 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-9f5bf7e781bc39de6716e20287fa11fa",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "83179991acec1fab3760fa16d67ddca5cba54a661bd421b526732dc690762c79",
+  "preview_sha256": "fba9cd57041ba8c3f0535c5eaf366eaf3289d10d5672dc8ffd9801f9d6cc344d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real CPU benchmark on the bundled sample using reference annotations and fixed models, not a reproduction of paper performance. The ranking omits MAE, the occlusion cohorts are not reconciled, and the tallest bar annotation overlaps the title. No paper passages were supplied to verify the claimed correspondence.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          3,
+          4,
+          8
+        ],
+        "evidence": "On a fresh runtime, the pinned checkout runs before sparse checkout is configured, so it can fetch files outside the source tree. The saved byte count covers the explicit sample fetches, not the Git transfer.",
+        "change": "Configure sparse checkout before materializing the pinned commit, then rerun the notebook on a clean CPU runtime.",
+        "acceptance": "A clean run verifies the pinned commit and a source-only working tree before sample retrieval, then produces the benchmark tables and CSV exports."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          21,
+          22
+        ],
+        "evidence": "The attached sizing chart has a labeled RMSE axis, but the tallest bar annotation overlaps the title and the percentages are not identified as MAPE. The visible spread is roughly thirty grams, not the few grams described in the text.",
+        "change": "Add vertical headroom, label the percentage annotations as MAPE, and revise the narrative to match the sample results.",
+        "acceptance": "The saved chart is legible at its supplied size, identifies both metrics and their units, and supports the accompanying comparison."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          14,
+          18,
+          19,
+          20,
+          24,
+          25
+        ],
+        "evidence": "The shared metrics helper never emits MAE and reports R squared only for weight. The ranking sorts rounded RMSE, and the saved ranking is clipped. No fitting is performed, so training seeds and iterations are not applicable to this fixed-model run.",
+        "change": "Report the promised metrics for size and weight or narrow the claim. Sort by unrounded RMSE, disclose the bounded grid, and identify the bounding-box and average-depth headline configuration as the reference.",
+        "acceptance": "An unclipped ranking and matching export show the tested configurations, reference row, declared metrics with units, and ordering based on unrounded scores."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          7,
+          12,
+          14,
+          16,
+          17,
+          18,
+          20
+        ],
+        "evidence": "The occlusion tables label counts from input CSVs, not matched evaluation rows. The two stated subset counts sum to thirty, above the twenty-eight IDs stated for the full cohort. The headline ranking includes calibration spheres, and the metrics do not state how repeated frames are weighted.",
+        "change": "Audit cohort membership and matched prediction counts, state the aggregation level, and report apple-only metrics separately from sphere calibration.",
+        "acceptance": "Saved outputs reconcile unique IDs, overlap, exclusions and matched frame rows for each cohort, and clearly distinguish apple-only scores from any sphere-inclusive diagnostics."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          0,
+          17,
+          19,
+          21,
+          25
+        ],
+        "evidence": "Cell nineteen invokes the Abstract, but its passage is not supplied. No paper excerpts or section locators substantiate the claimed method match, occlusion comparison or reported dataset-level results.",
+        "change": "Supply the relevant paper passages with section labels or recast the unsupported claims as descriptions of the pinned tool and sample run.",
+        "acceptance": "Each retained paper claim is supported by a supplied, labeled passage, and the notebook does not present sample scores as confirmation of paper performance."
+      }
+    ]
+  }
+}

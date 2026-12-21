@@ -1,0 +1,51 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2dc738c2de2363279e1b2fbda660dc0b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "e8b69ec7a09c67feb5a1be7f20abb8190d067fe6ad3a4331d4dbe81344e02a45",
+  "preview_sha256": "2fdb2c83e29186c8871b66e7fd95ae35ffb0c4f7fb3a0753f2d3ef2c992d116c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved logs support the pinned CPU example: three thousand four hundred ninety-one computed candidates were filtered to one hundred six predictions. This is not a reproduction of the paper's five-site benchmark. The notebook overlay was not attached for inspection, and the visible figures need clearer labels.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          12,
+          16,
+          18
+        ],
+        "evidence": "The attached input preview shows the bundled sample canopy height model. The thumbnail shows red markers described as predictions, not annotations. The saved notebook overlay was omitted from the attachments after image preflight and was not inspected. Neither visible image establishes representativeness of the paper's sites.",
+        "change": "Attach a safely decodable copy of the saved notebook overlay and identify it separately from the input preview and thumbnail.",
+        "acceptance": "The attached notebook overlay is traceable to the filtered output, depicts the same sample extent as the input preview, and clearly identifies the markers as predictions rather than reference annotations."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          12,
+          15,
+          16,
+          18
+        ],
+        "evidence": "The input preview and thumbnail provide a useful same-extent comparison. Their color scales have ticks but do not label canopy height in metres. The thumbnail title identifies filtered treetops, but the red markers lack a legend and neither visible panel shows a horizontal distance scale.",
+        "change": "Label the color scale Canopy height in metres, add a horizontal distance scale, and identify the red markers as filtered predictions in the overlay legend. Use the labeled overlay for the thumbnail.",
+        "acceptance": "The input and overlay use the same extent and height scale, with legible units and a distance reference. The overlay and thumbnail distinguish filtered predictions from the input surface without implying accuracy."
+      }
+    ]
+  }
+}

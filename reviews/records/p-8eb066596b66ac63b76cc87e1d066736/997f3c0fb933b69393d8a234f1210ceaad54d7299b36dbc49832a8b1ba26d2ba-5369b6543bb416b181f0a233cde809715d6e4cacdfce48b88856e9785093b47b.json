@@ -1,0 +1,77 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-8eb066596b66ac63b76cc87e1d066736",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "997f3c0fb933b69393d8a234f1210ceaad54d7299b36dbc49832a8b1ba26d2ba",
+  "preview_sha256": "fe8e57243c20aa66dbf0deae922f34935bb480b0a3ed3a33f37e0e01d609f26e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a real CPU run of the released checkpoint on twenty GSYC images, with continuous AP of 0.6232 on the released annotations. This is not a reproduction of Table 2 performance. The zero eleven-point AP is unexplained, and the prediction overlays draw a different set of boxes than their captions count.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          19,
+          23,
+          26
+        ],
+        "evidence": "The notebook runs the released evaluator but assembles AP inputs in custom code and calls the metric helper twice on the same objects. Saved output reports positive continuous AP and zero eleven-point AP. The clipped log does not establish why the two results disagree.",
+        "change": "Recompute each AP variant from fresh state, check both against the same saved detections and precision-recall data, and verify that the custom input assembly agrees with the released evaluation path.",
+        "acceptance": "An unclipped run documents the cause of the zero, reports validated AP results, and distinguishes what the released evaluator does from what notebook code reconstructs."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          15,
+          19,
+          24,
+          25,
+          26
+        ],
+        "evidence": "The logs show twenty released test images, but the inference listing is clipped and no Table 2 passage was supplied. The reference rows are notebook literals, unmatched rows silently receive empty references, and the exported columns omit the measured detected counts discussed in the text.",
+        "change": "Show the complete file-to-row mapping and export measured detected counts. Supply the cited Table 2 excerpt or mark the transcription and exact split match as unverified. Do not attribute the gaps to thresholds without a controlled comparison.",
+        "acceptance": "Visible output lists all twenty unique files and their released annotation totals and measured counts. Any claimed Table 2 match is backed by the cited rows, with unmatched rows flagged explicitly."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          19,
+          20,
+          21
+        ],
+        "evidence": "Cell 17 shows green released annotations, and the thumbnail shows green and red overlays. Cell 21 draws confidence-filtered pre-suppression boxes but captions them with post-suppression counts. The two examples are called representative without a selection rule. No cell 21 PNG was available to inspect.",
+        "change": "Draw the saved post-suppression detections using the evaluator's recorded image transform. Show raw input, annotations, and predictions separately, and explain how the examples were selected.",
+        "acceptance": "Attached examples identify their source files and selection rule. Red boxes agree with the recorded detections and displayed counts, and the raw input is visually distinct from both annotation and prediction panels."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          20,
+          21,
+          24,
+          25
+        ],
+        "evidence": "The cell 25 chart labels spike counts and compares released ground truth with measured true positives, not Table 2. The thumbnail conveys the detection task, but red boxes overlap heavily and its captions describe counts from a different detection set.",
+        "change": "Replace the thumbnail with a legible rendering of the corrected detections. Keep the released-annotation chart clearly labeled and present any Table 2 comparison separately with definitions and annotation differences.",
+        "acceptance": "The thumbnail is legible at preview size and its legend, counts, and boxes agree. Any Table 2 comparison clearly separates paper reference counts from measurements on the released annotations."
+      }
+    ]
+  }
+}

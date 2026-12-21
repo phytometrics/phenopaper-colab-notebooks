@@ -1,0 +1,69 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-796df36c0c9a3f8c7f2a708c79eaecd1",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1e03cf53384816c1ea2eac548929bd76dc5fc8148e8ba433faef80bb0380c4de",
+  "preview_sha256": "73ad7b3202d363f6c2ea1146b6845e54c6ecda1a4858ecdd2949f24ae8e72a48",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a single-leaf CPU demonstration that reapplies published transforms, not a reproduction of paper performance. The agreement check does not enforce its stated exclusions, and the lesion plots need corrected counts and units. The cited Data Records passage was not supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          25,
+          30,
+          31,
+          33,
+          38
+        ],
+        "evidence": "The notebook computes differences from image availability alone, not transform availability. The saved plot includes May twenty-fifth, the frame explicitly reported as lacking a transform. The clipped log does not establish the reported range for eligible frames. Shape mismatches are compared only over the overlap.",
+        "change": "Filter explicitly by transform availability, report skipped frames and shape mismatches, and recompute the agreement range. Describe the metric as crop intensity agreement, not geometric registration error or exact agreement.",
+        "acceptance": "A fresh CPU run saves an unclipped per-frame audit with transform status, shapes, exclusions, and computed differences. The plot and stated range agree with eligible rows, and fallback crops are not counted as registration results."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          0,
+          12,
+          13,
+          27,
+          28,
+          29
+        ],
+        "evidence": "The raw preview and thumbnail distinguish acquisition, published alignment, and published model outputs. The standalone comparison PNG was omitted from the review attachments, not missing from the notebook. The code fixes the leaf ID without verifying the claimed first position in the sorted listing.",
+        "change": "Show the selection from the sorted registration listing or describe the leaf as a fixed example. Supply a decodable copy of the saved comparison panel for review.",
+        "acceptance": "Saved output verifies the selection rule or the text accurately describes the fixed example without implying dataset representativeness. The comparison panel is reviewable and identifies the same frame and published mask provenance."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          29,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ],
+        "evidence": "The overlay and trend use the maximum mask ID as a count, which can overcount sparse IDs. The trend shares one vertical scale for counts and percentages and does not state that the percentage uses all mask pixels. Date-only coordinates merge separate captures on the same day.",
+        "change": "Count distinct positive IDs, explicitly label the percentage denominator, separate counts and percentages into labeled panels, and plot by capture timestamp. Remove unsupported explanations of intensity differences as residual geometric error.",
+        "acceptance": "The overlay, CSV, and trend agree with distinct positive ID counts. Figures identify units and denominators, distinguish same-day captures, and describe crop agreement without equating it to geometric error."
+      }
+    ]
+  }
+}

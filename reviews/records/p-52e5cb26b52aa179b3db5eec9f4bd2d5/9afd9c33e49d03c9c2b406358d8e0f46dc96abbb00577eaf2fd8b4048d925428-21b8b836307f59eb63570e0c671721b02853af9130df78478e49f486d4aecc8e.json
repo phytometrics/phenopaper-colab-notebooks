@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-52e5cb26b52aa179b3db5eec9f4bd2d5",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "9afd9c33e49d03c9c2b406358d8e0f46dc96abbb00577eaf2fd8b4048d925428",
+  "preview_sha256": "ca9c0bd9de36d75183494d5b76b71dd3f1750f3e42dc7ffd3623cffd3dd77474",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support an adapted one-scene Step 2 run and a Chamfer score computed from the resulting point clouds. The plain 3DGS substitute leaves semantic flow inactive, so this is not a paper performance reproduction. The download guard, training record, and plot scales need revision. No paper passages were supplied for verification.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          12,
+          14
+        ],
+        "evidence": "The download guard counts masks, not matched image and mask pairs. The saved download log reports sixty-two of each, but the preview and loader report only sixty-one usable pairs. Equal totals can hide unmatched files.",
+        "change": "Check the intersection of registered image names and readable image and mask files. Report the exact exclusions and apply the minimum to usable pairs before launching training.",
+        "acceptance": "A fresh run reports matching usable-pair and loader counts, names every excluded camera and its reason, and stops before training if fewer than forty usable pairs are available."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          20,
+          23,
+          26,
+          28,
+          29
+        ],
+        "evidence": "The attached plots distinguish the substitute pretrain, reference, prediction, and skeleton. The three-dimensional axes lack names and units, and the reference and overlay panels autoscale separately. The metre claim is not backed by a supplied scale reference.",
+        "change": "Label the coordinate axes and use identical limits, aspect, and camera settings in the reference and overlay panels. Document the physical scale or use scene units in the plots and metric export.",
+        "acceptance": "Saved figures show labelled axes and matching comparison scales. The metric output identifies the units for both distance and squared distance, with evidence for any physical conversion."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          16,
+          21,
+          22,
+          24,
+          28,
+          29
+        ],
+        "evidence": "The logs show both stages reaching their stated iteration counts. Pretraining samples from all loaded views without setting a seed, while Step 2 prints train and test PSNR and L1 without showing view membership or overlap. Chamfer is an absolute one-run score, with no matched baseline.",
+        "change": "Set and log seeds, export view membership for each stage, and disclose any overlap before interpreting test metrics. Keep Chamfer descriptive unless a matched same-scene baseline is added; substantiate or remove paper-specific protocol and performance claims.",
+        "acceptance": "Saved outputs identify the seeds and view sets, state whether test views were seen in pretraining, and tie Chamfer to the final checkpoint and reference cloud. Any claimed improvement includes a baseline evaluated on the same inputs and with the same metric."
+      }
+    ]
+  }
+}

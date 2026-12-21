@@ -1,0 +1,91 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-758136653c4443f56efff64190e5fc34",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "4f73c8068e378a5deef7c968ee868fb4bccc7cab028db1bd0c1aa27172c1179b",
+  "preview_sha256": "a4f9442fd1d7e3fdd460154b31a17171a7a6c046c9dbb6514452e650affa64e7",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a data-driven comparison of released reconstructions for one tree and an Octave call for one cylinder. They do not establish optimizer convergence, exact agreement with the stored FuzzyQSM volumes, or paper-level performance.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "pass",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          19,
+          20,
+          21,
+          22
+        ],
+        "evidence": "The notebook says the volume transcription must agree with the stored author metrics, but FuzzyQSM total and stem each differ by about half a litre. Branch volume agrees to rounding precision. The saved comparison table is clipped.",
+        "change": "Trace the discrepancy against the pinned metric code and stored fields. Correct the calculation or explain the difference and narrow the exact-agreement claim. Save the full comparison table.",
+        "acceptance": "An unclipped rerun reports total, stem, and branch volumes with units and signed errors. The cross-check either meets a justified tolerance or documents the source and effect of the remaining difference."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          9,
+          10
+        ],
+        "evidence": "The stated download estimate is about twenty-five minutes, but the saved checksum log records just over forty minutes for the download alone.",
+        "change": "Update the runtime guidance using the saved timing and distinguish measured download time from estimated end-to-end time.",
+        "acceptance": "The setup notes report the measured download duration and give a total runtime estimate consistent with that run."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          17,
+          18
+        ],
+        "evidence": "The attached thumbnail labels the simulated point cloud as subsampled, but the plotting loop never uses the sampled indices and passes all points from both scanners. The panels otherwise distinguish the scan input, released fits, and smoothed-model reference.",
+        "change": "Remove the subsampling label and unused sampling code, or apply the sampling and report the plotted counts by scanner. Regenerate the thumbnail.",
+        "acceptance": "The regenerated preview and thumbnail accurately state whether all points or a subset are shown and preserve the distinction between input, released fits, and reference geometry."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          7,
+          8,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "evidence": "Selection is deterministic and no training split is called for. The Octave call returns a radius, but warnings are disabled and solver status, iteration count, and objective are not shown. The raw radius is eleven and a half percent below the post-corrected release, so the comparison does not isolate the optimizer or correction effects.",
+        "change": "Report the effective iteration limit, actual iterations, termination status, and objective for the Octave fit. Keep the TreeQSM initial radius and released FuzzyQSM radius as baselines, and label the released value as not directly comparable to the raw fit.",
+        "acceptance": "Saved diagnostics distinguish a completed call from a converged fit. The interpretation stays at smoke-test scope unless a matched raw reference supports a stronger claim."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          20,
+          23,
+          31,
+          32
+        ],
+        "evidence": "For this tree, released FuzzyQSM improves total and branch errors but worsens stem error. The Abstract averages are quoted but no passage is supplied, so the claim of close agreement with paper-level magnitudes is not independently supported.",
+        "change": "State the component-level tradeoff and separate the measured one-tree errors from any quoted Abstract averages. Supply the cited Abstract passage if retaining the numerical paper comparison.",
+        "acceptance": "The interpretation reports both improvements and the stem regression, makes no dataset-level reproduction claim, and supports any retained paper comparison with the cited Abstract passage."
+      }
+    ]
+  }
+}

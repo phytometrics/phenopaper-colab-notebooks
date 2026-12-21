@@ -1,0 +1,63 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-012105486e7a5cee8189252b79eca895",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "8747d234efe82aa6d4ec604fccd3e3eedaa6fa12f0aa42f5e8b38690ded77a46",
+  "preview_sha256": "8f3b2e7c754001c82b532129c03b792d68f83b9cc3a3f1338d79bacd5211a622",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a CPU run of Module 1 using computed results. Exact Table 2 agreement is not established: the paper table is unavailable, the comparison output is clipped, and the Orange result averages two images at 250x where the notebook describes a single representative image.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          18,
+          19,
+          22
+        ],
+        "evidence": "At 250x, the saved Orange summary uses two images, but cell 18 describes Table 2 as using one representative image per species. Cell 19 compares rounded values and its clipped output does not show all species. No independent Table 2 excerpt was supplied.",
+        "change": "Supply Table 2 and its image selection and aggregation notes. Reconcile the per-species inputs and counts, save the full comparison, and replace exact agreement with agreement at published precision if that is what the evidence supports.",
+        "acceptance": "An unclipped output lists filenames, sample counts, run values, cited reference values, and percentage point differences for every species at both magnifications. The selection and aggregation match Table 2 or the claim explicitly states where they differ."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          20,
+          21
+        ],
+        "evidence": "The attached raw preview shows one named 500x input per species. The thumbnail shows red overlays, but cell 21 has a saved figure record without attached PNG bytes for inspection. Its code takes the first ten sorted 500x overlays, so the preview does not establish coverage across the analyzed subset.",
+        "change": "Attach a decodable cell 21 image and pair named raw inputs with their generated masks or overlays. Explain the selection across species and magnifications, and label the masks as algorithm outputs rather than ground truth.",
+        "acceptance": "Reviewable panels trace each displayed overlay to a deposited input and distinguish raw pixels from computed void masks. A selection rule and coverage list show which parts of the analyzed subset the panels represent."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          19,
+          21
+        ],
+        "evidence": "The thumbnail conveys red mask coverage, but its panel labels are too small to read at the supplied size. The raw preview and overlay grid do not provide explicit matched panels, and clipping prevents a complete visual check of the Table 2 comparison.",
+        "change": "Use fewer, larger matched panels in the thumbnail with readable species, magnification, scale, and a red mask key. Include an unclipped comparison with void fractions labeled in percent and differences in percentage points.",
+        "acceptance": "At thumbnail size, a reader can identify the specimen and tell the raw input from the computed overlay. The full Table 2 comparison can be read for every species at both magnifications without guessing the units."
+      }
+    ]
+  }
+}

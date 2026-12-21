@@ -1,0 +1,89 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-91cc48912990fd6351a5516aa3393cdb",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ae291d12fff01947b1ef312a4fb7592b50bea4fc873beccf53d87da9bc7da2f2",
+  "preview_sha256": "b3b59e09d037d376bae508ac9fa4bc56b474ef53d6511e7a9938855abd31ea3f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved T4 logs support the disclosed reduced training run, not reproduction of paper performance. The metric sweep runs in training mode, while the prediction figure uses evaluation mode. The overlays also include padded rows. Table 4 and Section 5 claims could not be independently checked from the supplied paper evidence.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          10,
+          12,
+          22,
+          24,
+          26
+        ],
+        "evidence": "Saved outputs show downloads, parsing, optimization and computed metrics. The Table 4 constants are separate from computed results. The calibration loader still calls the default pickle class resolver, so its stub fallback does not make deserialization safe.",
+        "change": "Replace permissive pickle loading with a data-only calibration parser or validated numeric calibration files. Reject unsupported records without resolving arbitrary globals.",
+        "acceptance": "A fresh T4 run records successful downloads, safe calibration parsing, training completion and metrics computed from model predictions."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          12,
+          13,
+          14,
+          16,
+          29,
+          30
+        ],
+        "evidence": "The attached thumbnail and prediction figure distinguish annotation from prediction, but label RGB as input even though the model consumes XYZ and normals. The prediction figure uses one held-out capture without a unique capture ID or evidence that it represents the split.",
+        "change": "Label RGB as visual context, identify the capture and annotation source, and show held-out cases chosen by a disclosed rule or explicitly limit the example to an illustration.",
+        "acceptance": "Attached figures identify the captures, model inputs, archive annotations and predictions. The held-out selection rule and limits on representativeness are stated."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          26,
+          28,
+          30,
+          32
+        ],
+        "evidence": "The attached prediction figure places full padded masks over cropped RGB, with visible predictions below the scene. The sweep instead scores valid points only. The thumbnail conveys the preview but its legend is hard to read at thumbnail size. The results CSV omits the reported PR AUC.",
+        "change": "Crop all panels to the same grid and apply the scoring mask. Simplify the thumbnail, export PR AUC alongside the results, and keep Table 4 and Section 5 comparisons labeled as literature context.",
+        "acceptance": "An inspectable saved figure shows aligned panels without padded or invalid predictions. The thumbnail is readable at display size, and the regenerated export identifies metric units, thresholds and contextual references."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          16,
+          21,
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          30,
+          33
+        ],
+        "evidence": "Logs reach forty epochs at batch size two. Cell 26 leaves batch normalization in training mode, so held-out data affect running statistics before the cell 30 overlay. Path disjointness does not establish scene disjointness. No same-split baseline is reported, and best IoU is selected on the held-out sweep.",
+        "change": "Evaluate a frozen checkpoint in evaluation mode. Disclose capture groups, seed and determinism limits. Add an all-background baseline and label the best held-out threshold as descriptive, or select it on separate validation data.",
+        "acceptance": "Regenerated outputs document twenty-four training and eight held-out captures, group overlap checks, forty epochs, the fixed-threshold metrics and same-mask baseline. The sweep leaves model state unchanged, and Table 4 is context only."
+      }
+    ]
+  }
+}

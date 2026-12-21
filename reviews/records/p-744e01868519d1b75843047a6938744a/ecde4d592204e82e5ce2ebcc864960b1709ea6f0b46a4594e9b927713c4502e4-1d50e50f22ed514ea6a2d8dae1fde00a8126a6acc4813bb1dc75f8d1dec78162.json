@@ -1,0 +1,63 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-744e01868519d1b75843047a6938744a",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ecde4d592204e82e5ce2ebcc864960b1709ea6f0b46a4594e9b927713c4502e4",
+  "preview_sha256": "7bdcfa35367a9867e7944fc004b1c22f405886d48e6f78b2a8a9fa758d7b2442",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes features from the demo rasters and reports exact agreement after integer conversion. That comparison does not establish exact equality with the source table. The input thumbnail is blank, and no paper passages were supplied to verify method fidelity. LAI model performance is out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          14,
+          16,
+          18
+        ],
+        "evidence": "Saved logs show downloads, raster reads, and feature extraction. Cell 18 truncates the reference to integers before comparing, relies on row order, and does not assert matching shapes or fail on mismatches. The clipped table preview does not resolve these gaps.",
+        "change": "Check shape and grid correspondence before comparing the regenerated integers with the original reference values. Fail on any mismatch and keep the compact validation output unclipped.",
+        "acceptance": "A clean run shows the expected ordered columns and one hundred corresponding grids, all four thousand two hundred original reference values match, and the maximum absolute difference is zero."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          5,
+          9,
+          10
+        ],
+        "evidence": "Cell 10 reads the named demo rasters, but plots them in pixel coordinates and the fishnet in map coordinates. The supplied thumbnail shows panel titles but no visible imagery or grid. The separate cell 10 render was not available to inspect.",
+        "change": "Plot each raster with its own georeferenced extent, align the fishnet CRS, and mask NoData before stretching. Attach the regenerated preview and use it as the thumbnail.",
+        "acceptance": "The attached preview and thumbnail visibly show the four demo inputs with aligned fishnet boundaries, identified as extraction zones rather than ground truth or predictions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          15,
+          17,
+          18
+        ],
+        "evidence": "The attached cell 18 scatterplot distinguishes the reference and port and shows an equality line, but neither axis gives the red band reflectance scale. The thumbnail does not communicate what the notebook processes.",
+        "change": "Label both scatterplot axes with the feature and stored reflectance scale. Keep the equality line, link the plot to the all-feature comparison, and replace the blank thumbnail.",
+        "acceptance": "The rendered comparison identifies the feature, scale, and both sources, and the thumbnail shows readable demo imagery with the extraction grid."
+      }
+    ]
+  }
+}

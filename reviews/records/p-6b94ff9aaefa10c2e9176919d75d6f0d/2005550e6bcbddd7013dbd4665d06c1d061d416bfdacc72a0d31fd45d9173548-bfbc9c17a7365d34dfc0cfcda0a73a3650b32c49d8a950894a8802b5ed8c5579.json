@@ -1,0 +1,72 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6b94ff9aaefa10c2e9176919d75d6f0d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2005550e6bcbddd7013dbd4665d06c1d061d416bfdacc72a0d31fd45d9173548",
+  "preview_sha256": "c481020c0d2b4ff1e0dbf9de6ef5e3603af4765688238a9f0db48392b068a67f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a data-driven run that processes 84 samples. They do not establish an exact MATLAB port or reproduce paper performance. The paper text was not supplied, the residual comparison needs a stronger baseline, and the full-run plots were not available for visual review.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          8,
+          11,
+          12,
+          24,
+          25,
+          26
+        ],
+        "evidence": "The raw isotope preview is described as showing every sample, but its code selects only precipitation, xylem and leaves. The thumbnail is a meaningful one-date example, but its crosses show perturbed observations rather than the measured pairs described in cell 25.",
+        "change": "Disclose the preview selection and distinguish measured isotope pairs, perturbed draws, modeled source estimates and the reference line. Identify the thumbnail as a one-date example rather than a full-run result.",
+        "acceptance": "The revised preview caption names the plotted categories and reports finite plotted counts. The regenerated theory plot and thumbnail label perturbed observations and, if shown, mark the measured pairs separately."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          26,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "evidence": "The attached plots have readable labels, and the thumbnail shows the theory comparison. Cells 26, 32 and 34 have saved figure records, but their PNGs were not attached for inspection. The thumbnail cannot verify the full-run time series, residual plot or June pattern.",
+        "change": "Attach decodable saved projection and residual plots from the same run. Label the time axes and identify the projection error bars as one standard deviation. Qualify or remove the June-pattern claim unless supported.",
+        "acceptance": "The attached full-run plots show readable dates and isotope units, distinguish measured samples from projected estimates, and show paired residuals with a zero reference. Any claimed June pattern is supported by the plotted values."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          2,
+          20,
+          27,
+          28,
+          30,
+          33,
+          34,
+          35
+        ],
+        "evidence": "No supervised split is needed. The run uses seed 42, ten thousand grid combinations and a target of one hundred accepted draws per sample. The deuterium residual mean and standard deviation differ from the quoted references by more than the stated half-per-mil expectation. No MATLAB parity or multi-seed check is supplied.",
+        "change": "Report actual accepted draws per sample and the number of paired groups. Compare intermediate and aggregate results with the pinned MATLAB pipeline using matched inputs and shared draws where feasible, and assess residual variability across seeds.",
+        "acceptance": "Outputs show accepted-draw counts and paired-group coverage. Any exact-port claim is backed by MATLAB comparisons within declared tolerances, and residual differences are reported against measured seed variability. Otherwise, narrow the claim to a partial demonstration."
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f700126d169c9c1bf30e3739d2d87ac3",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "6cf92a7ff19714e76e022bea3b94caa63162005b02877c104033a076c97bff63",
+  "preview_sha256": "5b76be178a53a99e665a1f28f926188a4b8dc6d3e3e9d2615e8f0359c9cb5aec",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs support an end-to-end fit of the repository example, not reproduction of paper performance. The fit metrics mislabel pooled data, the light-response plot omits the net prediction, and the saved notebook A/Ci PNG was not available for inspection.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          23
+        ],
+        "evidence": "The input preview shows a labeled subset of measured curves and the light-response input. Cell 23 had a saved PNG, but it was omitted from the attachments after image preflight could not safely decode it. The thumbnail does not verify that saved output.",
+        "change": "Attach a safely decodable copy of the saved A/Ci figure and document which notebook output supplies the thumbnail.",
+        "acceptance": "The attached cell 23 figure is inspectable, and its displayed curve coverage and distinction between observations and predictions match the notebook code."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "evidence": "Cell 23 uses separate default colors for fit lines and observation markers without a legend. Cell 25 shows Ac and Aj but not net fitted assimilation, and Ac falls in the attached image despite the caption saying it rises. The conductance output has no unit.",
+        "change": "Pair A/Ci observations and predictions by color, distinguish them by style, identify the observations as preprocessed, and label curve identities. Add net fitted assimilation to the light-response plot, correct the caption, and state conductance units.",
+        "acceptance": "Saved plots distinguish observations, net predictions, and model components, with readable labels and units. The caption matches the plotted trends, and the thumbnail makes the fit comparison recognizable."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          13,
+          17,
+          18,
+          19,
+          26,
+          27
+        ],
+        "evidence": "The main fit reached twenty thousand iterations without meeting the early-stop threshold. Cell 27 labels pooled RMSE as A/Ci only, but the calculation includes light-response rows. The fit is in-sample, and no seed policy or pre-fit error baseline is reported.",
+        "change": "Report separate in-sample A/Ci and light-response RMSE and label any pooled result. State that there is no holdout, document seed handling, compare against the initial model on the same points, and distinguish budget exhaustion from convergence.",
+        "acceptance": "Saved outputs show point counts and RMSE by response type, with the pre-fit comparison and stopping reason. The seed or deterministic initialization is documented, and no holdout or paper-level performance claim is made."
+      }
+    ]
+  }
+}

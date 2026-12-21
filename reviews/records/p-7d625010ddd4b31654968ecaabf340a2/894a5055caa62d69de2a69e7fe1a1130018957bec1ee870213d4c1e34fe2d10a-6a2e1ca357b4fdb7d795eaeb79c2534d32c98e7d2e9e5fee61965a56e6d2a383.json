@@ -1,0 +1,69 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-7d625010ddd4b31654968ecaabf340a2",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "894a5055caa62d69de2a69e7fe1a1130018957bec1ee870213d4c1e34fe2d10a",
+  "preview_sha256": "0164157516556fb100cc0234b9507cad13137f8b59068afe43a1c368f73819e3",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows computed inference counts and a baseline comparison on three canopy images. It does not reproduce paper performance: two samples are on the released training list and one is on validation. The CPU claim is unsupported, release provenance is not fully verified, and the prediction overlays need a coordinate check.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          8,
+          13,
+          14,
+          16,
+          20,
+          21
+        ],
+        "evidence": "Saved output reports a GPU run, checkpoint digest matches, and counts computed from detections rather than hardcoded results. No CPU run is shown. The clipped model log does not establish both effective configurations or the claimed checkpoint layer counts.",
+        "change": "Limit the execution claim to the evidenced GPU run or attach a CPU run. Log both models' actual input sizes, decoding settings, checkpoint identities, and strict load results. Cite evidence for the baseline setup or label it as a notebook adaptation.",
+        "acceptance": "An unclipped fresh Colab run shows both verified checkpoints loading and all three count comparisons being computed. Each claimed runtime has a matching run, and the baseline adaptation is distinguished from verified paper settings."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          11,
+          12,
+          17,
+          21,
+          22
+        ],
+        "evidence": "The saved log identifies three image and XML pairs and reports their split membership. The thumbnail shows annotation overlays, not raw inputs or predictions. Paper Section 2.3 is cited but unavailable, and the mapping from XA to XX is an assumption. One example per prefix does not establish typicality.",
+        "change": "Provide a release record linking the sample pairs and documenting the subset mapping, or qualify that mapping. Explain the sample selection and identify the examples as illustrative, with split membership shown alongside the results.",
+        "acceptance": "Each image and XML pair is traceable to the release. The subset mapping is documented or explicitly unverified, and the examples are not presented as representative or held out."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          12,
+          16,
+          18,
+          20
+        ],
+        "evidence": "The attached comparison labels annotations and both models, but some prediction boxes appear on the tray border, where red outlines are hard to distinguish. Cell eighteen treats decoder output as x first without showing the coordinate convention. The table labels pixels and seconds; the thumbnail shows only annotations.",
+        "change": "Verify the decoder coordinate order against the pinned source and convert it explicitly for plotting. Add a non-square image or asymmetric box check, use contrasting outlines, and make the thumbnail show at least one labeled annotation versus prediction comparison.",
+        "acceptance": "A rerun confirms that decoded boxes land at the expected pixel positions without swapping axes. The saved comparison and thumbnail make annotation and prediction boxes readable and clearly distinguishable."
+      }
+    ]
+  }
+}

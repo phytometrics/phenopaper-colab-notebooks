@@ -1,0 +1,84 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4bc0dbba55a72fa4a802dc0793c0244c",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "eba0fec4360a6c523875858f6f87c29726a74bfdcc920471f721fcb5c1559a08",
+  "preview_sha256": "ca22c43f6e4b7a490a7ccfc7a9c5766ed2e5c5ed116d37324b4cc83c1bf5588d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook reports a checksum-verified download and computed posterior summaries for one experiment. The observed-versus-model plot mixes units, the saved fit log does not establish fresh sampling, and the overall classification needs clarification. The Abstract count is not evidence that the paper's performance metric was reproduced.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          5,
+          7,
+          12,
+          13,
+          15,
+          24
+        ],
+        "evidence": "Cell 7 records a successful direct download and checksum match, not use of the fallback described in cell 24. Cell 5 shows packages already present. Cell 13 permits cache reuse and logs a save in under fifteen seconds with no chain output; diagnostics establish a fit was read, not that this run sampled it.",
+        "change": "Run all cells on a clean Colab CPU runtime without a preexisting fit. Install or explicitly verify all required dependencies, record the download route, and log whether the fit was sampled or loaded.",
+        "acceptance": "A clean-run record shows dependency setup, a checksum-verified download, fresh chain execution, and successful downstream exports generated from that fit."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          11,
+          19,
+          21
+        ],
+        "evidence": "The attached raw and posterior plots show all thirty-two isolate labels. The raw plot uses literature class labels, not predicted classes, and its log reports seven omitted rows. Cell 21 saved a PNG that was not attached and was skipped at preflight; it is not a missing notebook output. The thumbnail's source artifact is not established.",
+        "change": "Attach a safely decodable cell 21 export, identify the exact generated artifact used for the thumbnail, and disclose which observations are excluded and why.",
+        "acceptance": "The thumbnail and each figure can be traced to a generated artifact. The attached figures and captions distinguish observations, literature labels, and posterior quantities, and explain any exclusions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "critical",
+        "cells": [
+          11,
+          19,
+          20,
+          21
+        ],
+        "evidence": "In cell 21, loading the original archive overwrites the converted observation table, so the code plots raw-scale observations against converted posterior means on a centimetre-day axis. The thumbnail shows a scale mismatch consistent with that code, but the omitted PNG was not inspected. Cell 19's dashed cutoff is unlabeled.",
+        "change": "Load the lookup without overwriting the converted table. Regenerate the overlay and thumbnail; add a legend for observations, posterior medians, credible intervals, and genotype classes. Label the posterior cutoff and keep axis titles visible.",
+        "acceptance": "The regenerated overlay uses the same verified centimetre-day units for observations and posterior means. Its encodings and the probability cutoff are readable, and the thumbnail is traceable to a corrected figure."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          9,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          24
+        ],
+        "evidence": "The code declares a seed and four chains, and saved diagnostics report zero divergences. Cell 17 computes genotype-only marginal means but does not use them: overall clustering pools sixty-four genotype-by-isolate means per draw. The output is in-sample agreement, and the supplied Abstract claim does not establish an equivalent metric or threshold rule.",
+        "change": "Verify the pooled calculation against the cited author script and explain it, or use genotype-only means if that is the intended overall estimand. Report the rows retained in the fit, label agreement as in-sample, and state that a split and benchmark are not required for this demonstration.",
+        "acceptance": "Outputs show the fitted row and draw counts and define both classification summaries, including what is clustered per draw. Any claim of exact author-method fidelity has source support, and no held-out accuracy or paper performance is inferred."
+      }
+    ]
+  }
+}

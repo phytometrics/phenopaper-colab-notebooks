@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2de471794f74a7e470b0c6286777d396",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "06ef657e1e238b62e6f770ae51961dee64052708eec97db84636b6f55d4a0512",
+  "preview_sha256": "ec1cd904152fcc8e14da327954be4dd977d9240c68f6b58e3cb1cc4ddefb1e76",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real single-variety fine-tuning run and computed metrics, not paper-level performance reproduction. The supplied record does not verify exact recipe fidelity or the completed epoch count, and the two test accuracy results are not reconciled.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "pass",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          8,
+          10,
+          11,
+          12,
+          18
+        ],
+        "evidence": "The thumbnail shows one first-sorted crop per inoculation level from the first flight. It illustrates the inputs but does not show variation across flights. The cell 12 PNG was not separately attached for inspection. The score preview includes author predictions, not just manual annotations.",
+        "change": "Show a seeded sample across inoculation levels and flights with full source filenames. Label folder-derived targets, manual scores, author predictions and this run's predictions separately.",
+        "acceptance": "An inspectable preview covers all four flights and three inoculation levels, gives traceable filenames, and distinguishes raw inputs, target labels, manual scores and predictions."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          16,
+          23
+        ],
+        "evidence": "The split seed is explicit, but the leakage audit checks a dictionary that already holds one assignment per group, not the exported files. The clipped training log does not establish completed epochs, and the checkpoint download does not establish the claimed pretraining corpus.",
+        "change": "Audit the exported files against source plant identities. Record the effective training seed, completed and best epochs, stopping reason, checkpoint provenance and effective settings. Support exact author-recipe claims with source excerpts or narrow them to the documented implementation.",
+        "acceptance": "Saved outputs show disjoint plant identities across the exported splits and identify the training seed, run length, selected checkpoint and effective recipe. Any claimed match to the author recipe is supported by supplied evidence."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          16,
+          18,
+          19,
+          20,
+          22,
+          23
+        ],
+        "evidence": "The trainer reports about forty-six percent test top-one accuracy, while standalone inference reports about fifty-one percent. No same-split baseline is reported. The validation breakdown ranks Control above High, contrary to the qualitative comparison implied by the conclusion.",
+        "change": "Compare the two test paths on the same files and checkpoint, checking preprocessing and class indexing. Designate one evaluation protocol, add a majority-class baseline on the same splits, and revise the conclusion to report the observed group ordering.",
+        "acceptance": "Saved outputs reconcile the test scores or explain the protocol difference, identify the primary metric, and show model and baseline accuracy on the same held-out splits. The conclusion reflects the observed group ordering and makes no paper-level performance claim."
+      }
+    ]
+  }
+}

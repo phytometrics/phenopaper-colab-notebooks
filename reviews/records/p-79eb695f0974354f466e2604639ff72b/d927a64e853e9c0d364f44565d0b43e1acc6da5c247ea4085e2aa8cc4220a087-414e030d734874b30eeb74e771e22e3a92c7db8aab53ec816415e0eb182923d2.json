@@ -1,0 +1,42 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-79eb695f0974354f466e2604639ff72b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "d927a64e853e9c0d364f44565d0b43e1acc6da5c247ea4085e2aa8cc4220a087",
+  "preview_sha256": "81603b008fe1b13422a8009c6008d8a3a2c60ac69e3abcee058a764a3a596342",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU run of the extraction workflow on one bundled tray, not reproduction of paper performance. Paper alignment remains unverified. The raw frames, heatmap, and overlay thumbnail were viewable; the saved overlay PNG was not attached and was not reviewed.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          8,
+          11,
+          12,
+          15,
+          16,
+          18,
+          21
+        ],
+        "evidence": "Saved logs show hash-checked downloads and a computed grid of five rows by nine columns. The Image segmentation and automated ROI selection passage, Table 1, and cited default-setting references are unavailable. The clipped table and range check do not verify every ROI or ratio.",
+        "change": "Supply the cited paper passages and pinned GUI and example references. Include a clean CPU run with complete per-ROI results and checks for unique grid positions, finite values, and agreement with the stated ratio formula.",
+        "acceptance": "References substantiate the claimed defaults and output semantics, with any differences from the compatibility shim disclosed. A clean run produces forty-five unique tray positions and verifies every reported ratio from its Fo and Fm values within a stated tolerance."
+      }
+    ]
+  }
+}

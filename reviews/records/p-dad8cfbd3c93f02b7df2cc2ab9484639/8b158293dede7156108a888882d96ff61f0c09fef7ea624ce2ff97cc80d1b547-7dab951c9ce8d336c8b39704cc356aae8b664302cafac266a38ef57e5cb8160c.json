@@ -1,0 +1,46 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-dad8cfbd3c93f02b7df2cc2ab9484639",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "8b158293dede7156108a888882d96ff61f0c09fef7ea624ce2ff97cc80d1b547",
+  "preview_sha256": "9bb550b38b84d1f89a09a1c2c4e772acca604c961aee27114b57986c65ae4473",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs support a one-image demonstration of the released Flask inference path and the disclosed CAM adaptation. This is not a reproduction of paper performance. Paper passages were unavailable, and the CAM comparison omits ScoreCAM even though the execution log reports generating it.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          20,
+          23,
+          24
+        ],
+        "evidence": "Cell 23 promises four CAM methods, but the grid reserves one of four panels for the input. The attached grid shows only Grad-CAM, Grad-CAM++, and EigenCAM. Cell 20 logs ScoreCAM generation, which does not verify its rendering.",
+        "change": "Provide five panels for the input and all four overlays. Label the DenseNet121 target class and explain that colors show relative intensity within each map, not reference annotations or comparable absolute scores.",
+        "acceptance": "An attached render from the revised notebook visibly contains the input and all four labeled overlays, including ScoreCAM, with a readable target class and intensity explanation."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          18
+        ],
+        "evidence": "The attached probability chart clips the end of its vertical axis label. The bars use fractional probabilities while the title reports confidence as a percentage.",
+        "change": "Adjust the figure layout to preserve the full axis label and use consistent probability units or explicitly label the axis as fractional.",
+        "acceptance": "The attached chart shows a complete axis label, clear units, and readable labels for all seven classes."
+      }
+    ]
+  }
+}

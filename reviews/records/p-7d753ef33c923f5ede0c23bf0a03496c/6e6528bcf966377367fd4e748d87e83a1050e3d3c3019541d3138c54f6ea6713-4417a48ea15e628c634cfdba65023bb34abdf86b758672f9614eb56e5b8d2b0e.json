@@ -1,0 +1,57 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-7d753ef33c923f5ede0c23bf0a03496c",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "6e6528bcf966377367fd4e748d87e83a1050e3d3c3019541d3138c54f6ea6713",
+  "preview_sha256": "e92650f4f07679d87b69e355ceb205f8956c515bb7e33f20d65277e082cc3979",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and runnable code support an adapted median-only run of all 280 ensembles, not just a smoke test. They do not establish paper-level performance. The thumbnail conveys the validation comparisons, but the spectral preview uses a broader cohort than training, and the evaluation lacks a baseline.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "pass",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          8,
+          10,
+          12,
+          13,
+          14,
+          16
+        ],
+        "evidence": "Cell 10 shows expert annotations for the 48 retained pairs. Cell 14 shows measured input spectra grouped by those kinds of annotations, not predictions. Its legend counts sum to 67 plots, and its code does not filter to the retained modeling pool.",
+        "change": "Filter the spectral preview to the retained pairs, or label it explicitly as a pre-exclusion preview and add a retained-pool view.",
+        "acceptance": "The rendered spectral preview names its cohort, distinguishes measured inputs from expert annotations, and shows class counts that reconcile with the stated cohort."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          17,
+          18,
+          19,
+          22,
+          24,
+          26,
+          27,
+          30,
+          31
+        ],
+        "evidence": "The seeded pair splits, training-only tuning, and held-out tolerance scores are implemented, but no baseline uses the same splits. The kernel check compares two Python paths on one subsample, not the archived R implementation. The clipped table and unavailable passages from sections 2.5 and 3.2 cannot verify the claimed method or performance agreement.",
+        "change": "Add a constant-rating baseline chosen on training pairs for each split and tolerance, and attach complete fold-level results. Support claims about the archived method with a matched check, or qualify them as unverified.",
+        "acceptance": "Complete outputs show model and baseline hit counts and denominators on identical held-out pairs for every declared combination and tolerance. Any claimed agreement with the archive or paper is backed by matched outputs or cited passages."
+      }
+    ]
+  }
+}

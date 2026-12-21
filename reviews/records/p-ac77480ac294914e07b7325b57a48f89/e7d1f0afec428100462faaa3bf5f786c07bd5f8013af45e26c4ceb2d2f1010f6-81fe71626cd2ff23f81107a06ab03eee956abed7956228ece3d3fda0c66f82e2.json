@@ -1,0 +1,72 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ac77480ac294914e07b7325b57a48f89",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "e7d1f0afec428100462faaa3bf5f786c07bd5f8013af45e26c4ceb2d2f1010f6",
+  "preview_sha256": "733581bfe22665caca9de08547b480e015cb05f8cedce3e87eff92af70061510",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs report a computed Total Root Centroid within the declared tolerance on both axes against the shipped CSV. Sample and polygon are adapted demonstrations, not paper performance results. Author-method fidelity remains unverified, one saved PNG was unavailable for inspection, and visible result labels need correction.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          4,
+          11,
+          12,
+          13,
+          14,
+          17,
+          19,
+          23,
+          24
+        ],
+        "evidence": "The code downloads the archive and computes the centroid from image pixels, not from a fixed result. The saved comparison reports agreement within tolerance on both axes. The download log is clipped, no paper passage or author-code excerpt was supplied, and the cause of the residual is not established by the outputs.",
+        "change": "Provide an unclipped fresh CPU run and trace the implemented steps to locatable author code or paper passages. Describe the residual cause as unknown unless supported. Make the acquisition text match the files actually hash-checked.",
+        "acceptance": "The run shows the download, each claimed digest check, and a computed CSV comparison within zero point one five centimeters on both axes. Source evidence supports the method wording, and unsupported causal claims are removed."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          5,
+          6,
+          12,
+          16,
+          18,
+          20
+        ],
+        "evidence": "The attached input shows green markings already present on the single shipped example. The thumbnail and attached adapted overlays show derived results. Cell twenty reports a figure, but its overlay is not in the reviewable attachments. The saved PNG skipped at preflight was not inspected.",
+        "change": "Supply a safely decodable polygon overlay and distinguish shipped markings, automatic marks, and computed geometry in the figure captions.",
+        "acceptance": "The reviewable polygon image shows the shipped example with a clearly distinguished computed boundary and centroid. Captions keep the single example separate from any dataset-level claim."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          16,
+          18,
+          21,
+          22
+        ],
+        "evidence": "The thumbnail conveys the main result and the comparison table labels pixel and centimeter deltas. The sample centroid ring is cyan but labeled yellow. The last guide is drawn outside the image even though sampling uses the bottom row. The summary calls a result with nonzero residuals exact.",
+        "change": "Match marker colors to their labels, distinguish automatic points from the shipped green traces, draw the bottom guide at the sampled row, and replace exact with agreement within tolerance.",
+        "acceptance": "Regenerated plots match their captions and show the actual sampling rows. The table and exported CSV label total-centroid agreement as within tolerance and retain the adapted labels and unit-bearing comparisons."
+      }
+    ]
+  }
+}

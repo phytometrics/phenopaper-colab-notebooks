@@ -1,0 +1,72 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-d54ea0bf25df64e68867467128e081dd",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "cab4f3b7f7ca1f6b873cf4f70e05ef71af224a6a73623aea8c9e52846a26eaad",
+  "preview_sha256": "31f208870708930746596955ce5a2b8e588c975b9002e3591785e2f9a3c31946",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support execution of the author demo, including the full threshold sweep and kernel evaluation at PMP 0.02. They do not establish paper performance. The notebook needs a comparable weak-label baseline, clearer plot scales, and inspectable prediction maps. No paper passages were supplied to verify the claimed intended protocol.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          12,
+          26,
+          28,
+          30,
+          32
+        ],
+        "evidence": "The thumbnail meaningfully previews the shipped input across all three splits with weak labels overlaid. The prediction-map cells have figure summaries but no inspectable image bytes in the supplied review. The omitted saved PNG was present in the notebook but was not attached and could not be inspected.",
+        "change": "Attach decodable output maps for both rebuilds. Identify the source split, the weak-label annotations, and the pixel predictions used for kernel evaluation.",
+        "acceptance": "Supplied image bytes show aligned full test views with a shared class legend and clearly distinguish the author-path predictions from the single-threshold rebuild."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          19,
+          20,
+          23,
+          24,
+          29,
+          30,
+          31,
+          32
+        ],
+        "evidence": "The PCA panels use different axis limits. The all-label panel caps each class at five thousand points and uses separate automatic color scales without a colorbar. The heatmap labels raw indices as label quality and PMP, and its colorbar does not name the metric. The result-map titles call pixel predictions kernel maps.",
+        "change": "Match PCA limits, disclose sampling and class counts, and use one labeled quality scale. Map heatmap ticks to verified threshold and PMP values, label test kernel accuracy as a fraction or percent, and use a categorical legend for the pixel maps.",
+        "acceptance": "Rendered figures state what each axis and color encodes. The PCA panels are directly comparable, the heatmap coordinates match the helper outputs, and the maps clearly separate unlabeled background, weak labels, and pixel predictions."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          17,
+          18,
+          22,
+          25,
+          26,
+          27,
+          28,
+          33
+        ],
+        "evidence": "The split counts, twenty CL-ST repeats, and hundred-step sweep are documented. The zero-threshold baseline is computed but not reported alongside the rebuilds. The author path inherits sweep flips and scores training predictions against modified labels, while the single-threshold rebuild uses original labels. The seed note does not show why the outer NumPy seed would fail to control the folds.",
+        "change": "Keep the author path intact, but report a no-flip baseline and both rebuilds against the same split references at PMP 0.02. Label the modified-label training score separately. Verify seed behavior and describe the single-threshold rebuild as a notebook variant unless a paper passage supports the attribution.",
+        "acceptance": "Candidate outputs show comparable baseline and rebuild metrics with reference labels, denominators, and confusion-matrix axes stated. They identify the effective cleaning in each path, document verified seed behavior, and avoid unsupported paper-protocol or performance claims."
+      }
+    ]
+  }
+}

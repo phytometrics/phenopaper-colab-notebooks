@@ -1,0 +1,57 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-47e17b81a5372dfb828faa1ddedd4da1",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2bd3082ee8a5542a066a3a5d0639830918b97e2d709e178273d496b939b65278",
+  "preview_sha256": "946445c6284a16020c8686da51899d628619cc07ea155653c33757a2ea052f69",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a runnable single-image legacy WS1 demo and reports a bitwise match to its embedded reference. The supplied evidence does not independently establish that the reference is the authors' golden result or that legacy mode matches the paper's method. Classifier performance is outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          5,
+          7,
+          10,
+          11,
+          12,
+          13,
+          16,
+          21,
+          22
+        ],
+        "evidence": "Saved logs show installation, input verification and a digest computed from the transform output, not a hardcoded result. Cell 13 is clipped; cell 21 reports all checks true. The pinned upstream fixture and relevant paper passages were not supplied, so the copied reference and paper correspondence remain unverified.",
+        "change": "Provide the pinned upstream regression fixture and relevant paper excerpts with section labels. Include an unclipped fresh-run log with the reference and computed values, and distinguish repository example settings from settings documented in the paper.",
+        "acceptance": "The pinned sources substantiate the input, legacy configuration and golden reference. A fresh CPU run computes a matching digest from the downloaded image and shows every check. Any claim not supported by the paper is narrowed to a repository regression check."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          14,
+          15,
+          17,
+          18,
+          19
+        ],
+        "evidence": "The attached thumbnail clearly labels input and augmentation, and the sweep labels z in pixel-index units. The RMS labels omit the intensity scale. Cell 15's saved PNG was not attached after image preflight, so its rendering was not inspected.",
+        "change": "Label RMS differences in eight-bit RGB intensity levels in the sample panels and sweep. Attach a safely decodable copy of the saved side-by-side output.",
+        "acceptance": "The rendered panels and sweep state the RMS intensity units. The saved comparison is viewable and labels the actual input and legacy WS1 output from the run."
+      }
+    ]
+  }
+}

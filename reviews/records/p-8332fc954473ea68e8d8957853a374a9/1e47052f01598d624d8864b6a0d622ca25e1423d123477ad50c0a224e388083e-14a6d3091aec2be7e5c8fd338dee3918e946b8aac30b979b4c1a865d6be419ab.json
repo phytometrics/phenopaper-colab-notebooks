@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-8332fc954473ea68e8d8957853a374a9",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1e47052f01598d624d8864b6a0d622ca25e1423d123477ad50c0a224e388083e",
+  "preview_sha256": "8f14a3c16228b3363097e1cd1551a6f5f244225e7f166a0a6ceea585d06e3d7d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support recomputation from released per-volume metrics and the authors' internal consistency checks, but do not independently establish agreement with published Table 6 or §4.2.2. The thumbnail conveys the paired comparison but omits the promised Holm annotations. Training, inference, and mask-level scoring are out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          8,
+          10,
+          12,
+          16,
+          18,
+          19
+        ],
+        "evidence": "The saved run shows a pinned checkout, CSV reads, script calls with exit checks, and computed results. The tracked comparison is clipped, and cell 16 checks hardcoded claim values from an unverified lead, not a supplied Table 6 or §4.2.2 passage.",
+        "change": "Show an unclipped comparison of recomputed and tracked values for all nine tests. Supply the published Table 6 and §4.2.2 excerpts, or narrow the claim to agreement with the released repository.",
+        "acceptance": "Saved outputs identify each test and show its statistic and both p-values against tracked values within one trillionth. Any retained paper agreement claim is supported by the cited published excerpts and their reporting precision."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          13,
+          14
+        ],
+        "evidence": "The visible GitHub thumbnail shows a derived statistical plot, not input scans, manual annotations, or predicted masks. The notebook PNG was present but omitted from the attachment after preflight could not safely decode it, so its rendering was not inspected.",
+        "change": "Attach a safely decodable notebook render and identify whether the thumbnail was generated from that same output.",
+        "acceptance": "The attached render is traceable to cell 14 and shows the released paired metric differences for all three datasets, without implying that scans, masks, or predictions were inspected."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          16
+        ],
+        "evidence": "The thumbnail has dataset labels, a zero line, and a signed clDice difference axis, but no visible Holm p-value callouts despite the title. Cell 14 positions the annotations in data coordinates above the plotted y-range, where Matplotlib can suppress them.",
+        "change": "Place the callouts in axes-relative coordinates with sufficient space, state that clDice differences are unitless, and regenerate both the saved figure and thumbnail.",
+        "acceptance": "The render and thumbnail show legible dataset labels, the subtraction direction, a zero reference, and all three Holm-adjusted p-value callouts. Use a display precision that preserves the airway result as below one thousandth."
+      }
+    ]
+  }
+}

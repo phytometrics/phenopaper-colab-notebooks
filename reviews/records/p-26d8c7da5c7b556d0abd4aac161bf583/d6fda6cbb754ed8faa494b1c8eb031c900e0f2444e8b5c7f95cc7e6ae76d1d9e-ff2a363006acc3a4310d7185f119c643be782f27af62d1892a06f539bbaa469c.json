@@ -1,0 +1,52 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-26d8c7da5c7b556d0abd4aac161bf583",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "d6fda6cbb754ed8faa494b1c8eb031c900e0f2444e8b5c7f95cc7e6ae76d1d9e",
+  "preview_sha256": "c1f217fca76ac2b7acf446380c56c5776f383d354121069e2a14e0362ea12344",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support inference with the released epoch 1500 checkpoint, not reproduction of paper performance. Both class grids and the thumbnail are visible. The export index lacks promised provenance, and exact agreement with the author script and cited paper sections remains unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          20,
+          21
+        ],
+        "evidence": "Cell 20 promises the checkpoint, seed, and repository commit in the sample index. Cell 21 writes only file, label, and class. The saved listing is clipped, but its header and the writer code establish which fields are missing.",
+        "change": "Record the checkpoint identifier and verified digest, seed, and repository commit in the index or a run manifest linked to it. Validate the exported files and report the count for each class.",
+        "acceptance": "Saved validation confirms sixteen readable RGB JPEGs per class at 256 by 256 pixels and links every indexed file to the checkpoint, seed, and commit."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          8,
+          9,
+          12,
+          14,
+          15,
+          16,
+          17,
+          22
+        ],
+        "evidence": "The grids show generated outputs grouped by conditioning label, not annotated defects or classifier predictions. The supplied record contains neither the cited author script lines nor passages from Sections 3.2 and 4.2, so exact source fidelity and the paper-based visual interpretation cannot be verified.",
+        "change": "Provide the pinned author script excerpt for the latent draws, labels, and rescaling. Support the interpretation with the cited paper passages or remove it. Describe the grids as a fixed-seed demonstration rather than evidence of defect accuracy or representativeness.",
+        "acceptance": "The supplied excerpt verifies the retained exactness claim, with adaptations identified. Captions and interpretation distinguish conditioning labels from verified health or defect status, and retained paper claims are supported by the cited passages."
+      }
+    ]
+  }
+}

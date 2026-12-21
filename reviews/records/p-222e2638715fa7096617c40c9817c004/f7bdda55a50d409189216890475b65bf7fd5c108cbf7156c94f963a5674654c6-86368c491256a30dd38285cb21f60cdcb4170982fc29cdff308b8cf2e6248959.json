@@ -1,0 +1,49 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-222e2638715fa7096617c40c9817c004",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f7bdda55a50d409189216890475b65bf7fd5c108cbf7156c94f963a5674654c6",
+  "preview_sha256": "0ae47249af1b8c021a890166fc557231ca038ca8e5a0c048ef4db9f6146ed71e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support an end-to-end inference run on one example log. The thumbnail is informative, but the notebook overwrites the authors' raw reference renders and does not establish agreement between renderers. No paper passages were supplied to verify method fidelity. Training and paper performance are outside scope.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          6,
+          14,
+          19,
+          20
+        ],
+        "evidence": "Cell six stores raw reference renders and boxed predictions under the same filenames, so the latter overwrite the former. The attached input preview is unboxed and the thumbnail compares predictions. No ground-truth annotations are supplied, and the standalone comparison PNG was not inspected.",
+        "change": "Store the two reference image sets separately and show raw inputs alongside predictions for each direction. Identify the tree, log, direction, renderer, and image source, and state that the reference boxes are model predictions, not annotations.",
+        "acceptance": "A fresh run preserves both reference image sets, and the attached panels distinguish raw inputs from both sets of predictions for the example log without presenting them as ground truth."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          18,
+          19,
+          20
+        ],
+        "evidence": "The smallest height difference measures only the closest pair, even when many detections disagree. Direction four has thirteen adapted detections versus twenty reference detections. The notebook does not compare the final clustered count or mean spacing with the reference.",
+        "change": "Report one-to-one height matches and unmatched detections by direction at a stated tolerance. Apply the same clustering to the reference labels and compare final counts and mean spacing. Use metres for height and centimetres for spacing.",
+        "acceptance": "The saved outputs show matched and unmatched counts, matched height errors, and both final log summaries with units. The interpretation states whether the runs agree for this example without implying accuracy against ground truth."
+      }
+    ]
+  }
+}

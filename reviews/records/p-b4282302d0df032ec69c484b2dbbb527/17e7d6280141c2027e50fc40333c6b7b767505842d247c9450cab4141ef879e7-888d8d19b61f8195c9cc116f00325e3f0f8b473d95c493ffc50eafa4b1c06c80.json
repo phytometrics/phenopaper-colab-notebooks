@@ -1,0 +1,63 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b4282302d0df032ec69c484b2dbbb527",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "17e7d6280141c2027e50fc40333c6b7b767505842d247c9450cab4141ef879e7",
+  "preview_sha256": "90fc9ba63ced89a214f6082e975b12c6469fd36c008dd7600e521c2568631d21",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved T4 logs support a real pretrained inference run on one maize cloud with computed AP. They do not establish that the best fragment score is comparable to README row B1. The prediction plot can mislabel unassigned points. This is not a reproduction of paper performance, and training is out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "evidence": "The notebook computes AP from model masks and selects the highest AP across nineteen fragments using ground truth. The supplied evidence does not establish that the pinned tester or README row B1 used that same selection rule. No paper passage was supplied.",
+        "change": "Show how the pinned tester handles fragments and what protocol produced README row B1. If that protocol cannot be verified, label the result as best fragment AP and the README value as context, not a like for like comparison.",
+        "acceptance": "Saved outputs demonstrate the same fragment handling for both scores, or the notebook explicitly reports a best fragment demonstration without claiming a matched comparison."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          8,
+          9,
+          21
+        ],
+        "evidence": "The shim test uses synthetic CPU tensors and passes no sequence offsets. The shim ignores the offsets, so the test cannot confirm that actual T4 calls meet its equal length segment assumption.",
+        "change": "Check sequence offsets for every real inference call and add a numerical comparison for T4 half precision using the observed patch shapes and scales.",
+        "acceptance": "Saved outputs show that real offsets span the packed tensor with uniform segments and that the T4 results agree with a reference within a stated tolerance."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          17,
+          25
+        ],
+        "evidence": "The attached views distinguish annotation from prediction and label axes in meters. But mask argmax assigns points covered by no mask to the first proposal and resolves overlap by proposal order. The shared palette does not establish correspondence between reference and prediction colors.",
+        "change": "Show ground truth and prediction side by side from matched views. Give unassigned points a distinct color, disclose how overlapping masks are displayed, and either match colors across views or label the palettes as independent.",
+        "acceptance": "A viewable saved figure distinguishes unassigned points, states the overlap and color rules, and identifies the displayed fragment with its AP."
+      }
+    ]
+  }
+}

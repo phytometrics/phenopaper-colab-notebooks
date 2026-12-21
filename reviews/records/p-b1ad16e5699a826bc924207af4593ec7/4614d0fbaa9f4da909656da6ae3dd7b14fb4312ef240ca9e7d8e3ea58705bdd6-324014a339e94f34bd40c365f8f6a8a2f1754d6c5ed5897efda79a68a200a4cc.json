@@ -1,0 +1,73 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b1ad16e5699a826bc924207af4593ec7",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "4614d0fbaa9f4da909656da6ae3dd7b14fb4312ef240ca9e7d8e3ea58705bdd6",
+  "preview_sha256": "0e4d2b015ea50a32c73fa7dc3e7ce0ef7a000437057eb50be7e9b22b1a431d6e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real one-scan run, but the pipeline measures the scanner label as a spike and omits counts for two components after runtime errors. The figures therefore do not yet demonstrate reliable measurements on this scan. Training and paper-level accuracy are outside the declared scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          12,
+          16,
+          22,
+          26,
+          29
+        ],
+        "evidence": "The saved logs show code and TIFF retrieval and computed outputs, but ellipse fitting fails for components six and thirteen. Counts are returned for thirteen of fifteen components, including the scanner label, and the merged export leaves two counts blank.",
+        "change": "Keep the original pinned run as a diagnostic. Investigate the ellipse failures and document any compatibility fix or input adjustment. Export an explicit processing status for every retained spike.",
+        "acceptance": "A fresh CPU run records the selected TIFF and code versions, excludes the scanner label from biological results, and accounts for every retained spike with a count or an explicit failure status. The summary states the resulting coverage."
+      },
+      {
+        "axis": "images",
+        "priority": "critical",
+        "cells": [
+          12,
+          14,
+          16,
+          19,
+          20,
+          23,
+          24
+        ],
+        "evidence": "The input preview and thumbnail show a barcode card. The length overlay traces its rectangular mask, and the spikelet overlay draws ellipses across the same card. The first processed component is not a representative spike.",
+        "change": "Preserve the raw scan and uncorrected prediction, document how the card is excluded, and use a real spike selected by a stated rule for both overlays. Label predictions separately from any manual annotations.",
+        "acceptance": "Reviewable mask and overlay images show the card excluded from the reported spike measurements and both overlays on an identifiable real spike. The notebook states that the scan is a deterministic example, not a representative accuracy sample."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          19,
+          20,
+          24,
+          25,
+          27,
+          28,
+          29
+        ],
+        "evidence": "The thumbnail usefully compares input, mask and prediction but leaves the card error unexplained. Cell twenty calls the overlay value a bounding-box length, contradicting cell nineteen. The chart code labels millimeters, but no chart image was available to review. Method differences alone cannot establish overshoot.",
+        "change": "Correct the overlay label, show the four estimates for retained spikes in millimeters, and annotate or replace the thumbnail so the card error is clear. Describe disagreement without claiming accuracy, and verify or remove paper-specific claims attributed to Results, Spike segmentation and Results, Spikelet segmentation.",
+        "acceptance": "The saved chart and thumbnail are reviewable, the method names and units agree with the table and overlays, and the text distinguishes observed differences from accuracy claims. Any retained paper comparison is supported by a supplied passage."
+      }
+    ]
+  }
+}

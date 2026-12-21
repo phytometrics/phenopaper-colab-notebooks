@@ -1,0 +1,52 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c852d6bedbdea765afebb0d57dfe3c96",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "17c6e45969a1d7d0e191da77751deefb5c43ae90a6cf22f7f48e9d4c569f3b13",
+  "preview_sha256": "a55d2d0a1d27cff3a46ef704596b909ec40fa46c004561597d6435d37c83558b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "Saved logs support a CPU inference smoke test on four repository samples, not a benchmark reproduction. The supplied evidence does not independently establish exact parity with the author script or verify the paper claims. Revise the sample provenance claims and distinguish detector outputs from color-rule diagnoses in the figures.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          7,
+          15,
+          17,
+          18
+        ],
+        "evidence": "Pinned paths and saved integrity checks support repository provenance, but no supplied paper passage or manifest establishes benchmark membership. Filename prefixes are not annotations. The thumbnail shows the healthy prediction on a small crop at the image edge, not on all visible fruit.",
+        "change": "Remove the benchmark membership claim unless sourced. Describe the batch as four filename-selected examples, not verified class coverage, and call out the edge crop when interpreting the healthy prediction.",
+        "acceptance": "The notebook distinguishes repository provenance from benchmark membership, treats filenames as unverified class cues, and explicitly limits the healthy prediction to the detected crop."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          14,
+          15,
+          17
+        ],
+        "evidence": "The thumbnail communicates the box-to-mask workflow, but its titles attach YOLOv8 to the diagnosis even though color rules assign it. The overlay code dims unmasked pixels too. Cell fifteen has a saved figure record, but its PNG was not separately available for inspection.",
+        "change": "Label YOLOv8 boxes and color-rule diagnoses separately, make the overlay transparent outside the mask, and identify the healthy mask as the pre-filter orange mask. Attach the regenerated figure and thumbnail.",
+        "acceptance": "The attached figure and thumbnail distinguish detector boxes from rule-based diagnoses, identify the healthy mask, and leave unmasked crop pixels unchanged. The table labels the orange-mask counts in pixels."
+      }
+    ]
+  }
+}

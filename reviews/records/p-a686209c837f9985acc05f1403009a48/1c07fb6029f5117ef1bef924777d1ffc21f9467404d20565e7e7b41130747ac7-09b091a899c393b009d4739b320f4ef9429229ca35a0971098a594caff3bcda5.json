@@ -1,0 +1,54 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a686209c837f9985acc05f1403009a48",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1c07fb6029f5117ef1bef924777d1ffc21f9467404d20565e7e7b41130747ac7",
+  "preview_sha256": "6446d6f546976fc59af84ad07a831b31fbeb19cc6da6b6130130d71bd33e4308",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved T4 logs and runnable code support an end-to-end inference run over all 528 captures, not a training or performance reproduction. The prediction preview does not show the claimed final session. The temporal plot has a save and display record but was not viewable here, and qualitative agreement with Sec. 7.1 remains unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          11,
+          24,
+          25,
+          29,
+          30,
+          31
+        ],
+        "evidence": "The raw and corrected inputs are identifiable, and the green overlays are labeled as predictions, not annotations. Cell 25 selects the earliest capture on the final date, not the final session as claimed. Cell 31 shows two unchanged examples although cell 29 reports one changed mask.",
+        "change": "Select captures by session folder and label treatment and session in each panel. Refresh the thumbnail and add a same-capture before-and-after overlay for the mask changed by post-processing.",
+        "acceptance": "The notebook and thumbnail identify both treatments and show captures from the actual first and final sessions. A labeled before-and-after pair identifies the changed capture and reports its foreground pixel counts."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          36,
+          37,
+          39,
+          40,
+          41,
+          42
+        ],
+        "evidence": "The plot code labels time, pixel area, and treatment, but the saved temporal PNG was not viewable in the review. Cell 41 labels whole-day means as session means. The Sec. 7.1 passage and Fig. 19 were not supplied, so the endpoint summary cannot establish qualitative agreement with the paper.",
+        "change": "Attach a decodable copy of the generated temporal figure, label the table as first-day and last-day means, and provide the relevant Sec. 7.1 excerpt and Fig. 19 for a qualitative comparison or mark agreement as unverified.",
+        "acceptance": "The rendered figure shows readable time and foreground-pixel axes, treatment labels, and per-plant traces. The table labels match its day-based aggregation. Any claimed agreement cites supplied Sec. 7.1 evidence and states the observed similarities and differences."
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2d7b93f8b7f78a13972539793bef601c",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "6d6ddd85878b5aa46b3aaad6f2230ce31d8e20c9c86a0df738fc57ad749670b5",
+  "preview_sha256": "42519d105a2511f598f730ed250fbbc765e074c6b5a088fe066ffa75faef0224",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU run on pinned example data, but the force plot selects experiment 110 while the notebook describes experiment 058. The skipped PNG was not inspected. No paper passages were supplied, so agreement with the paper is unverified. Raw-video tracking and paper-level performance are outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          17,
+          18,
+          22,
+          23
+        ],
+        "evidence": "Cell 18 computes the plot from event index four, but cell 22 lists experiment 110 at that index and experiment 058 at index three. The saved slip flag is consistent with experiment 110, not the event named in cell 17.",
+        "change": "Select by experiment and event identifiers rather than list position. Align the description, input preview, result plot, and reference check with the chosen event.",
+        "acceptance": "A fresh CPU run logs the selected experiment and event, verifies nonempty finite trajectory arrays, and produces a force plot whose slip flag and duration agree with its exported summary row."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          14,
+          18,
+          20,
+          22
+        ],
+        "evidence": "The attached input PNG shows tracked coordinates for experiment 058, not camera frames. The calibration PNG shows data, a fit, and a noise plot. The thumbnail spans about one hundred minutes, consistent with experiment 110 rather than 058, but its source is not established. No cell 18 PNG is attached for inspection.",
+        "change": "Attach a decodable export of the regenerated force plot and identify the thumbnail source. Explain why the example was chosen and distinguish tracked inputs, event metadata, fitted calibration, and computed force.",
+        "acceptance": "The input and trajectory images identify the same event, their provenance is traceable to the pinned inputs and notebook outputs, and the thumbnail is a legible export of the identified result."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          18,
+          20
+        ],
+        "evidence": "The calibration plot distinguishes measured points from the fit, but the noise histogram labels its horizontal axis as centered x while plotting both x and y. The diagnostic labels a tracking error in pixels as centimeters per pixel. The force plot uses fixed arrow coordinates.",
+        "change": "Use a shared centered-displacement label and common bin edges for both noise series. Print tracking error in pixels and correct the dyne conversion comment. Remove the arrow or tie it to a documented feature of the selected trajectory.",
+        "acceptance": "Regenerated plots and diagnostics use consistent units, allow direct comparison of the noise series, and contain no annotation carried over from a different event."
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ed6224d1a6cda9f36e41dcf1a5a46ff1",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f9d2ecf10fab1b25a0636610cfe7af09297450a53424aeba72472cccf5fbfde8",
+  "preview_sha256": "facf69d0406523e4ec454609ae3e022e6561548dc65e52b2e240f3773076ba57",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a small CPU simulation run and a checksum-verified WoodLand file, not paper performance. The generated PCD has an apparent return-column error, and the spacing and tree-count checks need stronger evidence. No paper passages were supplied, so agreement with the paper could not be independently verified.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          15,
+          16,
+          17,
+          18
+        ],
+        "evidence": "The merge reads zero-based column seven as Number_Of_Returns, but the raw examples contain 139065 and 139066 there. It also excludes leg 019 even though the prose says all legs are merged and the raw and merged totals match.",
+        "change": "Verify the HELIOS++ version-specific output layout, correct the return mapping, and account for every leg and any rejected rows.",
+        "acceptance": "A clean run shows the documented column mapping, checks that return numbers are positive and do not exceed the number of returns, and reconciles per-leg row counts with the merged PCD."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          25,
+          27,
+          28,
+          29,
+          34
+        ],
+        "evidence": "The crop comes from one chunk, and nearest neighbors are measured after thinning that crop, despite the full-resolution label. The spacing result is clipped. Seventy tree instances are counted from the plotting sample rather than the full stream. No paper passage defines the spacing metric.",
+        "change": "Count tree instances across all rows. Use complete neighborhoods in documented spatial samples for spacing, keep the density-derived estimate separate, and identify the source and definition of each comparison.",
+        "acceptance": "Unclipped outputs show the full-stream tree count, spacing method and result, and the assumed plot area. Each benchmark claim is tied to supplied source evidence or marked unverified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          20,
+          31,
+          32,
+          33,
+          34
+        ],
+        "evidence": "The attached thumbnail and regenerated preview identify semantic annotations and use metre axes. Cell 33 calls the maximum sampled wood-point Z a tree height without subtracting ground elevation. Cell 31 saved a PNG, but it was omitted after preflight and was not inspected.",
+        "change": "Label the bar chart as maximum sampled wood-point elevation, or calculate height above local ground and document that reference. Attach a decodable copy of the cell 31 PNG.",
+        "acceptance": "The saved chart labels match the quantity computed and disclose subsampling. The attached cell 31 preview is viewable and identifies its source, units, and semantic colors."
+      }
+    ]
+  }
+}

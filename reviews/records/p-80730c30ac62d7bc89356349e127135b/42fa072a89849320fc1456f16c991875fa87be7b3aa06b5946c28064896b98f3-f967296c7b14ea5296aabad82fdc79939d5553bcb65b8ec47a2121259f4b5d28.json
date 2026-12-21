@@ -1,0 +1,49 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-80730c30ac62d7bc89356349e127135b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "42fa072a89849320fc1456f16c991875fa87be7b3aa06b5946c28064896b98f3",
+  "preview_sha256": "785758ccfa6d9cb22bf3ebbbba130e5e299ba4fc36138055804917ec62eea073",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "Saved logs support a CPU inference smoke test with downloaded code and weights and computed detections. They do not establish agreement with the authors' demo or reproduce performance from Table 1 or Table 2. The thumbnail and input grid were visible; the saved inference PNG was not inspected.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          4,
+          9,
+          10,
+          16
+        ],
+        "evidence": "The input grid shows nine greenhouse repository samples, not ground truth or evidence of benchmark coverage. Cell 9 describes smartphone source dimensions and paper-platform provenance without supporting evidence. The demo file decodes to six hundred forty pixels square.",
+        "change": "Report repository provenance and decoded dimensions separately from original capture claims. Remove or source the capture claims, and clarify that these are demo inputs with no ground-truth annotations shown.",
+        "acceptance": "Identify the pinned sample source, verify any stated file dimensions from the decoded inputs, and make no unsupported claims about original capture or benchmark representativeness."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          15,
+          16,
+          19
+        ],
+        "evidence": "The meaningful thumbnail shows input beside a color-keyed overlay. The saved inference PNG was present but omitted after preflight could not safely decode it. The log shows thirty-two detections against a hardcoded reference of thirty-seven, with no supplied match evidence or support for the claimed NMS cause.",
+        "change": "Label the overlay as model predictions and box coordinates as pixels. Provide a safely decodable copy of the saved figure. Supply a traceable reference and direct comparison for any agreement claim, or remove the unsupported reference and NMS attribution.",
+        "acceptance": "The saved figure is inspectable and distinguishes raw input from predictions. Coordinates have units. Any retained reference comparison shows matched detections and supports any stated cause of differences."
+      }
+    ]
+  }
+}

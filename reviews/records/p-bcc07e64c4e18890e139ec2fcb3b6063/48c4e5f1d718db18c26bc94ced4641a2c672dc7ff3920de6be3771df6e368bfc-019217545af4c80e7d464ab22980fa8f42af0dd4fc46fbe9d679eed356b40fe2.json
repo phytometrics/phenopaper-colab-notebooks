@@ -1,0 +1,81 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-bcc07e64c4e18890e139ec2fcb3b6063",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "48c4e5f1d718db18c26bc94ced4641a2c672dc7ff3920de6be3771df6e368bfc",
+  "preview_sha256": "bcc122ee7c02ffc6f69f3e1209ddacaedef33efa83d984d76f5fb8f9a21833b1",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real two-scan, two-condition Fiji run, and the reported scores are computed from the validation CSV. This is not a reproduction of paper performance. Fill crop alignment and calibration provenance need stronger evidence. No paper passages or section labels were supplied for independent comparison.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          14,
+          22,
+          24,
+          30,
+          32,
+          34
+        ],
+        "evidence": "The smoke marker is written before the ROI Manager call, so it does not prove that call succeeded. The main harness detects file creation rather than macro completion. Clipped logs do not establish which warnings were harmless. The score table does show four successful rows for the expected pairs.",
+        "change": "Write the smoke marker after the ROI Manager check. Require an explicit completion signal and validate the generated files and exact sample and condition pairs before reporting success.",
+        "acceptance": "A fresh run shows the ROI Manager result, completion for all three main macro calls, four readable prediction masks, and exactly one successful score row per expected sample and condition pair."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          12,
+          28,
+          30,
+          36
+        ],
+        "evidence": "Archive checks and filenames document provenance, but exact crop matching is shown only for NoPPC. Fill reuses those references without a shown alignment check. The attached thumbnail distinguishes input, manual mask, and prediction, but shows only the calibration scan. No separate cell 36 PNG was attached for inspection.",
+        "change": "Check both conditions against the source scans and show aligned inputs, author masks, and predictions for both samples. Label the calibration and held-out examples.",
+        "acceptance": "Saved checks establish matching crop offsets and dimensions for both conditions on both scans. Inspectable panels distinguish author annotations from generated masks and show the held-out scan."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          12,
+          34,
+          36
+        ],
+        "evidence": "The attached score plot compares both conditions with a legend and a suitable axis for dimensionless scores, but does not mark calibration versus held-out status. The cell 12 panel titles collide. The thumbnail conveys the three image roles, but its labels are small.",
+        "change": "Separate the preview titles, mark sample roles on the score plot, and make the thumbnail labels legible at its published size.",
+        "acceptance": "At display and thumbnail sizes, labels are readable and do not overlap. The score plot identifies both metrics, both conditions, and which result is held out."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          15,
+          16,
+          18,
+          20,
+          31,
+          34,
+          37
+        ],
+        "evidence": "There is no trained model or stochastic iteration. The deterministic threshold search uses REF_1, and NoPPC is the within-demo baseline. Leaf bounds are literal constants despite being described as percentile-derived. The claim that scale affects only area outputs is not established when particle filtering uses a physical-area cutoff.",
+        "change": "Document the source and selection procedure for fixed leaf bounds and scale, including whether REF_2 informed either. Explain which filtering steps use physical area and how they affect the reported overlap scores.",
+        "acceptance": "The profile derivation is reproducible and distinguishes searched values from fixed settings. The held-out claim is supported or narrowed, scale-dependent filtering is documented, and Dice and IoU remain separated by sample and condition."
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-498b79733e9ea865a80a27dbdcd62085",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2c5c74c72739f0d364034f70863d96a98f7783880bb4a190777bff54242b39ac",
+  "preview_sha256": "0bfd9ff31aec257564c707843d3410e3d6c7d1007e954abb1054c337bcf90115",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU run of the statistical workflow, not an independent rerun or a paper performance reproduction. The scan misreports train R squared, model selection reuses test splits, and the PCA thumbnail shows a misleading shared color scale. Paper agreement remains unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          11,
+          23,
+          25
+        ],
+        "evidence": "The attached histogram shows measured targets, and the two attached model panels summarize fitted models rather than showing annotations or individual predictions. The PCA thumbnail is visible, but the third model panel and the cell 25 PNG are not attached. The preflight-skipped PNG was not inspected.",
+        "change": "Attach decodable exports of the unreviewed panels and identify which notebook PNG was omitted during preflight.",
+        "acceptance": "Each in-scope figure can be inspected and matched to its generating cell. The record distinguishes an omitted saved PNG from a missing notebook output."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          23,
+          25
+        ],
+        "evidence": "The PCA thumbnail is relevant, but cell 25 uses the kernel weight ratio color scale for all three independently scaled panels. Cell 11 names the targets but omits horizontal axis units. Cell 23 compares train and test scores against zero, not against a fitted baseline.",
+        "change": "Give each PCA panel its own labeled color scale, label histogram axes as ordinal scores or a unitless ratio, and regenerate the thumbnail from the corrected PCA.",
+        "acceptance": "Every PCA color scale matches its panel, histogram units are explicit, and the regenerated thumbnail is readable at display size."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          13,
+          15,
+          17,
+          19,
+          21,
+          27
+        ],
+        "evidence": "The run uses a seeded seventy-thirty split, one thousand repeats for Lasso, and one hundred for subset search. Cell 15 prints the split count as train R squared and emits convergence warnings. Screening and scaling see test rows, and subset selection ranks on the same splits it reports. No training-mean baseline is scored.",
+        "change": "Fix the statistic and report convergence. Label the legacy scores as selection scores, not independent estimates. If claiming generalization, add outer held-out evaluation with screening, scaling and selection confined to training data, and score a training-mean baseline on the same splits.",
+        "acceptance": "The scan reports actual train and test means, convergence is documented, and legacy scores are clearly qualified. Any generalization claim includes outer-split results and a matched baseline."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          13,
+          18,
+          19,
+          21,
+          24,
+          25,
+          27,
+          28
+        ],
+        "evidence": "The kernel ratio candidate pool supports only up to four variables. Screening and model tables are clipped. Cell 25 derives six traits, but its rounded eighty-five percent does not establish the notebook's more-than-eighty-five-percent claim. No independent passages for Sections 2.6 or 3.5 or Figures 5 and 6A were supplied.",
+        "change": "Publish complete screening and model tables, mark unsupported model sizes, report PCA variance at sufficient precision, and compare against supplied passages and figures or narrow the claims to an author-code demonstration.",
+        "acceptance": "All target results and unavailable sizes are explicit. PCA and model agreement claims are supported by complete outputs and cited paper evidence, or are removed."
+      }
+    ]
+  }
+}

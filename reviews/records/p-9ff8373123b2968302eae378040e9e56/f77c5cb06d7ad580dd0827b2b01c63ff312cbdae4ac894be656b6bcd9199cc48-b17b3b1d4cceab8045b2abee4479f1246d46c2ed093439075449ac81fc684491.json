@@ -1,0 +1,71 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-9ff8373123b2968302eae378040e9e56",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f77c5cb06d7ad580dd0827b2b01c63ff312cbdae4ac894be656b6bcd9199cc48",
+  "preview_sha256": "22a992bec113644122803286e6a6d4083e33dd61d999d3c8fd31b2285280bdad",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a computed headless run on the bundled example, not a paper performance claim. The daily export is mislabeled, the thumbnail is hard to read, and the full-size processed PNG was not reviewable. No paper passages were supplied to verify method parity.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          15,
+          16,
+          18
+        ],
+        "evidence": "The notebook says the released converter divides a per-second rate by the number of seconds in a day, but labels the result per day. Cell 18 also rounds the small reported values to zero.",
+        "change": "Remove the daily export or label it as legacy converter output and provide a separately verified per-day rate. Preserve useful precision in the table.",
+        "acceptance": "A rerun omits the misleading daily artifact or distinguishes it from a verified daily rate that equals the per-second rate multiplied by the number of seconds in a day."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          13,
+          14,
+          16
+        ],
+        "evidence": "Cell 14 counts named Tmax rows as anchors and shows repeated zero entries for Dead Sensor. The clipped log does not establish which rows were usable interpolation anchors or substantiate the window behavior described in cell 13.",
+        "change": "Check the description against the pinned implementation and report stored rows separately from usable anchors for each sensor.",
+        "acceptance": "Unclipped rerun output defines the anchor validity rule, shows usable anchor counts for every sensor, and explains how zero entries affect the baseline and downstream flux."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          7,
+          9,
+          16
+        ],
+        "evidence": "Both attached cell 9 PNGs show the same raw input preview from the bundled example. Cell 16 records a saved and displayed derived flux PNG, but its full-size bytes were omitted after preflight could not safely decode it. The thumbnail is not a substitute.",
+        "change": "Attach a safely decodable copy of the saved flux PNG and identify measured inputs, computed flux before filling, and spline estimates in the captions.",
+        "acceptance": "The attached output is traceable to cell 16 and lets readers distinguish measured inputs from derived values and interpolated estimates. No series is presented as ground-truth annotations."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          9,
+          16
+        ],
+        "evidence": "The input previews label units, but the thumbnail crowds five panels and clips titles. Cell 16 overlays the full filled series with the pre-fill series, calls computed flux raw, and can say no gaps to fill even when gaps remain unfilled.",
+        "change": "Use a legible thumbnail, mark only newly filled points, and distinguish sensors with no missing values from sensors whose gaps were not filled.",
+        "acceptance": "At thumbnail size titles and units are readable. The full plot clearly distinguishes pre-fill flux, spline estimates, and remaining gaps, with accurate legends."
+      }
+    ]
+  }
+}

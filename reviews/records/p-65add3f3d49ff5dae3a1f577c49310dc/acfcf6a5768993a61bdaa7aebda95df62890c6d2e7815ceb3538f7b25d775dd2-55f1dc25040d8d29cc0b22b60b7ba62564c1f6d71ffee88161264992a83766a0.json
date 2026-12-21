@@ -1,0 +1,78 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-65add3f3d49ff5dae3a1f577c49310dc",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "acfcf6a5768993a61bdaa7aebda95df62890c6d2e7815ceb3538f7b25d775dd2",
+  "preview_sha256": "6d87a1790de10715a4d0fad41662ac0cda6357b79ee09fcc36ac4a2a39b82a59",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a real download, training run, and computed evaluation for one capped Ripe run. They do not establish paper-level performance reproduction. The split and seed checks, paper comparison, image sampling, and plot labeling need revision.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "evidence": "The attached input grid shows filename-labeled dataset examples, but it takes the first four sorted files per class, so it does not establish representativeness. The thumbnail meaningfully shows one original and its channel transforms, not predictions. Cell eleven applies direct indexing, not the helper named in cell ten.",
+        "change": "Label the grid as illustrative, or sample reproducibly across the evaluated inputs and explain coverage. Describe which loader each row uses and how the channel transforms are generated.",
+        "acceptance": "Saved captions distinguish dataset labels, raw inputs, and synthetic transforms, and accurately describe the sampling and preprocessing shown."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          28,
+          29,
+          30
+        ],
+        "evidence": "The attached precision-recall plot says two hundred forty-five test images, but the saved split counts sum to two hundred forty-six. The histogram code uses separate bin edges and raw counts for groups of different sizes. Its rendered PNG is not available for inspection.",
+        "change": "Generate the test total and class counts from the evaluated labels. Use shared histogram edges and plot within-class proportions or densities with a matching axis label.",
+        "acceptance": "The saved precision-recall plot agrees with the evaluation counts, and a viewable saved histogram compares both groups on common bins with labeled normalization."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          14,
+          16,
+          22,
+          24,
+          26
+        ],
+        "evidence": "The saved run stops at epoch one hundred eighty and reloads a validation-selected checkpoint. The code does not explicitly seed PyTorch for torchvision transforms, check split uniqueness and disjointness, or report the epoch of the reloaded checkpoint.",
+        "change": "Seed PyTorch before augmentation, audit unique and disjoint split membership, and log the selected epoch and validation accuracy. Keep test probes diagnostic only and separate from checkpoint selection.",
+        "acceptance": "Fresh saved outputs show the seed configuration, passing split audits, the selected checkpoint, and computed held-out ROC and PR areas for all four neighbor settings."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          12,
+          25,
+          26,
+          33
+        ],
+        "evidence": "The reference values are entered separately from the computed metrics and attributed to both the paper and the authors' README. No passages from Sections III-A, III-B, or IV-B were supplied to verify the method, protocol, or comparison. Chance is a reference, not a reproduced method baseline.",
+        "change": "Supply the relevant paper passages and the exact source table or README excerpt for the reference values, or remove the unverified comparison. Retain the single-run scope and explicit baseline omissions.",
+        "acceptance": "Each retained reference value is traceable to evidence for the same split, method, and metric. The notebook distinguishes its single run from the reported three-run means and makes no full performance claim."
+      }
+    ]
+  }
+}

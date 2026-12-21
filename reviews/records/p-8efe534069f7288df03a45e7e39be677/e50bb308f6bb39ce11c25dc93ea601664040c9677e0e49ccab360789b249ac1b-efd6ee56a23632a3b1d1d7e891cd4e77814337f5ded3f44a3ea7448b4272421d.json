@@ -1,0 +1,53 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-8efe534069f7288df03a45e7e39be677",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "e50bb308f6bb39ce11c25dc93ea601664040c9677e0e49ccab360789b249ac1b",
+  "preview_sha256": "1613ae8535c59f4a1f63316dece7b697ea6ae0a078b4701d121194a8e821eaa8",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a pinned author-code run on one bundled RGB and depth pair with a disclosed blur21 adaptation. It is not a paper accuracy reproduction. The saved prediction overlay and CSV disagree on stem diameter, and the checkpoint instructions contradict the code. No paper passages were supplied for verification.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          14,
+          15,
+          17,
+          22,
+          23
+        ],
+        "evidence": "Cell 8 names best_cucumber.pt, but cells 9 and 15 select the blur21 checkpoint. Cell 17 saves only the exit code, not the driver's detections or measurements. The driver invokes the author annotation routine and then recomputes both measurements on the annotated image, so agreement is not established by the saved log.",
+        "change": "Correct the checkpoint instructions and cross-reference. Capture the driver output and link the selected detections, measurement values and newly generated artifacts to the same run.",
+        "acceptance": "A clean run saves the loaded checkpoint and mode, sample ID, classes of the detections used for each measurement, and both computed values. The CSV and overlay agree, or explicitly label and explain any intentional difference in what they report."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          19,
+          20,
+          21
+        ],
+        "evidence": "Cell 19 labels the overlay stem diameter as 13.582 mm, while its table reports 27.164 mm. The labeled thumbnail distinguishes notebook predictions from the author reference, not ground truth, but its measurement text is hard to read. Cell 21 has a saved figure representation; its standalone PNG is not attached.",
+        "change": "Show legible millimeter values alongside the overlay and reconcile them with the table. Preserve source labels and attach a readable full-size comparison; describe visible differences without implying quantitative agreement.",
+        "acceptance": "Both measurements are readable and agree across the overlay and table, or any distinct quantities are clearly named and explained. The comparison and thumbnail distinguish notebook predictions from author reference material."
+      }
+    ]
+  }
+}
