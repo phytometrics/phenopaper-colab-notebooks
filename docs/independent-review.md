@@ -307,3 +307,20 @@ are marked read_only. preserve_lines gives one-based inclusive ranges for shell
 commands and sensitive calls. These hints do not grant execution permission.
 Every draft still requires host preflight, a fresh Colab run, independent review
 and the existing release checks.
+
+### Owner policy for public repository examples
+
+For the free Colab collection, a missing license file by itself does not block
+reuse of the authors' published repository examples. Check the original and
+executed notebook, stored figures and both previews against the pinned repository
+and asset paths. Exclude direct paper extractions, unclear provenance and explicit
+restrictions. Keep attribution and existing notices. A repository link alone
+cannot establish the origin of an image.
+
+For confirmed repository-only assets, use `tools/repository_reuse.py --bundle
+RELEASE --repository OWNER/REPO --commit FULL_SHA --locator ASSET_PATH
+--confirmed-repository-assets-only --caption CAPTION --summary SUMMARY` on DGX.
+This records an owner publication decision with exact hashes and source evidence.
+It does not assert a license grant. Preserve any prior redistribution investigation.
+The existing handoff verifies execution, independent review, preview and archive
+before publication. Leave both the decision and dossier on DGX.
