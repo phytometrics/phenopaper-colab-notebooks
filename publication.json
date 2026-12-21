@@ -27889,6 +27889,41 @@
         "notebook_sha256": "7e72951a2204d94c990f1e3fbcdb648c7bf36e3ed87ce84b1546b4a7b9e929f3",
         "preview_sha256": "2043857576e7acd85bda0502cba717c695ab33c7e184fa04d803c9c790dc34d1"
       }
+    },
+    {
+      "public_id": "p-35ebebce28b2e79e195aa2ff82d5439b",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Estimation of vegetation water content at leaf and canopy level using dual-wavelength commercial terrestrial laser scanners.",
+      "journal": "Interface focus",
+      "authors": [
+        "Elsherif A, Gaulton R, Mills J."
+      ],
+      "doi": "10.1098/rsfs.2017.0041",
+      "compute": "CPU",
+      "validated_on": "2026-12-21",
+      "demonstration": "Reproduces the paper's leaf-level NDI-EWT analysis from the authors' archived TLS scans (18 maple + 9 additional leaves; needle regression from the authors' recorded NDI), matching the published R2 values and eq. 3.3 slope; canopy-level processing is out of scope.",
+      "semantic_tags": [
+        "modality:point_cloud",
+        "organ:leaf",
+        "organ:whole_plant",
+        "task:preprocessing",
+        "trait:water_status"
+      ],
+      "preview": {
+        "alt": "Input preview: archived TLS point clouds of maple leaf sample DD1-1 (dry-down day 1) from the P40 (1550 nm) and P20 (808 nm) scanners, coloured by linearized intensity",
+        "caption": "Input preview: archived TLS point clouds of maple leaf sample DD1-1 (dry-down day 1) from the P40 (1550 nm) and P20 (808 nm) scanners, coloured by linearized intensity"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
