@@ -1,7 +1,7 @@
 # PhenoPaper Colab notebooks
 
 <!-- publication-summary:start -->
-<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 664 AI-verified notebooks" /></a></p>
+<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 665 AI-verified notebooks" /></a></p>
 <!-- publication-summary:end -->
 
 AI-verified Google Colab demonstrations for selected plant phenotyping papers. Each notebook runs a small, documented part of a paper’s workflow; it does not establish paper-wide performance or reproduce every experiment.
@@ -35,11 +35,11 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 
 ### Review status
 
-**レビュー結果公開済み / Published reviews**　462 / 664 (69.6%)　·　**合格合計 / Passed**　8
+**レビュー結果公開済み / Published reviews**　462 / 665 (69.5%)　·　**合格合計 / Passed**　8
 
 | Current notebook status / 公開版のレビュー状態 | Count / 件数 |
 | --- | ---: |
-| レビュー記録未公開 / No published review | 202 |
+| レビュー記録未公開 / No published review | 203 |
 | 初回合格 / Passed on first review | 0 |
 | 改訂後に再レビュー合格 / Passed after revision | 8 |
 | 要改訂 / Revision requested | 454 |
@@ -51,7 +51,7 @@ Each notebook counts once. Pending reviews and unpublished results appear under 
 
 ### Notebook index
 
-Browse all 664 AI-verified notebooks in the alphabetical catalog pages below.
+Browse all 665 AI-verified notebooks in the alphabetical catalog pages below.
 
 #### Detailed catalog with previews
 
@@ -68,7 +68,7 @@ Browse all 664 AI-verified notebooks in the alphabetical catalog pages below.
 - [Page 11: notebooks 501–550](catalog/page-011.md)
 - [Page 12: notebooks 551–600](catalog/page-012.md)
 - [Page 13: notebooks 601–650](catalog/page-013.md)
-- [Page 14: notebooks 651–664](catalog/page-014.md)
+- [Page 14: notebooks 651–665](catalog/page-014.md)
 
 <!-- notebook-index:end -->
 
@@ -84,12 +84,12 @@ Browse all 664 AI-verified notebooks in the alphabetical catalog pages below.
 
 <!-- publication-table:start -->
 
-Showing the 2 most recently published notebooks of 664.
+Showing the 2 most recently published notebooks of 665.
 
 | Paper and run details | Preview |
 | --- | --- |
+| **Quantifying cell densities and biovolumes of phytoplankton communities and functional groups using scanning flow cytometry, machine learning and unsupervised clustering**<br><sub><b>Journal:</b> Journal not supplied<br><b>Authors:</b> Thomas MK, Fontana S, Reyes M, Pomati F.</sub><br><sub>public_id: <code>p-1d43e9448655bf19951d4497935e2e98</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-1d43e9448655bf19951d4497935e2e98) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1101/274357) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-1d43e9448655bf19951d4497935e2e98.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-1d43e9448655bf19951d4497935e2e98.ipynb) ![Validated 2026-12-21](https://img.shields.io/badge/validated-2026--12--21-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Re-executes the authors&#x27; R pipeline (biovolume random forest, community density dynamics, flowPeaks functional-group clustering and cluster dynamics) on the authors&#x27; Zenodo example data, matching their shipped outputs to 1e-6 (densities) and 0.8% median relative difference (cluster biovolumes); the raw-file cleaning step is documented but not re-executed because its inputs ship only in an 8.2 GB archive, and the group random forest is trained on a documented 20k-row subsample due to Colab memory limits.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> environment:laboratory, task:morphology, trait:architecture</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-1d43e9448655bf19951d4497935e2e98.ipynb"><img src="assets/previews/p-1d43e9448655bf19951d4497935e2e98.png" width="400" alt="Recomputed per-cluster biovolume dynamics over the 2014 Greifensee sampling period (notebook-created visualization of Script 8 outputs)" /></a><br><sub>Recomputed per-cluster biovolume dynamics over the 2014 Greifensee sampling period (notebook-created visualization of Script 8 outputs)</sub> |
 | **MowJoe: a method for automated-high throughput dissected leaf phenotyping.**<br><sub><b>Journal:</b> Plant methods<br><b>Authors:</b> Failmezger H, Lempe J, Khadem N, Cartolano M, Tsiantis M, Tresch A.</sub><br><sub>public_id: <code>p-76a1c461b8400787e2219a136d828a14</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-76a1c461b8400787e2219a136d828a14) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1186/s13007-018-0290-y) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-76a1c461b8400787e2219a136d828a14.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-76a1c461b8400787e2219a136d828a14.ipynb) ![Validated 2026-12-21](https://img.shields.io/badge/validated-2026--12--21-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Runs the authors&#x27; unmodified MATLAB MowJoe pipeline under GNU Octave on Colab CPU on one raw 600-dpi leaf scan (Nz_001) with documented host-API shims; binarization matches the authors&#x27; published mask exactly and the leaflet partition at 99.3%, with small documented skeleton divergences on one leaflet.</sub><br><sub><b>Review:</b> [要改訂 / Revision requested](reviews/records/p-76a1c461b8400787e2219a136d828a14/5f14ef043aecfc93643ab7cb6d5001170c755a9fa87747ea2779470e131fd234-3e7720dbb9a0d17b787cd53cb6b721262240839d9811c0870278e39761eb270d.json)</sub><br><br><sub><b>Semantic tags:</b> organ:leaf, task:object_detection, task:skeletonization, trait:leaf_traits</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-76a1c461b8400787e2219a136d828a14.ipynb"><img src="assets/previews/p-76a1c461b8400787e2219a136d828a14.png" width="400" alt="Nz_001 leaf scan with our Octave-run binary outline overlay (left), our labeled leaflet partition (middle), and the authors&#x27; MATLAB reference partition (right)" /></a><br><sub>Nz_001 leaf scan with our Octave-run binary outline overlay (left), our labeled leaflet partition (middle), and the authors&#x27; MATLAB reference partition (right)</sub> |
-| **Estimation of vegetation water content at leaf and canopy level using dual-wavelength commercial terrestrial laser scanners.**<br><sub><b>Journal:</b> Interface focus<br><b>Authors:</b> Elsherif A, Gaulton R, Mills J.</sub><br><sub>public_id: <code>p-35ebebce28b2e79e195aa2ff82d5439b</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-35ebebce28b2e79e195aa2ff82d5439b) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1098/rsfs.2017.0041) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-35ebebce28b2e79e195aa2ff82d5439b.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-35ebebce28b2e79e195aa2ff82d5439b.ipynb) ![Validated 2026-12-21](https://img.shields.io/badge/validated-2026--12--21-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Reproduces the paper&#x27;s leaf-level NDI-EWT analysis from the authors&#x27; archived TLS scans (18 maple + 9 additional leaves; needle regression from the authors&#x27; recorded NDI), matching the published R2 values and eq. 3.3 slope; canopy-level processing is out of scope.</sub><br><sub><b>Review:</b> [要改訂 / Revision requested](reviews/records/p-35ebebce28b2e79e195aa2ff82d5439b/bf4405b08b5e005fa21b6332f805ca13dac41c65c2123a6eedac081d596d4fa3-14ed060096baa5367f6b18891589e60a221d6ebb64a14a951f282b473c62213a.json)</sub><br><br><sub><b>Semantic tags:</b> modality:point_cloud, organ:leaf, organ:whole_plant, task:preprocessing, trait:water_status</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-35ebebce28b2e79e195aa2ff82d5439b.ipynb"><img src="assets/previews/p-35ebebce28b2e79e195aa2ff82d5439b.png" width="400" alt="Input preview: archived TLS point clouds of maple leaf sample DD1-1 (dry-down day 1) from the P40 (1550 nm) and P20 (808 nm) scanners, coloured by linearized intensity" /></a><br><sub>Input preview: archived TLS point clouds of maple leaf sample DD1-1 (dry-down day 1) from the P40 (1550 nm) and P20 (808 nm) scanners, coloured by linearized intensity</sub> |
 
 <!-- publication-table:end -->
 

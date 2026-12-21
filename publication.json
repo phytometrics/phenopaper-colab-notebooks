@@ -27968,6 +27968,39 @@
         "notebook_sha256": "5f14ef043aecfc93643ab7cb6d5001170c755a9fa87747ea2779470e131fd234",
         "preview_sha256": "87da3dfc8080862ff2a162087df0d8abd6633096cefb4a54322d8f4488349c35"
       }
+    },
+    {
+      "public_id": "p-1d43e9448655bf19951d4497935e2e98",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Quantifying cell densities and biovolumes of phytoplankton communities and functional groups using scanning flow cytometry, machine learning and unsupervised clustering",
+      "journal": null,
+      "authors": [
+        "Thomas MK, Fontana S, Reyes M, Pomati F."
+      ],
+      "doi": "10.1101/274357",
+      "compute": "CPU",
+      "validated_on": "2026-12-21",
+      "demonstration": "Re-executes the authors' R pipeline (biovolume random forest, community density dynamics, flowPeaks functional-group clustering and cluster dynamics) on the authors' Zenodo example data, matching their shipped outputs to 1e-6 (densities) and 0.8% median relative difference (cluster biovolumes); the raw-file cleaning step is documented but not re-executed because its inputs ship only in an 8.2 GB archive, and the group random forest is trained on a documented 20k-row subsample due to Colab memory limits.",
+      "semantic_tags": [
+        "environment:laboratory",
+        "task:morphology",
+        "trait:architecture"
+      ],
+      "preview": {
+        "alt": "Recomputed per-cluster biovolume dynamics over the 2014 Greifensee sampling period (notebook-created visualization of Script 8 outputs)",
+        "caption": "Recomputed per-cluster biovolume dynamics over the 2014 Greifensee sampling period (notebook-created visualization of Script 8 outputs)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
