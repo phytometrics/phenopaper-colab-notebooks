@@ -27923,7 +27923,12 @@
         "caption": "Input preview: archived TLS point clouds of maple leaf sample DD1-1 (dry-down day 1) from the P40 (1550 nm) and P20 (808 nm) scanners, coloured by linearized intensity"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-35ebebce28b2e79e195aa2ff82d5439b/bf4405b08b5e005fa21b6332f805ca13dac41c65c2123a6eedac081d596d4fa3-14ed060096baa5367f6b18891589e60a221d6ebb64a14a951f282b473c62213a.json",
+        "notebook_sha256": "bf4405b08b5e005fa21b6332f805ca13dac41c65c2123a6eedac081d596d4fa3",
+        "preview_sha256": "dba72311acd01e1764dd53cf1085f4caa3c309c005623295132c3c909843029a"
+      }
     }
   ]
 }
