@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-31135e57cfb4c70cbcf7481ea4947d54",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "08dfa717733148a6c5f3f96b5b05288456e370b8d06c794664bdf27c0c97a4dd",
+  "preview_sha256": "5ed6f46cf499a6f7f971997f83034720683296d981affd47a471b1f31e30b1cb",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs show computed base checkpoint inference on eight archive test images and a TP-LoRA parameter count matching the stated README value at its reported precision. This is not a paper performance reproduction. Setup is not rerun-safe, and the attached images show only one example.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          4,
+          6,
+          8,
+          10,
+          18,
+          22,
+          24
+        ],
+        "evidence": "Saved logs show downloads, checkpoint loading and computed results. Cell eight rewrites files in place and then requires the original patch matches, so rerunning it on patched files fails. The TP-LoRA build imports timm, which the dependency check omits.",
+        "change": "Make patching safe to rerun or restore pristine pinned sources before patching. Check and provision timm explicitly.",
+        "acceptance": "A fresh CPU Colab run completes through the export, and rerunning setup in the same runtime succeeds without manual cleanup."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          12,
+          14,
+          16,
+          20,
+          22
+        ],
+        "evidence": "The archive log identifies a deterministic test subset, but the thumbnail and attached preview show only the first selected case. Cell twenty has a saved figure record but no separately attached image bytes for inspection. One case cannot show coverage across the subset.",
+        "change": "Attach a contact sheet of all eight evaluated cases with sample IDs and separate input, author annotation and checkpoint prediction panels.",
+        "acceptance": "The attached panels can be matched to the eight logged IDs and show the range of cases evaluated without implying full test-set representativeness."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          16,
+          19,
+          20,
+          24,
+          26
+        ],
+        "evidence": "The thumbnail distinguishes input, annotation and prediction, but the masks have no class-color key. Cell nineteen describes a blended prediction, while cell twenty plots a standalone color mask. The saved export preview is clipped.",
+        "change": "Add a class-color legend, describe the prediction panel as rendered, and show an unclipped result table with explicit units and the README count labeled as a reference.",
+        "acceptance": "The thumbnail remains readable at its published size, the figure caption matches the visible panels, and the full table distinguishes sample percentages, parameter counts in millions and the dimensionless ratio."
+      }
+    ]
+  }
+}

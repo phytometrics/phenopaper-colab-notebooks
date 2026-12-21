@@ -1,0 +1,93 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-265a57b31003291df0583dfc9ac9a57a",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "26d46f906a86db8cef780c2737ae1088cf39984c9852b9b7123b7f238ce825be",
+  "preview_sha256": "cecaa63317e3f31443bd843df276cfbcf80c695dba0a35d2cb5ed39204f0e293",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved T4 logs and input previews support a real five-slice registration demonstration on scan nine, not dataset-level performance reproduction. The claimed equivalence of the CT preprocessing is unverified, the reference is from a different fit, and the reported IPCED does not measure alignment on the notebook's fitted slice.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          23,
+          24,
+          39
+        ],
+        "evidence": "Saved logs show downloads, imports and fitted values computed by code. But the one-radius chunk halo does not generally preserve a closing made of dilation followed by erosion. Volume-edge handling and the replacement hole fill are also unverified, so pinning the imported files does not establish equivalent preprocessing.",
+        "change": "Use the pinned CT preprocessing or correct the replacement and test it against the pinned implementation, including chunk seams, volume boundaries and hole filling.",
+        "acceptance": "Show exact mask agreement on the selected scan and on targeted boundary cases, or disclose the preprocessing difference and rerun registration without claiming equivalence."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          28,
+          30,
+          32,
+          34,
+          36
+        ],
+        "evidence": "The attached previews distinguish photographs, published mask contours and the computed CT mask. The thumbnail shows the annotated slice comparison, not all five fits. The registration panels and annotation figure lack inspectable attached bytes. An omitted saved PNG is not a missing notebook output.",
+        "change": "Attach decodable copies of the saved registration and annotation figures, with captions identifying the scan, slice, source and role of each image or overlay.",
+        "acceptance": "Reviewable images show all five fitted slices and clearly distinguish source photographs, published input masks, computed results, published reference slices and annotations."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          32,
+          34,
+          35,
+          36,
+          39
+        ],
+        "evidence": "The visible thumbnail gives a useful side-by-side comparison, but the CT panels are independently autoscaled and the spatial axes lack units. Cell 36 labels points on the new CT rendering as CT annotations even though they were placed on the published rendering. The annotation PNG was not inspected.",
+        "change": "Use a shared CT intensity window with a labeled scale, label spatial coordinates in pixels or millimeters, identify the thumbnail as the annotated slice of the five-slice fit, and show published CT landmarks on their source image.",
+        "acceptance": "The figures and thumbnail identify the fit and reference, CT intensities are visually comparable, and no overlay implies landmarks were independently placed on the new result."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          10,
+          28,
+          29,
+          30,
+          33,
+          34,
+          35,
+          36,
+          38,
+          39
+        ],
+        "evidence": "The five slices are selected deterministically, but the visible outputs omit the completed iteration count, stop reason and initialization baseline. The CT reference is from the full fit, and IPCED uses published landmarks from both modalities. The cited paper passages in Sections 2.5, 2.6.1 and 2.7.1 were not supplied.",
+        "change": "Show initialization and final metrics, iteration count and stop reason. State whether randomness is used and seed it if applicable. Compare against the matching published subset output if available, and separate the published-landmark calculation from evaluation of the new fit.",
+        "acceptance": "Unclipped outputs show the iteration count, stopping criterion and before-and-after metrics. A matched reference or explicit limitation supports the single-example claim. IPCED is not presented as new-fit accuracy without landmarks on the new fit. No training split is needed for this per-scan optimization."
+      }
+    ]
+  }
+}

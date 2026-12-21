@@ -1,0 +1,52 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c02f23ea0e7fc12935556f564c977832",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "182103954367ce987034b344bf59c1f36456f0a738dc02931df3fb76358ab16d",
+  "preview_sha256": "389ab97900942aa82e1279cae76b358672e7e074e10d1a693e4b31437da0d629",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs support a run of all three selected models, beyond a smoke test. The RandomForest results are within two hundredths of the notebook's five transcribed Table 2 values, but the paper values and training protocol cannot be independently verified from the supplied evidence. The attached thumbnail and fold chart are informative; the skipped PNG was not inspected.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          10,
+          15,
+          20,
+          21
+        ],
+        "evidence": "Table 2 is not supplied. The comparison uses transcribed references and selects the first result row rather than looking up the RandomForest model ID. The visible deltas establish agreement with the transcription, not with the paper.",
+        "change": "Supply the relevant Table 2 excerpt with metric definitions and select the RandomForest result by exact model ID.",
+        "acceptance": "An unclipped output names the selected model and shows all five run values, verifiable Table 2 references, and absolute differences no greater than two hundredths."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          9,
+          12,
+          13,
+          15,
+          19,
+          22
+        ],
+        "evidence": "The saved outputs show five RandomForest fold scores and summary rows for all three models. The split preview is clipped, and the evidence does not establish seed settings, unit isolation across folds, or where tuning and SMOTE occurred. XGBoost has low CV accuracy and no same-split majority-class baseline is shown.",
+        "change": "Expose the pinned runner's seed, tuning budget, grouping and SMOTE settings alongside run diagnostics. Show complete per-model fold and holdout metrics with a majority-class baseline fitted only on each training partition.",
+        "acceptance": "Unclipped diagnostics show zero unit overlap in each fold and the holdout, document seed and tuning settings, demonstrate training-only SMOTE, and report each model and baseline on the same splits."
+      }
+    ]
+  }
+}

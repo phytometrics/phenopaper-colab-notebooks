@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-fd0c0df4f127a9ef90ab2c9a42c52f0b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2f00415457ece35cf5fe6359a4d54c5379bd01c5ec143e96a0d319f74cbdb467",
+  "preview_sha256": "2e2eac1f1789b1df4becd18ee7e12aa56e4493a78e51d489b58149ba252a7c21",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support an end-to-end run of the pinned R pipeline on the Zenodo example, yielding 390 plot rows. They do not establish fidelity to Methods 2.3–2.4 or reproduce manuscript results. The canopy thumbnail needs a height key. No model training or performance evaluation is in scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          11,
+          13,
+          17,
+          19,
+          24
+        ],
+        "evidence": "Saved checksums, a successful exit, and a generated table support execution without hardcoded results. Methods 2.3–2.4 were not supplied, and the clipped log reports nearest-neighbor assignment for 488164 points outside the raster without showing how many contributed to plot percentiles.",
+        "change": "Provide the relevant Methods 2.3–2.4 passages and map them to the pinned code. Retain the full run log and report how many affected points entered the plot summaries. Preserve random state around the plotting sample so the display patch cannot affect later stochastic steps.",
+        "acceptance": "A fresh run provides a complete log, verifies that output IDs match the 390 input plots with finite, ordered percentiles, and quantifies the raster fallback in the summarized plots. The Methods mapping distinguishes verified steps from unverified claims."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          13,
+          15,
+          17,
+          21
+        ],
+        "evidence": "The attached polygon preview shows input boundaries, and the choropleth and histogram show derived DCH summaries, not annotations or model predictions. The canopy map was saved as cell 21 output 1 but omitted from the attachments after image preflight. The visible thumbnail is not that attachment.",
+        "change": "Attach a safely decodable copy of the saved canopy map and caption its source, processing stage, and sampling method.",
+        "acceptance": "The saved canopy map can be inspected separately from the thumbnail, and the caption identifies it as a sampled processed point cloud, distinct from the input polygons and plot-level summaries."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          17,
+          19,
+          21
+        ],
+        "evidence": "The thumbnail is representative of the canopy-processing task and labels coordinates in metres, but its colors have no numeric height key. The DCH90 map has a numeric scale and the histogram labels height and frequency. The density table supplies a before-and-after comparison and a target.",
+        "change": "Add a legible height legend in metres using the actual color breaks, and regenerate both the saved canopy map and the thumbnail.",
+        "acceptance": "Readers can interpret canopy colors as height ranges in metres in both views without consulting the code, and the DCH90 figures remain labeled as example-data outputs."
+      }
+    ]
+  }
+}

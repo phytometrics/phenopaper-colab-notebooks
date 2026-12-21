@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-e375b96cb0fcf1c9900d2e3059e8d316",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "fc5ecab9197bfce40504b81baef7373d7df7653e8d2ea4a6f8956978efabb4f7",
+  "preview_sha256": "22457feba80f7f51b7e85ee692081be038637b6c9f52c1959a0bf3d8ace5ffb5",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes Case 1 masks and fluorescence from the bundled example and compares them with author workbooks. Total masked areas differ by less than five percent, but object counts diverge and histogram agreement is uneven. This is a calibrated single-example port, not a paper performance reproduction. No paper passages were supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          21,
+          30,
+          31
+        ],
+        "evidence": "Cell 21 computes per-object mKO2 means for all targets, but cell 31 exports the segmentation-stage means instead. For chloroplasts, the exported MeanIntensity is background-cut Venus. The figure CSV also omits normalized mKO2 fluorescence.",
+        "change": "Export the computed mKO2 mean alongside each object label and include normalized mKO2 fluorescence in the figure CSV. Name any retained segmentation-stage intensity by channel and preprocessing.",
+        "acceptance": "Saved CSV previews show mKO2 means for all three targets, with object labels and values checked against cell 21 and figure values checked against the run output."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          3,
+          4
+        ],
+        "evidence": "The downloader verifies size and blob hash only for newly downloaded files. Existing files are used and printed as OK without verification.",
+        "change": "Verify cached files before use, then reject or replace any file that fails validation.",
+        "acceptance": "Saved outputs demonstrate that fresh downloads are verified and an invalid cached file is rejected or replaced with a verified copy."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          0,
+          12,
+          15,
+          18,
+          19
+        ],
+        "evidence": "The attached overlays show generated masks over the bundled mKO2 input, not author annotations. Cell 18 describes an inverted cytoplasm union, but cells 12 and 15 document and run the non-inverted union. The single field does not establish representativeness beyond the bundled example.",
+        "change": "Correct the inversion description and label both panels as port-generated masks, naming the segmentation channels and the mKO2 display background.",
+        "acceptance": "Regenerated overlays and captions agree with the executed mask definitions and distinguish the bundled input from generated masks and author annotations."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          17,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29
+        ],
+        "evidence": "The thumbnail conveys the segmentation stages, but its centroid values are hard to read. The fluorescence colorbar lacks units, and the graph code omits labels for the per-object and histogram vertical axes. Cell 26 claims close histogram agreement, but only chloroplasts show a correlation near one.",
+        "change": "Label fluorescence as digital intensity and histogram counts as nonzero masked pixels per bin. Make thumbnail values legible or move them to a table. Describe reference agreement by target and provide a decodable graph output.",
+        "acceptance": "Inspectable figures show legible labels and units. The comparison reports area, counts, and histogram agreement by target without treating the tuned example as independent validation."
+      }
+    ]
+  }
+}

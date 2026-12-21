@@ -1,0 +1,50 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c1dbd65cefaa5e94267e637bc15d8864",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "052c865b22204d6ec0f6bd4c237b8c3a57587e388f54e8408865b418d45c7d5f",
+  "preview_sha256": "3ced4dfc43c326c2eb927e0eadb4b8f1964b0e878c0646d5a7bc184755fbd58c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs support one-sample inference from downloaded models, not reproduction of paper performance. The notebook overstates fidelity to the upstream script, and the thumbnail crowds key labels. The raw preview and thumbnail were reviewable; no standalone marker PNG was inspected.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          14,
+          15,
+          19,
+          20
+        ],
+        "evidence": "Cells 15 and 19 show code-driven inference, and cell 19 displays seven predictions. Cell 15 is clipped, and its time parsing is explicitly changed despite the verbatim claim. The upstream source and a feature equivalence check are not supplied.",
+        "change": "Describe the pipeline as adapted. Show the exact changes against the pinned author script and verify the time conversion and feature row for this sample.",
+        "acceptance": "A fresh run shows the upstream diff, the time conversion check, an unclipped feature row, and one finite prediction for each of the seven expected no-protein models."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          17,
+          18,
+          19
+        ],
+        "evidence": "In the attached thumbnail, the first-peak and maximum labels crowd the top edge and title. The prediction table mixes continuous values and category codes in one column without row-level units or an explanation of the TS long output.",
+        "change": "Move the peak labels clear of the title and plot edge. Add units to continuous predictions and document each category or flag, including TS long, from the pinned source.",
+        "acceptance": "The regenerated plot and thumbnail have readable, nonoverlapping labels. The displayed table identifies the unit or documented meaning of every output and labels all rows as predictions, not measurements."
+      }
+    ]
+  }
+}

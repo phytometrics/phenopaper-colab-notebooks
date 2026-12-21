@@ -1,0 +1,51 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-aff8853199ebd6295edb4f17806da0ef",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a1c27da44559666cc7ff9cc33cf93411971588c146bb265e1d1b7812fd776c3e",
+  "preview_sha256": "8050e2b82a65a09beb7f64d2a33dcb914988b4b0ad1f5aeecb09f0608ea67348",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved logs support a real one-pair GPU inference run, with verified downloads and computed measurements rather than hardcoded results. The valid-area documentation contradicts the run, and the thumbnail makes the growth prediction hard to see. This is not a training or paper performance reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          19,
+          20,
+          25,
+          27,
+          28,
+          29
+        ],
+        "evidence": "The inference log lists two prediction PNGs and no valid-area file. The CSV cell reports n/a, but the prose says the valid area is written and reported. The measurement code uses the cropped standing-crop frame area without a warp-validity adjustment.",
+        "change": "Run inference in an empty output directory. Either generate and verify the valid-area output or document that it is unavailable in this run. State explicitly which area is used for normalization.",
+        "acceptance": "A clean run identifies the outputs it actually generated. The prose, CSV output, and area calculation agree on whether warp-validity information is available and whether it is used."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          21,
+          23,
+          24
+        ],
+        "evidence": "The attached thumbnail labels prediction and reference separately, but the green prediction is hard to distinguish at thumbnail size. Cell 23 had a saved PNG that was omitted after decode preflight and was not inspected.",
+        "change": "Keep the full-frame context and add the same zoomed region to both panels, with a higher-contrast prediction overlay and clear labels. Export a readable thumbnail and an inspectable saved comparison PNG.",
+        "acceptance": "The attached comparison and thumbnail make both the prediction and reference traces visible at display size on the same region of the newer frame, with labels that distinguish their roles."
+      }
+    ]
+  }
+}

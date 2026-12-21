@@ -1,0 +1,61 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-0ae0dbcc01aa432ef3cec43245e2765a",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c455676f246f00b62c3b00929bcb094be87391d0552c13e6c67f9ed7c6384118",
+  "preview_sha256": "00c25893fc7e9e94ad31dabb14c27d5a6acb00d17e3967e2f58e9ed6e6017c40",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real pretrained inference run on one Duke DME scan, not reproduction of RP performance. The human reference needs an explicit validity mask in both plots and thickness comparisons. No paper passages were supplied to verify exact metric fidelity.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          15,
+          17,
+          25
+        ],
+        "evidence": "The thumbnail shows the input and prediction, and the attached preview shows the human reference. Cell 15 casts missing surface values to integers before clipping, which can create false bands in partially annotated columns. Cell 25 reports a saved PNG that was not separately attached for inspection.",
+        "change": "Compute the reference validity mask before integer conversion. Rasterize only columns with valid surfaces, mark unannotated regions in the reference overlay, and attach a decodable copy of the saved prediction figure.",
+        "acceptance": "A rerun has no invalid cast warning, shows no reference bands outside valid columns, and supplies readable panels that distinguish the raw scan, human annotation, and model prediction."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          15,
+          29
+        ],
+        "evidence": "The attached thickness profiles show the human reference dropping to zero outside annotation coverage, making unavailable measurements look like measured zero thickness. The curves otherwise identify their sources and units.",
+        "change": "Plot missing reference values as gaps or shade the unannotated region. Keep genuine zero thickness distinguishable from missing annotation.",
+        "acceptance": "The saved plot makes annotation coverage explicit and shows no reference trace where annotation is unavailable."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          15,
+          26,
+          27,
+          30
+        ],
+        "evidence": "Cell 27 averages only columns where both masks contain the layer, omitting misses and false positives within annotated regions. It calls the image midpoint a CFT measurement without locating the fovea. The table is clipped, and neither exact metric fidelity nor this scan's membership in the released fold is established.",
+        "change": "Use annotation validity to define the comparison region and report per-layer denominators and missing predictions. Call the midpoint result a center-column span unless the fovea is located. Supply the complete table and relevant source excerpts, and describe possible training overlap unless fold membership is documented.",
+        "acceptance": "The complete rerun output accounts for every evaluated column, discloses any conditional metric, labels the midpoint accurately, and supports or qualifies claims about author metric fidelity and training overlap. It remains a single-scan sanity check."
+      }
+    ]
+  }
+}

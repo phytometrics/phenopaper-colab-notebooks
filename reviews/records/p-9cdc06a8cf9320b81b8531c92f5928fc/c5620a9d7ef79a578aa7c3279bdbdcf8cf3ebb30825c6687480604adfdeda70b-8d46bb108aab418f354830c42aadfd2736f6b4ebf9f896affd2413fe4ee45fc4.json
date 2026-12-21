@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-9cdc06a8cf9320b81b8531c92f5928fc",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c5620a9d7ef79a578aa7c3279bdbdcf8cf3ebb30825c6687480604adfdeda70b",
+  "preview_sha256": "256f3be75f42de65561140bce62545b75b1c6a41c3d88dd7783dc38651af65ba",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a code-driven, single-tree aRchi demo, not a performance reproduction. Setup can mask installation failures, and the results table counts distinct season labels as shoots. The input and thumbnail are visible, but the saved result PNG was not attached and could not be inspected. No paper passages were supplied to verify paper-specific claims.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          5,
+          7,
+          9,
+          13
+        ],
+        "evidence": "The setup can report success when the package installer fails because the logging pipeline returns the status of tail. The aRchi install cell also prints a failed namespace check without stopping. Saved outputs show sample verification and computed results, not a hardcoded result.",
+        "change": "Propagate installer failures through the logging pipeline and stop if aRchi cannot load. Record the runtime and resolved dependency versions.",
+        "acceptance": "A fresh CPU run fails at setup if installation or loading fails. A successful run records dependency versions, verifies the bundled sample, and regenerates the result table and CSV."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          10,
+          11,
+          14,
+          15
+        ],
+        "evidence": "The input attachment shows the bundled skeleton, and the thumbnail shows method outputs rather than annotations. Both represent the declared single-tree example only. The saved result PNG was present but omitted from the attachments after image preflight could not safely decode it. The thumbnail does not verify that output.",
+        "change": "Attach a safely decodable copy of the saved result PNG and identify it as generated from the verified Tree 2 sample, not as ground truth or a paper figure.",
+        "acceptance": "The attached PNG is readable, traceable to cell 15, and shows both method output panels for the same sample as the input preview."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          14,
+          15,
+          16,
+          17
+        ],
+        "evidence": "The input and thumbnail have axis units and descriptive titles. The thumbnail uses a continuous physiological age scale with fractional ticks for discrete classes. The table calls distinct annual shoot season labels a shoot count, although the length export groups shoots by axis and season.",
+        "change": "Relabel the table as counting distinct seasons or count distinct axis and season pairs per physiological age. Use integer class ticks, explain the season numbering, and use matching spatial limits for input and output comparisons.",
+        "acceptance": "The regenerated table labels match the aggregation, and the saved plots and thumbnail distinguish input from outputs with readable units, integer class labels, and comparable spatial limits."
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c36d1f29a831a7708295479260406a78",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "e6b77623d72e06c725bf9c2090dab9f02395a0b9bd76970b3afaeb06c032eead",
+  "preview_sha256": "ecc96f401255bcdad001597da52be87f230c786bf4d40a01ade69498b3f61917",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a runnable three-plant comparison using a released checkpoint, not a reproduction of full-validation performance. The score chart mixes fractions and a percentage scale, and the thumbnail does not show identity tracking. Paper alignment remains unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          13
+        ],
+        "evidence": "The thumbnail identifies the plant and frame and distinguishes input proposals from ground-truth boxes. It shows one early frame with tiny boxes and no predicted identities, so it cannot illustrate identity continuity or compare trackers over time.",
+        "change": "Add a legible sequence of matched crops from a disclosed selection rule. Show raw inputs, proposals, ground-truth identities, and each tracker's predicted identities in separately labeled panels.",
+        "acceptance": "Attached images identify the plant and frames, make boxes and identities readable, and allow comparison of all three methods across the same frames. Explain how the example was selected and what it represents."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          17
+        ],
+        "evidence": "Cell 17 plots fractional HOTA and AssA on a scale from zero to one hundred without a score unit. Its subset table also uses fractions while the values attributed to Table 1 use a percentage scale.",
+        "change": "Use a consistent labeled scale for HOTA and AssA across plots and tables. Keep identity switches labeled as counts and clearly separate the subset results from the full-validation reference.",
+        "acceptance": "The saved chart makes differences among methods legible and matches the displayed table after any stated conversion. Both tables state their units and evaluation populations."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          0,
+          7,
+          9,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18
+        ],
+        "evidence": "The notebook names a fixed validation subset, uses both baselines, and reports HOTA, CLEAR, and Identity metrics. No training iterations are expected for fixed-checkpoint inference. No paper passages were supplied to verify the protocol attributed to Sections 2.2 and 2.3 or the reference attributed to Table 1.",
+        "change": "Supply the relevant paper excerpts, document the checkpoint and validation split provenance, and state whether any randomness affects inference. Provide an unclipped per-sequence evaluation record.",
+        "acceptance": "The supplied evidence verifies which settings and references match Sections 2.2 and 2.3 and Table 1. The record confirms all three methods were evaluated on the same frames with the same proposals and documents any seed or its inapplicability."
+      }
+    ]
+  }
+}

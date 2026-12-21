@@ -1,0 +1,35 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-070481a9ada817e77906bdbcf9389030",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "64e0873fec9e47c945cb638df7ff0d97894f81e0d9a72f3e364040c075d82522",
+  "preview_sha256": "85fd90538fec39898856b24ed6870f61f8fe429d688134db786c8084fc505acb",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The saved logs and CSV preview support a headless run of the pinned plugin on one author fixture and a match to the expected label sequence. That sequence is a test reference, not a hardcoded result or an angle benchmark. The unavailable chapter prevents checking protocol fidelity. No training or paper performance is claimed.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          21,
+          22
+        ],
+        "evidence": "The thumbnail shows the computed overlay in context. The saved overlay PNG was not attached as a notebook output, so it was not inspected. The zoom code crops to boundary coordinates with padding rather than setting a fourfold magnification. The ROI start marker uses the first exported path vertex, not the first input waypoint.",
+        "change": "Label the zoom as a crop unless its magnification is defined and verified. Relabel the marker as the computed path start, or plot the actual ROI start. Refresh the saved overlay and thumbnail.",
+        "acceptance": "A decodable saved overlay and updated thumbnail show the full image and crop with accurate titles and a legend that identifies the marked point correctly."
+      }
+    ]
+  }
+}

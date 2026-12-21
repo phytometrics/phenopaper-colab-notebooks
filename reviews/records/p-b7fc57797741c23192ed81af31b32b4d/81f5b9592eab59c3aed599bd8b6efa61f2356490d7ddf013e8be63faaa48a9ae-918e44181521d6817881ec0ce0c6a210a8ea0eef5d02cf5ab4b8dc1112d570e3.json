@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b7fc57797741c23192ed81af31b32b4d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "81f5b9592eab59c3aed599bd8b6efa61f2356490d7ddf013e8be63faaa48a9ae",
+  "preview_sha256": "65011bba1c5ae477a7c75ee6f093e552a85ffe7cb7ba914d7ccc6f6ef3ebe529",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a twenty-trial run of the challenge-log simulation, not reproduction of paper performance. The run computes all four policy results, but the paired tests are mislabeled and the arm chart compares frequency ranks rather than diseases. The paper protocol could not be verified.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          19,
+          23,
+          28,
+          29
+        ],
+        "evidence": "Cell 29 groups bars by numeric arm, but cell 23 sorts each series by frequency within each trial before averaging. Bars in the same group can represent different diseases, so the chart cannot support the stated comparison with true labels.",
+        "change": "Count selections and true labels in the fixed disease order from cell 19, including zero counts. Label each group by disease and the vertical axis as mean count per trial.",
+        "acceptance": "Attach a regenerated chart with five named disease groups and a matching count table. For each policy and the true labels, the five means sum to two thousand observations."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          23,
+          26,
+          27
+        ],
+        "evidence": "The thumbnail meaningfully shows all four reward curves. The saved PNG for cell 27 was not attached and was not inspected. The code plots the first scored observation at zero, and the text incorrectly treats flattening as evidence of learning.",
+        "change": "Plot observation counts starting at one, define cumulative reward as cumulative correct decisions, and explain that a flatter curve means fewer correct decisions per observation over that interval.",
+        "acceptance": "Attach a decodable cell 27 PNG showing the four labeled policies on the corrected observation axis. Its endpoints agree with the reported mean final rewards."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          21,
+          23,
+          24,
+          25,
+          31
+        ],
+        "evidence": "The test labeled causal against CMAB uses extended TS, not standard TS. The test labeled CMAB against observational subtracts extended TS from observational. Analysis reads every file in the results directory rather than only reports written by this run.",
+        "change": "Label each paired test with the exact policies and subtraction order. Analyze only this run's reports and verify the trial count and observation count before computing statistics.",
+        "acceptance": "Show an unclipped table with explicit policy pairs, signed differences, test statistics and p-values from exactly twenty matched trials, each with two thousand scored observations per policy."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          13,
+          17,
+          19,
+          20,
+          21,
+          30,
+          31
+        ],
+        "evidence": "Only causal TS beats user intuition. Extended TS is below both standard TS and the visible author reference. The run does not test the random or greedy baselines cited in Abstract, contribution ii. Replay is unseeded and reuses challenge rows without a holdout.",
+        "change": "State the observed ordering and extended TS gap without attributing it to fewer trials alone. Show a complete side-by-side comparison with the repository reference, disclose or record both random seeds, and explain that replay is not held-out evaluation.",
+        "acceptance": "Report all four run and reference means with spread, document the replay protocol and randomness, and limit conclusions to this setting. Do not claim the Abstract, contribution ii result or an exact paper match without the required baselines and paper evidence."
+      }
+    ]
+  }
+}

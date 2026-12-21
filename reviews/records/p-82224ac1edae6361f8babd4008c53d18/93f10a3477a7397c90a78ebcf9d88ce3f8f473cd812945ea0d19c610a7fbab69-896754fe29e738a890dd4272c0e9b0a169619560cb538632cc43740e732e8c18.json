@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-82224ac1edae6361f8babd4008c53d18",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "93f10a3477a7397c90a78ebcf9d88ce3f8f473cd812945ea0d19c610a7fbab69",
+  "preview_sha256": "ae1a6af94b1bb0de7604320dc9166eaf89913268a25e5735e210e8f3fd55934a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a T4 smoke test with real downloads, checkpoint validation and one test inference. They do not establish exact architecture or loss fidelity, or reproduce paper performance. The visible plots distinguish annotations from predictions, but the test figure should explicitly report zero detections.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          22,
+          24,
+          30
+        ],
+        "evidence": "The thumbnail shows an annotated training example, and the attached test PNG shows ground truth only, consistent with the logged zero predictions. Both examples are first by filename and share a capture prefix. The omitted saved PNG was present but not attached and was not inspected.",
+        "change": "Attach a decodable export of the omitted preview and label the displayed images as deterministic examples, not representative samples. Report whether the shared filename prefix denotes a shared capture across splits.",
+        "acceptance": "The preview, source split and annotation file can be checked together, and the example selection and any shared capture are disclosed without asserting leakage from filenames alone."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          24,
+          28,
+          30
+        ],
+        "evidence": "The thumbnail conveys the annotation task, but the test title advertises red predictions while the figure has only a green ground truth legend. The zero count and confidence threshold are not in the figure. The metrics table separates the protocols but does not label the values as fractions.",
+        "change": "Put the detection count and confidence threshold on the test figure. Label the metric scale and retain the distinction between demo validation and cited paper test values.",
+        "acceptance": "The standalone test figure explains why no red boxes appear, and the metrics table states its scale and makes clear that the two columns are not a like-for-like comparison."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          12,
+          14,
+          16,
+          22,
+          26,
+          28,
+          33
+        ],
+        "evidence": "The split and seed are explicit, and checkpoint metrics are computed. The clipped log does not show all completed epochs or confirm that the custom box loss ran. The build exceeds the claimed Abstract parameter and GFLOP values, and a close count cannot establish equivalence to the author patch. No paper passage was supplied.",
+        "change": "Save a compact per-epoch record and a runtime check that the custom criterion handled positive boxes. Compare the model and loss wiring with the pinned author implementation or narrow the fidelity claim. Supply the cited Abstract excerpt or mark the paper values as unverified. No performance baseline is required for this smoke test.",
+        "acceptance": "Candidate outputs show all three epochs and an exercised custom box loss. The architecture claim is supported by a structural comparison or narrowed to an adapted build, and the complexity difference is reported rather than called a match."
+      }
+    ]
+  }
+}

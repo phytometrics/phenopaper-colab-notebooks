@@ -1,0 +1,55 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-9a3c9cba4074a019ec533102f858e1c4",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "217fe671d69b54bfe48d4be7dbe6b4ff19174acca9bb8138e57106c1a89625d1",
+  "preview_sha256": "e06b2b774beccb26b237d1a9471a216eb7914e4e28e8ece5b9bb60c7027ebe47",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved T4 outputs support a single-image inference and measurement run, not reproduction of paper performance. The source and thumbnail distinguish input from predictions. Fix the runtime setup and measurement labels before treating this as a reproducible demo. The cited paper passage and the cell 20 PNG were not available for direct inspection.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          4,
+          9,
+          10,
+          12,
+          16,
+          18
+        ],
+        "evidence": "The notebook downloads and checks the pinned files, then computes detections and measurements rather than hardcoding results. The OpenCV probe raises if ximgproc cannot import, bypassing the advertised repair. The torch.load override persists beyond model loading. The saved T4 run did not exercise the repair.",
+        "change": "Make a missing ximgproc trigger the repair and restore torch.load in a finally block after model loading. Document the checkpoint trust assumption. Provide fresh run logs for the supported runtimes and retain the full measurement warnings.",
+        "acceptance": "Fresh Colab runs verify both downloads and generate detections and measurement tables. A test exercises the missing-module repair, torch.load is restored after model initialization, and CPU support is demonstrated or qualified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          15,
+          17,
+          18,
+          20,
+          22,
+          23
+        ],
+        "evidence": "The micron exports include a legacy area value computed with a linear factor, not a physical area. Section Quantifying fibers and vessels was cited but not supplied, and sample membership is unknown. The attached histograms use separate bin edges for the classes, with only one vessel.",
+        "change": "Label raw area in square pixels and the legacy value as scaled pixel area in every table and export. Use a squared calibration factor for a separate physical area only if calibration is verified. Cite the passage supporting the scale or mark it unverified. Use shared bins or plot individual measurements.",
+        "acceptance": "Tables, exports, and plots distinguish verified units from assumed or legacy values. Class comparisons use a common scale and show sample counts. The paper comparison is limited to plausibility, and a decodable cell 20 PNG allows direct review of the saved overlay."
+      }
+    ]
+  }
+}

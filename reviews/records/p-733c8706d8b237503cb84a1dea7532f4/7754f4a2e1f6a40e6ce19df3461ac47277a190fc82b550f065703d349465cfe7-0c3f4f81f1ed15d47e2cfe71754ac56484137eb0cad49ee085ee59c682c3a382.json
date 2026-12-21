@@ -1,0 +1,69 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-733c8706d8b237503cb84a1dea7532f4",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "7754f4a2e1f6a40e6ce19df3461ac47277a190fc82b550f065703d349465cfe7",
+  "preview_sha256": "9c794587e84ade2ef4821b467bf831c67253543c125150a9b5408d532b8affe6",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs support a run of the pinned LeafArea example, not reproduction of paper performance. The visible plots are appropriate for the example, but clipped outputs leave the prediction tables unverified, and the reported metrics contradict the notebook's expected XGBoost advantage.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          8,
+          10,
+          14,
+          18,
+          20
+        ],
+        "evidence": "Setup cells report success, and the workbook passes the size and Git blob checks. The code calls the package and parses metrics from R output rather than hardcoding results. The clipped logs do not show both complete prediction tables.",
+        "change": "Save a fresh CPU run with installed versions and compact, unclipped checks for the imputed example and both prediction exports.",
+        "acceptance": "Saved outputs show dependency versions, a verified workbook, and twelve identifiable example rows with complete imputed dimensions and finite predictions from each model."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          16,
+          21,
+          22
+        ],
+        "evidence": "The boxplots show example inputs before and after outlier removal, not annotations or predictions. The thumbnail shows model metrics, but the boxplot axes say Values and the metric chart shares an axis across area errors and percentages. The skipped saved PNG was not inspected.",
+        "change": "Use verified units for dimensions and area, or state that physical units are unverified. Separate percentage and area errors, and correct the chart description and cell references.",
+        "acceptance": "Inspectable figures and a legible thumbnail identify the data, processing stage, model, split, and units or unit uncertainty. The caption matches the observed metric ordering and does not imply a paper result."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          17,
+          18,
+          19,
+          20,
+          21,
+          25
+        ],
+        "evidence": "XGBoost has higher test RMSE, MAE, and MAPE than RF, with equal displayed test R squared. RF matches the README values quoted in cell seventeen at printed precision. The saved evidence does not establish a common holdout, full fit settings, or that unseeded example imputation changes workbook metrics. No paper passage was supplied.",
+        "change": "Report the observed ordering and provide the pinned README reference, split sizes and overlap, seeds, resampling repeats, selected tree or round counts, and metric definitions. Use one saved imputed example for both prediction paths or disclose separate draws. Separate prediction variability from workbook metric variability.",
+        "acceptance": "Saved outputs substantiate the fit settings and displayed RF match to the README. If a common holdout is not verified, label the metrics as separate package-run results rather than a controlled comparison. Make no paper performance claim."
+      }
+    ]
+  }
+}

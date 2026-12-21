@@ -1,0 +1,84 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-e47757b9d8b090a938998c18f3077438",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "5fe17d955581f4ec96479eb4f119b7e2f684dd9b9beb041fbf3d550ca452d958",
+  "preview_sha256": "f80fb933ecdcbf92999c160928ace4ef8a3b3fd7557350b9eae713fc5f5f3759",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a data-driven R run across all seven campaigns, not a performance reproduction. The tuned LOOCV scores need a baseline and clearer interpretation, the wavelength cross-check shows material disagreement, and the paper text was unavailable for numerical comparison.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          18,
+          19
+        ],
+        "evidence": "Figure A1 pools all measured spectra, including the two May trees excluded from modelling. Its colors and the Figure 3 markers encode recorded labels, not predictions. Figure 5 letters are Tukey annotations, not predicted classes.",
+        "change": "Label Figure A1 as the full measurement pool and state which trees were excluded from modelling. Identify recorded labels and statistical annotations explicitly in the figure captions.",
+        "acceptance": "Saved captions distinguish the preview population from the model population and distinguish measured inputs, recorded labels, and statistical annotations from predictions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          11,
+          16,
+          17,
+          19
+        ],
+        "evidence": "Figure 3 draws every group legend key as a triangle even though shape encodes PCR status. Derivative units are unspecified. The thumbnail conveys the Figure 4 comparison but is dense and does not verify the cell output. The saved cell 17 PNG was omitted from the attachments and was not inspected.",
+        "change": "Separate the PCA shape and color keys, label the derivative scale, explain the difference direction and reference lines in Figure 4, and provide a decodable copy of its saved output. Simplify the thumbnail for small display sizes.",
+        "acceptance": "Saved plots have legible labels and unambiguous keys, state whether the derivative is per band or per nanometre, and explain the Figure 4 markers and thresholds. The actual cell 17 output is viewable and the thumbnail is readable at its intended size."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          7,
+          12,
+          13,
+          21,
+          22
+        ],
+        "evidence": "The classification subsection rerun fits all seven campaigns, but the same leave-one-out scores select the component count and supply the reported accuracy. No foldwise baseline or explicit seed policy is shown. These are tuned resampling scores, not independent performance estimates.",
+        "change": "Keep the author-style run, label its scores as tuning results, record the seed policy and package versions, and save held-out tree identifiers and predictions with a majority-class baseline fit within each fold. Use nested resampling only if claiming independently evaluated performance.",
+        "acceptance": "An unclipped table gives each campaign's sample count, candidate and selected component counts, tuned accuracy, and foldwise baseline. Fold records show one held-out tree per split, and the interpretation does not claim independent performance or agreement with unavailable paper values."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          22
+        ],
+        "evidence": "Figure 4 uses computed sets that differ materially from the saved author vectors. October shares only twenty-seven of forty-nine computed bands with one hundred sixty-two saved bands. Cell 15 prints a single best wavelength per month, clips part of October, and does not verify every Figure 5 representative band.",
+        "change": "Document how the installed importance calculation relates to the stated VIP definition. Export full set comparisons and each representative band's membership, correlation, and rank. Distinguish the fixed Figure 5 wavelengths from bands recovered in this run.",
+        "acceptance": "Unclipped outputs show both set sizes, overlap, and each representative band's membership and rank. The notebook explains any verified cause of disagreement or records it as unresolved, without implying that the author sets or all representative bands were recovered."
+      }
+    ]
+  }
+}

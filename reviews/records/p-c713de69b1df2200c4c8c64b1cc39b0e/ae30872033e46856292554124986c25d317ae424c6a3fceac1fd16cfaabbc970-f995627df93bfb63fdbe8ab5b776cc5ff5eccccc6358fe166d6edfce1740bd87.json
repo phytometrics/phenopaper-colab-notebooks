@@ -1,0 +1,76 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c713de69b1df2200c4c8c64b1cc39b0e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ae30872033e46856292554124986c25d317ae424c6a3fceac1fd16cfaabbc970",
+  "preview_sha256": "61fe1912e0233929b70cca2c64e0366066dab3a81649cde469c4c0bfeda12048",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "The saved run supports execution and shows computed RMSE for both schemes. It does not establish agreement with the paper: the calibration output is clipped, fold isolation is not auditable, and the cited passages are unavailable. The download verification claim and plot labeling also need correction.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          5,
+          15,
+          17
+        ],
+        "evidence": "The saved log shows a download and a successful R exit, and cell 17 computes RMSE from the workbook. Cell 5 prints the archive size and digest but checks neither against a reference before extraction. Cell 15 checks only that a workbook exists after execution.",
+        "change": "Either verify the archive against trusted reference values before extraction or describe the size and digest as logged. Use a fresh run directory or remove the old workbook before invoking R.",
+        "acceptance": "A clean run shows the documented download checks, creates a new workbook, and computes metrics from that workbook."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          18,
+          19
+        ],
+        "evidence": "The supplied thumbnail distinguishes measured reference values from both prediction series. Cell 19 saves a PNG in code, but its saved output shows only a figure representation. The unavailable PNG was not inspected, so its agreement with the thumbnail cannot be confirmed.",
+        "change": "Attach a decodable export from the current run and document how the GitHub thumbnail was made from it.",
+        "acceptance": "The export is inspectable, and its provenance shows that the thumbnail represents the measured references and both prediction series from the run."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          18,
+          19
+        ],
+        "evidence": "The thumbnail has a meaningful measured-versus-predicted comparison and an identity line, but the prediction axis lacks units. The code sets the shared upper bound without considering constant-s predictions and fixes the lower bound at zero, risking hidden values.",
+        "change": "Label both axes with assimilation units and derive common limits from the measured values and both prediction series.",
+        "acceptance": "A readable export labels both axes, distinguishes the two schemes and the identity line, and shows all finite observations without clipping."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          6,
+          7,
+          11,
+          14,
+          15,
+          16,
+          17,
+          20
+        ],
+        "evidence": "The saved output reports both RMSEs, but clipping obscures the pooled calibration results and the S3 fold and optimizer logic. Section 2.5, Results and Figure 6, the abstract, and the Figure 5 comparison are cited but unavailable. The stated fixed-s baseline was not evaluated.",
+        "change": "Provide the cited excerpts, an unclipped calibration summary, and a fold audit showing held-out groups, prediction coverage, seed, and iteration settings. State comparison tolerances and either evaluate the fixed-s baseline on the same folds or qualify the baseline claim.",
+        "acceptance": "The record verifies each cultivar was held out once, with one finite prediction per sample per scheme, shows the declared optimizer settings, and compares calibration and RMSE to sourced paper values within stated tolerances. Any retained baseline performance claim is supported."
+      }
+    ]
+  }
+}

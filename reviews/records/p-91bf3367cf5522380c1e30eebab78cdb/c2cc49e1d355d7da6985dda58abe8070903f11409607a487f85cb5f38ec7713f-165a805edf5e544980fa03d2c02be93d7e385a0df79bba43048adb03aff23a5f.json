@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-91bf3367cf5522380c1e30eebab78cdb",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c2cc49e1d355d7da6985dda58abe8070903f11409607a487f85cb5f38ec7713f",
+  "preview_sha256": "ce7ba0667d703f33e4f95707136e968912e92333d2a7227e833534d155fccda7",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "Saved logs and generated metrics support a reduced-iteration mechanistic smoke test. They do not establish paper performance or reproduce the genomic comparison. The thumbnail names a genomic method absent from the validation rows, and the saved prediction display was omitted after image preflight and could not be inspected.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          6,
+          12,
+          17,
+          18
+        ],
+        "evidence": "The pinned checkout and successful run are logged, and metrics are read from generated files. The media response is clipped, no marker or G-matrix retrieval checks are shown, and artifact selection resolves to latest rather than the timestamped directory reported by the subprocess.",
+        "change": "Bind artifacts to the current subprocess run. Save complete retrieval statuses for each file claimed absent, or narrow the claim to the EVD pointer remaining after the attempted download.",
+        "acceptance": "A clean run identifies its own output directory and generates fresh validation artifacts. Unclipped retrieval records support each retained availability claim."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          8,
+          12,
+          15,
+          16
+        ],
+        "evidence": "The attached input histogram is traceable to the pinned phenotype CSV and covers all five plantings. The thumbnail labels its left panel Mech+GBLUP, but only Mechanistic has validation rows. The cell 16 PNG was saved in the notebook and omitted after preflight, not missing from the run.",
+        "change": "Attach a decodable prediction display and use a thumbnail traceable to the current run. Identify observed inputs, predictions, and metric annotations explicitly.",
+        "acceptance": "The thumbnail and attached prediction display match named artifacts from the same run and distinguish observed values, predictions, and annotations without implying a genomic result."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          8,
+          14,
+          15,
+          16
+        ],
+        "evidence": "The input histogram labels days after planting and counts, but calculates separate bin edges for each planting in the overlay. The thumbnail gives both axes in DAP yet does not explain the distinction between the raw panel and the panel labeled Mech+GBLUP.",
+        "change": "Use shared histogram bins. Label each prediction panel with the actual method, evaluation population, and the meaning of raw or adjusted predictions.",
+        "acceptance": "The input distributions use common bin edges, and each prediction panel and the thumbnail are readable on their own and agree with the validation table."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          11,
+          12,
+          13,
+          14,
+          17,
+          18
+        ],
+        "evidence": "The notebook declares five repetitions, seed forty-two, an eighty to twenty within-planting split, and thirty optimizer iterations. Saved rows support a mechanistic smoke test, but do not show fold membership or overlap checks. Table 1 and Abstract claims are quoted in the notebook without supplied paper passages.",
+        "change": "Emit the effective split and optimizer settings, per-fold train and test counts by planting, overlap checks, and compact held-out metrics in days. Supply the cited paper passages or omit the paper comparisons.",
+        "acceptance": "Saved outputs verify the declared folds and held-out metrics. Any retained baseline comparison is supported by the cited paper passage and presented as context, not as reproduced performance."
+      }
+    ]
+  }
+}

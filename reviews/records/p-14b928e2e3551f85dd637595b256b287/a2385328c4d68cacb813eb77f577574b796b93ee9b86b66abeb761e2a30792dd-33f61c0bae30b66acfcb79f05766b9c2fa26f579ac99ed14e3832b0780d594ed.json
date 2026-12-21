@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-14b928e2e3551f85dd637595b256b287",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a2385328c4d68cacb813eb77f577574b796b93ee9b86b66abeb761e2a30792dd",
+  "preview_sha256": "5f9919ef06ec8e69131381450b6b7fc28ce02f38e621ffc2e9890cd96013174c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "Saved logs support a real build and run on both bundled inputs, reporting 285 and 283 crops from generated files. The build check can accept a stale binary, and the thumbnail shows intermediate contours rather than final seed instances. Visual evidence is incomplete for the second crop gallery. Paper accuracy and Jetson timing are outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          5,
+          8,
+          9,
+          11,
+          15,
+          19,
+          20
+        ],
+        "evidence": "The pinned checkout, processing logs and file-derived counts support execution. Cell 9 checks only whether the binary exists, so a failed compile can pass on rerun if an older binary remains. It also calls the sources unmodified after editing two paths.",
+        "change": "Remove any prior binary before compiling, require a successful compiler exit, and describe the path edits and compatibility shim consistently.",
+        "acceptance": "A fresh Run all logs successful compilation, completion for both inputs and the file-derived crop counts and dimensions. A failed rebuild stops before execution, and the notebook describes the build adaptations accurately."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          7,
+          13,
+          15,
+          17
+        ],
+        "evidence": "The attached previews show both bundled inputs and their intermediate masks, and the first crop gallery shows actual outputs. The second gallery and standalone overlay outputs are not attached for inspection. This does not establish that they were missing from the notebook. No ground-truth annotations are shown.",
+        "change": "Attach decodable exports of the second crop gallery and standalone overlays. Keep source inputs, intermediate masks and generated crops clearly distinguished, and label the crop selection rule.",
+        "acceptance": "Both crop galleries and the overlays are viewable, traceable to their source images and labeled as pipeline outputs rather than annotations. The galleries state that they show the first crops, not a representative sample."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          7,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "evidence": "The thumbnail reports 1471 intermediate mask contours for the input that yields 285 final crops. Cell 16 describes those contours as regions located as seeds, which can conflate the two counts. Cell 18 also promises wall time in the results table, but cell 19 does not include it.",
+        "change": "Use a thumbnail that pairs an input detail with final crops. Label the overlay as an intermediate diagnostic and explain that contour counts are not final crop counts. Put wall time in the table with seconds as the unit, or correct the table description.",
+        "acceptance": "The thumbnail shows the input and final outputs with legible labels. The overlay and table unambiguously distinguish contour counts from crop counts, image dimensions are labeled in pixels, and the table description matches the displayed quantities."
+      }
+    ]
+  }
+}

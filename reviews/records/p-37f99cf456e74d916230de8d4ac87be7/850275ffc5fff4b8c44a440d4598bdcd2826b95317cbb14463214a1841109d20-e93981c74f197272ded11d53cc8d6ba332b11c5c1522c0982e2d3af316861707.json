@@ -1,0 +1,98 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-37f99cf456e74d916230de8d4ac87be7",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "850275ffc5fff4b8c44a440d4598bdcd2826b95317cbb14463214a1841109d20",
+  "preview_sha256": "1639c288977bedc0ac49c2e7b84538a43f6c2058ab7fb824e8027733fef2c78e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU execution check with computed results, and calibration agrees on the common crop. They do not validate all four stages of the claimed partial reproduction: ASIFT evidence is clipped, and both mosaic checks report canvas mismatches. Training and paper performance are out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          5,
+          6,
+          7,
+          32
+        ],
+        "evidence": "The notebook reports a pinned checkout and six decoded raw frames. The verification code compares expected blob IDs with Git tree metadata, not with the working files that the pipeline reads.",
+        "change": "Verify the working files against the expected blob IDs, or narrow the verification claim to tree metadata and report file checks separately.",
+        "acceptance": "A fresh CPU run reports checks that match the stated verification method and decodes every required image."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          18,
+          19,
+          20,
+          21,
+          31,
+          32
+        ],
+        "evidence": "Five ASIFT pairs ran, but the saved comparison table is clipped. Pair one uses frame two, but the last pair substitutes an author partition frame for a frame absent from the raw sample. Agreement or disagreement with the CorNetv3 CSV alone cannot establish the group CSV's provenance.",
+        "change": "Publish the complete pairwise table, document frame and CSV provenance, and verify pair order, transform direction and coordinate scale before applying an agreement criterion.",
+        "acceptance": "All five pairs have inspectable inputs and reference mappings, unrounded errors in working-scale pixels, and a justified agreement criterion or an explicit execution-only status."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          24,
+          25,
+          28,
+          29,
+          31,
+          32
+        ],
+        "evidence": "The mini-mosaic run uses author inputs but reports a different canvas; its difference is computed after resizing the author image. The global canvas also differs, and global corner errors use final canvas dimensions rather than each transform's source dimensions.",
+        "change": "Reconcile canvas geometry and reference inputs, evaluate global transforms on each pair's source domain, and separate stage execution from reference agreement in the export and conclusion.",
+        "acceptance": "Mini and global checks report native geometry, valid comparison domains and justified tolerances. Any unresolved mismatch is reported as an executed stage, not as validated reproduction."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          11,
+          15,
+          25,
+          27,
+          29
+        ],
+        "evidence": "The attached raw preview represents the limited sample, and the attached reference and calibration panels distinguish author artifacts from rerun outputs. The thumbnail is meaningful for the mini-mosaic check, but full mosaic PNGs are not attached. The preflight-skipped PNG was not inspected; this is not evidence that no output was saved.",
+        "change": "Attach safely decodable previews of the saved mini-mosaic and global comparisons, with provenance and input or output roles identified.",
+        "acceptance": "Reviewable previews distinguish input frames, author references and computed mosaics, and show representative overlap and seams without implying broader coverage."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          25,
+          26,
+          27,
+          29,
+          31
+        ],
+        "evidence": "The visible calibration map labels the first OpenCV channel as red, though it is blue. The mini-mosaic thumbnail does not disclose resizing. The ASIFT comparison changes both frames and homographies, and paper section 3.1, Table 3 is cited but not supplied.",
+        "change": "Correct the channel and intensity labels, distinguish channel percentages from pixel percentages, disclose resizing on the figure and export, and compare homographies with identical frames or label the unequal-frame panels as illustrative.",
+        "acceptance": "Figures and tables identify units, channels, resampling, input coverage and reference roles. Any homography comparison holds frames fixed, and the sample metrics are not presented as the paper benchmark."
+      }
+    ]
+  }
+}

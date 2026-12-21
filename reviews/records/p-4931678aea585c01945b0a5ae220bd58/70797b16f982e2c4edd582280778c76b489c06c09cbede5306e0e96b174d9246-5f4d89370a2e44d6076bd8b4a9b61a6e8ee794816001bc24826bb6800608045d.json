@@ -1,0 +1,86 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4931678aea585c01945b0a5ae220bd58",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "70797b16f982e2c4edd582280778c76b489c06c09cbede5306e0e96b174d9246",
+  "preview_sha256": "eac3aca29803f007857ce053aa9ea48f418f8a91f0e2b11b57dfba21af8f39b9",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a one-season CPU run that computes FIR and Morlet results from the downloaded sample. They do not establish full-record performance or fidelity to the paper. The thumbnail is not representative of the declared sample window, and the annotation and comparison issues affect interpretation.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          12,
+          14,
+          32,
+          34
+        ],
+        "evidence": "The input preview identifies the pinned sample. The GitHub thumbnail shows DI0/RC power only in a narrow winter strip and includes late March test markers beyond the March fourteen input endpoint. Its provenance as a current run output is unverified. The unavailable PNG was not inspected.",
+        "change": "Export a new thumbnail from the corrected DI0/RC output. Caption the measured input, derived wavelet power, cutting-test markers, and imported author model date separately.",
+        "acceptance": "The attached thumbnail matches a saved output from the current run, shows the declared sample window, and distinguishes measured input and imported annotations from computed output. The author model date is not presented as a prediction made by this run."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          10,
+          12,
+          31,
+          32,
+          33,
+          34,
+          36
+        ],
+        "evidence": "The phase overlap test compares calendar day numbers with elapsed-hour limits, suppressing phase bands on the scaleograms. Out-of-window markers can expand the axes. Date labels are set without fixed tick positions, and the power colorbar is unlabeled. Section 3.4 is cited, but its passage was not supplied.",
+        "change": "Use a single date coordinate system, clip annotations to the sample window, label normalized log power and the cone of influence, and use matching color levels for direct comparisons or explain the differing scales.",
+        "acceptance": "Attach readable raw and filtered scaleograms with aligned dates, visible in-window phase bands, distinct annotation legends, and explicit period and power scales. Do not treat an omitted or undecodable PNG as a missing notebook output or as visual verification."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          30,
+          38
+        ],
+        "evidence": "The heatmap lines do not isolate temperature, and the day and night panels lack titles and a shared color scale. The FIR plot does not mark its measured cutoff. Autocorrelation emits a divide warning, and the seasonal bands combine shifted filter values with unshifted rolling statistics.",
+        "change": "Label and standardize the heatmaps, mark and report the FIR cutoff using a stated gain criterion, identify undefined autocorrelations, and explicitly align the seasonal uncertainty bands on a shared index.",
+        "acceptance": "Saved plots identify the day and night subsets, use a common Pearson scale, and show the FIR against its moving-average reference and measured response. Undefined correlations are labeled, and seasonal bands are aligned and identified as rolling variability."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          39,
+          40,
+          41
+        ],
+        "evidence": "The sample DI0/RC fit is in-sample, and its negative temperature correlation does not establish the asserted shared downward trend or explain the full-record discrepancy. The passages cited as Sections 2.3 and 2.4 were not supplied.",
+        "change": "Label the weather table as a descriptive in-sample comparison, retain the measured-insolation caveat, and remove or test the trend explanation. Supply the cited passages or mark the paper values as unverified.",
+        "acceptance": "The interpretation distinguishes computed sample results from reported paper values, does not claim predictive performance, and does not infer a full-record mechanism from one winter."
+      }
+    ]
+  }
+}

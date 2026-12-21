@@ -1,0 +1,55 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6f6f91d8a594aba5c651095e6036dbd9",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "b07806f2307242f64cffaa407eaada979a582e76f9eeb89a1c52334f1b13329e",
+  "preview_sha256": "017c11168df7a4be823d1ce4144108e2319bdd0001d3bb48c0da78587a0044c9",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes masks and overlap scores for three filename-selected benchmark images. This goes beyond an execution check but does not reproduce paper performance. The inputs and reference masks are distinguishable, but the port overstates MATLAB equivalence and the thumbnail is too small to judge the third boundary comparison.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          6,
+          9,
+          10,
+          11,
+          12,
+          14,
+          16,
+          18,
+          19
+        ],
+        "evidence": "Commit-pinned download code, saved decode logs, and mask-derived metrics support execution, though the download log is clipped. The blur uses SciPy mirror padding, which does not repeat the edge pixel as MATLAB symmetric padding does. Region selection can also retain components one pixel smaller than the largest, contrary to its description. MATLAB parity is not demonstrated.",
+        "change": "Match the documented padding or disclose the difference, explain the actual component-selection rule, and qualify fidelity claims. If retaining an equivalence claim, compare intermediate and final masks with the pinned MATLAB implementation. Rerun after changes.",
+        "acceptance": "An unclipped fresh-run record shows all three image and mask pairs decoded and scores computed from the resulting masks. A border test confirms the documented padding, the selection description matches the code, and any retained equivalence claim is backed by reference outputs."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          8,
+          16
+        ],
+        "evidence": "The supplied input preview separates images from reference masks, and the thumbnail labels predictions and references. The third cell is too small in the thumbnail to assess boundary agreement. The saliency panels lack a labeled shared intensity scale. Cell sixteen has a saved figure record, but its full-resolution PNG was not available for inspection.",
+        "change": "Keep the full-field context and add matched close-ups for the boundary overlays, especially for the third sample. Use a shared labeled saliency intensity scale. Supply a decodable full-resolution comparison and a legible thumbnail.",
+        "acceptance": "The attached comparison and thumbnail make both boundaries distinguishable for all three samples. Matched crops preserve alignment, and saliency panels use the same labeled dimensionless intensity scale."
+      }
+    ]
+  }
+}

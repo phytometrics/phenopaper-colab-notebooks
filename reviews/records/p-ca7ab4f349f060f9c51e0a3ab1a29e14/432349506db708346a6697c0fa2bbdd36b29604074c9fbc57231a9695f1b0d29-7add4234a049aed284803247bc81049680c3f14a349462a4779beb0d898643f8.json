@@ -1,0 +1,62 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ca7ab4f349f060f9c51e0a3ab1a29e14",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "432349506db708346a6697c0fa2bbdd36b29604074c9fbc57231a9695f1b0d29",
+  "preview_sha256": "9e3a3bdd2e5dbc5716f704e900d4d664a54d070f19ddf34c5c719a4df1b4ccb5",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a real six-frame CLI run and computed agreement with shipped masks, not a reproduction of benchmark performance. The agreement narrative overstates what the tables show, and the thumbnail is too small to compare the structures. The notebook cites Sections 2.2 through 2.4 and Tables 2 through 4, but those passages were not supplied.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          12,
+          21,
+          22
+        ],
+        "evidence": "The attached preview shows the first input frame. The comparison code loads the last frame and distinguishes the new prediction from the shipped model output, not manual annotation. The saved comparison PNG was present but omitted after preflight could not safely decode it, so its rendered contents were not inspected.",
+        "change": "Attach a safely decodable export of the saved comparison and retain its frame identifier and source labels. Describe the first six frames as an early demo window, not a representative benchmark sample.",
+        "acceptance": "The attached comparison can be inspected and shows a matched input, new prediction, and shipped reference for the same identified frame, with neither mask presented as manual ground truth."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          19,
+          22
+        ],
+        "evidence": "The attached full-plate thumbnail gives useful context, but its labels and sparse mask details are too small to compare. The plotting code labels the panels but does not put a class legend or pixel scale on the figure.",
+        "change": "Keep the full-plate context and add matched close-ups around visible structures, with legible panel labels, a class legend, and crop dimensions or a scale bar in pixels.",
+        "acceptance": "At thumbnail size, readers can tell which panel is the input, prediction, and reference and can compare the same structures in the matched close-ups."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "evidence": "The Dice code gives a perfect score when both masks lack a class, and rounded area fractions cannot distinguish absence from tiny structures. The seed scores also differ from perfect agreement. No saved diagnostic supports the claim that reprocessing the shipped masks matches exactly, and the area table alone does not establish temporal stability.",
+        "change": "Report prediction, reference, and overlap pixel counts per frame and class. Flag jointly absent classes separately, name the area units in the table and export, and show the reprocessing and stability checks or remove those claims.",
+        "acceptance": "The saved outputs distinguish absence from agreement on present structures, show where seed and main-root masks differ, and support every retained diagnostic or stability claim."
+      }
+    ]
+  }
+}

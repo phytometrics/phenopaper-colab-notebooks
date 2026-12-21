@@ -1,0 +1,69 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-128cba6ab1174fbf78bf2b45045261b8",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "99a2bb4afb24002770ef0e97f818000706234fb6f4e5d95f55c4d167cdfbd4e7",
+  "preview_sha256": "4acab5b1d3b38c1b623637dc752f9d56fe8ee1578b7a70d9f3c176237140899f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "Saved logs show a successful Octave run and computed scores for one released maize seedling. This is a scored execution check, not a reproduction of a reported paper result. The sample is suitable for the declared scope, but the notebook needs to verify point correspondence, clarify the plots, and qualify its compatibility claims.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          15,
+          17,
+          23,
+          25,
+          39,
+          43,
+          45,
+          48
+        ],
+        "evidence": "The saved log shows a successful run, and the runner computes rather than hardcodes scores. It does not establish exact MATLAB equivalence: the PCA shim returns explained variance in the eigenvalue slot, the binary PLY reader does not deinterleave vertex records, and the evaluator patch fails when reapplied.",
+        "change": "Describe the shims as sample-specific unless parity is tested. Check the contracts actually used by the pinned call sites, fix or remove unsupported reader modes, and make the evaluator patch safe to rerun.",
+        "acceptance": "Save a fresh Colab run with successful exit, generated labels and scores, and checks for the shim behavior used on this sample. Show that applying the patch again succeeds without changing the evaluator further."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          14,
+          43,
+          46,
+          47
+        ],
+        "evidence": "The visible prediction is drawn on Python-loaded coordinates using Octave label row order, but the plot discards exported point IDs and never verifies point correspondence. The red region is the prediction matched to manual organ one, not an independently identified stem. The thumbnail shows manual annotations.",
+        "change": "Export stable source point IDs with predictions and annotations, verify their alignment, and document the source of the stem designation. Label the red region as a ground-truth match if that is how it was selected.",
+        "acceptance": "Saved checks show that every plotted point joins to exactly one prediction and one manual region. The caption distinguishes geometry, manual labels, automatic regions, and any ground-truth-based matching."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          14,
+          46,
+          47,
+          48
+        ],
+        "evidence": "The preview promises an uncolored input but shows only manual regions. The prediction figure repeats two views without the promised adjacent ground truth. Independent palettes make organ comparison harder, axes are hidden without a unit note, and the thumbnail shows annotations but not the segmentation result.",
+        "change": "Show raw input, manual regions, and predictions side by side at matched views and scale. Use consistent colors for matched regions, identify any unmatched points, and state coordinate units or note that they are undocumented. Use the comparison as the thumbnail.",
+        "acceptance": "An inspectable saved figure and readable thumbnail distinguish all three data roles and allow direct comparison. The caption states units or their absence, and the score table is clearly labeled as single-sample rather than a paper benchmark."
+      }
+    ]
+  }
+}

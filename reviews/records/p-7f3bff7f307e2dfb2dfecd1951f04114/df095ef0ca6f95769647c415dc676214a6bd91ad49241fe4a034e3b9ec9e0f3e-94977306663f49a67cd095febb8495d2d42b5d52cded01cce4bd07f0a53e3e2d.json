@@ -1,0 +1,82 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-7f3bff7f307e2dfb2dfecd1951f04114",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "df095ef0ca6f95769647c415dc676214a6bd91ad49241fe4a034e3b9ec9e0f3e",
+  "preview_sha256": "336349682e9d3822654a90069caf632f595951ed8a518711647e9cf6291ff7c8",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "The notebook runs a real evaluation of the released checkpoint, not a smoke test or a training reproduction. Saved metrics agree with the notebook's Table 4 transcription where comparable, but Table 4 was not supplied, per-class AP50 was not computed, and the checkpoint digest is logged rather than enforced.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          10,
+          12,
+          22,
+          26,
+          28
+        ],
+        "evidence": "The dataset checksum is enforced, but cell 12 accepts any same-size checkpoint and only prints its SHA256 before later cells deserialize it. Cell 26 runs the evaluator, and cell 28 reads its generated metrics rather than hardcoding the reproduced values.",
+        "change": "Check the checkpoint against the declared SHA256 before loading it, including on cached runs.",
+        "acceptance": "A clean T4 run records a successful digest check before loading and writes fresh metrics. A checkpoint with a mismatched digest is rejected before deserialization."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          17,
+          18,
+          19,
+          20,
+          22,
+          24
+        ],
+        "evidence": "The reference thumbnail and cell 24 show the same four annotation-rich patches, not a representative sample. The visible legends map guard cells to blue and complexes to green, contrary to cells 17 and 19. No raw inputs are shown alongside the overlays, and cell 20 has no separately attached PNG bytes for inspection.",
+        "change": "Correct the prose color key and show matched raw inputs, reference annotations, and predictions for a deterministic sample spanning typical and sparse patches. Keep the dense examples if clearly labeled as such.",
+        "acceptance": "Attached panels identify the same test patch in all three views, use a consistent legend, and document the sampling rule and what the examples represent."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "evidence": "The reference-overlay thumbnail is meaningful, and the attached chart labels mask AP in percent. But cells 29 and 31 call the chart AP50, while the plotted values are AP and the reproduced per-class AP50 entries in cell 28 are missing.",
+        "change": "Make the chart, surrounding captions, and results table agree on the metric. Label unavailable comparisons explicitly rather than leaving unexplained empty values.",
+        "acceptance": "The rendered chart and captions name the metric actually plotted, use consistent units, and distinguish computed values from unavailable comparisons."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          14,
+          26,
+          27,
+          28,
+          33
+        ],
+        "evidence": "Training, seed-model baselines, and retraining iterations are out of scope. The saved log reports the test split and evaluation results, but it is clipped. Table 4 was not supplied for independent verification, and cell 33 claims per-class AP50 agreement even though cell 28 does not compute it.",
+        "change": "Supply the relevant Table 4 excerpt, the effective test settings and run seed, and a complete evaluation record confirming which test images were scored. Compute per-class mask AP50 or explicitly exclude it from the agreement claim.",
+        "acceptance": "Run artifacts confirm that every official test image was scored with the released checkpoint's test settings. Each claimed match is supported by a computed mask metric and the corresponding Table 4 entry at the stated precision."
+      }
+    ]
+  }
+}

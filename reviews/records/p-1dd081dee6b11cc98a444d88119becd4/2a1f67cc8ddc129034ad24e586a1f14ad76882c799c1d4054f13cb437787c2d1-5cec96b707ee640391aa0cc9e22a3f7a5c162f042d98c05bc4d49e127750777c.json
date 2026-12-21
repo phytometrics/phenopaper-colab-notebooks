@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-1dd081dee6b11cc98a444d88119becd4",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2a1f67cc8ddc129034ad24e586a1f14ad76882c799c1d4054f13cb437787c2d1",
+  "preview_sha256": "07b25ddf84abe818f2f0ecca61ee673e2e218ea157485d7e17742f32b8be3e9b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real single-image PlantCV run, not paper-level performance reproduction. Eight of nine selected traits fall within the matched author records' ranges, including median hue. Exact workflow parity, the origin of the reference spread, and broader color agreement are not established.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          7,
+          9,
+          13,
+          16,
+          38,
+          40,
+          43,
+          44,
+          49
+        ],
+        "evidence": "Saved logs show installation, verified downloads, JPEG decoding, and computed traits rather than hardcoded results. The pinned workflow source is not supplied for comparison. Matching sample metadata does not establish that the three author records are repeated runs under identical conditions.",
+        "change": "Include the pinned workflow source and a parameter audit. Document the provenance of each matched record or call the spread a matched-record range. Limit the color agreement claim to median hue unless more color outputs are compared.",
+        "acceptance": "The candidate outputs verify the claimed parameter match against the pinned source, distinguish record spread from confirmed run-to-run variability, and support each claimed trait family with like-for-like comparisons."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          9,
+          11,
+          15,
+          18,
+          20,
+          24,
+          30,
+          32,
+          34,
+          46
+        ],
+        "evidence": "The raw and reference panels are clearly labeled, and Pot_14 is appropriate for this single-example scope. The attached crop renders foliage noticeably more cyan than the raw preview before color correction. Several later image cells have figure records but no attached pixels for inspection.",
+        "change": "Verify the channel order returned by PlantCV and convert for display as needed without altering workflow inputs. Attach decodable previews of the corrected image, final segmentation, and generated overlays, labeled as computed outputs rather than annotations.",
+        "acceptance": "Provided previews show consistent channel rendering before correction and clearly distinguish the raw input, author reference overlays, and notebook-generated masks and overlays."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          22,
+          30,
+          36,
+          42,
+          44,
+          46,
+          48,
+          49
+        ],
+        "evidence": "The thumbnail is a meaningful side-by-side, but differences in overlay colors and boundary lines are unexplained. The tables lack per-trait units, and the histogram is shown only as a chart object in the supplied text. Mask maxima are labeled as counts, including two hundred fifty-five objects.",
+        "change": "Add an overlay legend, per-trait units, and a viewable labeled color histogram. Count chips and objects using appropriate labels or connected components. Explain the longest-path discrepancy with versioned evidence or mark it unresolved and separate it from comparable traits.",
+        "acceptance": "The candidate shows readable legends and histogram axes, uses correct units and counts, and reports comparable traits separately from unresolved or definition-incompatible measurements."
+      }
+    ]
+  }
+}

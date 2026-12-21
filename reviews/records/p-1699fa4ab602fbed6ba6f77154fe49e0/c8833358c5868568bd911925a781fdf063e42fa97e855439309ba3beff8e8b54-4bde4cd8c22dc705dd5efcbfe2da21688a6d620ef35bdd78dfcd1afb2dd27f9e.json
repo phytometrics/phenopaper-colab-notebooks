@@ -1,0 +1,87 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-1699fa4ab602fbed6ba6f77154fe49e0",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c8833358c5868568bd911925a781fdf063e42fa97e855439309ba3beff8e8b54",
+  "preview_sha256": "fc6b38b2591816da9bb009cba8cce51bd29401ad8ff6c44777e3a787f25140e2",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a runnable single-season retraining pipeline, not paper-level performance reproduction. Retrained predictions agree with the committed reference to the displayed precision. The saved-model comparison uses the wrong PCA space, and no paper passages were supplied to verify fidelity to the paper.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          44,
+          46,
+          48,
+          50,
+          52,
+          54
+        ],
+        "evidence": "Cell 46 computes predictions with the saved model and its paired PCA, but cell 48 overwrites them using the freshly fitted PCA. The metrics, reference comparison, and plot then consume the overwritten predictions. Cell 44 also leaves a partial load unhandled if only the model loads.",
+        "change": "Keep paired-artifact predictions separate from retrained predictions and pass them unchanged to downstream cells. If either artifact fails to load, mark saved-artifact inference unavailable rather than attributing fallback results to it.",
+        "acceptance": "Fresh CPU Run all outputs show the pinned inputs verified, the artifact load status, and consistent prediction sources across the metrics, comparison, plot, and export."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          46,
+          48,
+          52,
+          55
+        ],
+        "evidence": "The attached thumbnail distinguishes observed yield from predictions and shows a baseline, but labels the blue series as the saved model without disclosing the mismatched PCA input used by the plotting code. Raw UAV imagery is outside this tabular scope.",
+        "change": "Regenerate the thumbnail from the corrected held-out comparison and identify the observed yield labels, prediction sources, and training-mean baseline in its caption.",
+        "acceptance": "The attached thumbnail is traceable to the corrected run and accurately represents the held-out comparison and the provenance of each series."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          8,
+          9,
+          35,
+          51,
+          52
+        ],
+        "evidence": "The attached yield histogram lacks units and labels its counts as plots although the code bins plot-date rows. The thumbnail also lacks yield units. Cell 35 labels the square root of mean fold MSE as an average across folds, which can be mistaken for mean fold RMSE.",
+        "change": "Label verified yield units or state that the units are undocumented. Count unique plots in the yield histogram or relabel it as plot-date rows. Name the cross-validation aggregate explicitly and attach the corrected comparison figure.",
+        "acceptance": "Rendered figures state the counting unit, yield units or their unavailable status, and the cross-validation aggregation. The held-out plot clearly distinguishes observations, model predictions, the baseline, and the equality line."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          13,
+          15,
+          17,
+          29,
+          31,
+          33,
+          37,
+          46,
+          48,
+          50,
+          54,
+          55
+        ],
+        "evidence": "The seeded holdout, solver iteration cap, and training-mean baseline are documented. Rounded errors do not establish exact equality, and an inner join does not establish one-to-one coverage. The artifact discrepancy is not established by the mismatched inference path. Cross-validation uses preprocessing fitted across all training folds.",
+        "change": "Assert disjoint plot sets and one-to-one coverage of reference IDs. Test exact equality or declare a tolerance and report the unrounded maximum error. Recompute held-out metrics from each correct path, remove the tuning-run speculation, and describe cross-validation as a tuning diagnostic with shared preprocessing.",
+        "acceptance": "Saved outputs show disjoint splits, unique and complete pairing for all seventy-three held-out plots, and separate model and baseline metrics. The conclusion matches the tested precision and makes no unsupported repository discrepancy or paper performance claim."
+      }
+    ]
+  }
+}

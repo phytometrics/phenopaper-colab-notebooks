@@ -1,0 +1,67 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-02a5940d3fa514def02d03da85db0334",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "041dc71a02eaa0cc416e913727a88d7970cc57e7ed1e24d30c07a7c69d619f35",
+  "preview_sha256": "bc491801cf46bedd2aad326f3dd0c2f411d00e5af9b1b7feb614eb312fa75f0d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real data download, model fit, and coefficient extraction. They do not establish agreement with the published Figure 2. Correct the model description, provide an inspectable result plot, and verify the estimates and intervals against a cited reference.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          15,
+          17
+        ],
+        "evidence": "The attached plot summarizes observed inputs across all three methods, not predictions. The saved Figure 2 PNG was present but omitted after preflight could not safely decode it. The thumbnail was also unavailable, so neither was visually reviewed.",
+        "change": "Attach a decodable Figure 2 rendering and thumbnail. Identify Figure 2 as fitted coefficients and intervals, distinct from the observed input summary.",
+        "acceptance": "Both images can be opened and inspected, and the thumbnail is readable and representative of the coefficient reproduction."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          14,
+          15,
+          17,
+          18
+        ],
+        "evidence": "The visible input chart labels probability and SD, but the notebook compares per-count means with reported per-session means. Figure 2 code labels log-odds but suppresses the color legend, and no inspectable comparison with the published panel is supplied.",
+        "change": "Distinguish the two aggregation levels, explain the color coding and confidence intervals in the caption or legend, and provide a comparison keyed to the published Figure 2.",
+        "acceptance": "The plot and caption identify units, interval meaning, color categories, and the reference method. Any numerical comparison uses matching aggregation or explicitly explains the difference."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          15,
+          17,
+          18,
+          19
+        ],
+        "evidence": "Cell 12 describes a three-way interaction, but cell 13 fits pairwise interactions. Cell 18 invites an SD comparison although the quoted values align with the variance column at the shown precision, and group names differ. Clipped fit logs and unavailable Results passages leave convergence and paper agreement unverified.",
+        "change": "Correct the formula and scaling description, distinguish variance from SD, report optimizer status and singularity, and compare the complete coefficient and interval table with a cited Figure 2 reference using a stated tolerance.",
+        "acceptance": "Unclipped diagnostics document the fit, the description matches the formula, and a term-by-term comparison reports agreement or explains discrepancies. No holdout split, random seed, or predictive baseline is required for this full-data model refit."
+      }
+    ]
+  }
+}

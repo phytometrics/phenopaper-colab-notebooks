@@ -1,0 +1,67 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4d26d9edf113f8f1686ed8799d68bb9a",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f5a426b60755fba866b9fa95c6490b9ae8c42f57c87f2fbcaf0d82e6ffc3a284",
+  "preview_sha256": "41313fb1d205ce24990f40cfa4251188c377166f4d0e57ce58378af2eab8f2ec",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a two-photo run of pinned TubAR code and CSV export, not paper-level performance. The reference check covers only one photo, pairs detections by row order, and is clipped. The attached thumbnail is relevant, but the mask description conflicts with it. No paper passages were supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          18,
+          19,
+          20,
+          23
+        ],
+        "evidence": "The declared validation covers two photos, but the check selects one, pairs detections by row order, and truncates to the shorter vector. The saved output is clipped. The check has no tolerances and does not establish why the residual differences occur.",
+        "change": "Check both photos where references exist, verify detection correspondence, report unmatched rows and complete trait differences for shape and both skin settings, and define tolerances with units. Narrow any unsupported validation or drift claims.",
+        "acceptance": "Unclipped outputs show reference coverage, detection correspondence, counts, and per-trait results against stated tolerances. The summary distinguishes agreement, disagreement, and unavailable references without attributing residuals to an untested cause."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "evidence": "The reported apt exit status comes from the log tail, not necessarily the install. The dependency check reports versions rather than loading packages. The archive download is not fail-fast, and JPEG signatures are printed but not enforced.",
+        "change": "Make setup stop on install or download failure, test dependency loading directly, and reject invalid JPEG inputs before analysis.",
+        "acceptance": "A clean runtime records successful dependency loading and input validation, and each failed install or invalid download stops execution with a clear error."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          15,
+          16,
+          18,
+          20,
+          22,
+          23
+        ],
+        "evidence": "The attached thumbnail shows dark numbered detections on a light background, opposite the stated mask legend. The saved panel from cell sixteen was not attached and was not inspected. The trait tables lack per-column units, and the reference comparison is clipped.",
+        "change": "Correct the legend to match the rendered mask, identify the tag detection separately from tubers, and label geometry, ratios, skinning, and color units in the tables. Show a compact, complete reference comparison.",
+        "acceptance": "An inspectable input and mask panel has a legend that matches the displayed classes and identifies the tag. Complete labeled tables distinguish observed traits, reference values, and the two color settings."
+      }
+    ]
+  }
+}

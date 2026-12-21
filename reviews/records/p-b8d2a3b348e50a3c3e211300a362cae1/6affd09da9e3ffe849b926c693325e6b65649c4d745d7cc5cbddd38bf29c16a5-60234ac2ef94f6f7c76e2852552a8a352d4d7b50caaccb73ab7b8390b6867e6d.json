@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b8d2a3b348e50a3c3e211300a362cae1",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "6affd09da9e3ffe849b926c693325e6b65649c4d745d7cc5cbddd38bf29c16a5",
+  "preview_sha256": "70005a844cf8f9d913d373354efd38854f32917671855dcf637f0a6b2f9ad642",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs show real single-image inference and computed IoUs, not a benchmark reproduction. Fix the input color order and crop bypass, and substantiate Algorithm 1 fidelity and paper test-set membership. Training and benchmark performance are out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          17,
+          19,
+          21,
+          23,
+          25
+        ],
+        "evidence": "The saved run takes the crop branch. The bypass returns four values to a five-value unpack, and downstream code would omit bypass references even after unpacking is fixed. Inference passes an RGB array to an Ultralytics NumPy interface that expects BGR.",
+        "change": "Return the same fields from both crop branches, retain full-frame reference masks on bypass, and pass the BGR crop to inference. Regenerate predictions, overlays, and IoUs.",
+        "acceptance": "A fresh CPU run completes with the corrected input, and a bypass test confirms that the image stays unchanged and all reference masks reach visualization and scoring."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          28
+        ],
+        "evidence": "Cell 16 describes padding each side by twenty percent of the union dimension, but cell 17 applies ten percent per side before rounding. The cited Algorithm 1 in Sections 3.3.5 and 3.4 was not supplied, so cell 28 cannot establish an exact port.",
+        "change": "Supply the relevant Algorithm 1 passage, reconcile the code and prose, and test the padding, clipping, and bypass rules. If the passage is unavailable, state the implemented rule and remove the exact-fidelity claim.",
+        "acceptance": "The documented rule agrees with code and saved boundary-case outputs. Any remaining claim of exact fidelity is supported by the cited passage."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          24,
+          25
+        ],
+        "evidence": "The IoUs are computed, but both references select the same prediction. The mean is a class-agnostic average of per-reference best overlaps, not a one-to-one match score. With no predictions, the cell reports a CSV save without writing one.",
+        "change": "Label the metric as class-agnostic best overlap per reference with prediction reuse. Define how missed references are reported and make the CSV message conditional on a successful write.",
+        "acceptance": "Saved outputs for the selected image and a no-prediction case make reuse and misses explicit and report a CSV only when one is written."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          10,
+          11,
+          13,
+          15,
+          19,
+          23,
+          28
+        ],
+        "evidence": "The archive path and deterministic rule identify one release test image, but the release annotations list more images than the stated paper split. The thumbnail and attached crop and prediction panels distinguish references from predictions. The PNG skipped by preflight was not inspected.",
+        "change": "Provide a paper split manifest linking the sample to the benchmark or label it only as a release test image. State that the deterministic sample is illustrative, not representative, and supply a decodable copy of the omitted preview for inspection.",
+        "acceptance": "Saved provenance supports the stated split and the sample is framed as illustrative. The omitted PNG is supplied in decodable form or explicitly recorded as present but unreviewable, not as a missing notebook output."
+      }
+    ]
+  }
+}

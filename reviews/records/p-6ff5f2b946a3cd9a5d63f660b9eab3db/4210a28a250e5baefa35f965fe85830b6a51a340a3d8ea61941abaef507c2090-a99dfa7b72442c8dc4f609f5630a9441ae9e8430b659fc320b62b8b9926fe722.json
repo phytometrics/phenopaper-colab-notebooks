@@ -1,0 +1,74 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6ff5f2b946a3cd9a5d63f660b9eab3db",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "4210a28a250e5baefa35f965fe85830b6a51a340a3d8ea61941abaef507c2090",
+  "preview_sha256": "2cc8092025b4e630bf5dd12ad18c43ec00e14c0c28bbede5b56126ae604ec244",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved CPU run shows the authors' scripts regenerating reports from archived predictions and matching a frozen numeric reference. This is a reporting-chain reproduction, not a training or inference rerun. The statistics gate is too permissive, and the supplied evidence does not establish coverage of every manuscript number or figure.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          18
+        ],
+        "evidence": "The statistics gate does not fail on type differences. Its optional filter accepts NoneType on either side, and the saved messages show archived dictionaries versus regenerated nulls, the reverse of the stated explanation.",
+        "change": "Reconcile the saved output with the explanation. If optional differences are allowed, whitelist the exact paths and expected direction, and fail on every other mismatch.",
+        "acceptance": "A fresh saved run shows the archived and regenerated types at each exception and demonstrates that unexpected type changes and reversed exceptions fail the gate."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          5,
+          7,
+          11,
+          13,
+          18
+        ],
+        "evidence": "Saved output shows a download, successful script exits and a frozen-reference match. Checkout and sentinel checks do not rule out stale files on reruns, and no supplied paper passages establish that the comparison covers every quoted number.",
+        "change": "Run from a clean checkout and verify that expected outputs are newly generated. State the comparison tolerance and limit the claim to the frozen reference unless manuscript coverage is documented.",
+        "acceptance": "An unclipped fresh-run record identifies the inputs, newly generated outputs and comparison verdict. Any retained claim about every quoted number is backed by a mapping to supplied paper section labels."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          8,
+          14,
+          15
+        ],
+        "evidence": "The notebook identifies archived predictions and metrics as inputs, not leaf images. The attached ranking, transfer and replication plots are reporting outputs. The saved critical-difference PNG was present but omitted after preflight could not safely decode it; the thumbnail is a separate attachment.",
+        "change": "Provide a decodable export of the omitted saved plot and identify the source artifacts for the displayed panels, distinguishing predictions, reference labels and any annotations where used.",
+        "acceptance": "All representative saved panels are inspectable and linked to their source artifacts. Any claim that the full figure set matches the paper is supported by a manifest and supplied paper section labels."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          14,
+          15
+        ],
+        "evidence": "The attached plots show meaningful model comparisons. The transfer plot has overlapping text and a clipped right-panel axis title, and the replication preview clips right-side labels. The thumbnail conveys the critical-difference comparison but cuts off part of its caveat.",
+        "change": "Adjust plot margins, annotation placement and thumbnail framing. Keep metric names, score scales, percentage-point units and comparison labels readable at display size.",
+        "acceptance": "The supplied previews and thumbnail show complete axis titles and caveats, legible annotations, and clear internal, zero-shot and replication comparisons without overlap."
+      }
+    ]
+  }
+}

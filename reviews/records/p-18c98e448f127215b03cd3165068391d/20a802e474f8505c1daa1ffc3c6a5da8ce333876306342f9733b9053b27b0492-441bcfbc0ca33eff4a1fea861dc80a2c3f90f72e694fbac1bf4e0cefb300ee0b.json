@@ -1,0 +1,83 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-18c98e448f127215b03cd3165068391d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "20a802e474f8505c1daa1ffc3c6a5da8ce333876306342f9733b9053b27b0492",
+  "preview_sha256": "cbeb638710889d7cddd217e7c602b01a370cb37c24cb0a27853fb59e7ac59e6f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU rerun of both random forests and checkpoint inference on three examples. BD1 scored higher under the notebook protocol, but the reported paper means were not reproduced. Paper passages were not supplied, and the thumbnail is not a substitute for inspecting the notebook's own image output.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          5,
+          6,
+          7,
+          19
+        ],
+        "evidence": "Saved logs show both downloads and downstream computation. The dataset request does not pin the documented version, and the checkpoint code prints a digest but checks only file size before unpickling.",
+        "change": "Pin the dataset version and verify the checkpoint against a trusted expected digest before loading it. Document that the compatibility adapter does not make pickle safe.",
+        "acceptance": "A fresh CPU run logs the pinned dataset version, confirms the expected checkpoint digest before loading, and reaches the computed results and CSV export."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "evidence": "The thumbnail shows three labeled input and overlay pairs, and the logs identify the first available example per class. These are illustrative, not representative. Cell 23 has a figure record and a table, but its own PNG was not inspected. The CSV labels are image level and the author RF outputs are predictions, not pixel annotations.",
+        "change": "Attach a decodable export of the cell 23 figure and explicitly distinguish image labels, checkpoint predictions, and author reference predictions.",
+        "acceptance": "The attached cell output matches the three logged filenames and clearly distinguishes segmented inputs from predictions without implying pixel ground truth or dataset coverage."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          14,
+          15,
+          17,
+          22,
+          23
+        ],
+        "evidence": "The thumbnail is meaningful, the histogram labels channel scales and counts, and the confusion matrix labels true and predicted classes. The Table 2 comparison puts measured fold spread beside an unverified paper statistic whose units and meaning are not established.",
+        "change": "Separate measured mean, fold standard deviation, and best fold. Label the measured units and qualify or omit the Table 2 comparison until its statistic and units can be verified.",
+        "acceptance": "The comparison distinguishes means from selected folds and identifies the units and meaning of each displayed spread, or explicitly marks the paper statistic as unverified."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          12,
+          13,
+          15,
+          17,
+          28
+        ],
+        "evidence": "Ten unshuffled stratified triplet folds, a fixed forest seed, and computed accuracies support the rerun. Table 1 row counts differ from the loaded data. Different forest settings and no enforced fruit separation limit the descriptor claim. Best folds are not evidence of matching the reported Table 2 means.",
+        "change": "Report the row count discrepancies and possible fruit overlap, and limit the conclusion to the observed ordering of the two released configurations. If retaining a descriptor superiority claim, add a matched, fruit grouped comparison and a simple baseline.",
+        "acceptance": "The conclusion identifies the split unit, seed, tree budgets, metric, and row count discrepancies, states that the means were not reproduced, and makes no descriptor only or unseen fruit claim without a controlled comparison."
+      }
+    ]
+  }
+}

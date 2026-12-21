@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-13d960f2f8637cfa0ec6e7dcfb20a5e5",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ba01170f47141076631e87b589e5e91beef89054a8d73246dc33b0e196b9cd25",
+  "preview_sha256": "6e47fcc6e615248660521a1b7cb690be4fdce005287e5a1831b2a831a43d7a84",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a headless execution check on one sample, but do not establish numerical agreement with paper Eqs 1–33. The mapping thumbnail is meaningful, but the GCP table is visibly clipped. No model training or field performance reproduction is claimed.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          6,
+          8,
+          10,
+          13
+        ],
+        "evidence": "Saved hash checks, Rscript completion and a CSV preview support computed rather than hardcoded results. No paper passages or independent expected values establish agreement with Eqs 1–33. The custom UTM check only round-trips one point through its own formulas. Cell 13 reverses the paper and commit chronology.",
+        "change": "Correct the chronology, distinguish sourced helpers from mirrored driver logic, and add reference comparisons for the sample outputs, including waypoints checked against an independent coordinate transform.",
+        "acceptance": "A clean run shows verified downloads and computed outputs, with expected and observed values, stated tolerances, and checks tied to available paper equation labels or pinned reference code. Clearly identify any equations or branches not exercised."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          4,
+          6,
+          11,
+          12
+        ],
+        "evidence": "The input is project JSON. The attached figures are computed planning outputs, not field photos or ground-truth annotations. The saved mapping panel was present but omitted from attachment after preflight could not safely decode it. The thumbnail is not proof of that panel, and no Y viewing geometry PNG was supplied.",
+        "change": "Attach a safely decodable copy of the omitted mapping panel and supply the Y viewing geometry panel. Label both as computed from the same sample project.",
+        "acceptance": "The review packet contains decodable versions of both panels and explicitly maps them to cell 12 and the sample JSON, without presenting simulated geometry or recovery frequencies as measured field observations."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          6,
+          11,
+          12
+        ],
+        "evidence": "The thumbnail conveys the planned mapping layout, and the photography plot labels millimetres and metres and marks the selected setting. The attached GCP table is clipped at the top and bottom, hiding its headers and rows. The X viewing geometry plot does not explain the frequency normalization.",
+        "change": "Separate the GCP table from the histogram or resize it to show every row. Label coordinate units and define the denominators and scales used for GCP and viewing geometry frequencies.",
+        "acceptance": "Rendered outputs show every GCP row and column header legibly, distinguish proportions from percentages, and explain how to read and compare the X and Y viewing geometry frequencies."
+      }
+    ]
+  }
+}

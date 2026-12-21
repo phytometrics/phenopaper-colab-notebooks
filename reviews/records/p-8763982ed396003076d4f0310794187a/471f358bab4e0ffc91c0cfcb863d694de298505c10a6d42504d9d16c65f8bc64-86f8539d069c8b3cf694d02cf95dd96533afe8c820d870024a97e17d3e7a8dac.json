@@ -1,0 +1,86 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-8763982ed396003076d4f0310794187a",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "471f358bab4e0ffc91c0cfcb863d694de298505c10a6d42504d9d16c65f8bc64",
+  "preview_sha256": "07ef6eb127358beb31fd25ed8c162a8b77e875152868e7c2b98ca5fba42a3c69",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a one-tray segmentation run, not paper performance. The notebook runs a separate R driver, misdescribes Lloyd clustering as fixed-centroid, and saves pre-mask previews rather than final segmentation overlays. No paper passages were supplied to verify method fidelity.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          10,
+          11,
+          12,
+          13,
+          15,
+          17,
+          23,
+          24
+        ],
+        "evidence": "Saved logs report checksum-verified downloads, elapsed time, and computed tables. The launcher runs a separately written driver, not the downloaded script. The clipped script preview and unavailable paper passages do not establish equivalence, and artifact readers can reuse earlier files.",
+        "change": "Describe the driver accurately, document its differences from the verified author script, and run in a clean output directory with captured R logs and explicit artifact checks.",
+        "acceptance": "A fresh run logs the selected scan and all three plant completions, verifies newly generated spectra and images, and provides a reviewable driver diff. Claims about the paper are limited to what supplied evidence supports."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          0,
+          13,
+          20,
+          21
+        ],
+        "evidence": "The attached cell 21 images are input crops from the declared demonstration tray. The saved MASK images were present in the notebook but not attached for inspection. The driver writes them before clustering, and it has no final kept-pixel overlay writer. No reference annotations are shown.",
+        "change": "For each plant, save and attach matched input, MCARI1 pre-mask, and final kept-pixel overlay views generated from the same spatial indices as the exported spectra. Label model output separately from any reference annotation.",
+        "acceptance": "Decodable images show all three plants with tray and plant identifiers and explicit stage labels. Final overlay pixel counts agree with the corresponding spectra tables, and no model output is presented as ground truth."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "evidence": "The attached cluster chart labels pixel counts but uses different vertical scales across plants and omits unused cluster positions. The thumbnail shows a seedling but does not say which processing stage it represents. The spectra table labels wavelength but does not state the reflectance scale.",
+        "change": "Use aligned cluster positions and a common count scale, label reflectance as a unitless fraction, and make the thumbnail a labeled input-to-final comparison from the demonstration tray.",
+        "acceptance": "Readers can compare the same cluster across plants, distinguish zero counts from omitted data, interpret wavelength and reflectance units, and identify the thumbnail stages without relying on filenames."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          1,
+          12,
+          13,
+          14,
+          24
+        ],
+        "evidence": "The supplied centroid matrix initializes Lloyd clustering, which updates the centers. The stated eighty-five restarts do not occur with matrix initialization, and the iteration limit is left at the R default. The single tray provides no held-out performance evidence.",
+        "change": "Correct the method and runtime descriptions. State the iteration cap and seed relevance, and log actual iterations and convergence warnings for each plant. Keep split, accuracy metrics, and performance baselines outside this demonstration scope.",
+        "acceptance": "Method text matches the executed R call, saved logs show iteration and convergence status for all three plants, and the notebook makes no fixed-centroid, restart, or dataset-level performance claim unsupported by the run."
+      }
+    ]
+  }
+}

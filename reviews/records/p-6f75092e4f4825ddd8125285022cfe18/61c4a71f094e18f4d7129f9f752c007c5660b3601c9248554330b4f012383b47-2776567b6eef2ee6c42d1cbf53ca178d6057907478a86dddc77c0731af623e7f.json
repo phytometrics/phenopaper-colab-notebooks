@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6f75092e4f4825ddd8125285022cfe18",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "61c4a71f094e18f4d7129f9f752c007c5660b3601c9248554330b4f012383b47",
+  "preview_sha256": "b951dd67805cf10908177b08b7f64f5a32d5ff95b95bfd453f9b72fd0299b7a8",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU pipeline that downloads the example and computes results from the data. The figures distinguish input, annotation and prediction, but frame identity is inferred, the enhancement title lists an unused setting, and the reported recall and Dice labels need correction or source verification. This is not a paper performance reproduction.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          11,
+          12,
+          19,
+          20
+        ],
+        "evidence": "The thumbnail clearly separates the confocal input from the manual annotation overlay. The archive and filenames support provenance for this example, but the highest agreement with a single annotation does not independently establish which frame was annotated.",
+        "change": "Cite author metadata that identifies the annotated frame, or label the pairing as inferred. Describe the other frame scores as comparisons to the same reference, not validation against separate annotations.",
+        "acceptance": "The notebook either substantiates the frame pairing with author evidence or consistently qualifies it as inferred, and limits image and score claims to this example stack."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          8,
+          13,
+          14,
+          16,
+          22
+        ],
+        "evidence": "The attached enhancement image lists six orientations, but the phasecongmono call does not use the orientation setting. The enhancement colors have no value scale. The attached comparison image identifies match classes and gives the tolerance in pixels.",
+        "change": "Remove the unused orientation setting from the title, disclose the monogenic adaptation, and label the normalized enhancement scale. Add a physical scale bar where spatial extent matters.",
+        "acceptance": "The regenerated enhancement image shows only settings used by the executed code and labels its unitless normalized values. Spatial comparison panels retain clear class labels and specify scale and tolerance units."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          17,
+          18,
+          19,
+          20,
+          23
+        ],
+        "evidence": "Recall uses matched prediction pixels in its numerator and unmatched reference pixels in its denominator, so it is not the fraction of reference pixels matched. The tolerance score is not ordinary Dice. The cited AnalyzER manual section 6.14 and the paper performance passage were not supplied.",
+        "change": "Use the reference match fraction for recall and report its harmonic mean with precision as tolerance F1, or source and explicitly name the manual's counting convention. Regenerate both score outputs. Source or remove the paper benchmark and avoid direct comparison across protocols.",
+        "acceptance": "Saved tolerance and frame scores agree with the documented formulas. Paper comparisons are sourced and qualified or absent. The notebook states that no training, split, seed or iterations apply and does not present the literature score as a matched baseline."
+      }
+    ]
+  }
+}

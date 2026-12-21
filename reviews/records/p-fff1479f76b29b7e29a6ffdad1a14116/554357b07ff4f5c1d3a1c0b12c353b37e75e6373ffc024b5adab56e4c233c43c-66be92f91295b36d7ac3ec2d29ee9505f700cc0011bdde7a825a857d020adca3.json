@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-fff1479f76b29b7e29a6ffdad1a14116",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "554357b07ff4f5c1d3a1c0b12c353b37e75e6373ffc024b5adab56e4c233c43c",
+  "preview_sha256": "15af1e65620e44056f09412e8dfbdf2a5cf0f3a8d81aa70ee2989f862d55295b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a computed one-scene, one-date demonstration, not paper-level performance reproduction. The thumbnail shows the simulated inputs, and the attached QRao figures show the reference and proxy outputs. Revise the comparison scales and noise labels. The complete evaluation table and paper passages were not supplied.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          23,
+          24,
+          34
+        ],
+        "evidence": "The thumbnail is consistent with the simulated species and trait maps and the first six species spectra in cell 24. The attached cell 34 figures distinguish the simulated trait reference from proxy outputs. The notebook input-preview PNG was not independently viewable in the supplied evidence.",
+        "change": "Attach a safely decodable export of the saved input preview and identify its relationship to the thumbnail. Caption the spectra as an illustrative subset, not a representative sample.",
+        "acceptance": "The decoded notebook preview is traceable to the executed scene, and captions distinguish simulated inputs, the simulated trait reference, and derived proxy outputs."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          26,
+          32,
+          33,
+          34
+        ],
+        "evidence": "The QRao maps use separate color ranges, so the same color denotes different values across panels. The scatter compares clean and noisy reflectance, but the maps omit matched clean proxy panels. Cell 26 calls its diagnostic relative RMSE without dividing by a reference value.",
+        "change": "Use a shared QRao scale for direct map comparisons and show matched clean and noisy maps or paired difference maps. Label the noise diagnostic in reflectance units and distinguish the nominal five percent setting from the achieved noise after rescaling.",
+        "acceptance": "Identical colors mean identical QRao values in directly compared panels, clean and noisy conditions are visually paired, and diagnostic labels match the computed units and normalization."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          10,
+          16,
+          25,
+          26,
+          29,
+          30,
+          31,
+          32,
+          36,
+          37
+        ],
+        "evidence": "No model is trained, so a held-out split and training iterations are not required. The seeded evaluation uses a clean baseline, but the saved table is clipped. Methods 2.2, 2.3, and 2.4 were named in the notebook but not supplied, so paper fidelity and the all-proxy claim remain unverified.",
+        "change": "Supply the full executed metrics table and the cited passages, or narrow claims to what the notebook demonstrates. Report effective QRao settings and verify the per-band RMSE match. Distinguish direct agreement R squared from regression fit and intercept from mean bias.",
+        "acceptance": "All clean and noisy metric rows and paired window counts are inspectable. The output confirms the effective QRao settings and noise rescaling, and each paper-fidelity or proxy-direction claim has supporting evidence or is removed."
+      }
+    ]
+  }
+}

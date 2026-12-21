@@ -1,0 +1,55 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-49a53057ac08e2bd706ee517c1575108",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "013f7f0d163d9cd796d06438ad02cc7945ebadcdada86932776f5ccdc908db56",
+  "preview_sha256": "3df36cd513f23226c43fb91bf1b64294a44332d399efb225473e1918f31f7cdd",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The code and saved logs show a checksum-verified download and a data-driven CPU fit whose rounded parameters match the notebook's stated targets. The paper passages and saved fit PNG were unavailable, and the trajectory cross-check covers only mean angles. This supports a single-panel refit, not a paper-wide performance claim.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          8,
+          9,
+          20,
+          21
+        ],
+        "evidence": "The visible input preview labels time, angle, and intensity. The thumbnail meaningfully shows measured points, error bars, and the fitted curve on labeled axes. The saved fit PNG was present but omitted after preflight could not safely decode it, so the thumbnail does not verify that output.",
+        "change": "Regenerate and attach a decodable version of the saved fit plot, and provide Fig. 2C for comparison if claiming panel fidelity.",
+        "acceptance": "The saved plot is inspectable and distinguishes measurements, propagated uncertainty, and fitted values on labeled axes. Any claim of fidelity is checked against Fig. 2C."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          22
+        ],
+        "evidence": "The fit uses the deposited summary table. The clipped comparison checks means only on joined rows, not full coverage, standard deviations, or counts used in fit weights. R squared is in-sample, and solver status is unreported. Results, Estimation of Phototropic Transduction Function, and Materials and Methods were unavailable.",
+        "change": "Verify all fit inputs against the trajectory-derived table and rerun the fit from that table. Report solver termination, identify the mean-response reference for in-sample R squared, and supply the cited paper passages and author fit settings. A split and seed are unnecessary for this deterministic refit.",
+        "acceptance": "Unclipped checks show matching intensity keys, means, standard deviations, and counts. The trajectory-based fit reports successful termination and agrees with the deposited-table fit within a stated tolerance. The cited evidence supports the model settings and reported targets."
+      }
+    ]
+  }
+}

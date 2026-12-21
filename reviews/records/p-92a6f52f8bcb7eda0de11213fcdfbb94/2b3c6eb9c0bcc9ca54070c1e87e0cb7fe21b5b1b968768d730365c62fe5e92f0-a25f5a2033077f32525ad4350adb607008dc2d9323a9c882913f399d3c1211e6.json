@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-92a6f52f8bcb7eda0de11213fcdfbb94",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2b3c6eb9c0bcc9ca54070c1e87e0cb7fe21b5b1b968768d730365c62fe5e92f0",
+  "preview_sha256": "1d7681e10fa5af86899a01a179e7e2bf1fbe5c118abe321ba7d6e3177b5afbfc",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "Saved CPU logs and file-derived counts support a one-image repository inference check, not paper reproduction. The supplied images distinguish inputs from predictions, and the thumbnail shows the detection task. Fix rerun isolation, checkpoint verification, and the timing comparison. Paper authorship, method equivalence, and checkpoint identity remain unverified.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          5,
+          6,
+          10,
+          16,
+          20,
+          26
+        ],
+        "evidence": "Cell 10 checks the Git tree entry rather than hashing the working file against it. It prints a truncated digest without comparing it to an expected value. Cell 6 globally enables full pickle loading by default, despite describing a checkpoint-specific exception. The pin establishes neither author identity nor checkpoint safety.",
+        "change": "Check the actual artifact bytes before inference. Remove the global loader override and use a verified safe checkpoint format or isolate any necessary legacy deserialization from credentials and mounted data.",
+        "acceptance": "A fresh run verifies the actual image and weight bytes against expected values before inference, documents the checkpoint trust boundary, and leaves the notebook-wide loader default unchanged."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          16,
+          18,
+          20,
+          22,
+          24
+        ],
+        "evidence": "Both inference calls reuse fixed output directories and the summary reads fixed label paths. A rerun can append to existing labels or read stale labels. Cell 20 also ignores whether writing the enhanced input succeeded.",
+        "change": "Use fresh per-run paths for the enhanced input and both inference outputs. Check that the enhanced image write succeeds and read only labels produced by the current calls.",
+        "acceptance": "Two consecutive runs with the same settings produce the same per-class counts without accumulating labels. A failed image write stops the run, and a run with no detections cannot inherit prior labels."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          1,
+          25,
+          26
+        ],
+        "evidence": "The standalone timing cell feeds BGR directly while claiming to match the detector preprocessing, which converts to RGB. It puts a local inference-only mean in milliseconds beside an unverified paper detection time in seconds without evidence that the measured intervals match.",
+        "change": "Time the actual detector path or match its input tensor, including channel order. Report the local timing interval and device. Remove the paper comparison unless its measurement scope is documented by a supplied paper passage, and use common units if retained.",
+        "acceptance": "The rerun shows correctly preprocessed local timing with explicit units and interval. Any retained paper figure cites a supplied section and identifies differences in hardware and measurement scope."
+      }
+    ]
+  }
+}
