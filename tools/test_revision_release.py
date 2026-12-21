@@ -58,6 +58,18 @@ class RevisionRelease(unittest.TestCase):
                            preview=preview,cell=cell,before_path=folder/"before.json",after_path=folder/"after.json")
             with patch.object(release.quality,"source",return_value=(entry,original,None)):
                 self.assertEqual(release.checked_bundle(out)[4],output)
+                prior = release.load(out/"release.json")
+                scope = "A test demonstration on eight held-out examples."
+                release.bundle(out,pid=PID,entry=entry,draft=d,report=r,hardware=hw,runs=runs,output=executed,index=i,
+                               preview=preview,cell=cell,before_path=folder/"before.json",after_path=folder/"after.json",
+                               reviewed_scope=scope)
+                self.assertEqual(release.checked_bundle(out)[1]["demonstration"],scope)
+                with self.assertRaisesRegex(ValueError,"Cannot override"):
+                    release.prepare(out,folder,"Caption","Summary",True,demonstration="different")
+                val.durable_json(out/"release.json",{**release.load(out/"release.json"),"reviewed_scope":scope+" altered"})
+                with self.assertRaisesRegex(ValueError,"reviewed scope"):
+                    release.checked_bundle(out)
+                val.durable_json(out/"release.json",prior)
                 release.record_validated_asset_clearance(folder,"Reviewed preview","Verified revision",None)
                 self.assertEqual(release.checked_clearance(out)["summary"],"Verified revision")
                 m=release.load(out/"release.json")
@@ -81,6 +93,7 @@ class RevisionRelease(unittest.TestCase):
     def test_release_uses_only_the_requested_scope_override(self):
         with TemporaryDirectory() as tmp:
             root=Path(tmp)
+            val.durable_json(root/"release.json", {})
             entry={"title":"Example study","compute":"CPU","demonstration":"Previous description"}
             result={"result":{"summary":"Independent pass"}}
             verified=(PID,entry,{"finished_at":"2026-12-09T00:00:00+00:00"},root,b"exact reviewed bytes",2,result)

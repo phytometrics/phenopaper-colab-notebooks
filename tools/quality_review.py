@@ -24,6 +24,7 @@ import publication
 import review_model
 import review_records as records
 import revision_agent
+import revision_loop
 
 REPO = Path(__file__).resolve().parents[1]
 ORIGIN = "https://github.com/phytometrics/phenopaper-colab-notebooks.git"
@@ -657,7 +658,7 @@ def propose_revision(notebook, findings, prompt, generate, *, notice=lambda _: N
                           " Return one complete JSON object with only the requested fields.")
             continue
         if candidate is None:
-            raise ValueError("GLM found no safe automatic edit; manual revision needed")
+            raise review_model.RevisionOutputError("GLM found no safe automatic edit; manual revision needed")
         return candidate, {"attempts": attempt, "edited_cells": cells, "unresolved_findings": unresolved,
                            "patch_protocol": 2 if any("start_line" in edit for edit in proposal["edits"]) else 1}
 
@@ -746,7 +747,6 @@ def revise(args, original):
     if before["result"]["decision"] != "revise" or before["source_commit"] != args.commit:
         raise ValueError("Revision requires an actionable review of this exact published version")
     working = getattr(args,"working",None) or original
-    cells, _, _ = evidence(working)
     latest = getattr(args, "repair_findings", [])
     findings = before["result"]["findings"] + latest
     current_from = len(before["result"]["findings"]) if latest else 0
@@ -759,34 +759,58 @@ def revise(args, original):
     import inspect
     stop = getattr(args, "stop", None)
     supports_stop = "stop_event" in inspect.signature(model_slot).parameters
-    if getattr(args, "agent_revision", False):
+    def slot():
         if stop is not None and stop.is_set():
             raise ValueError("Stopped before starting GLM authoring")
-        with model_slot("colab", **({"stop_event": stop} if supports_stop else {})):
-            if stop is not None and stop.is_set():
-                raise ValueError("Stopped before starting GLM authoring")
-            candidate, metadata = revision_agent.revise(
-                working, findings, getattr(args, "paper_evidence", None), args.opencode,
-                apply=apply_edits, check=args.check_candidate, current_from=current_from,
-                credential_pattern=CREDENTIAL, notice=lambda reason: print(f"Agent revision retry: {reason}", flush=True))
-        save_candidate(args.candidate, candidate)
-        print(args.candidate)
-        return metadata
+        return model_slot("colab", **({"stop_event": stop} if supports_stop else {}))
 
-    prompt = revision_prompt(cells, findings, getattr(args, "paper_evidence", None), current_from=current_from)
     def generate(prompt):
-        if stop is not None and stop.is_set():
-            raise ValueError("Stopped before starting GLM authoring")
-        with model_slot("colab", **({"stop_event": stop} if stop is not None and supports_stop else {})):
+        if len(prompt.encode()) > MAX_PROMPT or CREDENTIAL.search(prompt):
+            raise ValueError("Revision packet exceeds safe input limits")
+        with slot():
             if stop is not None and stop.is_set():
                 raise ValueError("Stopped before starting GLM authoring")
             return review_model.opencode(args.opencode, GLM_MODEL, lambda: review_model.complete_glm(GLM_MODEL, prompt),
                                          timeout=review_model.GLM_OPENCODE_TIMEOUT, output_limit=review_model.GLM_MAX_OUTPUT,
                                          revision=True)
 
-    candidate, metadata = propose_revision(working, findings, prompt, generate,
-        notice=lambda reason: print(f"GLM patch retry: {reason}", file=sys.stderr, flush=True),
-        check_candidate=getattr(args, "check_candidate", None))
+    paper = getattr(args, "paper_evidence", None)
+    check = getattr(args, "check_candidate", None)
+
+    def edit(source, selected, direct):
+        start = current_from if selected == findings else 0
+        if direct:
+            with slot():
+                if stop is not None and stop.is_set():
+                    raise ValueError("Stopped before starting GLM authoring")
+                return revision_agent.revise(
+                    source, selected, paper, args.opencode, apply=apply_edits, check=check,
+                    current_from=start, credential_pattern=CREDENTIAL,
+                    notice=lambda reason: print(f"Agent revision retry: {reason}", flush=True))
+        packet = revision_prompt(evidence(source)[0], selected, paper, current_from=start)
+        return propose_revision(source, selected, packet, generate,
+            notice=lambda reason: print(f"GLM patch retry: {reason}", file=sys.stderr, flush=True),
+            check_candidate=check)
+
+    def inspect_draft(doc, scope, outstanding):
+        source = evidence(json.dumps(doc, ensure_ascii=False).encode())[0]
+        prompt = revision_loop.audit_prompt(source, findings, scope, outstanding, paper)
+        for attempt in (1, 2):
+            try:
+                return revision_loop.audit(generate(prompt), source, findings)
+            except review_model.RevisionUnavailable:
+                raise
+            except ValueError:
+                if attempt == 2:
+                    raise
+                prompt += "\nReturn both fields and exactly one indexed check per finding."
+
+    if hasattr(args, "published_scope"):
+        candidate, metadata = revision_loop.iterate(
+            working, findings, args.published_scope, edit, inspect_draft,
+            first_agent=getattr(args, "agent_revision", False))
+    else:
+        candidate, metadata = edit(working, findings, False)
     save_candidate(args.candidate, candidate)
     print(args.candidate)
     return metadata

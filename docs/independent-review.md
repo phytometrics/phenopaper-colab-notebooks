@@ -109,7 +109,7 @@ Re-reviews use the shared daily and monthly allowance. Historical first reviews
 retain their existing daily sub-limit.
 
 One revision process consumes actionable reviews in severity order. It uses one
-of the existing Colab GLM admissions only while editing. It never reserves idle
+of the existing Colab GLM admissions while editing or checking source. It never reserves idle
 GLM capacity or expands the common three-session limit. GLM proposes short exact
 source replacements in review-cited cells, not whole-cell rewrites. The worker
 accepts inclusive line ranges in explicitly listed editable cells or exact text
@@ -118,8 +118,34 @@ and new syntax errors in ordinary Python cells. It also checks Colab's unattende
 execution requirements while the proposal can still be corrected. The preflight
 also catches new unescaped braces or missing keyword arguments in literal Python
 format templates, including templates for embedded R scripts. It makes at most one targeted
-retry on an invalid patch, releases admission between requests, and leaves
-unsupported findings for manual work. A local relay or gateway outage leaves
+retry per patch round and releases admission between requests.
+
+### Revision and scope checks
+
+The worker makes at most three local editing rounds per draft. It starts with
+a bounded patch (an enrolled pilot uses direct OpenCode editing first). After
+a successful edit the local model receives the edited source, all acceptance
+criteria, the previous description and any open findings. It proposes the
+catalog description and cites exact source text for each implemented change.
+A description-only citation is limited to catalog findings. The host verifies
+the finding indexes and the cited text, which does not establish scientific
+correctness. The next round focuses on outstanding items. The last round
+uses the isolated OpenCode file editor. Failure to resolve the items stops
+the draft before runtime allocation or a paid review. A legacy pending draft
+with open findings and no runtime attempt returns to local repair first.
+
+The scope proposal goes to independent review with the fresh execution.
+A scope change selects a separate cache. The release manifest binds the
+reviewed text to the pass record. The publisher rejects any later replacement
+of that description. Existing released bundles retain their original workflow.
+No local check substitutes for execution, independent review or release checks.
+Inspect local_rounds and source_checks in revision.json for draft diagnostics.
+
+For a bounded retry of earlier rejected versions, preview the exact cohort
+using revision_pilot.py and enroll selected version IDs as described above.
+Keep prior terminal results outside that cohort intact.
+
+A local relay or gateway outage leaves
 the affected job for inspection and pauses revision claims for ten minutes.
 If the local gateway refuses the TCP connection before submission, the
 original revision or repair returns to its queue and waits through the same
@@ -148,7 +174,7 @@ when the CLI exits zero. The local execution wrapper exits promptly on a
 verified kernel disconnect even if the Python client's threads remain active.
 The worker exports available history. It stops only its own named runtime, never blindly
 resubmits interrupted code, and keeps the published notebook and initial archive
-unchanged. A confirmed code-cell exception can trigger one evidence-led OpenCode
+unchanged. A confirmed code-cell exception can trigger an evidence-led OpenCode
 repair in a new draft directory, then another complete run. A confirmed Rscript failure
 where the fitted model lacks an `nobs` method uses this same repair allowance.
 The worker gives OpenCode a fixed summary of the error and the failed cell.
@@ -173,7 +199,7 @@ counts from the measured run over unrelated raw and prediction galleries.
 Oversized and undecodable PNGs are reported as unavailable. Review can continue
 with the other safely decoded figures and retains any actual lack of visual evidence.
 The full private logs are kept locally and are not sent to Console.
-A request for changes may use the same one-repair allowance.
+Execution failures and re-review findings share a maximum of two additional repair drafts per version.
 
 When a finding depends on a paper table, figure, or method section, attach a
 version-bound primary evidence record under the owner-only DGX quality state at
