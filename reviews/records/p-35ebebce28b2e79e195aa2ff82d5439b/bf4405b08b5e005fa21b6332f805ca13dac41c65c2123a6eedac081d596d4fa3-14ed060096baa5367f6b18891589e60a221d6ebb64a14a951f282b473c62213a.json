@@ -1,0 +1,73 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-35ebebce28b2e79e195aa2ff82d5439b",
+  "source_commit": "94decebc752e121196668da91c2bf2a75f0ccb46",
+  "notebook_sha256": "bf4405b08b5e005fa21b6332f805ca13dac41c65c2123a6eedac081d596d4fa3",
+  "preview_sha256": "dba72311acd01e1764dd53cf1085f4caa3c309c005623295132c3c909843029a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support execution of a data-driven leaf-level analysis, not the advertised performance match. The needle fit uses recorded NDI as disclosed. The combined-leaf fit falls short of the notebook's stated Figure 5c reference, the maple intercept differs from its stated Equation 3.3 reference, and no paper passages were supplied to verify those references independently.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          12,
+          13,
+          20,
+          21,
+          22,
+          24
+        ],
+        "evidence": "The thumbnail shows dual-scanner input for one maple leaf, not representative coverage of the analyzed groups. Cell 21 distinguishes scan-derived NDI paired with measured EWT from fitted and reference lines. Cell 13's separate figure is not independently viewable in the supplied evidence.",
+        "change": "Show representative archived inputs for maple and additional leaves, identify the scanner and sample, and label measured EWT, fitted outputs, and the recorded NDI used for needles as distinct data roles.",
+        "acceptance": "Inspectable figures show where the displayed samples come from and what they represent. Captions clearly distinguish measured inputs and targets from fitted outputs, and do not imply that needle NDI was recomputed."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          21,
+          23,
+          25
+        ],
+        "evidence": "The visible thumbnail has overlapping titles and shared global limits that collapse both leaf clouds to dots. Cell 13 uses separate color normalization while displaying only the last scanner's color scale. Cell 21 shows a useful maple comparison, but the scaled EWT label is hard to parse and the other fits are reported only as text.",
+        "change": "Use leaf-centered panels with a common spatial scale and shared intensity normalization. Clarify the EWT units and make a legible results figure the thumbnail, with fit comparisons for the groups covered by the claim.",
+        "acceptance": "At thumbnail size the main result and labels are legible. Input plots show leaf structure and use a colorbar valid for both scanners. Results plots label units, sample groups, measured targets, and fitted or reference lines."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          14,
+          15,
+          17,
+          18,
+          19,
+          22,
+          23,
+          24,
+          25,
+          27,
+          28
+        ],
+        "evidence": "Against the notebook's stated Figure 5 references, maple and additional-leaf R squared each round one hundredth lower, and the pooled fit is about three hundredths lower. The Equation 3.3 slope is close, but the intercept differs. The Figure 6 needle result rounds to the stated reference. Paper passages are absent, tables are clipped, and the proposed cleaning explanation is unverified.",
+        "change": "Reconcile the scope statements. Supply the cited Section 2.3.1 and Section 3.4.1 passages, relevant figure and equation references, full per-sample results, and a calibration and filtering check. Report reference deltas against justified tolerances. Label deterministic full-sample OLS as in-sample, not predictive validation.",
+        "acceptance": "The notebook either substantiates the claimed matches with verified references, complete outputs, and justified tolerances, or explicitly reports partial reproduction and its discrepancies. Any explanation for the intercept gap is tested or labeled as a hypothesis. No split, seed, or iterative training is required for the stated in-sample OLS comparison."
+      }
+    ]
+  }
+}
