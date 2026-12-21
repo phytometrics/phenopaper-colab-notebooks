@@ -648,6 +648,22 @@
       "notebook_sha256": "38d027b13acbe80e59466773b1532a7925bb837be9a921d331ed082ffffdc674",
       "source_sha256": "afb110cd42f6d3f1125a9020c97f0a1c4ff35c293a678898b9c17b2892085880",
       "code_cells": 15
+    },
+    {
+      "public_id": "p-a4a043880c43a15c12bdd8e9d93cacb0",
+      "title": "RAPTOR: Row and position tracheid organizer in R",
+      "journal": "Dendrochronologia.",
+      "authors": [
+        "Peters RL, Balanzategui D, Hurley AG, von Arx G, Prendin AL, Cuny HE, Björklund J, Frank DC, Fonti P."
+      ],
+      "investigation_run_id": "p-a4a043880c43a15c12bdd8e9d93cacb0-20261221T112154Z-1269810",
+      "status": "failed",
+      "reason": "RAPTOR (Peters et al. 2018) reproduction: author R package verified and fully authored notebook ready; diagnostic probe passed on CPU (R 4.6.2, RAPTOR 1.0.1, full pipeline 60 s, batch.mode 68 s, all plots verified). Final fresh-runtime validation blocked by repeated Colab CPU allocation refusal: 5 attempts over ~10 min returned 'Allocation refused (precondition failed). Another Colab runtime allocation is in progress.' then tunnel-assign 'Service Unavailable' (logs/final_alloc.log). Notebook is preserved unexecuted for the queue's unverified-reference path; rerun with resume_run_dir for final validation.",
+      "created_on": "2026-12-21",
+      "notebook_path": "notebooks/unverified/p-a4a043880c43a15c12bdd8e9d93cacb0.ipynb",
+      "notebook_sha256": "dbad95a48a223e1d22ef75e112d7820f05db0be8e123a250cba81abac7fb3b1b",
+      "source_sha256": "66aa982285fa0bd921b1ee08e17af3327d9b996de31b3dd6f7d73599bc12c776",
+      "code_cells": 11
     }
   ]
 }
