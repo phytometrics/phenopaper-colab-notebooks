@@ -27883,7 +27883,12 @@
         "caption": "FaNNI result: example QSM (brown) with the 209 accepted non-intersecting leaves (green), side and top views"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-e4b072580408394b2887551aed4840b8/7e72951a2204d94c990f1e3fbcdb648c7bf36e3ed87ce84b1546b4a7b9e929f3-1cb97fbb2274b6e7d25e4d13cc520b62492160549f7b07d6fd4e4f3d6a2c6a01.json",
+        "notebook_sha256": "7e72951a2204d94c990f1e3fbcdb648c7bf36e3ed87ce84b1546b4a7b9e929f3",
+        "preview_sha256": "2043857576e7acd85bda0502cba717c695ab33c7e184fa04d803c9c790dc34d1"
+      }
     }
   ]
 }
