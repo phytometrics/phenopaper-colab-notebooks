@@ -634,6 +634,9 @@ If none can safely be addressed, use empty edits and list all findings. A draft 
         example = anchor_example
         prompt = (prefix + "Copy 'old' verbatim as a unique substring. Replace the example values with "
                   "the actual cell and source text.\n" + anchor_example + "\n" + json.dumps(packet, ensure_ascii=False))
+    if len(prompt.encode()) > MAX_PROMPT - 768 and not CREDENTIAL.search(prompt):
+        prompt = (prefix + "Saved outputs omitted for size. Match old exactly in the full source below.\n"
+                  + example + "\n" + revision_loop.source_packet(packet, "notebook", cells))
     # Repeat the trusted contract after the untrusted notebook, including on retry.
     prompt += "\nReturn only JSON with both arrays, no extra keys. Replace these example values: " + example
     if len(prompt.encode()) > MAX_PROMPT - 512 or CREDENTIAL.search(prompt):

@@ -53,6 +53,15 @@ class RevisionLoopTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 loop.scope_text(value)
 
+    def test_oversize_stream_does_not_remove_source_or_bypass_secret_check(self):
+        import quality_review as quality
+        cells = [{"cell":0, "type":"code", "source":"print(123)", "outputs":["a"*100000]}]
+        findings = [{"cells":[0],"change":"Show the unit"}]
+        self.assertIn("print(123)",quality.revision_prompt(cells,findings))
+        cells[0]["outputs"].append(" Bearer " + "x"*24)
+        with self.assertRaises(ValueError):
+            quality.revision_prompt(cells,findings)
+
     def test_real_patch_audit_boundary(self):
         import contextlib
         import json
