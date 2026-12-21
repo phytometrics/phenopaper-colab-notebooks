@@ -25695,48 +25695,6 @@
       }
     },
     {
-      "public_id": "p-0053c3ae155d7d545f1abbda93f7fbb4",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.19.6",
-        "model": "spark-local/GLM-5.3-Flash",
-        "parameters": {
-          "variant": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "Multiparametric Regressions and Machine Learning: UAV Imagery for Temperature Prediction of Irrigated Forage Cactus in the Brazilian Semiarid.",
-      "journal": "Sensors (Basel, Switzerland)",
-      "authors": [
-        "da Silva EGFA, Almeida TAB, Melo RE, Lima JLMP, Santos Júnior JA, Montenegro AAA."
-      ],
-      "doi": "10.3390/s26196327",
-      "compute": "CPU",
-      "validated_on": "2026-12-17",
-      "demonstration": "Runs the authors' pinned regression algorithm (Fernandez-E/Regressao @ 24ea80c) headlessly in Colab on the repository's synthetic demo input teste.txt across all nine model families; outputs are tool-demonstration results on synthetic data and do not reproduce the paper's request-only field-dataset tables.",
-      "semantic_tags": [
-        "environment:aerial",
-        "environment:field",
-        "modality:spectral",
-        "modality:thermal",
-        "organ:whole_plant",
-        "task:physiology",
-        "trait:temperature"
-      ],
-      "preview": {
-        "alt": "1:1 observed-vs-predicted scatter for the best demo model (7-factor multiple regression, full-file R2 on the synthetic teste.txt input)",
-        "caption": "1:1 observed-vs-predicted scatter for the best demo model (7-factor multiple regression, full-file R2 on the synthetic teste.txt input)"
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-0053c3ae155d7d545f1abbda93f7fbb4/a89dcaf771e3ef82ab514548a9de7f41ca9a6abf3d0d27d01e60ef88e15605e4-a0a6c17d3c55e22e041719b4fc3373538a929b82dc1c1706518b4ee5ff7bf21c.json",
-        "notebook_sha256": "a89dcaf771e3ef82ab514548a9de7f41ca9a6abf3d0d27d01e60ef88e15605e4",
-        "preview_sha256": "997850cc46279eb3e4a90c43189141429916b5562ec4ab8afec67aa89bc2840f"
-      }
-    },
-    {
       "public_id": "p-87f99fcb3020edf267e7508ca9a6efd0",
       "generation": {
         "harness": "OpenCode",
@@ -27071,6 +27029,50 @@
         "record_path": "reviews/records/p-aa39f7253d3610a36cd5ccbb9a726505/952db55c2b7b2617dd443c20876b02ec5304be19ba36a7f22108200178c188ac-7abab28f8e5ba095fece6c1c5db7605c10acc46937aac47fb41cb9efc2e482fd.json",
         "notebook_sha256": "952db55c2b7b2617dd443c20876b02ec5304be19ba36a7f22108200178c188ac",
         "preview_sha256": "0da38dae872dc888bdaaee44e554017cc3f8a90a073df19e10b19e8ff8833a0a"
+      }
+    },
+    {
+      "public_id": "p-0053c3ae155d7d545f1abbda93f7fbb4",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Multiparametric Regressions and Machine Learning: UAV Imagery for Temperature Prediction of Irrigated Forage Cactus in the Brazilian Semiarid.",
+      "journal": "Sensors (Basel, Switzerland)",
+      "authors": [
+        "da Silva EGFA, Almeida TAB, Melo RE, Lima JLMP, Santos Júnior JA, Montenegro AAA."
+      ],
+      "doi": "10.3390/s26196327",
+      "compute": "CPU",
+      "validated_on": "2026-12-18",
+      "demonstration": "Runs the authors' pinned regression algorithm (Fernandez-E/Regressao @ 24ea80c) headlessly in Colab on the repository's synthetic demo input teste.txt across all nine model families; outputs are tool-demonstration results on synthetic data and do not reproduce the paper's request-only field-dataset tables.",
+      "semantic_tags": [
+        "environment:aerial",
+        "environment:field",
+        "modality:spectral",
+        "modality:thermal",
+        "organ:whole_plant",
+        "task:physiology",
+        "trait:temperature"
+      ],
+      "preview": {
+        "alt": "Synthetic cactus temperature demo: input versus fitted values for the best in-sample regression. The diagonal marks equality. No held-out field observations are shown.",
+        "caption": "Synthetic cactus temperature demo: input versus fitted values for the best in-sample regression. The diagonal marks equality. No held-out field observations are shown."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-0053c3ae155d7d545f1abbda93f7fbb4/72fead65127924c2f74ccd4514cb9d4fc714d7625b5c4f873ae247955b67eece-f7bc3905963e56cbb08fadb557f9a64b44a92a5158b8eccfb86f8de343ed11fb.json",
+        "notebook_sha256": "72fead65127924c2f74ccd4514cb9d4fc714d7625b5c4f873ae247955b67eece",
+        "preview_sha256": "6c1c7535cd02c25f81cca385eae3a7c64c88546ae7422f5e582119d1676ff1af",
+        "revision_notes": "archive/p-0053c3ae155d7d545f1abbda93f7fbb4/README.md#revision-72fead651279",
+        "initial_notebook_path": "archive/p-0053c3ae155d7d545f1abbda93f7fbb4/initial.ipynb"
       }
     }
   ]
