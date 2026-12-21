@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-0053c3ae155d7d545f1abbda93f7fbb4",
+  "source_commit": "bf91c72dd85215f1bad5e5234609a7e48ab67a85",
+  "notebook_sha256": "72fead65127924c2f74ccd4514cb9d4fc714d7625b5c4f873ae247955b67eece",
+  "preview_sha256": "6c1c7535cd02c25f81cca385eae3a7c64c88546ae7422f5e582119d1676ff1af",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "a89dcaf771e3ef82ab514548a9de7f41ca9a6abf3d0d27d01e60ef88e15605e4",
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The fresh CPU run supports the declared synthetic demonstration of all nine pinned regression families. Download sizes and digest-prefix logging now match the record. The figures and thumbnail distinguish synthetic inputs from fitted values and label the fits as in-sample. This pass does not verify claims about paper Section 2.5 or reproduce field-data performance.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "pass"
+    },
+    "findings": []
+  }
+}

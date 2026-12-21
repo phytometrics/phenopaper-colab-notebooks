@@ -1,0 +1,7 @@
+{
+  "source_commit": "bf91c72dd85215f1bad5e5234609a7e48ab67a85",
+  "notebook_sha256": "a89dcaf771e3ef82ab514548a9de7f41ca9a6abf3d0d27d01e60ef88e15605e4",
+  "preview_sha256": "997850cc46279eb3e4a90c43189141429916b5562ec4ab8afec67aa89bc2840f",
+  "validated_on": "2026-12-17",
+  "preview_caption": "1:1 observed-vs-predicted scatter for the best demo model (7-factor multiple regression, full-file R2 on the synthetic teste.txt input)"
+}
