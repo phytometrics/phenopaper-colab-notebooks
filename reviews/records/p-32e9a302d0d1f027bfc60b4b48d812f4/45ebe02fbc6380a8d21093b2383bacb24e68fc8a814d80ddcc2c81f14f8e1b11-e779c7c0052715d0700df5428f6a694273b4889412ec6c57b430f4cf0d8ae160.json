@@ -1,0 +1,77 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-32e9a302d0d1f027bfc60b4b48d812f4",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "45ebe02fbc6380a8d21093b2383bacb24e68fc8a814d80ddcc2c81f14f8e1b11",
+  "preview_sha256": "966469d3a960b647d843ea2926dfbc5c02827846e550d5af02b621f06159c1a8",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs support a three-image run of the pinned CLI with released weights, producing three 39-column CSVs and a summary workbook. This is not a training or paper performance reproduction. The supplied paper passages are unavailable, so correspondence to the cited methods and metrics is unverified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          7,
+          9,
+          11,
+          13,
+          15,
+          19,
+          21,
+          23,
+          26
+        ],
+        "evidence": "The code checks the commit and archive checksums, runs both CLI commands, and reads generated tables rather than hardcoding results. The saved run shows CPU only, not the claimed T4 run. Reused directories can add duplicate inputs and leave stale artifacts eligible for inspection.",
+        "change": "Use fresh per-run input and output directories. Verify that the current invocation produced every expected artifact. Provide saved T4 evidence or qualify the validation claim as CPU only.",
+        "acceptance": "Saved run output identifies the device and shows exactly three selected inputs, a newly generated 39-column CSV for each, and a newly generated workbook with three matching rows. Any claimed T4 run has its own saved evidence."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          24,
+          25
+        ],
+        "evidence": "The visible preview shows three Toy archive inputs with the same sample identifier. Sorting is deterministic but does not establish representativeness. The thumbnail compares raw inputs with predictions, not ground-truth annotations. The specimen preparation attributed to paper section 2.1 is unverified.",
+        "change": "Print the archive-relative paths, describe the sample as three views with the same identifier rather than a representative sample, and explicitly state that no ground truth is shown. Support or qualify the specimen preparation claim.",
+        "acceptance": "Saved output traces all displayed inputs to the archive, states the sampling limitation, and distinguishes raw images, model predictions, and any ground truth. Specimen preparation is supported or identified as unverified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          17,
+          19,
+          20,
+          21,
+          23,
+          24,
+          25,
+          26
+        ],
+        "evidence": "The thumbnail is a meaningful input-versus-prediction comparison. The cell 25 PNG was saved in the notebook but omitted from the review attachments after decode preflight, so it was not inspected. Pairing relies on sort order, class labels are tiny, and the source folder has a 476 suffix while the run uses 465 pixels per 0.1 mm.",
+        "change": "Match panels by image identifier and add a readable class key. Verify calibration for these inputs or label physical values as conditional on the CLI default. Document units for displayed metrics and qualify claims tied to paper sections 2.4.2 and 2.4.3 and Table 2.",
+        "acceptance": "A decodable saved figure shows matched, labeled panels and a readable prediction key. Tables identify units and distinguish verified from assumed calibration. Metric correspondence to the cited paper sections and table is supported or marked unverified."
+      }
+    ]
+  }
+}

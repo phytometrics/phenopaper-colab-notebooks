@@ -1,0 +1,90 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-845668b5bebd667d367e2f37f92142ad",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c8da02ec3a431355b3e7d0b583122f52c2adb31ddd3b7c910b4253914f28a1c2",
+  "preview_sha256": "a11a175cd5d277680ad793233d3307d0e419fdbd5661dd30006d96f32cbd57ed",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU subset run with computed metrics, not reproduction of paper performance. The tuned model scored higher on this split, but the optimizer is unseeded and fruit overlap is unchecked. The thumbnail conveys the task but has overlapping labels. Exact paper fidelity remains unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          10,
+          11,
+          12,
+          24
+        ],
+        "evidence": "The thumbnail shows one photo per class with dataset labels, not predictions. Cell 12 reports saving the input preview, but its PNG is not separately attached. The attached cell 24 PNG summarizes predictions against true labels. The thumbnail alone does not verify the displayed filenames or the stated correspondence to paper FIGURE 2.",
+        "change": "Attach a decodable cell 12 preview and list each displayed filename, dataset label, and selection rule. Describe the panel as an illustration of class coverage, not evidence of within-class representativeness.",
+        "acceptance": "Each panel can be traced to a downloaded record and its label sheet entry. The preview clearly identifies input photos and dataset annotations, and the confusion matrix remains distinct as a prediction summary."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          12,
+          20,
+          24,
+          25,
+          26
+        ],
+        "evidence": "The five-stage thumbnail is meaningful, but its title overlaps class captions. The confusion matrix distinguishes true from predicted labels, but its color scale is not labeled as image counts. The comparison omits percent units in its headers and puts unverified TABLE 5/6 values beside subset scores.",
+        "change": "Separate the thumbnail title and captions, label the matrix scale as image counts, and label score columns as percentages. Show the computed subset metrics side by side and keep sourced paper figures separate as context.",
+        "acceptance": "Thumbnail captions are legible at display size. The matrix and score table state their units, and the baseline comparison clearly distinguishes computed subset metrics from any separately sourced paper figures."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          15,
+          16,
+          18,
+          20,
+          21,
+          22,
+          23,
+          24,
+          26
+        ],
+        "evidence": "The seeded image split and train-only preprocessing support a same-split baseline, but fruit overlap is unchecked and MFO is unseeded. Cell 16 shows nine per class in each holdout, not fifteen. Cell 22 logs eight hundred evaluations, not seven hundred fifty. Baseline class metrics are clipped, and no default validation score supports the validation comparison.",
+        "change": "Seed MFO, audit overlap using sample metadata and group by fruit if needed, correct the counts, and save complete baseline and tuned metrics. Report the default validation score if comparing validation performance. Replace the pass banner with a descriptive subset result.",
+        "acceptance": "A fresh run logs the optimizer seed, split counts, fruit overlap audit and evaluation budget, and provides complete same-split metrics for both models. The conclusion describes only the observed subset result."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          13,
+          14,
+          19,
+          21,
+          25,
+          26,
+          27
+        ],
+        "evidence": "The feature matrix has the declared width, but width alone does not verify exact author-code fidelity. The pinned source and paper passages are not supplied for comparison. Cells 19 and 25 also give conflicting paper baseline values attributed to the full-scale experiment.",
+        "change": "Supply the relevant pinned author-code excerpts or a parity check and the available paper passages with section labels. Reconcile the baseline against TABLE 5/6 or remove the unverified numeric reference.",
+        "acceptance": "Exact implementation claims are traceable to supplied source evidence or narrowed to what was verified. Any paper figures are consistent and sourced, and full-scale performance remains out of scope."
+      }
+    ]
+  }
+}

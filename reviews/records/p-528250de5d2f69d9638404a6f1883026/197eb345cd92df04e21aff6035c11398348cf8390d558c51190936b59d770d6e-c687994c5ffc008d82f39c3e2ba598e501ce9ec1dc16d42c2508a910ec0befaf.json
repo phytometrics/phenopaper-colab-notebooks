@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-528250de5d2f69d9638404a6f1883026",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "197eb345cd92df04e21aff6035c11398348cf8390d558c51190936b59d770d6e",
+  "preview_sha256": "336349682e9d3822654a90069caf632f595951ed8a518711647e9cf6291ff7c8",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "Saved T4 logs and runnable code support a full split evaluation, but not the complete Table 4 match claimed. Per-class mask AP50 is absent, the paper values cannot be independently verified from the supplied evidence, and several visual captions are incorrect. Training and other baselines are outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          26,
+          27,
+          28,
+          33
+        ],
+        "evidence": "The saved log and table report computed overall mask AP and AP50 and per-class mask AP. Cell 28 explicitly leaves per-class mask AP50 blank, yet cell 33 claims agreement for those values. The supplied evidence does not include Table 4 itself.",
+        "change": "Compute per-class mask AP50 from the mask evaluator, attach the relevant Table 4 excerpt, and replace the blanket agreement claim with a comparison at the paper's displayed precision.",
+        "acceptance": "The saved run reports every claimed Table 4 metric from full split inference, and the comparison shows each verified paper value and any difference at the displayed precision."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          22,
+          26
+        ],
+        "evidence": "The recorded checkpoint digest matches the documented value, but cell 12 only prints it. A same-size file with a different digest can reach checkpoint deserialization.",
+        "change": "Require the pinned checkpoint digest to match before either script loads the checkpoint.",
+        "acceptance": "The saved run shows a successful digest check, and the code stops before deserialization if the digest differs."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          17,
+          18,
+          19,
+          20,
+          22,
+          24
+        ],
+        "evidence": "The thumbnail shows reference overlays and the attached prediction figure shows the same four patch names. These are deliberately annotation-rich examples, not a representative sample. Cells 17 and 19 swap the guard cell and complex colors relative to the visible legend. The standalone cell 20 PNG was not available for inspection.",
+        "change": "Correct the color descriptions, label the previews as annotation-rich, and include an unmodified input beside its reference and prediction. Add a reproducibly sampled example to show a more typical patch.",
+        "acceptance": "Decodable outputs show identifiable original inputs, reference annotations, and predictions for matching patches, with consistent legends and a documented selection rule."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "evidence": "The attached chart labels its units as percent and plots per-class mask AP, but cells 29 and 31 describe it as an AP50 comparison. The saved table contains no reproduced per-class AP50 values.",
+        "change": "Correct the AP caption and add a separately labeled AP50 comparison once those values are computed.",
+        "acceptance": "The saved figures and captions consistently identify the metric and units, and plotted paper and reproduction values agree with the verified comparison table."
+      }
+    ]
+  }
+}

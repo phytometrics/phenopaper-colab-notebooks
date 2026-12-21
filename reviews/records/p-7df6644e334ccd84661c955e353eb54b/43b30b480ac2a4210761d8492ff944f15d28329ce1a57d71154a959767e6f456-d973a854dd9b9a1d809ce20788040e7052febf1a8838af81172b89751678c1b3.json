@@ -1,0 +1,63 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-7df6644e334ccd84661c955e353eb54b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "43b30b480ac2a4210761d8492ff944f15d28329ce1a57d71154a959767e6f456",
+  "preview_sha256": "02cafbb7e395e3139a83f62e0feafeb61e3ee902446ababfc625caaa04e726cb",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs support real inference on both traits and agreement with archived firmness predictions. The calibration discrepancy is clipped, so the exact maximum across both splits is unverified. This is not a retraining or paper performance reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          15,
+          17,
+          21
+        ],
+        "evidence": "The saved logs show archive verification, weight loading and computed predictions. The testing discrepancy is visible, but the calibration discrepancy is clipped. The assertion checks only a looser tolerance of one hundredth.",
+        "change": "Save a short, unclipped check with both split discrepancies, their pooled maximum and the tolerance used to substantiate the published agreement claim.",
+        "acceptance": "A saved run shows both split discrepancies and the pooled maximum, which supports the stated precision, or the published claim is narrowed to the agreement actually shown."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          19,
+          21,
+          23
+        ],
+        "evidence": "The firmness thumbnail meaningfully shows measured versus predicted values, split markers and an identity line, but firmness axes omit units. The export does not specify RMSE units. The thumbnail does not verify the inline render of cell nineteen.",
+        "change": "Use documented trait units on the plots and in the table, or label them as unrecorded dataset units where provenance is unavailable. Attach a decodable inline firmness plot for review.",
+        "acceptance": "The saved firmness plot and results table disclose units or their absence, and the thumbnail still clearly distinguishes measurements, predictions and splits."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          11,
+          17,
+          21,
+          24
+        ],
+        "evidence": "The fixed archive split and separate metrics fit inference-only scope; retraining seeds, iterations and a training baseline are not required. Cell twenty-four compares a secondary SSC figure with archived firmness results and implies a paper comparison not supported by any supplied passage.",
+        "change": "Remove the cross-trait comparison and unsupported first-time claim. Separate archived firmness agreement from notebook-only SSC metrics and state that paper performance was not verified.",
+        "acceptance": "The interpretation identifies which metrics come from this run and which are recalculated from archived firmness results, with no unsupported claim of agreement with paper performance."
+      }
+    ]
+  }
+}

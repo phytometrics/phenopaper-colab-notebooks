@@ -1,0 +1,74 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-45c048f1e570d6d1f4e79635b885c1fa",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c7604e06f69dc7391d40a58835af14b2aaf143c25e49af011d0e9cd3ff39cbf6",
+  "preview_sha256": "f084e6ba68eb7e0535aa6e5e5d4faa4e66fc55bdf136a75cd1fd98853d6fdcea",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real download and computed SAMP11 crop results, not an independent rerun or paper performance reproduction. The crop is a demonstration, and segmentation training is out of scope. The notebook needs to reconcile its method descriptions with the code and substantiate claims of agreement with the author macros.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          16,
+          17,
+          22,
+          23,
+          27,
+          28,
+          29,
+          33,
+          34
+        ],
+        "evidence": "Cell 16 says top-hat filtering is exact, but cell 17 omits it. Cell 34 calls the geodesic exact geometric, but cell 23 uses axis-aligned graph steps rather than the Svensson chamfer. Thickness also differs. Clipped logs and unavailable Methods, Airspace conductance passages do not verify equivalence.",
+        "change": "Describe the operations actually run. Support retained fidelity claims with the relevant Methods, Airspace conductance passage and a same-input comparison to the pinned macros, or label the workflow an approximate demonstration without claiming equivalence.",
+        "acceptance": "Prose and code agree. An unclipped export reports whole-crop, AD and AB traits. Any retained equivalence claim has same-input reference results and stated tolerances; otherwise the notebook explicitly states that agreement was not tested."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          12,
+          13,
+          14,
+          15,
+          21,
+          25
+        ],
+        "evidence": "The thumbnail shows deposited ML labels and stomatal dots, not raw microCT as cell 14 suggests. The crop is selected for dots and qualifying veins; the preview slice is dot-centered. The cell 15 figure is recorded, but its saved PNG is not separately attached.",
+        "change": "Call the preview a deposited segmentation cross-section. Distinguish the prior model labels, deposited dot annotations and notebook-derived overlays, and state that the selected crop and slice are illustrative.",
+        "acceptance": "The preview caption and thumbnail context identify what is deposited and what the notebook derives, and explain the selection without implying representativeness of the leaf or dataset."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          25,
+          29,
+          30,
+          31,
+          33,
+          34
+        ],
+        "evidence": "The trait maps have labeled axes, but blank projected areas are not explained. The conductance plot has units and runs along the crop, while cell 30 invokes depth profiling and calls it Eq 6 despite using slice epidermal distance in cell 31. The clipped tables do not establish the full AD and AB direction check.",
+        "change": "Explain blank map regions, describe the profile as longitudinal and state the implemented formula. Show a compact AD and AB comparison for tortuosity, lateral path lengthening and conductance, separate from the direction attributed to Results, Abaxial airspace had higher gias.",
+        "acceptance": "Readers can identify blank regions, the profile axis and the formula used. The complete comparison identifies which directions the crop shows without treating them as confirmation of the paper result."
+      }
+    ]
+  }
+}

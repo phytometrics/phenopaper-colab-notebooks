@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-74c10a7f7de5a0bad5d09cdd086416bc",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1ad61c0352f9835a7b0acf0090643d88375b7fa8f8a80f75e23e2f6ce63914b9",
+  "preview_sha256": "5fe3b50c9eba69778d954baa01231e2ad122983c67e1f51c03a7e461fad555db",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs support a real one-plant trait computation from released predictions, but the interpretation contradicts the computed height and fidelity to the reference method is unverified. This is more than an execution check, not a performance reproduction. Training and segmentation inference are out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          13,
+          19,
+          22
+        ],
+        "evidence": "The saved computation and summary table report about forty-nine centimeters, while the interpretation states about twenty-seven centimeters and leaves provenance placeholders unresolved.",
+        "change": "Generate the interpretation from the computed table and populate provenance from the actual run.",
+        "acceptance": "A fresh CPU run gives matching height values in the computation, exports and interpretation, with the sample and source revision identified."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          8,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          22
+        ],
+        "evidence": "No paper passage or reference run verifies fidelity to 3D Phenotype Measurement. Units are inferred, the height search radius is changed, and area is computed only for instances passing the length and width gate. The supplied outputs do not establish that the reference uses the same area population.",
+        "change": "Provide a pinned source comparison and a same-sample check of units, eligible instances and outputs. If fidelity cannot be established, describe the notebook as an adapted demonstration and identify the unverified choices.",
+        "acceptance": "Reference evidence and a same-sample check support each retained fidelity claim, or the notebook explicitly narrows those claims and labels the unit conversion and filtering choices as assumptions or adaptations."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          11,
+          19,
+          20,
+          21
+        ],
+        "evidence": "The thumbnail usefully shows the predicted labels used as input, not manual annotations. The scatter title counts all size-gated instances, but missing area colors can hide points, and the scatter does not show the same filtered populations as the summary. The skipped saved PNG was not inspected.",
+        "change": "Show unavailable areas with a distinct marker or report the plotted subset. Explain how the plot filters differ from the table and label physical units as assumed unless verified. Attach a safely decodable copy of the skipped preview.",
+        "acceptance": "The rendered panels identify prediction provenance and unit status, and the scatter legend and counts explain which leaves are visible and how they relate to the reported summaries."
+      }
+    ]
+  }
+}

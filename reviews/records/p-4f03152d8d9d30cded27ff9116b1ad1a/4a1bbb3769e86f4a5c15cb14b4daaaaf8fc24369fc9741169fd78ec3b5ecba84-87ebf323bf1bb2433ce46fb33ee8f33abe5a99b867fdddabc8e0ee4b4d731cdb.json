@@ -1,0 +1,74 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4f03152d8d9d30cded27ff9116b1ad1a",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "4a1bbb3769e86f4a5c15cb14b4daaaaf8fc24369fc9741169fd78ec3b5ecba84",
+  "preview_sha256": "4a23a22fc960fa78a1762735ee9464ba220cbebda2a8579a2166c6fdd5c1596e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "Saved outputs support an end-to-end smoke test of the bundled CLso batch, not a reproduction of paper performance. Results are derived from endpoint responses. Tighten runtime and GUI parity claims, distinguish demo names from ground truth, and correct the spectrum labels and consensus display.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          7,
+          8,
+          9,
+          15,
+          16,
+          24,
+          26,
+          28
+        ],
+        "evidence": "The saved run shows a pinned checkout, a launched server and downstream responses. Sparse checkout limits the working tree, not the fetched objects. Caret ranges do not pin resolved dependencies, and a rerun can reuse any listener on the port. The claimed exact GUI mapping is not backed by supplied handler excerpts.",
+        "change": "Correct the download and dependency descriptions, record resolved versions, ensure requests reach the server launched from the pinned checkout, and provide the relevant GUI handler evidence or narrow the parity claim.",
+        "acceptance": "A fresh run identifies the server revision and resolved dependencies, confirms the retained batch in server state, and shows all classifier and consensus responses without clipping. Download claims match the commands, and any retained GUI parity claim is supported by pinned handlers."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          11,
+          12,
+          13,
+          31,
+          32,
+          33
+        ],
+        "evidence": "The thumbnail meaningfully shows the bundled raw spectra, and the vote plot is derived from predictions. The raw title calls the inputs infected tomato, but the notebook identifies them by demo filenames and disclaims verified ground truth. This single batch does not establish representativeness beyond the demo.",
+        "change": "Label the thumbnail and input preview as bundled CLso-named demo spectra unless authoritative sample annotations are supplied. Keep model predictions distinct from sample metadata.",
+        "acceptance": "The thumbnail and input preview identify the bundled source without implying confirmed infection, and prediction plots remain clearly labeled as outputs from this batch."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          20,
+          24,
+          26,
+          28,
+          29,
+          30,
+          32
+        ],
+        "evidence": "The vote chart compares classifiers on a common fraction scale. The PCA plot renumbers retained spectra, reusing labels from the detrended plot for different files after removal. The detrended intensity axis lacks units. The table puts consensus confidence in the CLso vote column while reporting a Healthy diagnosis.",
+        "change": "Carry original file identifiers through removal and PCA, label detrended intensity units, and report the consensus diagnosis and returned statistic separately from class vote fractions. Define the statistic from pinned code or label it as an uninterpreted server field.",
+        "acceptance": "Readers can trace every PCA point to its raw and detrended input, identify removed files, read the spectral units, and distinguish vote fractions from the consensus statistic without mistaking either for accuracy or calibrated confidence."
+      }
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-8c4897641cc52f62e005299aba86f5a3",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "dc9184794aa9297f3cb9903035725bad26ba0bc77d1bfabd5903d707abee0649",
+  "preview_sha256": "64ac2458bc149bf525b59ab99369c5c90f905338eb67fe44cd26030f4c97bf27",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes features from archived recordings, but the reflectance model does not estimate its transformation as claimed. The supplied paper evidence does not establish agreement with the reported field-species comparisons.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          18,
+          19,
+          28
+        ],
+        "evidence": "The likelihood fit uses y although the transformed response is stored as resp. The saved amplitude log shows negative infinity. The later fit uses resp, so a successful exit and exported Tukey letters do not establish that theta was estimated.",
+        "change": "Fit the transformed response in the likelihood search, use the treatment column explicitly, and fail if the search has no finite objective.",
+        "acceptance": "A fresh CPU run logs a finite optimized objective for amplitude and maximal rate, documents any boundary solution, and regenerates complete contrast tables and plot annotations."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          11,
+          13,
+          14,
+          15,
+          21
+        ],
+        "evidence": "The polarizer field includes treatment directory names, so it does not verify a single configuration. The code uses the last five observed minutes, not necessarily the last five scheduled minutes, and deduplication does not establish uniform sampling for the smoothing window.",
+        "change": "Validate configuration, CSV time units, phase coverage and sampling per recording. Align the amplitude window with the documented definition and use time-based smoothing or a validated regular grid.",
+        "acceptance": "An unclipped recording audit identifies included and excluded files, verifies their configuration and time coverage, and reports the exact windows and rate calculation used for all included recordings."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          18,
+          19,
+          22,
+          23,
+          28
+        ],
+        "evidence": "No source passage is supplied for bioRxiv v1 Methods Statistical analysis, Results, or Fig. 4. The comparison covers only three amplitude means. The computed low-light Vaccinium mean is slightly negative, while the notebook's stated reference is positive. No paper-side maximal-rate comparison is shown.",
+        "change": "Supply located preprint evidence and compare the computed amplitudes, maximal rates, and treatment contrasts where reported. Explain discrepancies and narrow the claim wherever the paper evidence is unavailable.",
+        "acceptance": "An unclipped comparison distinguishes verified agreement, discrepancies, and unavailable reference results. The conclusion claims only what the supplied evidence supports."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          13,
+          21,
+          27
+        ],
+        "evidence": "The attached preview shows normalized Vaccinium input recordings and their means. The group plots show derived measurements and statistical annotations, not predictions. Cell 21 records a saved PNG, but its output bytes were not attached for inspection. The thumbnail is a separate attachment.",
+        "change": "Attach a safely decodable export of the cell 21 output and document how the thumbnail was derived from the notebook.",
+        "acceptance": "The cell 21 output can be inspected directly and matched to the thumbnail and regenerated results. The Vaccinium preview remains clearly labeled as a single-species example."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          21,
+          27
+        ],
+        "evidence": "In the attached thumbnail and transmittance plot, treatment colors change by species while the legend shows only the first species colors. Some Tukey letters crowd the title. Treatment legends omit irradiance units, and the declared maximal-rate analysis has no comparable figure.",
+        "change": "Use a fixed treatment palette across plots, add irradiance units and annotation headroom, and provide a maximal-rate comparison plot or a clearly labeled table with rate units.",
+        "acceptance": "Regenerated plots and thumbnail have readable labels, unobstructed Tukey letters, and colors that match the legend in every group. Maximal rates are shown by species and treatment in inverse minutes."
+      }
+    ]
+  }
+}
