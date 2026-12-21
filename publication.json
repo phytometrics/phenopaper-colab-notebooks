@@ -27844,7 +27844,12 @@
         "caption": "Silhouette matching at the author-released camera: red = photo silhouette boundary (input), blue = CT mesh rendered at the released camera parameters"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-cf1cafa8d933e957dcad2b03c1ab5396/d0167ca5b97fccd471a899bbff21156529f1d3d4a1b4bed625f5f0c2ff2917d1-eee6ab7babf02aaeeb6a1585a95bef3a02e588505ff1026b18e0ceb5659431df.json",
+        "notebook_sha256": "d0167ca5b97fccd471a899bbff21156529f1d3d4a1b4bed625f5f0c2ff2917d1",
+        "preview_sha256": "e6a337d63f51dc12b253c1095bf8b898bb530e84125ccc159c0aaa4e24c060f2"
+      }
     }
   ]
 }
