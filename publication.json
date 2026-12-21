@@ -28099,6 +28099,38 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-d40a4617dca3c6cc0510f9aa2e54e63f",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Sinking towards destiny: High throughput measurement of phytoplankton sinking rates through time-resolved fluorescence plate spectroscopy.",
+      "journal": "PloS one",
+      "authors": [
+        "Bannon CC, Campbell DA."
+      ],
+      "doi": "10.1371/journal.pone.0185166",
+      "compute": "CPU",
+      "validated_on": "2026-12-22",
+      "demonstration": "Runs the authors' corrected SinkWORX R pipeline end to end on their own published example (paper Fig 4, C. radiatus, one 24-well plate): raw SpectraMax import, well database rebuild, segmented-regression sinking rates in m d-1; the rebuilt database and the overlapping reference well match the authors' bundled outputs exactly, but this is one example, not the paper's full species-by-phase statistics.",
+      "semantic_tags": [
+        "modality:microscopy",
+        "modality:spectroscopy"
+      ],
+      "preview": {
+        "alt": "Scaled sinking profiles (sqrt scaled RFU x 3.8 mm) for the three replicate wells with per-well segmented-regression fits: fast phase forced through the 3.8 mm intercept (solid) and slow phase after the breakpoint (dashed), reproducing the construction of paper Fig 4B",
+        "caption": "Scaled sinking profiles (sqrt scaled RFU x 3.8 mm) for the three replicate wells with per-well segmented-regression fits: fast phase forced through the 3.8 mm intercept (solid) and slow phase after the breakpoint (dashed), reproducing the construction of paper Fig 4B"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
