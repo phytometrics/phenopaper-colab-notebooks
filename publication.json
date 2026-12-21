@@ -16998,52 +16998,6 @@
       }
     },
     {
-      "public_id": "p-0b2abe7b96bc135697b6921d84cf8eea",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.18.34",
-        "model": "spark-local/GLM-5.3-Flash-EXL3",
-        "parameters": {
-          "variant": "high",
-          "reasoning_effort": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "From Pixels to Diagnosis: Implementing and Evaluating a CNN Model for Tomato Leaf Disease Detection",
-      "journal": "Information",
-      "authors": [
-        "Zamir Osmenaj",
-        "Evgenia-Maria Tseliki",
-        "Sofia H. Kapellaki",
-        "George Tselikis",
-        "Nikolaos D. Tselikas"
-      ],
-      "doi": "10.3390/info16030231",
-      "compute": "CPU",
-      "validated_on": "2026-10-31",
-      "demonstration": "Loaded the authors' released custom CNN checkpoint and ran their documented 224x224/255 preprocessing over the entire 1100-image 80-10-10 test split on CPU, measuring 96.00% accuracy and 12.54% loss (paper Table 1: 96.00%/12.54%); VGG/ensemble training and the Greek-garden experiments are out of scope.",
-      "semantic_tags": [
-        "crop:tomato",
-        "environment:field",
-        "organ:leaf",
-        "task:classification",
-        "task:stress_disease",
-        "trait:disease_symptoms"
-      ],
-      "preview": {
-        "alt": "Deterministic test samples per class with ground-truth label vs model prediction and confidence (green correct, red wrong)",
-        "caption": "Deterministic test samples per class with ground-truth label vs model prediction and confidence (green correct, red wrong)"
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-0b2abe7b96bc135697b6921d84cf8eea/a002a71f7c3a0d832c1ae1710e379b9e8a2d968ecd8dc94603c63b158e612602-7385fb2ee817c3c607f22a7d426ea166e9e7849d488463b4573f19be8733fc00.json",
-        "notebook_sha256": "a002a71f7c3a0d832c1ae1710e379b9e8a2d968ecd8dc94603c63b158e612602",
-        "preview_sha256": "a0312de6fe26f535268ec5d93621030a121a39914141129f90530b130347e830"
-      }
-    },
-    {
       "public_id": "p-b98b5bc808db6c428bed118ff03e16c5",
       "generation": {
         "harness": "OpenCode",
@@ -27075,6 +27029,54 @@
         "preview_sha256": "7489cca8e5bdb5509a21e088f5a34dd94c1c28c9ae1bbc62611cb593138f8493",
         "revision_notes": "archive/p-04ca851111a51eb295bbbbc1d7977147/README.md#revision-9e8b18daf832",
         "initial_notebook_path": "archive/p-04ca851111a51eb295bbbbc1d7977147/initial.ipynb"
+      }
+    },
+    {
+      "public_id": "p-0b2abe7b96bc135697b6921d84cf8eea",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash-EXL3",
+        "parameters": {
+          "variant": "high",
+          "reasoning_effort": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "From Pixels to Diagnosis: Implementing and Evaluating a CNN Model for Tomato Leaf Disease Detection",
+      "journal": "Information",
+      "authors": [
+        "Zamir Osmenaj",
+        "Evgenia-Maria Tseliki",
+        "Sofia H. Kapellaki",
+        "George Tselikis",
+        "Nikolaos D. Tselikas"
+      ],
+      "doi": "10.3390/info16030231",
+      "compute": "CPU",
+      "validated_on": "2026-12-18",
+      "demonstration": "Evaluates the released CNN checkpoint on 1,100 tomato leaf test images from the author repository in Colab. Reports accuracy and cross-entropy in nats. Training and equivalence to the paper protocol are outside this demonstration.",
+      "semantic_tags": [
+        "crop:tomato",
+        "environment:field",
+        "organ:leaf",
+        "task:classification",
+        "task:stress_disease",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "Tomato leaf examples from Zamir Osmenaj's repository: one test image per class with its reference label, CNN prediction and confidence.",
+        "caption": "Tomato leaf examples from Zamir Osmenaj's repository: one test image per class with its reference label, CNN prediction and confidence."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-0b2abe7b96bc135697b6921d84cf8eea/d17a749064b62d29408e8a92484e1eea19d9e2d2a344d81be2426d5521b476db-3ff1755fdf368e13f75995fac11c7edd69ed9a485b34cc8ee4d0d8532a7c55ec.json",
+        "notebook_sha256": "d17a749064b62d29408e8a92484e1eea19d9e2d2a344d81be2426d5521b476db",
+        "preview_sha256": "a0312de6fe26f535268ec5d93621030a121a39914141129f90530b130347e830",
+        "revision_notes": "archive/p-0b2abe7b96bc135697b6921d84cf8eea/README.md#revision-d17a749064b6",
+        "initial_notebook_path": "archive/p-0b2abe7b96bc135697b6921d84cf8eea/initial.ipynb"
       }
     }
   ]
