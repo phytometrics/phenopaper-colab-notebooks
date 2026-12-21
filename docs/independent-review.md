@@ -230,7 +230,9 @@ release. When none can be offered, the scheduled handoff can still export
 completed first reviews.
 
 The Mac LaunchAgent `com.phenopaper.colab-review-handoff` runs the export every
-20 minutes in the login session. Inspect its last exit code with
+5 minutes in the login session with a maximum of 200 first reviews per batch.
+Counts in the README cover public records only. Each current notebook appears once.
+The pass total combines first-review passes and published revisions that passed re-review. Inspect its last exit code with
 `launchctl print "gui/$(id -u)/com.phenopaper.colab-review-handoff"`.
 Its output and error logs live in `~/.local/share/phenopaper-colab-review-handoff/`.
 

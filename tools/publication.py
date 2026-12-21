@@ -463,9 +463,9 @@ def sync_catalog(data: dict, check: bool = False) -> None:
 
 
 REVIEW_LABELS = {
-    "unreviewed": "未レビュー / Not yet reviewed",
-    "pass": "レビュー通過 / Review passed",
-    "revised": "レビュー後改訂 / Revised after review",
+    "unreviewed": "レビュー記録未公開 / No published review",
+    "pass": "初回合格 / Passed on first review",
+    "revised": "改訂後に再レビュー合格 / Passed after revision",
     "revise": "要改訂 / Revision requested",
     "insufficient_evidence": "根拠不足 / Insufficient evidence",
 }
@@ -519,17 +519,21 @@ def render_notebook_index(data: dict, reviews: dict[str, tuple[str, str]], *, in
         "",
         "### Review status",
         "",
+        f"**レビュー結果公開済み / Published reviews**　{len(reviews):,} / {count:,} "
+        f"({len(reviews) / count if count else 0:.1%})　·　"
+        f"**合格合計 / Passed**　{counts['pass'] + counts['revised']:,}",
+        "",
         "| Current notebook status / 公開版のレビュー状態 | Count / 件数 |",
         "| --- | ---: |",
         *(f"| {label} | {counts[status]:,} |" for status, label in REVIEW_LABELS.items()),
         "",
-        "Each status refers to the current public version. **Revised after review** opens the revision notes and the passed re-review.",
-        "**レビュー後改訂**から、公開版の変更内容と再レビュー結果を確認できます。",
+        "各Notebookは公開中の版で1回だけ集計します。記録未公開には審査中・公開待ちも含みます。"
+        "要改訂のまま修正作業が進んでいる場合があります。改訂後の合格件数は初回合格と分けています。",
+        "",
+        "Each notebook counts once. Pending reviews and unpublished results appear under **No published review**. "
+        "A revision in progress keeps its published status. Open **Passed after revision** for change notes and the re-review.",
         "",
         "### Notebook index",
-        "",
-        "No matching public review is recorded for notebooks labeled **Not yet reviewed**. "
-        "**未レビュー**は、公開中の版に対応するレビュー記録がない状態です。",
         "",
         *(["<details>",
         f"<summary>Browse all {count} AI-verified notebooks alphabetically</summary>",
