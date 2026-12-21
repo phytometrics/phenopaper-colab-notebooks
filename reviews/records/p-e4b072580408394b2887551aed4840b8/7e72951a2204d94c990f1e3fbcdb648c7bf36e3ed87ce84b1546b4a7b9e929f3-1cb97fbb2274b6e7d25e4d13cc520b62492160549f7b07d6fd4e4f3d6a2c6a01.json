@@ -1,0 +1,77 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-e4b072580408394b2887551aed4840b8",
+  "source_commit": "d0161a969c85edc7aa9b62ca83499a48b9d8bc2e",
+  "notebook_sha256": "7e72951a2204d94c990f1e3fbcdb648c7bf36e3ed87ce84b1546b4a7b9e929f3",
+  "preview_sha256": "2043857576e7acd85bda0502cba717c695ab33c7e184fa04d803c9c790dc34d1",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved logs support a real Octave run of the pinned repository example, not oak-tree performance reproduction. The run reports reaching the target area, but does not independently verify non-intersection. The notebook cites Section 2.6 and Data accessibility, but those passages were not supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          15,
+          22
+        ],
+        "evidence": "The runner computes and exports geometry, and the saved log reports just over ten square meters of accepted leaves. Neither the log nor the clipped metrics output reports independent intersection checks or tests the claimed size and orientation distributions.",
+        "change": "Check the exported geometry for leaf-to-leaf and leaf-to-cylinder intersections. Report the area tolerance and either test the distribution claims or limit the text to what the run measured.",
+        "acceptance": "Unclipped output reports mesh area against a stated tolerance and zero prohibited intersections under documented contact rules. Distribution claims are supported by saved checks or removed."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          6,
+          7,
+          18,
+          19,
+          22
+        ],
+        "evidence": "Cell 7 verifies the OBJ against an expected digest but only prints the PNG digest. Cell 22 says the counts differ, although cell 19 reports matching counts. The cited Section 2.6 and Data accessibility passages were not supplied.",
+        "change": "Correct the checksum and count descriptions. Supply the cited paper passages or limit the reproduction claim to the pinned repository example.",
+        "acceptance": "The narrative matches the saved checks and comparison, distinguishes changed placements from matching counts, and makes no unverified claim of paper fidelity."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          11,
+          17,
+          21
+        ],
+        "evidence": "The attached input preview shows the synthetic QSM, the thumbnail depicts the insertion result, and the attached reference is identified as the authors' render, not an annotation. No decodable attachment is identified as the saved cell 17 result, so the thumbnail does not verify that output.",
+        "change": "Attach a safely decodable copy of the saved result and document how the thumbnail was derived. Keep the synthetic input, generated leaves, and author reference explicitly distinguished.",
+        "acceptance": "The result image can be inspected and traced to the run, and the thumbnail is traceable to that image. If the saved PNG was omitted, identify it as omitted rather than missing."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          17,
+          19,
+          21
+        ],
+        "evidence": "The preview and result thumbnail use matching views and meter labels, but depth-axis labels and ticks overlap in the top views. The author render uses a different view, and the saved numerical comparison is clipped.",
+        "change": "Use a clean planar top view, retain matched scales for input and result, and save the complete labeled MATLAB and Octave comparison.",
+        "acceptance": "Input and result are legible at notebook and thumbnail sizes, with readable units and comparable views. The complete comparison identifies both runs and labels spatial extents in meters."
+      }
+    ]
+  }
+}
