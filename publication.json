@@ -27929,6 +27929,40 @@
         "notebook_sha256": "bf4405b08b5e005fa21b6332f805ca13dac41c65c2123a6eedac081d596d4fa3",
         "preview_sha256": "dba72311acd01e1764dd53cf1085f4caa3c309c005623295132c3c909843029a"
       }
+    },
+    {
+      "public_id": "p-76a1c461b8400787e2219a136d828a14",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "MowJoe: a method for automated-high throughput dissected leaf phenotyping.",
+      "journal": "Plant methods",
+      "authors": [
+        "Failmezger H, Lempe J, Khadem N, Cartolano M, Tsiantis M, Tresch A."
+      ],
+      "doi": "10.1186/s13007-018-0290-y",
+      "compute": "CPU",
+      "validated_on": "2026-12-21",
+      "demonstration": "Runs the authors' unmodified MATLAB MowJoe pipeline under GNU Octave on Colab CPU on one raw 600-dpi leaf scan (Nz_001) with documented host-API shims; binarization matches the authors' published mask exactly and the leaflet partition at 99.3%, with small documented skeleton divergences on one leaflet.",
+      "semantic_tags": [
+        "organ:leaf",
+        "task:object_detection",
+        "task:skeletonization",
+        "trait:leaf_traits"
+      ],
+      "preview": {
+        "alt": "Nz_001 leaf scan with our Octave-run binary outline overlay (left), our labeled leaflet partition (middle), and the authors' MATLAB reference partition (right)",
+        "caption": "Nz_001 leaf scan with our Octave-run binary outline overlay (left), our labeled leaflet partition (middle), and the authors' MATLAB reference partition (right)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
