@@ -1,0 +1,100 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-40af28901ccb9acf8437d9f57bdd55c4",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "22bcd6bf0a3e7a23c70a0bb0ed1ea1e6eb4e66f7c461fc827212fb0d580cfe1d",
+  "preview_sha256": "6ec2898aa76f02989f0885fcf44b4a32f302e8b885dc9e3bd5d46a290b15baf5",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a full run of the released QC script, not exact reproduction of Technical Validation. The run flags two hundred four boxes and recovers every released flagged image plus one. The split audit counts class metadata as membership, the annotation check was skipped, and training is out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          8,
+          10,
+          34,
+          35,
+          36,
+          38,
+          39
+        ],
+        "evidence": "Cell 36 counts every text file as a split member, including classes.txt. This inflates released denominators and can manufacture cross split duplicates. Cell 34 reimplements the split; exact equivalence to the author script is not demonstrated.",
+        "change": "Use validated image stems for released membership, report unmatched and duplicate stems explicitly, and verify the split against the pinned author script using the same ordered inputs.",
+        "acceptance": "A fresh run reports corrected counts, overlaps and duplicate stems. It demonstrates equivalent split behavior or labels the run as an adaptation and does not claim exact membership recovery."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          10,
+          14,
+          29,
+          30,
+          31,
+          32,
+          39
+        ],
+        "evidence": "The saved run skips agreement. The VOC search covers the extracted code and label archives, not the image archive inventory, so the broad public release blocker is not established by that search. Cell 39 describes a format check that did not run.",
+        "change": "Inventory annotation formats across the pinned archives and distinguish a format conversion check from the independent rounds required by Technical Validation.",
+        "acceptance": "The saved summary explicitly marks agreement as skipped if independent rounds are unavailable, and any format check is reported only if it actually runs."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          21,
+          24,
+          25,
+          26,
+          28,
+          39
+        ],
+        "evidence": "The run computes QC counts and released list overlap, but no Technical Validation passage was supplied to verify the transcribed paper counts, thresholds or class correspondence.",
+        "change": "Supply the relevant Technical Validation passage with a locator, or mark the paper comparison unverified and limit the confirmed comparison to the released artifacts.",
+        "acceptance": "Paper references are traceable to the supplied passage or explicitly unverified. Box counts and flagged image membership remain distinct."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          16,
+          19,
+          20,
+          24,
+          28
+        ],
+        "evidence": "The supplied thumbnail shows two released ground truth overlays, not predictions or QC decisions. Cell 20 has a saved figure placeholder; the skipped PNG was not inspected. The visible examples do not show what the QC screen flagged.",
+        "change": "Attach decodable notebook outputs with release member IDs and show a reproducibly selected flagged crop and a passing comparison crop.",
+        "acceptance": "The attached panels can be traced to released inputs and the generated QC report. Captions distinguish input pixels, released annotation boxes and QC decisions, and explain sample selection."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          24,
+          25,
+          26,
+          28,
+          36,
+          38
+        ],
+        "evidence": "The paper comparison omits maturity zero even though the reproduced report includes flagged boxes for it. The thumbnail conveys the annotation task, not the QC outcome, and split percentages use contaminated denominators.",
+        "change": "Show all released QC classes, mark missing paper counterparts, label box and image counts separately, and update split proportions after excluding metadata. Use a QC example in the thumbnail.",
+        "acceptance": "The comparison reconciles displayed class counts with the reproduced total, does not imply class equivalence without evidence, and states the corrected split denominator. The thumbnail distinguishes annotations from QC decisions."
+      }
+    ]
+  }
+}

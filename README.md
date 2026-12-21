@@ -37,10 +37,10 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 
 | Current notebook status / 公開版のレビュー状態 | Count / 件数 |
 | --- | ---: |
-| 未レビュー / Not yet reviewed | 242 |
+| 未レビュー / Not yet reviewed | 202 |
 | レビュー通過 / Review passed | 0 |
 | レビュー後改訂 / Revised after review | 8 |
-| 要改訂 / Revision requested | 410 |
+| 要改訂 / Revision requested | 450 |
 | 根拠不足 / Insufficient evidence | 0 |
 
 Each status refers to the current public version. **Revised after review** opens the revision notes and the passed re-review.

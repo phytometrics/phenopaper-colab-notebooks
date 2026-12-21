@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-db90fe39eb1b5f45e23f18ba807d0fdb",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "5ad52be7b662e7a34bec7304acb19130736879ae7853a25179d85206b733580a",
+  "preview_sha256": "bdb5f18e6f69ad39eb7082c89617ebf8a593d1bfa9f59174c9d1bbe349d66bd1",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real twenty-five-epoch detector run on ADD256, not reproduction of the full-budget result. The test score is computed, but metric defects and unverified recipe parity limit the comparison. The supplied thumbnail and test overlay are visible; the paper passages were not supplied.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          28,
+          29,
+          31
+        ],
+        "evidence": "The attached overlay distinguishes yellow annotations from blue predictions, but the figure itself does not say that the display score cutoff is zero point zero four and the evaluation cutoff is zero point five. Thin blue boxes are hard to read at the supplied size.",
+        "change": "Save a legible overlay using the evaluation cutoff, or show both cutoffs side by side with a legend and consistent styling.",
+        "acceptance": "An attached, readable figure identifies the test patches, ground truth, predictions, and score cutoff, and makes clear which predictions enter the reported metric."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          18,
+          19,
+          24,
+          25,
+          31
+        ],
+        "evidence": "With no predictions, the metric counts no false negatives even when annotated apples are present. It can also count multiple predictions matched to one apple as true positives. The saved test true positives plus false negatives total two hundred fifty-five, fewer than the two hundred sixty-seven annotations.",
+        "change": "Verify the legacy implementation against the pinned author source, label its score as legacy, and add a one-to-one metric that counts all unmatched annotations. Keep the author reference separate from corrected scores unless it can be rescored.",
+        "acceptance": "Saved tests cover empty predictions and duplicate matches. A fresh test output reports the legacy and corrected counts and scores separately, with corrected true positives plus false negatives equal to the annotation total."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          10,
+          11,
+          12,
+          13,
+          20,
+          21,
+          24,
+          32
+        ],
+        "evidence": "The split generator is seeded, but Albumentations has no explicit seed and validation shares the stochastic training transform. The port accumulates undivided losses. Without Section 2.1.1, Table 1, or the cited author notebook excerpts, exact recipe parity and attribution of the score gap to fewer epochs are not established.",
+        "change": "Verify augmentation, split handling, and gradient accumulation against the pinned recipe. Control or disclose augmentation randomness, document deviations, cite the source of the reference score, and remove the unsupported explanation for the gap.",
+        "acceptance": "The candidate includes source excerpts supporting its claims, documents seeds and validation behavior, and saves fresh training and test outputs after any recipe changes. The full-budget score is labeled as a reference, not a result reproduced by this run."
+      }
+    ]
+  }
+}

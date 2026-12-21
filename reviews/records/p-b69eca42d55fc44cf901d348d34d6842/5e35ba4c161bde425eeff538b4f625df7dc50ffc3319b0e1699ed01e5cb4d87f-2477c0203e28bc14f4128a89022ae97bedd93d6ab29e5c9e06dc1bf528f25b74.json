@@ -1,0 +1,81 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b69eca42d55fc44cf901d348d34d6842",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "5e35ba4c161bde425eeff538b4f625df7dc50ffc3319b0e1699ed01e5cb4d87f",
+  "preview_sha256": "77c41677cac6ded6b2975fbc5f7ea106731c42f3147b815f004c23915ac3e901",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a data-driven three-site run, not verified reproduction of Fig. 3 or Fig. 7. Download fallback, timestamp pairing, and plot comparisons need revision. The thumbnail conveys the seasonal analysis, but the standalone seasonal PNG was not attached and paper passages were not supplied. No model training is in scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          8,
+          10
+        ],
+        "evidence": "Saved logs report CRC-checked extraction, but directory parsing runs before the fallback handler. The range reader reads the response body before checking whether the server honored the byte range, and callers ignore the status.",
+        "change": "Validate the partial-response status, byte range, and length. Route directory and member failures to the verified full download, selecting members from the local archive in that path.",
+        "acceptance": "Fresh-run logs show the range path and a forced no-range path extracting the same expected focal-site files and reaching the metric computation."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          21,
+          22,
+          26,
+          32
+        ],
+        "evidence": "Cell 14 assigns VPD by row index rather than joining on solar time and averages sap sensors before masking sentinels. Cell 22 checks a joint validity mask but builds AREA polygons from independently filtered series, which can pair different hours.",
+        "change": "Verify source timestamp alignment or join by solar timestamp, handle sensor sentinels before averaging, and build polygons from jointly valid hourly pairs. Document and quantify any departure from the pinned implementation for Section 2.2.",
+        "acceptance": "Tests cover shifted timestamps, mixed valid and sentinel sensors, and staggered missing values. A fresh run exports both daily metrics for all three sites and reports usable-day counts and the impact of corrections."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          15,
+          16,
+          17,
+          18
+        ],
+        "evidence": "The input PNG is traceable to FRA_PUE, but cell 16 selects from trailing VPD counts and plots forward without checking joint coverage. Cell 18 selects the first paired observation, not the first complete day. Hour colors annotate observations, not predictions.",
+        "change": "Select the first qualifying forward window using jointly valid hours and the first day with complete paired observations. Label both previews as single-site illustrations rather than representative samples of all three sites.",
+        "acceptance": "Regenerated PNGs and saved coverage counts show that both examples meet their stated selection rules and distinguish input observations from derived summaries."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          17,
+          18,
+          27,
+          28,
+          29,
+          30,
+          33
+        ],
+        "evidence": "Cell 30 averages AREA and SLOPE R squared in its bars although the table separates them. Cell 18 does not close the mean loop; cell 30 closes only the sparse curves. Cell 28's standalone PNG was present but not attached. The thumbnail is informative but cannot establish Fig. 3 fidelity.",
+        "change": "Plot metric-specific R squared and paired-day counts, justify or remove the threshold line, and close loops consistently or label them as open traces. Attach the seasonal output separately and verify units against source metadata and the paper.",
+        "acceptance": "Decodable plots show legible units and labels. Fig. 7 bars match the metric-specific table. Supplied Fig. 3 and Section 3.3 evidence supports a like-for-like comparison, or the claims are narrowed to style demonstrations with pooled and annual statistics distinguished."
+      }
+    ]
+  }
+}

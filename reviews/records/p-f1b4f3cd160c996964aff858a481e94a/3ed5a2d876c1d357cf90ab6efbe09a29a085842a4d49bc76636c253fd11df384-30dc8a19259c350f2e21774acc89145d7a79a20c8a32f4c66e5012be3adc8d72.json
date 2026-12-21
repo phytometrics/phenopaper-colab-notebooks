@@ -1,0 +1,93 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f1b4f3cd160c996964aff858a481e94a",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "3ed5a2d876c1d357cf90ab6efbe09a29a085842a4d49bc76636c253fd11df384",
+  "preview_sha256": "b8d55384fc4d9b26efd9101fec8c373db355cc895b6b09f50fadecd164237971",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs support an inference-only run that classified all 230 repository images as rotten, yielding 23.9 percent accuracy. This is a reported mismatch, not a performance reproduction. The supplied evidence does not independently establish author-script parity or confirm the paper comparison.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          10,
+          11
+        ],
+        "evidence": "The saved run reports new downloads, but reruns skip verification for existing files and still count them as verified.",
+        "change": "Check the size and pinned blob digest of every input, including cached files, before inference.",
+        "acceptance": "Fresh and cached runs report 230 verified inputs. A modified cached image is rejected or replaced and verified before inference."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          14,
+          15,
+          17,
+          18,
+          19,
+          21,
+          28
+        ],
+        "evidence": "The model download is pinned, but no pinned script excerpt or parity run verifies the verbatim claim. The scored path uses a compatibility loader and batching. No paper passage substantiates the quoted metrics or the claim that the positive class is unspecified.",
+        "change": "Supply pinned source and a parity check, or narrow the claim to the implemented pipeline. Supply the paper passage for the comparison or mark the quoted values and positive-class convention as unverified.",
+        "acceptance": "The claims match the supplied evidence. Any retained parity claim is supported by saved author-script and notebook scores and labels for matching inputs. Any retained paper comparison is sourced or explicitly provisional."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          19,
+          21
+        ],
+        "evidence": "Observed metrics are computed from predictions, but the constant prediction makes the MCC denominator zero. The primary metric table prints nan and emits a runtime warning.",
+        "change": "Handle a zero MCC denominator explicitly and state the reporting convention in both metric tables.",
+        "acceptance": "A saved rerun explains the primary MCC as undefined or applies a documented convention without a divide warning, while preserving the confusion counts."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          12,
+          13,
+          22,
+          23,
+          28
+        ],
+        "evidence": "The attached preview shows three sorted examples per repository class, labeled as references rather than predictions. Matching class counts do not establish that these files are the independent set described in Section 2.2. The thumbnail shows a prediction grid, but no separate cell 23 PNG was available for inspection.",
+        "change": "Provide the Section 2.2 passage and evidence linking the repository files to that set, or label them only as the repository test set. Attach a readable cell 23 export and identify the examples as illustrative.",
+        "acceptance": "Dataset identity is documented or appropriately qualified. The cell 23 export visibly distinguishes original inputs, directory labels, and model outputs, without implying the examples represent class prevalence."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          17,
+          22,
+          23,
+          25
+        ],
+        "evidence": "The attached heatmap clearly labels true and predicted classes and shows counts. In the attached histogram, the threshold of 0.5 compresses the scores near 0.0015 until the distributions are unreadable. The meaningful thumbnail repeats the first two sound examples and has tiny annotations.",
+        "change": "Use shared histogram bins and a zoomed score view alongside threshold context. Deduplicate prediction examples, print scores with more precision, and enlarge thumbnail labels.",
+        "acceptance": "The saved plot makes both class distributions legible on a shared score scale and separately shows their relation to the threshold. The thumbnail is readable at display size and does not repeat inputs."
+      }
+    ]
+  }
+}

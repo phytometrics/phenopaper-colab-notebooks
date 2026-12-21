@@ -1,0 +1,67 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-61f25e176f25878b149b71125d03bb03",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "7dd18f64c253e6477eceb26b249fefb145b6a30316625449597eae75dced1316",
+  "preview_sha256": "e7351743ce9c046380bf2ee5a3075437c6b0a7af988547b73192c78558553afe",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and runnable code support archive verification, annotation recounting, sampled box comparison, and split generation. The CSV hardcodes its measured split, paper attribution is unverified, and the notebook overlay PNG was not viewable. No detector performance is claimed.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          29,
+          30,
+          33,
+          35
+        ],
+        "evidence": "Cell 30 prints generated image and label counts, but cell 33 hardcodes the measured split instead of reading those counts. The saved values agree, but the export would still report the expected split if membership changed.",
+        "change": "Derive the exported split counts from generated files and validate image and label pairing, disjoint membership, and full coverage against the archive.",
+        "acceptance": "A fresh run shows seed 42, measured counts of 416 train, 52 validation, and 52 test images, passing membership checks, and a CSV populated from those measurements."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          17,
+          20,
+          21,
+          33,
+          35
+        ],
+        "evidence": "The recount is computed, but no paper passages or section labels were supplied. The paper claim column blends source expectations with archive and later tooling results, so matching values do not establish which claims the paper actually makes.",
+        "change": "Separate paper claims, archive measurements, and quick start expectations. Provide the relevant paper passages with section labels for claims retained as paper claims.",
+        "acceptance": "Each retained paper claim is supported by a supplied passage with its section label. Archive and tooling results are attributed separately."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          11,
+          12,
+          14,
+          15,
+          16
+        ],
+        "evidence": "The attached raw previews are traceable to sorted archive filenames but share one resolution and similar lighting. The thumbnail shows a labeled ground truth overlay, not predictions. The cell 15 overlay PNG was not viewable; its render log and save call are not a visual check.",
+        "change": "Attach a safely decodable cell 15 render and state the limits of the sample selection. Show additional archive examples if claiming coverage across capture or lighting conditions.",
+        "acceptance": "The attached render lets a reviewer check VOC box placement against the named raw input and distinguish class and difficult markings. Sample coverage is either demonstrated or explicitly limited."
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-378c307fa0acccd359ef9c4c7aae2faf",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1e0c8d62f642f30f0afec5ebfb3f7144c55385e32299d6eb364f4f650f46efca",
+  "preview_sha256": "aeee34896775e0cf1c0dfb975d33dff7aa7aacbd8db5823f84815f2881bcf738",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and figures support a T4 design and rendering demonstration, but do not establish that all ten renders were generated in the same run or that GripGen applied the claimed cutouts and scaling. The notebook cites Sections III-A and III-B, but no paper passages were supplied to verify that mapping. No model training or harvesting performance is claimed within scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          18,
+          20,
+          24
+        ],
+        "evidence": "The setup seeds the render output directory with the author reference and reuses that path on rerun. The clipped log and wildcard count do not prove all ten files are fresh. The summary hardcodes the opening range, and a missing GPU enable message does not stop the run.",
+        "change": "Download the reference directly to a separate directory and verify it against the pinned source. Start with an empty render directory, propagate Blender Python errors, require a confirmed T4 Cycles device, and derive the opening list from validated outputs.",
+        "acceptance": "A clean run and a rerun both record the T4 device and list exactly ten newly written, decodable frames at the expected openings and scene resolution. The reference stays unchanged and never enters the render directory."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          11,
+          12,
+          13,
+          14,
+          25
+        ],
+        "evidence": "The saved inventory reports fifteen meshes in each format, versus roughly twenty-four expected per format in the prose. The clipped log and inventory do not verify the cutouts or the stated pad scaling against the reference design. The supplied record also lacks the cited Section III-A and III-B passages.",
+        "change": "Use a fresh GripGen output directory, reconcile the expected inventory with the pinned script, and check exported geometry for the claimed cutouts. Compare pad dimensions against the reference scale with documented units and rounding. Supply the cited paper passages or qualify the paper mapping.",
+        "acceptance": "Saved outputs show a complete, reconciled inventory, matching STL and OBJ part names, and geometry and dimension checks that support the stated claims. Any retained paper mapping is supported by the cited passages."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          6,
+          9,
+          10,
+          20,
+          21,
+          22
+        ],
+        "evidence": "The attached sweep samples both endpoints and two interior openings. The author reference is labeled, and the sweep is presented as simulated output, not annotations or model predictions. The thumbnail shows a comparison, but cannot establish fresh generation. The skipped saved PNG was not inspected.",
+        "change": "Tie displayed frames to the fresh render manifest and the reference panel to the pinned source. Re-export the skipped saved figure as a decodable attachment.",
+        "acceptance": "Attached figures are viewable, with the author reference and generated frames traceable to separate files. The opening labels agree with the fresh run manifest, and the thumbnail is identified as a simulated comparison."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          14,
+          16,
+          21,
+          22
+        ],
+        "evidence": "The attached pad plot has crowded labels, no labeled z axis, and fixed bounds that do not frame the mesh. The sweep labels give openings in millimeters and the thumbnail shows a useful comparison, but the pixel error silently resizes the reference and the prose calls the result small without a criterion.",
+        "change": "Fit the pad axes to the mesh and label all three axes with verified units. Report both native image sizes and disclose any resampling. Treat the error as descriptive unless a tolerance is justified.",
+        "acceptance": "The full pad is visible with readable axes and consistent dimensions. The comparison reports source sizes, alignment or resampling, and error units without implying an unsupported match threshold."
+      }
+    ]
+  }
+}

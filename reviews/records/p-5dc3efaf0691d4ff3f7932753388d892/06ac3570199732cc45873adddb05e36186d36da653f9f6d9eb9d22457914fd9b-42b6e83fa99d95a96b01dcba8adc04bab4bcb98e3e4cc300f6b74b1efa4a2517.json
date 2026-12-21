@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-5dc3efaf0691d4ff3f7932753388d892",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "06ac3570199732cc45873adddb05e36186d36da653f9f6d9eb9d22457914fd9b",
+  "preview_sha256": "0488bf85e887b227a81fdcf96d10661599ca54f68368a2670bc8c28c48c1be4d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support the one-scan demo, not paper performance. The code computes results from downloaded data. Revise the thumbnail, map legend, baseline, and metric reporting. Paper passages and pinned source excerpts were not supplied, so fidelity to the paper and author tooling is not independently verified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          0,
+          5,
+          6,
+          7,
+          8,
+          10,
+          18
+        ],
+        "evidence": "The thumbnail and prediction map show the selected scan, not a representative dataset sample. The saved mask definition supports the class names, but paper Sections 3–4, Tables 1 and 2, and the pinned reader were not supplied. No separate preview PNG from cell 10 was attached; that does not establish a missing notebook output.",
+        "change": "Supply the relevant paper and pinned reader excerpts and attach a decodable preview from cell 10. Identify the scan as a single example, not a dataset-wide sample.",
+        "acceptance": "The supplied excerpts substantiate the scan and annotation provenance, and a viewable cell 10 preview distinguishes the input from the dataset annotation."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          14,
+          18
+        ],
+        "evidence": "The spectra plot labels wavelength and reflectance units and compares both classes. The thumbnail titles collide, and the reference versus prediction figure has no color legend of its own.",
+        "change": "Shorten or wrap the thumbnail titles and add a shared class-color legend to the reference and prediction panels.",
+        "acceptance": "The thumbnail is legible at its published size, and the map figure identifies both panels and both colors without relying on another figure."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "evidence": "The seeded stratified split and one hundred trees suit a one-scan demo, and the adjacent-pixel limitation is disclosed. There is no baseline. Scan agreement includes training pixels but is not labeled in-sample, and the export places accuracy in the F1 column. The clipped report is not needed to recover per-class metrics shown in the table.",
+        "change": "Score a training-set majority-class baseline on the same held-out split. Label scan agreement as including training pixels, and export accuracy under its own metric name. Supply pinned selector and model-map excerpts for the claimed adaptation.",
+        "acceptance": "Saved outputs compare the forest and baseline on identical held-out pixels, separate descriptive scan agreement from held-out metrics, and report accuracy separately from F1. Supplied source excerpts support the claimed selector and model-map correspondence."
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-7516120ffdbb96b635da0d88bf46d6b8",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "e309721414ef1d91f362462949479eb04ca76fa358e5e4dfa585a437afca152a",
+  "preview_sha256": "2045810b9dc7342f68b41381c6dbc0606e74bf7ffd16b905ddcaa7fb16783beb",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs support pretrained inference and pixel thickness calculations on four repository samples, not paper performance. Visible off-band predictions qualify the thickness interpretation, and the lateral calibration attributed to Methods is unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          5,
+          7,
+          14,
+          15,
+          17,
+          19,
+          22
+        ],
+        "evidence": "The input grid shows all four pinned examples, not a representative cohort. The thumbnail and overlay grid distinguish input from prediction and show foreground well below the main retinal band. Cell 19 counts those pixels toward thickness, but cell 22 describes the bands without noting this limitation. The cell 15 PNG was not attached and was not reviewed.",
+        "change": "Keep the raw author inference unchanged. Flag the off-band foreground and explain how it can inflate column counts. Describe the scans as repository examples, not an accuracy or representativeness check. Attach a decodable saved triptych.",
+        "acceptance": "Saved panels clearly distinguish inputs, raw predictions, and overlays from reference annotations. The interpretation states that off-band pixels contribute to the reported counts and that anatomical accuracy was not assessed."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          7,
+          18,
+          19,
+          21
+        ],
+        "evidence": "The input titles overlap. The profile PNG compares all four scans and labels axial thickness in pixels, but the full image-height scale compresses RNFL variation. The Methods passage cited for lateral micrometers was not supplied, and its applicability to these TIFFs is unverified.",
+        "change": "Use short scan labels and panel-specific thickness ranges that retain all values. Use A-scan index for the lateral axis unless the Methods passage and sample metadata support the physical scale.",
+        "acceptance": "Saved figures have legible scan labels and show variation without clipping. Axial thickness is in pixels, and the lateral axis uses A-scan index or a physical scale supported by Methods and evidence for these files."
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-1de963fe75f6acd9fe786c291b459370",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ebc398c739ad80e2101081dde6d12bb624d59ebaaa6879734c33df5c1e8ccb85",
+  "preview_sha256": "862f7f9e35f75835bc9f7f6d32b76d724f32370e6b9581d465c35f77ef192ded",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook reports a single-image inference run using pinned downloads and released weights. Rounded scores do not establish the claimed exact mask match. The reference is a released model output, not ground truth, so this is not a reproduction of paper performance.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          15,
+          21
+        ],
+        "evidence": "The comparison is computed from the prediction and reference, but both scores are rounded to six decimal places after binarization. The displayed scores can round to one even when some pixels differ.",
+        "change": "Check shape equality and print the exact count of disagreeing binary pixels. Describe the claim as binary pixel agreement, not TIFF file identity.",
+        "acceptance": "A fresh Run all saves output showing matching shapes and zero mismatched binary pixels, or the notebook reports the observed mismatch and withdraws the exact-match claim."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          16,
+          17,
+          18,
+          19
+        ],
+        "evidence": "The thumbnail clearly distinguishes input, reference, and prediction. The probability map names its nominal scale but has no colorbar and uses automatic limits. The comparison heading calls the released model output an annotation, although the text correctly says it is not ground truth.",
+        "change": "Rename the heading to identify the released reference output. Add a labeled colorbar with fixed limits for the encoded probability map and identify the binary mask colors.",
+        "acceptance": "Saved figures show a readable, fixed probability scale and an unambiguous binary mask legend. The heading and panel labels consistently distinguish the released output from the notebook prediction."
+      }
+    ]
+  }
+}

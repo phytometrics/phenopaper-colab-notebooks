@@ -1,0 +1,57 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a50a1d755f801e5f83b95aef05faab50",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2051b525f35754f5d139dcb21c402a6b0ff174c812f4cd44da67a1100a93c991",
+  "preview_sha256": "c2897e4b4a49a2f91e3215cacf2e29e926954888e78f8024f0525551f88ef116",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs show a full dataset run of an adapted Python pipeline, not a reproduction of the reported performance. The notebook computes its own accuracies and uses the reported values as references. The paper excerpts and MATLAB reference outputs needed to verify fidelity were not supplied.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          12,
+          13
+        ],
+        "evidence": "The attached preview shows grayscale and the combined filter and equalization result, not a separate median filter stage. The caption describes the larger filter, but the test row uses the smaller one. Each panel autoscales independently, so displayed brightness is not directly comparable.",
+        "change": "Describe the two displayed stages, identify the filter size for each split, and use a shared grayscale intensity range.",
+        "acceptance": "An attached rerun shows correctly labeled stages and split-specific filter sizes, with the same grayscale intensity mapping across panels."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          10,
+          11,
+          14,
+          17,
+          18,
+          19,
+          21,
+          23,
+          24,
+          25,
+          26
+        ],
+        "evidence": "Training gets twelve of sixteen versus eleven reported. Held-out testing gets five of fourteen versus eight reported and seven for a constant-class baseline. The larger-filter variant gets seven. The fixed split and deterministic fit need no seed or iteration budget. The cited Pre-Processing passage was not supplied, and the accuracy gap is not isolated to equalization.",
+        "change": "State that this is a partial reproduction and report the constant-class baseline. To retain a complete reproduction claim, supply the relevant paper passages and compare MATLAB and Python features and predictions on the same files to isolate preprocessing and classifier differences.",
+        "acceptance": "The scope and conclusions identify the run as an adapted partial reproduction, and the rerun reports the baseline and both test variants. A retained performance claim is supported by paper and MATLAB reference evidence and meets a stated agreement criterion."
+      }
+    ]
+  }
+}

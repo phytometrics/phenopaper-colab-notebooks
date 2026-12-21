@@ -1,0 +1,75 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a607ba3fc5816205c2c44e7b7818d992",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "42c0293b7ab7b64e70670d4a68f464cc8fac3d4163920c4be90a378a8112f1e3",
+  "preview_sha256": "17045cab3b7d35bf0e8cf4f0f7849e7db7e1a36801d87800cb229db5f6e25913",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a runnable ImageNet VGG16 demonstration, not a faithful partial reproduction yet. The guided ReLU discards gradient magnitudes, affecting both guided outputs. Paper fidelity remains unverified. Persimmon training and performance are outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          17,
+          18,
+          20,
+          22,
+          24,
+          26,
+          27
+        ],
+        "evidence": "The custom guided ReLU returns only a binary mask, replacing each positive upstream gradient that passes the gate with one. Guided backpropagation should preserve that gradient's magnitude. The error carries into Guided Grad-CAM and its reported ranges.",
+        "change": "Gate the upstream gradient without replacing its magnitude. Rerun guided backpropagation and regenerate all dependent plots, the thumbnail, and the CSV.",
+        "acceptance": "Show a gradient test where unequal positive upstream values pass unchanged at positive activations and blocked values become zero. Include refreshed guided outputs and CSV from a clean run."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          12,
+          13,
+          14,
+          17,
+          18,
+          21,
+          22,
+          27
+        ],
+        "evidence": "The pinned downloads and softmax check do not establish attribution parity. No reference map comparison is shown, and the cited Materials and Methods section, Visual explanation of classification results, and Figure 5 evidence were not supplied.",
+        "change": "Supply the relevant paper excerpts and compare the corrected port with reference outputs on matched inputs, weights, target, layers, and resize settings. Otherwise narrow the claim to an execution check and remove claims of exact parity.",
+        "acceptance": "For partial reproduction, provide the cited passages and reproducible map comparisons with declared tolerances for both Grad-CAM layers, guided backpropagation, and Guided Grad-CAM. For execution check scope, state what was run without asserting paper parity."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          16,
+          20,
+          22,
+          23,
+          24,
+          26
+        ],
+        "evidence": "The thumbnail meaningfully shows the input and three labeled maps, but it does not explain color sign, scale, or whether intensities are comparable across panels. Cell 23 promises guided backpropagation in the overview, but cell 24 does not plot it. The standalone cell 22 PNG is not attached for inspection.",
+        "change": "Label the target and signed attribution scale, explain whether panels share a scale or are normalized separately, and make the overview description match the panels. Attach decodable copies of the regenerated figures.",
+        "acceptance": "The refreshed plots and thumbnail distinguish the input from model attributions, identify the zebra target, and explain color sign and scale without implying unsupported cross-panel comparisons. The overview matches its description, and the standalone Guided Grad-CAM is inspectable."
+      }
+    ]
+  }
+}

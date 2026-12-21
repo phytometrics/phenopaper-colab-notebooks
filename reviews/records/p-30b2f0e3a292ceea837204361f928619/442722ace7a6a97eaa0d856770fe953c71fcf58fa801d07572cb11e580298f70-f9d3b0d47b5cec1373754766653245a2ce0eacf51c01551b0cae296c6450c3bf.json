@@ -1,0 +1,69 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-30b2f0e3a292ceea837204361f928619",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "442722ace7a6a97eaa0d856770fe953c71fcf58fa801d07572cb11e580298f70",
+  "preview_sha256": "56a56831e3ef7960fe53edc2f992e25fc9d00eae4458ccf93bb61600b7fe3993",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a runnable pipeline on the 130-record release, beyond an execution check. They do not establish paper performance reproduction: the retrained headline scores reuse training records, and the 119-record results are quoted rather than rerun. No paper passages were supplied for verification.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          23,
+          24,
+          25,
+          26
+        ],
+        "evidence": "The attached confusion matrices show in-sample predictions without saying so and call the reference-instrument result an upper bound. Cell 26 code draws only two threshold guides for a rule that also uses b*. Its PNG was not supplied for inspection.",
+        "change": "Label the matrices with their evaluation split and call the reference-instrument result a benchmark. Present the scatter guides as a partial view of the rule, or show the conditional b* split as well.",
+        "acceptance": "Attach readable renders that identify the split, distinguish cluster-derived labels from predictions, and state which parts of the decision rule are visible."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          12,
+          14,
+          20,
+          21,
+          22,
+          24,
+          29
+        ],
+        "evidence": "Notebook Sections 6 and 7 report seeded cross-validation for calibration and the tree separately. Section 8 scores the retrained pipeline on the same records used to fit both stages. The maturity targets are full-dataset K-Means assignments, not independent ripeness annotations.",
+        "change": "Label the current scores as in-sample comparisons. For a generalization claim, use shared held-out folds, fit calibration and the tree only on training rows, document how held-out targets are assigned without leakage, and include a majority-class baseline.",
+        "acceptance": "Either limit the claim to release-data reproduction and label all in-sample results, or supply reproducible held-out accuracy and weighted F1 for all three scenarios and the majority baseline on the same folds."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          14,
+          20,
+          21,
+          22,
+          28,
+          29,
+          30
+        ],
+        "evidence": "Notebook Sections 8 and 10 quote historical scores and attribute differences to dataset versions. The historical metrics and firmware constants are literal references in the code. Rounded accuracy ratios do not verify dataset provenance, metric values, or artifact equivalence.",
+        "change": "Provide the pinned author output and header excerpts with exact locators, and compare the constants and rules directly. Keep the historical row labeled as quoted and the cause of the differences qualified unless verified.",
+        "acceptance": "Show source evidence for the historical record count, metrics, and firmware artifacts, or mark those references as unverified. Claim historical performance reproduction only after rerunning the matching data and protocol."
+      }
+    ]
+  }
+}

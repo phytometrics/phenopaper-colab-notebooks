@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-71c91bb57f5b99c01292a68c6235d7a8",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "e6a922547b002d59d0622088c0435708ffc58417be297e116e0f3f2708700ccd",
+  "preview_sha256": "631ab1a5ded6364a25ea95a20fe4d09cd8a909adb152b5fba0a5588ae4a8354e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a runnable single-cloud demonstration: the download is checksum-checked and scores are computed from predictions. They do not establish fidelity to Sections II-B and II-D or reproduce the dataset-level performance in Section III-B. The method description and baseline comparison need correction.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          2,
+          10,
+          11,
+          24
+        ],
+        "evidence": "The ground filter uses a square grid window, not a circular search at the stated radius. Calling it equivalent to Section II-B is unsupported. No independent paper passage was supplied to verify the translation.",
+        "change": "Describe the ground filter as a grid approximation, or implement the stated circular search. Supply the relevant paper passages for claims of method fidelity.",
+        "acceptance": "The method description matches the code, and any remaining equivalence claims are supported by the cited passages and an implementation check."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          3,
+          5,
+          24
+        ],
+        "evidence": "Saved outputs show the download and checksum verification, but not the run date or package versions that the validation record says they contain.",
+        "change": "Save a clean CPU Run all with the run date and package versions printed, or correct the validation record.",
+        "acceptance": "The validation record claims only what the saved outputs document."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          11,
+          22,
+          23
+        ],
+        "evidence": "The thumbnail usefully distinguishes reference labels, graph predictions, and baseline predictions. Cell 23 excludes removed ground, so grey can only denote unassigned graph points, contrary to cell 22. The vertical axis is elevation, not height above ground. Only a text figure record was supplied for cell 23.",
+        "change": "Correct the caption, add a legend for unassigned points, label elevation explicitly, and label the ground-removal plot with the grid window actually used. Supply a decodable full-size comparison.",
+        "acceptance": "The readable comparison uses the same points across panels and unambiguously distinguishes reference labels, predictions, and unassigned points. Axis and filter labels match the code."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          18,
+          19,
+          20,
+          21,
+          23,
+          24
+        ],
+        "evidence": "No model is trained, so a split and training iterations are not needed. The reached-only graph and baseline scores use different point sets. The baseline uses voxel centroids rather than the pointwise rule attributed to Section III-B. Both methods use annotation-derived trunk seeds.",
+        "change": "Score both methods on the reached subset and retain the augmented comparison on the full eligible set. Use pointwise nearest-trunk assignments or clearly identify the voxel-level adaptation. Keep the annotation-derived seed condition explicit.",
+        "acceptance": "Saved results give v-measure, counts, and coverage for matched point sets, document the baseline rule, and identify the experiment as annotation-assisted and limited to one cloud."
+      }
+    ]
+  }
+}

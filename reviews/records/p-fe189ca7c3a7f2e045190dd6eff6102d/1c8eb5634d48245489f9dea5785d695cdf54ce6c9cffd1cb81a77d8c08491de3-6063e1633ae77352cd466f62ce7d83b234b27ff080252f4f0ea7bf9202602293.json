@@ -1,0 +1,49 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-fe189ca7c3a7f2e045190dd6eff6102d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1c8eb5634d48245489f9dea5785d695cdf54ce6c9cffd1cb81a77d8c08491de3",
+  "preview_sha256": "14adc563609878a8a11e06d837a972424bc87d07810d0043b696c8b25000d482",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a two-photo run that loads published weights, computes sigmoid scores, and applies downloaded thresholds. This demonstrates inference, not paper performance. Training is out of scope, and the paper passages were not supplied for independent verification.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          5,
+          6,
+          8,
+          14,
+          19
+        ],
+        "evidence": "The input preview shows a flower close-up and a wider sunflower scene. Cell 6 logs the stated photo IDs and licenses but selects the first photo rather than enforcing those IDs. Cell 5 treats an unannotated fruit label as an absence probe, although the annotations describe observations, not individual photos.",
+        "change": "Select and verify each declared photo ID, include photographer credits, and label references as observation-level. Treat an unrecorded trait as unknown, not absent, and describe the photos as illustrative rather than representative.",
+        "acceptance": "Saved outputs confirm both expected photo IDs, credits, and licenses. The preview and results distinguish input photos, observation-level references, and predictions without treating an unrecorded trait as a confirmed negative."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          16
+        ],
+        "evidence": "The thumbnail conveys the photo and call comparison, and the attached chart labels sigmoid probability, thresholds, and buffer zones. Point labels crowd one another and the plot edges. The separate saved photo comparison PNG was not attached and could not be inspected.",
+        "change": "Separate the point labels or move observation IDs and calls into a key. Give labels enough space at the plot edges and attach a decodable copy of the saved photo comparison.",
+        "acceptance": "Both saved figures are inspectable. All four scores and calls can be matched to their observations and traits without overlap, and the photo comparison clearly separates references from model predictions."
+      }
+    ]
+  }
+}

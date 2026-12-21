@@ -1,0 +1,73 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2dd6fd1be92fcec749243867b246d5e1",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "dded07b9501fd1c958ff6357b500f1d1b59e063cf8d31d82c69d0448b535aa62",
+  "preview_sha256": "841a38eb0383e31c985602103c72db7a900775644857ed5f25428145c6a75925",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support CPU execution of a single-image workflow, not performance reproduction. The prediction labels about ninety-nine percent of the frame foreground despite the visible background. The supplied record does not establish exact fidelity to paper sec. 2.3.1 or validate the result as a plant mask.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          5,
+          6,
+          8,
+          9,
+          10,
+          15,
+          17
+        ],
+        "evidence": "The input is a bundled single-leaf photo, not a representative canopy sample. Blob checks support file identity, not session pairing. The cached feature count differs from the inference pixel count, and the annotation has no coordinates to verify its alignment with the photo.",
+        "change": "Document the linkage among the photo, annotation, cache, model and stored plot using repository evidence. Where linkage cannot be verified, describe the files as separate bundled artifacts and distinguish recorded RGB labels from spatial ground truth.",
+        "acceptance": "Each asserted pairing is supported or explicitly marked unverified, the cache and inference grid difference is explained, and the image is presented only as a bundled demonstration."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The thumbnail calls a probability image a binary mask. The comparison panels lack a shared class key. Nearest-color lookup gives colormap positions, not absolute probabilities, without the original normalization. The saved budget plot was not available for inspection, and its log is clipped.",
+        "change": "Label probabilities separately from thresholded masks, use fixed class colors and a legend, and show a mask overlay in the thumbnail. Treat the stored render as qualitative unless its normalization is verified. Attach the budget PNG and provide the complete table with row counts and accuracy units.",
+        "acceptance": "The thumbnail and panels clearly distinguish input, probability, binary prediction and stored render. Class colors have fixed meanings, the JPEG comparison makes no unsupported quantitative claim, and the budget plot and complete values can be reviewed."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          10,
+          11,
+          12,
+          14,
+          16,
+          19,
+          20,
+          23
+        ],
+        "evidence": "The seeded split and thirty selected rounds support a workflow test. The validation fold both selects the stopping point and supplies the reported accuracy. The bundled booster is scored on all annotation rows, not the same fold. High row-level accuracy does not validate the nearly all-foreground mask. Paper sec. 2.3.1 and the cited source excerpts were not supplied.",
+        "change": "Call the reused-fold score validation accuracy, check RGB overlap across folds, and score a majority baseline and the bundled booster on the same fold. Investigate the foreground saturation. Supply source excerpts for the exact-fidelity claim or narrow the claim to an adapted workflow test.",
+        "acceptance": "The seed, split, round cap and selected rounds are reported with like-for-like baselines. No independent accuracy or valid-mask claim is made without separate evidence. Exact parameter fidelity is documented against the cited source or no longer claimed."
+      }
+    ]
+  }
+}

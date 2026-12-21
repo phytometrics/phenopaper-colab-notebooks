@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-03f7bc9fab12994c7bbe235d3f6a75c6",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "cafa3c1ad75e7e568440938a493a4ec7fd0ee837b087b485e6f2d0de4594439c",
+  "preview_sha256": "44e43f7d399f3840f357ca9640cb4e50753a537c23b8bd264d3bdfa78aad0f45",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a qualitative run of the released code, not paper performance. HOG and SVM classification is separate from HSV detection. The detector returns padded coordinates that are used on the original image, compromising the ripeness crop and overlay. Paper passages and the full result PNG were unavailable.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          11,
+          15,
+          17,
+          19
+        ],
+        "evidence": "Cell 11 adds a fifteen pixel border before extracting boxes. Cells 15, 17 and 19 use those coordinates on the unpadded image without conversion. The saved predictions and hue values are computed, but the crops and overlay are shifted.",
+        "change": "Keep the original author path clearly marked for comparison, then translate and clip boxes to original image bounds before cropping or drawing. Regenerate the ripeness result and table.",
+        "acceptance": "A fresh CPU run shows the raw and corrected boxes, checks their mapping including at an image edge, and uses the same corrected box for the headline crop, overlay and matching table row."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          0,
+          6,
+          7,
+          12,
+          13,
+          20,
+          21
+        ],
+        "evidence": "The input preview and thumbnail show a greenhouse scene, but the exact tomato crop and cucumber input to the classifier are not shown. Paper Methods §1, §2.1 and §4 were unavailable, so the cited provenance and method claims could not be independently checked. One scene does not establish representativeness.",
+        "change": "Show both classifier inputs and mark the crop on the source photo. Supply the cited paper excerpts and distinguish source images, predictions and any reference annotations. Describe the scene as illustrative only.",
+        "acceptance": "The supplied outputs identify both classifier inputs and their source files, label predictions separately from any ground truth, and support or qualify the claims attributed to the cited paper sections."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          18,
+          19
+        ],
+        "evidence": "The thumbnail conveys the input versus prediction comparison, but the in-image maturity label is clipped. The saved cell 17 PNG was present but omitted and not inspected. Hue units are unstated, and the table description does not clearly distinguish its pixel mask from the headline contour method or disclose the row limit.",
+        "change": "Keep the overlay label inside the frame and export a decodable figure and thumbnail. Label hue in OpenCV units and area in square pixels. State the table limit and explain how the two hue calculations differ.",
+        "acceptance": "The result PNG and thumbnail show an unclipped prediction label and a legible input comparison. The table and figure state their units and distinguish the headline contour result from the limited pixel mask table."
+      }
+    ]
+  }
+}

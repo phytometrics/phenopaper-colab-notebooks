@@ -1,0 +1,75 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b7c6308752f1384cda7c2cd721d55453",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2780f79db232c42a215b3f845267e8033c79af6a09799e629656919bbc8e2384",
+  "preview_sha256": "d3a81be7b0e3f377cd26c755e3e688409f16ea1ad3e3bd6a5c4a130bf286da3a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs show Weka training and a grid expansion that timed out. The exported count is an intermediate checkpoint, and the thumbnail shows many predicted centers outside the eye. This demonstrates that the pipeline ran, not that it completed segmentation or reproduced published performance.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "pass"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          22,
+          23,
+          24,
+          25,
+          28
+        ],
+        "evidence": "Expansion reached the timeout without a completion marker. The export reads the latest saved layer, but the notebook presents it as the final result and claims end to end validation.",
+        "change": "Track completion separately from checkpoint export. Rerun to normal termination for a completed segmentation claim, or explicitly narrow the scope to a timed smoke test.",
+        "acceptance": "Saved outputs show normal termination and a matching export, or every result and scope statement identifies the export as an incomplete checkpoint."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          20,
+          21
+        ],
+        "evidence": "The search computes a probability ranking but does not use it to select candidates. Candidate coordinates are packed as alternating row and column values, then unpacked as three rows followed by three columns.",
+        "change": "Apply the ranking and verify the coordinate convention across the fit call, grid size calculation, and saved origin.",
+        "acceptance": "A saved test verifies selection by rank and preserves all three row and column pairs through origin export. Regenerate downstream outputs."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          13,
+          17,
+          25
+        ],
+        "evidence": "The attached figures distinguish raw inputs, generated training labels, and predicted probabilities. Many centers in the GitHub thumbnail lie outside the visible eye. The saved cell 25 PNG was not attached and was not inspected.",
+        "change": "Verify exported center positions against the raw input and provide a decodable output overlay. If off-eye centers remain, present the example as a failure case rather than a plausible eye count.",
+        "acceptance": "An attached overlay from the rerun matches the exported centers and clearly distinguishes incomplete coverage and off-eye predictions from successful detections."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          25,
+          26,
+          27,
+          28
+        ],
+        "evidence": "The thumbnail and table say uncorrected but omit the timeout. The notebook places an incomplete single-eye count beside a corrected cohort statistic attributed to Table 1 and RESULTS. Those paper passages were not supplied.",
+        "change": "Put run status on the overlay, thumbnail, and table. Separate the paper statistic as noncomparable context and supply the cited passage, or remove the statistic.",
+        "acceptance": "The thumbnail and table identify checkpoint versus completed output. Any retained paper statistic is supported by the cited passage, gives its units, and is not presented as a baseline for this run."
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-9d45ec693d0b3c48f4d6df41f5fa4968",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c2ecbf1598d51e8d2f8d44c936b3f2adbf3df8f1265cf140e032b73db355341d",
+  "preview_sha256": "6a9c944e87fc345760bff8902ac733f1e4c1cff809ade7d4c9f38550e952df8b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and result tables support a real Octave fit on one bundled plant, not reproduction of paper performance. Revise the fit diagnostics and plot comparisons. No paper passages were supplied, so paper-specific claims remain unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          16,
+          20,
+          22
+        ],
+        "evidence": "The thumbnail is relevant and the plots label area units, but cell 20 assigns colors separately to fitted lines and measured dots, so they do not reliably pair by leaf. The rosette overlay compares a full model total with a sum that can omit missing leaves. Cell 22 labels the model but not the measured markers.",
+        "change": "Use the same color for each leaf's observations and fit. Verify the mapping from CSV days to model days. Compare rosette totals over the same observed organs, or clearly label partial sums and show which days they affect. Label measured markers in the author plot or its caption.",
+        "acceptance": "Saved figures or captions identify measured and fitted series, show how CSV days align with model days, and explain which organs contribute to each rosette comparison. The thumbnail remains legible and representative of the one-plant fit."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          10,
+          16,
+          17,
+          18,
+          23
+        ],
+        "evidence": "The saved run reports a successful exit flag and finite intervals, but not actual iteration counts, a default-parameter baseline, or Hessian diagnostics. Leaf-count R squared is not leaf-area fit quality. The intervals use finite differences from the substitute optimizer and are not validated against MATLAB.",
+        "change": "Report actual iterations and function evaluations, check fitted bounds and Hessian conditioning, and test interval sensitivity to the finite-difference step. Compare the same leaf-area objective before and after fitting, verify its definition and units, and label the intervals approximate and the results in-sample.",
+        "acceptance": "Saved outputs show both objective values, convergence and bound checks, and interval diagnostics or a clear warning where intervals are unreliable. The notebook states that the deterministic one-plant calibration uses no random split and makes no held-out or paper-performance claim."
+      }
+    ]
+  }
+}

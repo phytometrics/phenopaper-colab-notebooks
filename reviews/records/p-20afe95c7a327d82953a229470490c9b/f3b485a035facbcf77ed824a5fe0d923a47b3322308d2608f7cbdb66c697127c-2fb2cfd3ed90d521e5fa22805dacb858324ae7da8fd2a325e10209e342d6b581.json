@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-20afe95c7a327d82953a229470490c9b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f3b485a035facbcf77ed824a5fe0d923a47b3322308d2608f7cbdb66c697127c",
+  "preview_sha256": "55da161a0f6e6352b8c8f58ef60aa9d42cae5369a48b8f8a773935ad8812ae26",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a one-plate CPU run that computed scores for thirty-two leaves. They do not establish numerical equivalence to the author fixture or fidelity to paper section 3.3. The training branch in section 3.2 and the performance validation in section 3.4 are outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          9,
+          14,
+          15,
+          20
+        ],
+        "evidence": "The run decodes the analysis inputs and computes a fresh CSV. The fixture check compares row positions without verifying leaf identity, and only nineteen of thirty-two scores match. The mismatch log is clipped. No supplied passage establishes the claimed match to paper section 3.3.",
+        "change": "Match fixture and generated rows by verified lane and leaf identifiers, report all score differences in percentage points, and qualify the paper fidelity claim unless supported by the relevant passage.",
+        "acceptance": "A fresh run shows unique matched leaf identifiers and an unclipped difference report. The notebook distinguishes successful execution from fixture agreement and supports or narrows its paper fidelity claim."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          6,
+          9,
+          11,
+          16,
+          17
+        ],
+        "evidence": "The input preview shows the named test plate, and the thumbnail distinguishes leaf detection outlines from predicted infection masks. Cell 17 records a figure, but its PNG is not available for direct inspection. The thumbnail alone does not verify the cell output or its linkage to the run.",
+        "change": "Supply a decodable export of the lane panel and an output manifest that pairs each outline image and prediction mask by lane identifier. Label outlines as algorithmic detections, not manual annotations.",
+        "acceptance": "The attached panel and run manifest show one matching image and mask pair for each of the four reported lanes, with inputs, detections, and predictions clearly distinguished. The plate is presented as an example, not a representative validation sample."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          10,
+          12,
+          16,
+          17,
+          19,
+          20
+        ],
+        "evidence": "The bar chart labels scores as percent of leaf area infected, but cell 10 describes subtracting the infected area percentage from one hundred, which would give its complement. The thumbnail conveys the comparison, but its panel labels are tiny at the supplied size.",
+        "change": "Verify mask polarity and the score formula against the pinned implementation, then align the prose, mask legend, and chart units. Use larger labels or a readable lane crop in the thumbnail.",
+        "acceptance": "A worked leaf example ties counted pixels to mask polarity and the exported score. The chart and caption agree on what the percentage measures, and the thumbnail labels are legible at display size."
+      }
+    ]
+  }
+}

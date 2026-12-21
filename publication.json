@@ -6745,7 +6745,12 @@
         "Mitch Bryson"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-26cdb3bb9f60e6976f58bf89d57a8708/99fa559bce6af98dc0e4a97eed81a4d800dff01b9ba4885da4e4407e21bfa2ea-36e7b2a189a15cd459c430ac92e86d70f08db08ad64ba7896eba4f72fe68f96e.json",
+        "notebook_sha256": "99fa559bce6af98dc0e4a97eed81a4d800dff01b9ba4885da4e4407e21bfa2ea",
+        "preview_sha256": "cec374327dd0c4328bbde4e8e0a1067f271e12ac4d6128414d7117149d8b13eb"
+      }
     },
     {
       "public_id": "p-feca74983cc9d1c5ff2a8dc4937dc604",
@@ -7179,7 +7184,12 @@
         "Sanhueza I, Coelho P, Viafora L, Jofre-Cerda R, Salamanca-Levi V, Muñoz-Cepeda B, Obregón-Rivas AM, Cofré J, Rondanelli-Reyes M, Lamas I, Troncoso J, Toro C, Cariñe J, Staforelli-Vivanco J."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-43ba90c5388dc75860441a1289f95762/0154b48758e82f5059c64f4bd524fdc863441866730d53c47b62f7b43e3de986-6df61fbe7e5281e4a80bc6634ed08f932e286591ae304a7878dc36926310abca.json",
+        "notebook_sha256": "0154b48758e82f5059c64f4bd524fdc863441866730d53c47b62f7b43e3de986",
+        "preview_sha256": "2737d0e3eb4986e1a34c1e81f37f1bdb93f5d0eb912438bafeb5e43a7c751f3f"
+      }
     },
     {
       "public_id": "p-c23da1f44cefa8b2f9a86687e8c02a83",
@@ -7429,7 +7439,12 @@
         "Joel Telles"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-1de963fe75f6acd9fe786c291b459370/ebc398c739ad80e2101081dde6d12bb624d59ebaaa6879734c33df5c1e8ccb85-416ed9e31742e64919b4005e98ad73f1b1f9d21be9aca7f9df80e50a3a355f9c.json",
+        "notebook_sha256": "ebc398c739ad80e2101081dde6d12bb624d59ebaaa6879734c33df5c1e8ccb85",
+        "preview_sha256": "862f7f9e35f75835bc9f7f6d32b76d724f32370e6b9581d465c35f77ef192ded"
+      }
     },
     {
       "public_id": "p-f84d74d4cde3d6dd8559f857b44e97ae",
@@ -7760,7 +7775,12 @@
         "Jirapond Muangprathub"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-2fefe25503b28bfc4e9dc5bb5e548e9d/f06505b48594ee3a59985206acf9eb695dc1f4a200b4d5e517b2d4ddac745275-6fa0a9364d5ff5e91eeae03f92af23fff13b2be464fa948fac0ad45678911873.json",
+        "notebook_sha256": "f06505b48594ee3a59985206acf9eb695dc1f4a200b4d5e517b2d4ddac745275",
+        "preview_sha256": "16486fc421de96d70abd32f6c2f08d011db32706a2b900e3ecc54787dc1b1fd5"
+      }
     },
     {
       "public_id": "p-03f7bc9fab12994c7bbe235d3f6a75c6",
@@ -7808,7 +7828,12 @@
         "Tae In Ahn"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-03f7bc9fab12994c7bbe235d3f6a75c6/cafa3c1ad75e7e568440938a493a4ec7fd0ee837b087b485e6f2d0de4594439c-75e28fcdabca94583b2eb139ed525a1992617be9d81a4a5b7431424ce197a56b.json",
+        "notebook_sha256": "cafa3c1ad75e7e568440938a493a4ec7fd0ee837b087b485e6f2d0de4594439c",
+        "preview_sha256": "44e43f7d399f3840f357ca9640cb4e50753a537c23b8bd264d3bdfa78aad0f45"
+      }
     },
     {
       "public_id": "p-8ca78fc2f9d3df4db313496ba8789ed6",
@@ -7891,7 +7916,12 @@
         "Zoë Migicovsky"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-8c0429be8d5b0e6fba2bac19bdf09935/e065088790356436b9c4bb77c61921f33e0982efc019c69b62621271b9480242-7dbf440b68938455f094b85be538c8252e4a3cb1240a0e508871255e9232224d.json",
+        "notebook_sha256": "e065088790356436b9c4bb77c61921f33e0982efc019c69b62621271b9480242",
+        "preview_sha256": "9f9ef68b0d3a84155e9aeae46d09e88f6edfe50c06034417565d1b2ee9dc1b17"
+      }
     },
     {
       "public_id": "p-20afe95c7a327d82953a229470490c9b",
@@ -7931,7 +7961,12 @@
         "Lück S, Strickert M, Lorbeer M, Melchert F, Backhaus A, Kilias D, Seiffert U, Schweizer P, Djamei A, Douchkov D."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-20afe95c7a327d82953a229470490c9b/f3b485a035facbcf77ed824a5fe0d923a47b3322308d2608f7cbdb66c697127c-2fb2cfd3ed90d521e5fa22805dacb858324ae7da8fd2a325e10209e342d6b581.json",
+        "notebook_sha256": "f3b485a035facbcf77ed824a5fe0d923a47b3322308d2608f7cbdb66c697127c",
+        "preview_sha256": "55da161a0f6e6352b8c8f58ef60aa9d42cae5369a48b8f8a773935ad8812ae26"
+      }
     },
     {
       "public_id": "p-679adbc34da980ccda3bce4f119b1f58",
@@ -8007,7 +8042,12 @@
         "William J. Beksi"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-aec5f4a3b637086223a53c458d9c0bd3/a46195b57c6fb9a362fe002fa65f615b5d9003e38ec9953992081728c1ec7afb-ca674cf5716fc3df495d672902a9415dddb777eb0a3d3d65edd3aff367282a66.json",
+        "notebook_sha256": "a46195b57c6fb9a362fe002fa65f615b5d9003e38ec9953992081728c1ec7afb",
+        "preview_sha256": "6cfd47a139198aefaacc41be32fe5e779b124fa2eba9fdaae262daa610a1d414"
+      }
     },
     {
       "public_id": "p-30b2f0e3a292ceea837204361f928619",
@@ -8044,7 +8084,12 @@
         "Vandeir Aniceto Pinheiro"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-30b2f0e3a292ceea837204361f928619/442722ace7a6a97eaa0d856770fe953c71fcf58fa801d07572cb11e580298f70-f9d3b0d47b5cec1373754766653245a2ce0eacf51c01551b0cae296c6450c3bf.json",
+        "notebook_sha256": "442722ace7a6a97eaa0d856770fe953c71fcf58fa801d07572cb11e580298f70",
+        "preview_sha256": "56a56831e3ef7960fe53edc2f992e25fc9d00eae4458ccf93bb61600b7fe3993"
+      }
     },
     {
       "public_id": "p-976ab37dbd74e4ac6793ec6fce37e741",
@@ -8127,7 +8172,12 @@
         "Jia N, Fu C, Chen K, Liu J."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-40af28901ccb9acf8437d9f57bdd55c4/22bcd6bf0a3e7a23c70a0bb0ed1ea1e6eb4e66f7c461fc827212fb0d580cfe1d-153bda0388bdb270a2bb214b8d4b98a5ab4f994072eb1e7f07e71b7a099dcb43.json",
+        "notebook_sha256": "22bcd6bf0a3e7a23c70a0bb0ed1ea1e6eb4e66f7c461fc827212fb0d580cfe1d",
+        "preview_sha256": "6ec2898aa76f02989f0885fcf44b4a32f302e8b885dc9e3bd5d46a290b15baf5"
+      }
     },
     {
       "public_id": "p-efdfc8711913b8cea420633b3f6bd7b6",
@@ -8171,7 +8221,12 @@
         "Ying Sun"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-efdfc8711913b8cea420633b3f6bd7b6/c04df0718d8c408148f1d0c8e34bdfc48392a5e12e483a1cddca233b6d02d832-c7853d35d14b51a5b696c6edc320ca4395ac454518c5840e6afc0e843d2898c3.json",
+        "notebook_sha256": "c04df0718d8c408148f1d0c8e34bdfc48392a5e12e483a1cddca233b6d02d832",
+        "preview_sha256": "77602b1f2a5f9b27cb61931148f9613220ba67e569a0b3d8c4a8c7ef0dc771ea"
+      }
     },
     {
       "public_id": "p-61f25e176f25878b149b71125d03bb03",
@@ -8206,7 +8261,12 @@
         "Wu ZW, Liu MH, Sun CX, Wang XF."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-61f25e176f25878b149b71125d03bb03/7dd18f64c253e6477eceb26b249fefb145b6a30316625449597eae75dced1316-1c03dcc3bdef3790e9bcb7be727040cae453f58ffb0fb69dc9783c0c01b7258d.json",
+        "notebook_sha256": "7dd18f64c253e6477eceb26b249fefb145b6a30316625449597eae75dced1316",
+        "preview_sha256": "e7351743ce9c046380bf2ee5a3075437c6b0a7af988547b73192c78558553afe"
+      }
     },
     {
       "public_id": "p-012105486e7a5cee8189252b79eca895",
@@ -8380,7 +8440,12 @@
         "Philippe Ciais"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-3dd3bdfbdecce562aa58a6f17a2d2362/49ea525ac03b82f48be3e0d61bfcd837e6300c531badc759f84d8f07a839221e-f746461ab25920228a4e235028b7195e3f89dd4a6d3324286397ac62304b4002.json",
+        "notebook_sha256": "49ea525ac03b82f48be3e0d61bfcd837e6300c531badc759f84d8f07a839221e",
+        "preview_sha256": "49e89aee7bb4fff39b4352715b0cf4ec8bf6828136c7ee0d4d7aae46236223ff"
+      }
     },
     {
       "public_id": "p-676bd2b6c0020eb8a2ba4b41e580ca41",
@@ -8500,7 +8565,12 @@
         "Dr Mitch Bryson"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-71c91bb57f5b99c01292a68c6235d7a8/e6a922547b002d59d0622088c0435708ffc58417be297e116e0f3f2708700ccd-bdaffff70d07e5a15604b646a4aec485510788d85cd1c7dfb65e359258e73172.json",
+        "notebook_sha256": "e6a922547b002d59d0622088c0435708ffc58417be297e116e0f3f2708700ccd",
+        "preview_sha256": "631ab1a5ded6364a25ea95a20fe4d09cd8a909adb152b5fba0a5588ae4a8354e"
+      }
     },
     {
       "public_id": "p-f1b4f3cd160c996964aff858a481e94a",
@@ -8538,7 +8608,12 @@
         "Abdollah Dehzangi"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-f1b4f3cd160c996964aff858a481e94a/3ed5a2d876c1d357cf90ab6efbe09a29a085842a4d49bc76636c253fd11df384-30dc8a19259c350f2e21774acc89145d7a79a20c8a32f4c66e5012be3adc8d72.json",
+        "notebook_sha256": "3ed5a2d876c1d357cf90ab6efbe09a29a085842a4d49bc76636c253fd11df384",
+        "preview_sha256": "b8d55384fc4d9b26efd9101fec8c373db355cc895b6b09f50fadecd164237971"
+      }
     },
     {
       "public_id": "p-9d45ec693d0b3c48f4d6df41f5fa4968",
@@ -8583,7 +8658,12 @@
         "Anne Goelzer"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-9d45ec693d0b3c48f4d6df41f5fa4968/c2ecbf1598d51e8d2f8d44c936b3f2adbf3df8f1265cf140e032b73db355341d-15afe3d84fd41653273db082bd17a0f652e63bb4d96c5a1519f8a30a9a0914a3.json",
+        "notebook_sha256": "c2ecbf1598d51e8d2f8d44c936b3f2adbf3df8f1265cf140e032b73db355341d",
+        "preview_sha256": "6a9c944e87fc345760bff8902ac733f1e4c1cff809ade7d4c9f38550e952df8b"
+      }
     },
     {
       "public_id": "p-222e2638715fa7096617c40c9817c004",
@@ -8672,7 +8752,12 @@
         "caption": "NDSWI (Eq. 3) versus oven-dry water content for all 86 released spectra, colored by ripeness label; Pearson r = 0.668 matches the paper's reported raw-NDSWI correlation of 0.66."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-6588323e0dafad2ced934b8fd8513b39/3791d3efcf8bbaade8552037c30fe24ac85f68716b228682333266c2a5824700-92f8886da5b748ca49eae50f74bd30d1aa13b34cb3d1f695ba0ea25cda945eb2.json",
+        "notebook_sha256": "3791d3efcf8bbaade8552037c30fe24ac85f68716b228682333266c2a5824700",
+        "preview_sha256": "a0f4d587eea12f35011f03430f8a76b8aa9afa19784f8ba5e3205ed62689fd6e"
+      }
     },
     {
       "public_id": "p-a50a1d755f801e5f83b95aef05faab50",
@@ -8709,7 +8794,12 @@
         "caption": "Original 16 training and 14 test cantaloupe rind images from the author repository (commit 10620c2), labeled with the script's alternating classes (odd = raw, even = ripe)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-a50a1d755f801e5f83b95aef05faab50/2051b525f35754f5d139dcb21c402a6b0ff174c812f4cd44da67a1100a93c991-0304d444d3ecb785cdee6b99c70327ca6156bcd74455c7d0153a3f0eaeb3f36d.json",
+        "notebook_sha256": "2051b525f35754f5d139dcb21c402a6b0ff174c812f4cd44da67a1100a93c991",
+        "preview_sha256": "c2897e4b4a49a2f91e3215cacf2e29e926954888e78f8024f0525551f88ef116"
+      }
     },
     {
       "public_id": "p-5cd1fcabe4b5cf13394eaab9a7b8a8d2",
@@ -8762,7 +8852,12 @@
         "caption": "Orthographic projections of the deposited rice_variety_V1_heading.ply point cloud (top view colored by height with PCA canopy width; side view with plant height), rendered in Colab from the actual Zenodo v2.2 data."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-5cd1fcabe4b5cf13394eaab9a7b8a8d2/9c7f9a4e2232c50b659e31c88bd1c1803b92642136c3a0e8414c2543a44e2baf-fb161003de51e1e0d3219952788a10d5c960fc41c36476fe2e43f704a8d6a9aa.json",
+        "notebook_sha256": "9c7f9a4e2232c50b659e31c88bd1c1803b92642136c3a0e8414c2543a44e2baf",
+        "preview_sha256": "aa425068f71419e8613f021a8ee0efd52ef2fb03e5acb2ed29d4b7f8185d962d"
+      }
     },
     {
       "public_id": "p-4394433e0bd011cf33b4d5414630dadf",
@@ -8806,7 +8901,12 @@
         "caption": "Raspberry PhenoSet test image A (159).JPG with the authors' reference phenology-stage annotations (stages A-G), drawn from the released test labels."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-4394433e0bd011cf33b4d5414630dadf/e942a932d57dc8c0b538e0fc3472aef01ff7c54d5083274394380fd9565a460f-56bae5fc3360d65855b59fe03ef42dc49b37266db56f7dbf922f89a33a4cd80f.json",
+        "notebook_sha256": "e942a932d57dc8c0b538e0fc3472aef01ff7c54d5083274394380fd9565a460f",
+        "preview_sha256": "335b00750f8c7aaeb4d551588488d417d0e25dd639418de692ef7d59bfa7df98"
+      }
     },
     {
       "public_id": "p-872c46dfb335fe02801fd6ff531b1a55",
@@ -8854,7 +8954,12 @@
         "caption": "BUTom21 still image with the dataset's reference hand annotations: per-instance mask contours and bounding boxes colored by ripeness subclass (red, mixed_red, green, orange, mixed_orange)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-872c46dfb335fe02801fd6ff531b1a55/73cc773f527d6aea7b911d009aa51917617cf9ccbc97ac83e7d2fee703bd3122-b060d1975e3b2ca5e4ab2cc88bcf7d923390a1447c16350a968f884d65d7ce00.json",
+        "notebook_sha256": "73cc773f527d6aea7b911d009aa51917617cf9ccbc97ac83e7d2fee703bd3122",
+        "preview_sha256": "d799c9e1b4989fc856b0ffbbd2f46e87e88bd744e9edb2114d4685b8f8f5b09e"
+      }
     },
     {
       "public_id": "p-db90fe39eb1b5f45e23f18ba807d0fdb",
@@ -8893,7 +8998,12 @@
         "caption": "ADD256 training patches with ground-truth apple boxes (yellow) from the official split"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-db90fe39eb1b5f45e23f18ba807d0fdb/5ad52be7b662e7a34bec7304acb19130736879ae7853a25179d85206b733580a-b894d1c6911920a5efb2d4f4833ac1dc5ba87916ed6dbcb9b74b0d6817501c03.json",
+        "notebook_sha256": "5ad52be7b662e7a34bec7304acb19130736879ae7853a25179d85206b733580a",
+        "preview_sha256": "bdb5f18e6f69ad39eb7082c89617ebf8a593d1bfa9f59174c9d1bbe349d66bd1"
+      }
     },
     {
       "public_id": "p-57d1cc70a72351df04ec0bdb081a5b99",
@@ -8937,7 +9047,12 @@
         "caption": "imageseg classification grid for the bundled canopy examples: input photograph, model prediction probabilities, and binary canopy-sky mask, produced by the authors' imageSegmentation() on CPU."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-57d1cc70a72351df04ec0bdb081a5b99/452b5ad5d2b25e7a1c10e24edb353582cf5fbeea03686e6f20e7d3da47b10a2d-60ad1e05603f6a7f7f5ed9a981fccf45613c8df443c124cb0d9c9007bd428077.json",
+        "notebook_sha256": "452b5ad5d2b25e7a1c10e24edb353582cf5fbeea03686e6f20e7d3da47b10a2d",
+        "preview_sha256": "24982a250be28ef5cab8ba2c948c04ee688fe8fff0065939bcbdeae265e2f3f0"
+      }
     },
     {
       "public_id": "p-26d8c7da5c7b556d0abd4aac161bf583",
@@ -9024,7 +9139,12 @@
         "caption": "Input example image with Grad-CAM (block5_conv3, block3_conv3) and Guided Grad-CAM (block5_conv3) relevance heatmaps computed in this run."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-a607ba3fc5816205c2c44e7b7818d992/42c0293b7ab7b64e70670d4a68f464cc8fac3d4163920c4be90a378a8112f1e3-3a52fe59a270e4702c305db894cf107142c59bfb1a9ac85fba6a8823de2d5b8b.json",
+        "notebook_sha256": "42c0293b7ab7b64e70670d4a68f464cc8fac3d4163920c4be90a378a8112f1e3",
+        "preview_sha256": "17045cab3b7d35bf0e8cf4f0f7849e7db7e1a36801d87800cb229db5f6e25913"
+      }
     },
     {
       "public_id": "p-18c98e448f127215b03cd3165068391d",
@@ -9103,7 +9223,12 @@
         "caption": "Input radial OCT B-scan with RetOCTNet prediction overlay (black=background, grey=RNFL, white=retina) - model output, not a reference annotation."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-7516120ffdbb96b635da0d88bf46d6b8/e309721414ef1d91f362462949479eb04ca76fa358e5e4dfa585a437afca152a-3648c60df71678292b378c46cbd28b33c39e17b4733a54b809824f059fe97b97.json",
+        "notebook_sha256": "e309721414ef1d91f362462949479eb04ca76fa358e5e4dfa585a437afca152a",
+        "preview_sha256": "2045810b9dc7342f68b41381c6dbc0606e74bf7ffd16b905ddcaa7fb16783beb"
+      }
     },
     {
       "public_id": "p-2dd6fd1be92fcec749243867b246d5e1",
@@ -9142,7 +9267,12 @@
         "caption": "Input 'feuille sal.jpg' (left) and the generated binary plant/background pseudo-label (right, LightGBM GBDT at resolution 0.2, Spectral colormap)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-2dd6fd1be92fcec749243867b246d5e1/dded07b9501fd1c958ff6357b500f1d1b59e063cf8d31d82c69d0448b535aa62-e0704457d281463cd26be0696f1fb2899ff7868b1299aba12753e064e5baa345.json",
+        "notebook_sha256": "dded07b9501fd1c958ff6357b500f1d1b59e063cf8d31d82c69d0448b535aa62",
+        "preview_sha256": "841a38eb0383e31c985602103c72db7a900775644857ed5f25428145c6a75925"
+      }
     },
     {
       "public_id": "p-5cc2e249d222fcf2cf282f904231bfae",
@@ -9217,7 +9347,12 @@
         "caption": "Internal tactile observation at 12 mm gripper opening: our T4 Cycles render (left) vs the author's reference render from the pinned repository commit (right); MAE 3.36/255."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-378c307fa0acccd359ef9c4c7aae2faf/1e0c8d62f642f30f0afec5ebfb3f7144c55385e32299d6eb364f4f650f46efca-9839ed6b12b63844839fc0d1cd90edbea5a1974aeac0fb3db93a82e93e55138f.json",
+        "notebook_sha256": "1e0c8d62f642f30f0afec5ebfb3f7144c55385e32299d6eb364f4f650f46efca",
+        "preview_sha256": "aeee34896775e0cf1c0dfb975d33dff7aa7aacbd8db5823f84815f2881bcf738"
+      }
     },
     {
       "public_id": "p-11c4b6b273fd39d69633ddcae1b70f2b",
@@ -9308,7 +9443,12 @@
         "caption": "Input Azure Kinect RGB frame with the authors' manual fruit mask (blue outline) and PASCAL-VOC boxes (yellow) — reference annotations, not model predictions."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-abf755e7e4f15c82e220bb66d292e6e5/bb9e2fc134a5adcfe6b5a87987da060a49b5f4001f8c3374324eed08143cbf3e-8430b74091d8e56cd05bbd4e230ad15453e923792faf7e9406b31c1331beb9e9.json",
+        "notebook_sha256": "bb9e2fc134a5adcfe6b5a87987da060a49b5f4001f8c3374324eed08143cbf3e",
+        "preview_sha256": "5e034406eb9a9792d48d93bf83ad041ea5df95cc94150576b0445311588e41bc"
+      }
     },
     {
       "public_id": "p-01f25d139654ed7a11b8126ce09db7de",
@@ -9388,7 +9528,12 @@
         "caption": "tile_00417 confocal meristem tile slices with the shipped pre-segmentation region borders (reference annotation) overlaid in red"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-46adbc3add7744936da1500b4bcd5ee3/0f02e1d48d1c8dbc418b77c75337748e32194c87b80abc808c64744a59732dbd-1c450a891b1b6506d5615f8ff26f189531a2fb3cc4358cfc64f982aeb6dec4af.json",
+        "notebook_sha256": "0f02e1d48d1c8dbc418b77c75337748e32194c87b80abc808c64744a59732dbd",
+        "preview_sha256": "16b504785db6f4679ba57ba34bfa52ad331d7f7e2a317f8f35af97dcdff33a06"
+      }
     },
     {
       "public_id": "p-02a5940d3fa514def02d03da85db0334",
@@ -9478,7 +9623,12 @@
         "caption": "Input ALS point cloud (height-colored) vs watershed initial segmentation (755 trees) vs watershed + optimized CCE (774 trees), top view of sample 03_ALS_csf.las"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-6e86a87cb81f3e95d027928e41018947/d83db1a9defeac72a70d3e0fd3d6713a00fdce496cf6610833a7a714a4d2eab1-3b5e5565c9d663479f997091f14dcdd598cb0e177699668ce7d5a2cee68cbdc5.json",
+        "notebook_sha256": "d83db1a9defeac72a70d3e0fd3d6713a00fdce496cf6610833a7a714a4d2eab1",
+        "preview_sha256": "3b06d87cb3152f82c122577fc40c36b7179aca01b3d3890146c341e9737cfbd8"
+      }
     },
     {
       "public_id": "p-2ef60eacb1b9cda52b0c64d787509bb5",
@@ -9522,7 +9672,12 @@
         "caption": "Input FIP field image (plot_461) with the authors' released YOLOv5 bounding boxes and SAM instance masks from yolosam.zip"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-2ef60eacb1b9cda52b0c64d787509bb5/fb140489773e1dff84718f209b1738d9c777d5fc4a0064eac0fce77a0874ff20-d8f44341c6d27d2ca62ace7c1afd002d635748c262f2ba1f0ef46cf3fbc817e2.json",
+        "notebook_sha256": "fb140489773e1dff84718f209b1738d9c777d5fc4a0064eac0fce77a0874ff20",
+        "preview_sha256": "2a384e78b0f2a191a5579622b16d722350dcc9cc6175af738ecf7cab7d884a5b"
+      }
     },
     {
       "public_id": "p-8f2b65434ad1d919bccfe12caf205ff8",
@@ -9557,7 +9712,12 @@
         "caption": "Deterministic per-class input samples from the Watermelon Disease Recognition Dataset: original 3024x3024 captures vs 224x224 network input"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-8f2b65434ad1d919bccfe12caf205ff8/90c23c96b69c2991854f6fa183d419de43e45631a28cde4dc5d5f69a115e9a75-28b946e57a5d83da56ff49d0ed5b434cb7d37821b0310963a55e9132599c89ec.json",
+        "notebook_sha256": "90c23c96b69c2991854f6fa183d419de43e45631a28cde4dc5d5f69a115e9a75",
+        "preview_sha256": "df17cf17e64dc95e0a12678d2e3eeee5f80ac63aa6d202a390f893b78b9e7e15"
+      }
     },
     {
       "public_id": "p-65add3f3d49ff5dae3a1f577c49310dc",
@@ -9645,7 +9805,12 @@
         "caption": "Focal-site seasonal cycles of daily SLOPE (blue) and AREA (black): across-year median with 7-day rolling mean and IQR bands"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-b69eca42d55fc44cf901d348d34d6842/5e35ba4c161bde425eeff538b4f625df7dc50ffc3319b0e1699ed01e5cb4d87f-2477c0203e28bc14f4128a89022ae97bedd93d6ab29e5c9e06dc1bf528f25b74.json",
+        "notebook_sha256": "5e35ba4c161bde425eeff538b4f625df7dc50ffc3319b0e1699ed01e5cb4d87f",
+        "preview_sha256": "77c41677cac6ded6b2975fbc5f7ea106731c42f3147b815f004c23915ac3e901"
+      }
     },
     {
       "public_id": "p-f600321f0edf4546dceb0d2a346d3e43",
@@ -9683,7 +9848,12 @@
         "caption": "Predicted vs measured TSS on the 25% holdout: full model vs the authors' simplified top-10-parameter model"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-f600321f0edf4546dceb0d2a346d3e43/92f6cf91130a56c5cb553630b8feed6ab3979e0b48e6b221a0d7315c30d4b231-5cf88a31adfd04ff3d23ef14f5737f529e01ad9a7677a55259e415c3b9bca47d.json",
+        "notebook_sha256": "92f6cf91130a56c5cb553630b8feed6ab3979e0b48e6b221a0d7315c30d4b231",
+        "preview_sha256": "958c65f4f0f482d38f4f86bc643321c521b911f11e7da099cacdbb55be53c2c3"
+      }
     },
     {
       "public_id": "p-9b8c52df6dcf519bd23a6ae2d96a60c5",
@@ -9731,7 +9901,12 @@
         "caption": "Drosophila C2_M01 input (XY max-intensity projection) with released ground-truth nuclear annotation overlay"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-9b8c52df6dcf519bd23a6ae2d96a60c5/7c8ac36225a9fbf92d2911704cba90a089f93431f8292434acd4329a5b2e057a-111e283e26eaf20952047c2781e2e55c8df64cbd8d843da019d0a158649160f1.json",
+        "notebook_sha256": "7c8ac36225a9fbf92d2911704cba90a089f93431f8292434acd4329a5b2e057a",
+        "preview_sha256": "740a1f709743e03ad85b2417329eee23285dfa73c40e68c35f5f3043af5efde3"
+      }
     },
     {
       "public_id": "p-b7c6308752f1384cda7c2cd721d55453",
@@ -9767,7 +9942,12 @@
         "caption": "img2 sample input (grayscale) overlaid with the EyeHex hex-grid expansion prediction (green ommatidia centers) from the authors' classifier probability map."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-b7c6308752f1384cda7c2cd721d55453/2780f79db232c42a215b3f845267e8033c79af6a09799e629656919bbc8e2384-8f46f3d563de4876d11d5c2226a4bc13ce6cfafc575e3f835c5a6e10684a9dc8.json",
+        "notebook_sha256": "2780f79db232c42a215b3f845267e8033c79af6a09799e629656919bbc8e2384",
+        "preview_sha256": "d3a81be7b0e3f377cd26c755e3e688409f16ea1ad3e3bd6a5c4a130bf286da3a"
+      }
     },
     {
       "public_id": "p-796df36c0c9a3f8c7f2a708c79eaecd1",
@@ -9846,7 +10026,12 @@
         "caption": "Input: band-mean reflectance of the 1046x640x224 'No EW vs. Perfect EW' scan (left) with the dataset's reference FinalMask annotation (right): blue = Bloom (EW present), red = NoBloom (EW absent). Reference data, not a model output."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-5dc3efaf0691d4ff3f7932753388d892/06ac3570199732cc45873adddb05e36186d36da653f9f6d9eb9d22457914fd9b-42b6e83fa99d95a96b01dcba8adc04bab4bcb98e3e4cc300f6b74b1efa4a2517.json",
+        "notebook_sha256": "06ac3570199732cc45873adddb05e36186d36da653f9f6d9eb9d22457914fd9b",
+        "preview_sha256": "0488bf85e887b227a81fdcf96d10661599ca54f68368a2670bc8c28c48c1be4d"
+      }
     },
     {
       "public_id": "p-91cc48912990fd6351a5516aa3393cdb",
@@ -9925,7 +10110,12 @@
         "caption": "PhenoVision v1.1.0 flower/fruit probabilities and Detected/Not Detected calls for two iNaturalist sunflower photographs, shown with their human reference phenology annotations."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-fe189ca7c3a7f2e045190dd6eff6102d/1c8eb5634d48245489f9dea5785d695cdf54ce6c9cffd1cb81a77d8c08491de3-6063e1633ae77352cd466f62ce7d83b234b27ff080252f4f0ea7bf9202602293.json",
+        "notebook_sha256": "1c8eb5634d48245489f9dea5785d695cdf54ce6c9cffd1cb81a77d8c08491de3",
+        "preview_sha256": "14adc563609878a8a11e06d837a972424bc87d07810d0043b696c8b25000d482"
+      }
     },
     {
       "public_id": "p-8695d90dc25029eac651b1c2513552ca",
@@ -10141,7 +10331,12 @@
         "caption": "Validation scan C_1_14_18_bot: reproduced vein-grower (Focal Loss) prediction overlay (red), predicted probability map, manual ground-truth venation (green), and the authors' released prediction (blue)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-2a008c1d33407a4fc692d3f464b17bc5/9fef3053f8cbf6961706191861e287ab373f7bac7617d67ddc83931bb2104894-5fee6832a87008c1eb7a2e5b1753204bf7e3c670fbd036ee542ad9fa7ce233a5.json",
+        "notebook_sha256": "9fef3053f8cbf6961706191861e287ab373f7bac7617d67ddc83931bb2104894",
+        "preview_sha256": "beaf3c371a4fc719a39418bf2c4880d925915858e0281f7231f5002330ac3341"
+      }
     },
     {
       "public_id": "p-14b928e2e3551f85dd637595b256b287",
@@ -10292,7 +10487,12 @@
         "caption": "Predicted vs actual synthetic biomass on the 2020-2021 test set (MC-dropout mean), with the training/validation NLL history; AI-added visualization from this run, not an author figure."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-907e1df7e3c1fa6fcd55ff01f69cfba9/b098ebf7042c80cc0c1688f9368bbe5f27d58d1e457f0d0631f77139b4471586-d8e065491bb517634872f72918426fb4c394c9e7325442c5a51f9a1364e59619.json",
+        "notebook_sha256": "b098ebf7042c80cc0c1688f9368bbe5f27d58d1e457f0d0631f77139b4471586",
+        "preview_sha256": "fb30f350979e53c3ec78c9bf18b05491e680d485c93260e839701dc71929562c"
+      }
     },
     {
       "public_id": "p-79c33e167e16a3ee77f188c7ec1a8d3d",

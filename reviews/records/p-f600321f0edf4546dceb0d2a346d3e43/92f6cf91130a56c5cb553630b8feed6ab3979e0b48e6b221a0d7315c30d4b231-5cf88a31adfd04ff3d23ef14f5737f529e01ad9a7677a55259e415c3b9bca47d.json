@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f600321f0edf4546dceb0d2a346d3e43",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "92f6cf91130a56c5cb553630b8feed6ab3979e0b48e6b221a0d7315c30d4b231",
+  "preview_sha256": "958c65f4f0f482d38f4f86bc643321c521b911f11e7da099cacdbb55be53c2c3",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a TSS random forest fit and holdout evaluation, not reproduction of paper performance. The thumbnail compares two metric sets but plots the same simplified model predictions twice. Image feature extraction is outside scope.",
+    "axes": {
+      "execution": "pass",
+      "images": "not_applicable",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          17
+        ],
+        "evidence": "Cell 15 refits only the simplified model in a fresh process and plots its predictions in both panels. The attached thumbnail labels one panel as the full model. Neither panel is shown to match its displayed metrics, which come from cell 13.",
+        "change": "Export measured TSS and both prediction series from the models evaluated in cell 13. Plot each series against measured TSS on shared axes and regenerate the thumbnail.",
+        "acceptance": "Each panel shows the corresponding model on the same holdout rows. Metrics recomputed from plotted points match the annotations, and RMSE is labeled in TSS percentage points."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          11,
+          12,
+          13
+        ],
+        "evidence": "Cell 13 prints the first ten importance rows without sorting and fits a fixed feature list. The clipped outputs do not establish that the list is the ten highest ranked features from this run.",
+        "change": "Distinguish reuse of the released feature list from selection in this run. Print the sorted training importance and show which features the simplified fit actually uses.",
+        "acceptance": "The saved ranking and fitted feature list show whether the model uses the ten highest ranked training features or a fixed released list, and the declared scope matches that choice."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          9,
+          12,
+          13,
+          17
+        ],
+        "evidence": "The workbook preview shows numeric Treatment codes, and the split does not explicitly convert them to categories. The first rows repeat treatment, day and TSS but do not identify the fruit. The full model provides a comparator, but no naive baseline is reported.",
+        "change": "Report realized split sizes and treatment counts, document the sampling unit and any overlap risk, and compare both models with a training mean baseline on the same holdout.",
+        "acceptance": "Saved outputs document the seed, split, repeated cross validation and tuning results. Any claim of treatment stratification or independent fruit evaluation is supported or qualified, and the baseline errors are reported alongside both models."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          0,
+          6,
+          12,
+          13,
+          16,
+          17,
+          18
+        ],
+        "evidence": "Cell 0 calls three hundred trees the default, while cell 12 says five hundred. Paper Sections 1.4 and 2.3 were not supplied, so the protocol differences, reference scores and comparison tolerance cannot be independently verified.",
+        "change": "Report the fitted tree counts and reconcile the protocol descriptions. Supply the cited passages and comparable evaluation details, or remove the claim of agreement with paper performance.",
+        "acceptance": "Saved outputs confirm the effective forest settings. Any retained comparison is traceable to Sections 1.4 and 2.3 and distinguishes a single holdout from the paper evaluation without relying on an unsupported tolerance."
+      }
+    ]
+  }
+}
