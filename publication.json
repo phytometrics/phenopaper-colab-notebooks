@@ -12905,7 +12905,12 @@
         "caption": "Reproduced intercellular relative humidity per nitox-helox switch: full iterative solution of Eqns 5+8 versus the rough Eqn 9 estimate (graph created for this notebook)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-7bfbf3c7e21737a453bda20faf968703/d941bff2230c6667b4e0670186e6beeac339b17e61d46dd20aedda5bd7ef7244-d671a34e7adf6852090c59e34594de392dcd6dac6578fcc51ae1ab8fc725c1b3.json",
+        "notebook_sha256": "d941bff2230c6667b4e0670186e6beeac339b17e61d46dd20aedda5bd7ef7244",
+        "preview_sha256": "1936aa7bd875501f68491a506222a29cc40856d1a5c7e1325d7d84b1723b51e9"
+      }
     },
     {
       "public_id": "p-c713de69b1df2200c4c8c64b1cc39b0e",
@@ -13054,7 +13059,12 @@
         "caption": "Input herbarium reflectance spectra (450-2400 nm, 5 nm step): per-band mean and interquartile range over the 1690-row dataset used by the LMA PLSR."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-289774609cbd957dd47ad64d7093be1b/c3ee37b419c1ca03090b111ac15ea02b511d740ad9f7510cd042420936fd01db-b4355adec8e96c04c19218290312229dd0fe25b89c9255656348332d226a3272.json",
+        "notebook_sha256": "c3ee37b419c1ca03090b111ac15ea02b511d740ad9f7510cd042420936fd01db",
+        "preview_sha256": "73c33d615d9916fbbac9bab5de316b05cb82f0705e49c3dd289d314518c67456"
+      }
     },
     {
       "public_id": "p-4931678aea585c01945b0a5ae220bd58",
@@ -13383,7 +13393,12 @@
         "caption": "Group mean cross-polarized reflectance amplitude (DeltaR/R0, 65-70 min vs dark baseline) per species and actinic treatment with per-species Tukey letters, reproduced from the paper's archived recordings"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-8c4897641cc52f62e005299aba86f5a3/dc9184794aa9297f3cb9903035725bad26ba0bc77d1bfabd5903d707abee0649-1c01f98dffb37e641e508ada16c87ef52173cce60687a9805ed05e7e1c0a5a80.json",
+        "notebook_sha256": "dc9184794aa9297f3cb9903035725bad26ba0bc77d1bfabd5903d707abee0649",
+        "preview_sha256": "64ac2458bc149bf525b59ab99369c5c90f905338eb67fe44cd26030f4c97bf27"
+      }
     },
     {
       "public_id": "p-7f3bff7f307e2dfb2dfecd1951f04114",
@@ -13472,7 +13487,12 @@
         "caption": "Input sample: one real Mendeley photo per ripeness class with its true XLSX label (paper Figure 2 role)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-845668b5bebd667d367e2f37f92142ad/c8da02ec3a431355b3e7d0b583122f52c2adb31ddd3b7c910b4253914f28a1c2-5b90c200ea46d4172f128a444f0fd112e7482d826e141a55d58a5b3746f997d3.json",
+        "notebook_sha256": "c8da02ec3a431355b3e7d0b583122f52c2adb31ddd3b7c910b4253914f28a1c2",
+        "preview_sha256": "a11a175cd5d277680ad793233d3307d0e419fdbd5661dd30006d96f32cbd57ed"
+      }
     },
     {
       "public_id": "p-742655c0ffab1b46a5b711f35d9db49f",
@@ -13508,7 +13528,12 @@
         "caption": "Test-set confusion matrix (rows: true next-week stage, columns: prediction) from the re-trained Gradient Boosting model on held-out parcels."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-742655c0ffab1b46a5b711f35d9db49f/eb7ca51ebbd17e5e31f7f5c637029cb389a34d16a42ff611d656d0a29f437456-6bd5974dd325e039a5a31d6d05cde4ea6dce41052d62a0be6f258bb8cc65a548.json",
+        "notebook_sha256": "eb7ca51ebbd17e5e31f7f5c637029cb389a34d16a42ff611d656d0a29f437456",
+        "preview_sha256": "5f693e098fc7b1dae8d34eefa92a620c797e8b117d0b19925281147dad1a969b"
+      }
     },
     {
       "public_id": "p-aff8853199ebd6295edb4f17806da0ef",
@@ -13784,7 +13809,12 @@
         "caption": "Observed radial sap-flow profiles with model C tree-level predictions (nlme fit on the full published dataset)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-6fb6ce88d119706dec909131e0355999/2f18a951e57b1a6402d49ec6f51a81255387f371ce99ed1f71ef6c148f904fc5-b2cf750fc7cc71610a134bba04896124f4b5ddfda1c9df5dbce7b6bcf7c18373.json",
+        "notebook_sha256": "2f18a951e57b1a6402d49ec6f51a81255387f371ce99ed1f71ef6c148f904fc5",
+        "preview_sha256": "2cb3e3c2930bf3dee2413d7e44b0f57ccfc0b09f18b43b0e97d19a5186fa59d2"
+      }
     },
     {
       "public_id": "p-48d96e3460d18986d852536c6a7882f3",
@@ -13930,7 +13960,12 @@
         "caption": "Reproduced SAE-FNN firmness predictions vs reference measurements (calibration n=135, testing n=45) using the authors' saved logs/Firmness/50 model; notebook-generated scatter, not an author figure."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-7df6644e334ccd84661c955e353eb54b/43b30b480ac2a4210761d8492ff944f15d28329ce1a57d71154a959767e6f456-d973a854dd9b9a1d809ce20788040e7052febf1a8838af81172b89751678c1b3.json",
+        "notebook_sha256": "43b30b480ac2a4210761d8492ff944f15d28329ce1a57d71154a959767e6f456",
+        "preview_sha256": "02cafbb7e395e3139a83f62e0feafeb61e3ee902446ababfc625caaa04e726cb"
+      }
     },
     {
       "public_id": "p-c852d6bedbdea765afebb0d57dfe3c96",
@@ -14046,7 +14081,12 @@
         "caption": "Two released validation quadrat images with the authors' reference annotations (green boxes) drawn from the released XML labels."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-2e1d8e48ee242fdaab69ac5b5666da70/a62e191fd2106ba61435e1223bb0401e129fc478a664a1cbd173406da8261eea-0b9544516a9d5e20141699c7ae2218880c4b11c32adb8f1e6cdf22a760347e32.json",
+        "notebook_sha256": "a62e191fd2106ba61435e1223bb0401e129fc478a664a1cbd173406da8261eea",
+        "preview_sha256": "116707b7af8f909491911447632f3accd57c1da92c6c563b857f986cf7663b1b"
+      }
     },
     {
       "public_id": "p-97b435094d9e8c6452c9ce7a70e21501",
@@ -14125,7 +14165,12 @@
         "caption": "One author test image per class with the author ground-truth label and the GoogLeNet prediction overlaid"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-6c7167b20615d4d62851a77cea1d6a8b/f8a403f9a295a2aaecff95153e53a711e9fa238dc9f470e71c7635fddc0b7cfc-066262fad6f229ee958deca75598b62bb0ec9d06451130856ae91f2d927ea6c9.json",
+        "notebook_sha256": "f8a403f9a295a2aaecff95153e53a711e9fa238dc9f470e71c7635fddc0b7cfc",
+        "preview_sha256": "a17e793c63511249e7243254690d285c669d2a6eced1a6a6f7c3a8d6780c280c"
+      }
     },
     {
       "public_id": "p-528250de5d2f69d9638404a6f1883026",
@@ -14171,7 +14216,12 @@
         "caption": "StomataSeg test patches with the authors' reference instance masks from test.json (pore area=red, guard cell area=green, complex area=blue)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-528250de5d2f69d9638404a6f1883026/197eb345cd92df04e21aff6035c11398348cf8390d558c51190936b59d770d6e-c687994c5ffc008d82f39c3e2ba598e501ce9ec1dc16d42c2508a910ec0befaf.json",
+        "notebook_sha256": "197eb345cd92df04e21aff6035c11398348cf8390d558c51190936b59d770d6e",
+        "preview_sha256": "336349682e9d3822654a90069caf632f595951ed8a518711647e9cf6291ff7c8"
+      }
     },
     {
       "public_id": "p-dad8cfbd3c93f02b7df2cc2ab9484639",
@@ -14246,7 +14296,12 @@
         "caption": "Selected plant H1-350 point cloud with the authors' released predicted labels (left: pot/stem/leaf semantic; right: leaf instances)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-74c10a7f7de5a0bad5d09cdd086416bc/1ad61c0352f9835a7b0acf0090643d88375b7fa8f8a80f75e23e2f6ce63914b9-8222f8b4305734bc410cd73c3742046f5fb90a2bc84ff7f02fcca0e8ba9f4d70.json",
+        "notebook_sha256": "1ad61c0352f9835a7b0acf0090643d88375b7fa8f8a80f75e23e2f6ce63914b9",
+        "preview_sha256": "5fe3b50c9eba69778d954baa01231e2ad122983c67e1f51c03a7e461fad555db"
+      }
     },
     {
       "public_id": "p-7c422f1d6dcf374a3fd4446e139e0fa4",
@@ -14290,7 +14345,12 @@
         "caption": "Demo test image: authors' reference labels (87 panicles, green) vs released best.pt predictions (100 panicles, red)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-7c422f1d6dcf374a3fd4446e139e0fa4/c25aab6b0910d0b8691d5a79a8a69c2dbbd30ae589622938ef08d6c9a517a860-4cab6fa5b4c38d1b662e306ae8b68e785ad12ef4ebebbbc00539c636371a485c.json",
+        "notebook_sha256": "c25aab6b0910d0b8691d5a79a8a69c2dbbd30ae589622938ef08d6c9a517a860",
+        "preview_sha256": "f1e68eb581edbe88877ce90a097740c161a965bd1f6b6bca89411d318eb92158"
+      }
     },
     {
       "public_id": "p-4f03152d8d9d30cded27ff9116b1ad1a",
@@ -14325,7 +14385,12 @@
         "caption": "Raw Raman spectra of the nine bundled CLso demo samples (demoData/CLsoP1_00-08) as loaded by the author's server."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-4f03152d8d9d30cded27ff9116b1ad1a/4a1bbb3769e86f4a5c15cb14b4daaaaf8fc24369fc9741169fd78ec3b5ecba84-87ebf323bf1bb2433ce46fb33ee8f33abe5a99b867fdddabc8e0ee4b4d731cdb.json",
+        "notebook_sha256": "4a1bbb3769e86f4a5c15cb14b4daaaaf8fc24369fc9741169fd78ec3b5ecba84",
+        "preview_sha256": "4a23a22fc960fa78a1762735ee9464ba220cbebda2a8579a2166c6fdd5c1596e"
+      }
     },
     {
       "public_id": "p-c1dbd65cefaa5e94267e637bc15d8864",
@@ -14552,7 +14617,12 @@
         "caption": "Toy dataset micrograph (top) vs. StoManager1 YOLOv8x-seg segmentation overlay (bottom), saved by the author's process command"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-32e9a302d0d1f027bfc60b4b48d812f4/45ebe02fbc6380a8d21093b2383bacb24e68fc8a814d80ddcc2c81f14f8e1b11-e779c7c0052715d0700df5428f6a694273b4889412ec6c57b430f4cf0d8ae160.json",
+        "notebook_sha256": "45ebe02fbc6380a8d21093b2383bacb24e68fc8a814d80ddcc2c81f14f8e1b11",
+        "preview_sha256": "966469d3a960b647d843ea2926dfbc5c02827846e550d5af02b621f06159c1a8"
+      }
     },
     {
       "public_id": "p-d09aaac1e54e7ace6bc2213351a11bb3",
@@ -14765,7 +14835,12 @@
         "caption": "Deposited SAMP11 microCT ML-labeled cross-section (mesophyll/vascular/epidermis/airspace classes) with the deposited stomatal-dot annotation overlay, demonstration subvolume."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-45c048f1e570d6d1f4e79635b885c1fa/c7604e06f69dc7391d40a58835af14b2aaf143c25e49af011d0e9cd3ff39cbf6-980dab30be1a17cd2d80215d71a7ec35a0b450990c3023111f05e8bd63d67710.json",
+        "notebook_sha256": "c7604e06f69dc7391d40a58835af14b2aaf143c25e49af011d0e9cd3ff39cbf6",
+        "preview_sha256": "f084e6ba68eb7e0535aa6e5e5d4faa4e66fc55bdf136a75cd1fd98853d6fdcea"
+      }
     },
     {
       "public_id": "p-79285ea1c8988980e56b934421ee831c",

@@ -1,0 +1,85 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6fb6ce88d119706dec909131e0355999",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2f18a951e57b1a6402d49ec6f51a81255387f371ce99ed1f71ef6c148f904fc5",
+  "preview_sha256": "2cb3e3c2930bf3dee2413d7e44b0f57ccfc0b09f18b43b0e97d19a5186fa59d2",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a full-data frequentist refit of models A through C, not a reproduction of Bayesian or held-out performance. The fresh-runtime setup does not ensure all required packages load, one saved plot could not be inspected, and the interpretation overstates what the fitted parameters and in-sample comparisons show.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          5,
+          7,
+          13,
+          15,
+          17,
+          20
+        ],
+        "evidence": "Cell 15 reports a successful R exit and cell 17 reads generated CSVs rather than hardcoding results. But setup checks package versions, not loads, and does not ensure the tidyverse package imported by the R script is installed. The pinned Stan source is downloaded and verified but never displayed as promised.",
+        "change": "Install and load-test every package actually imported, fail on setup errors, and either display the verified Stan source without running it or state that it is downloaded only.",
+        "acceptance": "A fresh CPU run shows successful package imports, both verified downloads, successful R execution, and regenerated result tables and plots. The Stan source is displayed if that claim remains."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          10,
+          11,
+          13,
+          18,
+          19
+        ],
+        "evidence": "The attached preview shows observed inputs, and the attached scatterplot compares observations with fitted values. The code defines no annotation overlay. The second PNG in cell 19 was saved but omitted after preflight could not safely decode it. The thumbnail does not verify that output.",
+        "change": "Attach a safely decodable export of the saved profile plot from the candidate run and document how preview trees were selected.",
+        "acceptance": "The attached export can be inspected and matched to the run, shows every modeled tree, and distinguishes observed points from fitted lines. The preview is identified as illustrative, with its species coverage disclosed."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          11,
+          13,
+          18,
+          19
+        ],
+        "evidence": "The preview title suggests one example per species, but only the first six species are plotted. The scatterplot labels its scaled axes and shows an equality line, but does not identify the fits as in-sample and conditional on measurement day. The profile code omits flux units, and the thumbnail is relevant but too dense to read comfortably.",
+        "change": "State the preview coverage, label the scatterplot as an in-sample conditional fit, add physical flux units to the profile plot, and use fewer readable panels for the thumbnail.",
+        "acceptance": "The preview states that it covers six of eight species. Result plots identify units, distinguish observations from fitted values, and state the prediction level. The thumbnail communicates the observed-versus-fitted comparison at display size."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          12,
+          13,
+          15,
+          16,
+          17,
+          20
+        ],
+        "evidence": "A full-data fit is in scope, so no split is needed and the seed only orders plots. The record lacks visible optimizer iteration counts, convergence diagnostics, and the promised coefficient t-table. In the formula labeled paper Eqn. 4 and supplement Eqn. A.1, mu is the beta mean and K is concentration. Comparing A with C mixes random and trait effects.",
+        "change": "Show row counts, convergence, iteration counts and the coefficient table. Explain that lower mu moves the mean inward without by itself proving narrowing. Use A versus B for added tree-level random effects and B versus C for added traits. Provide a pinned source diff for exact-match claims.",
+        "acceptance": "Outputs show all 1484 rows and 38 trees, completed fits with optimizer diagnostics, and coefficient uncertainty. The text reports that C has slightly higher in-sample RMSE than B, makes no held-out or Bayesian performance claim, and supports or qualifies source fidelity without relying on unavailable paper passages."
+      }
+    ]
+  }
+}

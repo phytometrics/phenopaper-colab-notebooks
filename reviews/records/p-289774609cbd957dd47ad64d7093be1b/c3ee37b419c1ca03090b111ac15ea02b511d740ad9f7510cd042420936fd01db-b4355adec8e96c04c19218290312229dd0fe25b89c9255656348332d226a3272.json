@@ -1,0 +1,86 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-289774609cbd957dd47ad64d7093be1b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c3ee37b419c1ca03090b111ac15ea02b511d740ad9f7510cd042420936fd01db",
+  "preview_sha256": "73c33d615d9916fbbac9bab5de316b05cb82f0705e49c3dd289d314518c67456",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs show the pinned R pipeline producing held-out results from downloaded data, and the notebook computes its statistics from those outputs. The twenty-segment run is a plausibility demonstration, not a paper performance reproduction. The patch audit, split documentation, and plot interpretation need revision.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          7,
+          8,
+          14
+        ],
+        "evidence": "The saved log records a successful script exit and generated files. The patch audit is not a diff against the verified original: it reconstructs the original and reports six threads on a line whose pre-edit grep shows four. Its output is also clipped.",
+        "change": "Preserve the verified original and diff it directly against the script that is run. Stop if the diff contains unexpected edits.",
+        "acceptance": "An unclipped diff against the verified original shows only the segment and worker count edits, and a fresh run of that patched script produces the expected result files."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          11,
+          12,
+          17,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The thumbnail depicts an input spectral summary, the scatterplot compares observed labels with predictions, and the VIP plot shows model output. Cell twelve records a saved preview, but its PNG was not attached for inspection. Visual similarity does not establish that the thumbnail came from that run.",
+        "change": "Attach a decodable copy of the saved input preview and document how the thumbnail was derived. State that the preview summarizes spectra in rows with measured LMA.",
+        "acceptance": "The saved preview can be inspected, the thumbnail is traceable to the generated input plot, and the caption identifies the population and aggregation shown."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          12,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The input thumbnail is relevant and labeled in nanometers, but its upper interquartile band is clipped. The scatterplot labels both axes in mass per area, but does not key the identity and fitted lines or distinguish its pooled R squared from the mean segment R squared in the table.",
+        "change": "Set the input plot limits from both the mean and quartiles. Key the comparison lines and identify the aggregation behind each R squared. Label bias and RMSE with their units and percentage RMSE as a percentage.",
+        "acceptance": "Regenerated plots show the full input band and identify both scatterplot lines. The plot and table explain their distinct aggregations and label the metrics with the appropriate units."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          13,
+          14,
+          15,
+          16,
+          18,
+          21
+        ],
+        "evidence": "The saved table reports twenty segments and the plot reports one hundred forty-four test specimens. The notebook gives conflicting split descriptions and does not show the effective seed or specimen disjointness. It promises spread for all listed metrics but reports it only for R squared. The cited paper values are unverified and are not a same-split baseline.",
+        "change": "Reconcile the split descriptions and report the seed, split counts by growth form, and overlap check. Report the promised spread or narrow the claim. Add a training-mean baseline on the same held-out split or explicitly disclaim baseline comparison. Source or remove the paper values.",
+        "acceptance": "Saved outputs document the effective split and seed, show no train-test specimen overlap, and match the metric description. Any baseline uses the same held-out specimens, and any retained paper comparison is sourced and labeled as contextual only."
+      }
+    ]
+  }
+}

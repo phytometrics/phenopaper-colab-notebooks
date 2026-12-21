@@ -1,0 +1,52 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-7c422f1d6dcf374a3fd4446e139e0fa4",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c25aab6b0910d0b8691d5a79a8a69c2dbbd30ae589622938ef08d6c9a517a860",
+  "preview_sha256": "f1e68eb581edbe88877ce90a097740c161a965bd1f6b6bca89411d318eb92158",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "Saved CPU outputs show inference computed one hundred detections against eighty-seven reference annotations on one demo image. The run is not a paper performance reproduction. Exact agreement with the pinned author script remains unverified, and the coordinate table lacks explicit units.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          7,
+          9,
+          15,
+          16,
+          17,
+          21
+        ],
+        "evidence": "Saved outputs report the pinned checkout, verified downloads, model loading, and counts computed from boxes and labels. The notebook asserts that its settings match predict.py, but the pinned script is not shown.",
+        "change": "Display the relevant lines from predict.py at the verified commit and state what changes for the single-image run.",
+        "acceptance": "Saved output shows the pinned script settings and the values passed to inference, with any differences in input selection or runtime documented."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          16,
+          19,
+          21
+        ],
+        "evidence": "The thumbnail clearly distinguishes reference annotations from predictions. Cell 19 code saves a comparison PNG, but only its text figure record is supplied for that cell. The clipped table does not explicitly label box coordinates in pixels.",
+        "change": "Label box coordinates as original-image pixels in the table and CSV, and attach a decodable copy of the cell 19 comparison.",
+        "acceptance": "The table and CSV identify coordinate units, and the attached cell 19 figure is legible with reference and prediction panels clearly labeled."
+      }
+    ]
+  }
+}

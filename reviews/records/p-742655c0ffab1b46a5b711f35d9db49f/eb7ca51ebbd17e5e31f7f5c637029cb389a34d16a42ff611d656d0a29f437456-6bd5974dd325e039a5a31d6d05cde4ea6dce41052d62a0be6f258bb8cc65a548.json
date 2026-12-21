@@ -1,0 +1,101 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-742655c0ffab1b46a5b711f35d9db49f",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "eb7ca51ebbd17e5e31f7f5c637029cb389a34d16a42ff611d656d0a29f437456",
+  "preview_sha256": "5f693e098fc7b1dae8d34eefa92a620c797e8b117d0b19925281147dad1a969b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows checksummed downloads and computed training results, but the target join attaches the stage from seven days earlier, not later. This invalidates the forecast metrics and thumbnail. Five trials are appropriate for the disclosed partial scope, not for reproducing paper performance. Paper passages were not supplied, so fidelity to the authors' procedure remains unverified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          8,
+          22,
+          30
+        ],
+        "evidence": "The source downloads and checksums real files and computes results rather than hardcoding them. The saved download took seven seconds and the visible search log spans under two minutes, but the introduction presents a download of about four minutes and a much longer runtime as measured. The supplied record does not reconcile them.",
+        "change": "Save a clean CPU Run all record for the corrected notebook with package versions, download verification, completed trials, and measured end-to-end time. Label estimates separately.",
+        "acceptance": "One fresh run reaches the final plot, verifies both input files, completes all five trials, and reports timings consistent with that run."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          12,
+          14,
+          26,
+          28,
+          30
+        ],
+        "evidence": "The attached input chart shows source label counts, not predictions, and the feature chart summarizes a fitted model. The GitHub thumbnail presents a test confusion matrix. Cell 28 has a saved figure marker, but its PNG was not available for inspection, so the thumbnail cannot be verified against that output.",
+        "change": "Attach a decodable copy of the corrected cell 28 PNG and regenerate the thumbnail from that run. Identify which figures show source labels, held-out truth versus predictions, and model diagnostics.",
+        "acceptance": "The attached plots match the corrected run, the thumbnail matches its identified notebook output, and captions state the data source and evaluation subset where applicable."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          16,
+          26,
+          28,
+          30
+        ],
+        "evidence": "The input chart labels its record counts, and the thumbnail has readable axes, but its next-stage label is wrong for the implemented join. The thumbnail also omits the outcome-filtered subset and prediction clipping. The feature chart labels its scale only as importance.",
+        "change": "Regenerate the confusion matrix and thumbnail after fixing the target. Label true-stage fractions and identify the test population and clipping. Label feature importance as unitless impurity-based importance and show a matched persistence comparison.",
+        "acceptance": "Plot labels describe the regenerated values, matrix counts reconcile with the reported test support, and model and baseline are compared on identical rows."
+      },
+      {
+        "axis": "training",
+        "priority": "critical",
+        "cells": [
+          0,
+          10,
+          15,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          31
+        ],
+        "evidence": "Cell 16 adds seven to the label record's day before matching, so day one hundred receives the label from day ninety-three. The pinned date defect is asserted but not checked, and the join's claimed equivalence is unsupported. Saved results contain eleven classes despite the nine-stage title.",
+        "change": "Join each input day to the same parcel and season seven days later. Verify the pinned date defect and document duplicate keys, calendar boundaries, and retained rows. Reconcile the class count and substantiate author equivalence or call this an adaptation.",
+        "acceptance": "Saved pair checks show the target follows the input by exactly seven days on verified keys. The output documents exclusions, lists all evaluated classes, and avoids unsupported equivalence claims."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          18,
+          20,
+          21,
+          22,
+          24,
+          25,
+          26
+        ],
+        "evidence": "The split and search are seeded, but parcel overlap is not asserted. Latitude and longitude are already in the base feature list, so their flags append duplicates rather than toggle inclusion. The report filters rows using the true outcome and clips predictions, with no full-cohort result or persistence baseline.",
+        "change": "Assert disjoint parcel sets and build unique feature lists that honor the flags. Rerun the bounded search. Report MCC, accuracy, macro F1, and support for the model and current-stage persistence on the full test cohort; report the filtered and clipped variant separately.",
+        "acceptance": "Saved outputs confirm no split overlap, flag behavior, and five completed trials. Model and baseline use identical rows within each comparison, with all filters and clipping disclosed and no paper performance claim."
+      }
+    ]
+  }
+}
