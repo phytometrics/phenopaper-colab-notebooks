@@ -28001,6 +28001,37 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-a4a043880c43a15c12bdd8e9d93cacb0",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "RAPTOR: Row and position tracheid organizer in R",
+      "journal": "Dendrochronologia.",
+      "authors": [
+        "Peters RL, Balanzategui D, Hurley AG, von Arx G, Prendin AL, Cuny HE, Björklund J, Frank DC, Fonti P."
+      ],
+      "doi": "10.1016/j.dendro.2017.10.003",
+      "compute": "CPU",
+      "validated_on": "2026-12-21",
+      "demonstration": "Executed the authors' full RAPTOR v1.0.1 R workflow (is.raptor, graph.cells, align, first.cell, pos.det and batch.mode) on the bundled LOT_PICEA example (years 2007-2013) on a fresh Colab CPU runtime; single-sample demonstration, not a validation of the paper's multi-species statistics.",
+      "semantic_tags": [
+        "task:annotation_qc"
+      ],
+      "preview": {
+        "alt": "pos.det row/position overlay for LOT_PICEA ring year 2010 (RAPTOR 1.0.1, author defaults): 1075 cells detected, 915 assigned to rows and positions.",
+        "caption": "pos.det row/position overlay for LOT_PICEA ring year 2010 (RAPTOR 1.0.1, author defaults): 1075 cells detected, 915 assigned to rows and positions."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
