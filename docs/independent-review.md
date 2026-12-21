@@ -289,3 +289,21 @@ The review worker keeps a completed provider response and its exact input
 fingerprint in an owner-only folder before validating public text. The same
 authenticated result can be recovered without a second model request. The
 private receipt is never a public review record.
+
+### Isolating individual notebook failures
+
+Only a shared Console credential failure or a provider HTTP 401, 403, 429 or
+5xx triggers the one-hour provider hold. Daily, monthly and backfill reservation
+limits still apply. A suspected credential in notebook content or paper evidence
+blocks that version locally. Never retry it blindly. Oversized packets first
+shorten saved text excerpts, keeping both ends and a clipping marker. The
+reviewer still receives all cell sources and the same image locators. When
+complete source cannot fit, the version needs operator attention.
+
+For both GLM patch generation and the OpenCode source editor, current_from is
+the zero-based index of the first finding for the current draft. Earlier
+findings remain available to prevent regressions. Cells that cannot be inspected
+are marked read_only. preserve_lines gives one-based inclusive ranges for shell
+commands and sensitive calls. These hints do not grant execution permission.
+Every draft still requires host preflight, a fresh Colab run, independent review
+and the existing release checks.

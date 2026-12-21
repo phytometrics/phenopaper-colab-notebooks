@@ -260,6 +260,11 @@ def settle_for(root):
     return settle
 
 
+def provider_incident(exc):
+    return isinstance(exc, quality.review_model.ConsoleCredentialError) or bool(
+        re.search(r"Model gateway HTTP (401|403|429|5\d\d)\b", str(exc)))
+
+
 def claim_review(db, now):
     saved_turn = db.execute("SELECT value FROM meta WHERE key='next-review-turn'").fetchone()
     start = int(saved_turn[0]) if saved_turn else 0
@@ -1061,8 +1066,7 @@ def main():
                 with db:
                     # Stop draining the paid queue if a provider-wide incident is
                     # blocking requests. Never automatically retry an uncertain 5xx.
-                    provider = re.search(r"Model gateway HTTP (401|403|429|5\d\d)\b",msg) if args.role=="review" else None
-                    if provider or (args.role=="review" and "credential" in msg):
+                    if args.role == "review" and provider_incident(exc):
                         db.execute("INSERT OR REPLACE INTO meta VALUES('review-hold-until',?)",(str(int(time.time())+3600),))
                     if args.role=="revision" and isinstance(exc, quality.review_model.RevisionUnavailable):
                         # A local outage is not a separate notebook failure for

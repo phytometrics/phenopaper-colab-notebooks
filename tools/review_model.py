@@ -110,17 +110,28 @@ def reserve_amount(prompt, image_count, input_price, output_price):
     return int(units.to_integral_value(rounding=ROUND_CEILING))
 
 
+class ConsoleCredentialError(ValueError):
+    """The shared reviewer credential is unavailable."""
+
+
 def console_key(path=None):
+    try:
+        return _console_key(path)
+    except (OSError, AttributeError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ConsoleCredentialError("Cannot read OpenCode Console credential") from exc
+
+
+def _console_key(path=None):
     """Use only DGX's already-authorized Console profile. Never reuse Go or export the key."""
     path = path or Path.home()/".local/share/opencode/auth.json"
     with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), "rb") as stream:
         info = os.fstat(stream.fileno())
         if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077 or info.st_size > 262144:
-            raise ValueError("OpenCode credentials must be an owner-only regular file")
+            raise ConsoleCredentialError("OpenCode credentials must be an owner-only regular file")
         profile = json.load(stream).get("opencode", {})
     key = profile.get("key")
     if profile.get("type") != "api" or not isinstance(key, str) or not key.strip() or any(c.isspace() for c in key):
-        raise ValueError("No OpenCode Console API credential is configured on DGX")
+        raise ConsoleCredentialError("No OpenCode Console API credential is configured on DGX")
     return key
 
 

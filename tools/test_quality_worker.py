@@ -11,6 +11,13 @@ import revision_pilot
 
 
 class WorkerQueueTest(unittest.TestCase):
+    def test_local_rejection_does_not_pause_other_reviews(self):
+        for message in ("Review input is oversized or contains possible credentials",
+                        "Primary evidence contains possible credentials"):
+            self.assertFalse(worker.provider_incident(ValueError(message)))
+        self.assertTrue(worker.provider_incident(worker.quality.review_model.ConsoleCredentialError("missing")))
+        self.assertTrue(worker.provider_incident(ValueError("Model gateway HTTP 429")))
+
     def setUp(self):
         self.temp = TemporaryDirectory()
         self.root = Path(self.temp.name)

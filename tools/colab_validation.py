@@ -101,7 +101,7 @@ def dotted(node):
     return ""
 
 
-def capabilities(text):
+def capabilities(text, *, protected=None):
     shells = Counter()
     python = []
     for i,line in enumerate(text.splitlines()):
@@ -112,6 +112,8 @@ def capabilities(text):
                     raise ManualValidation("Changed cell uses a non-Python cell magic")
             elif stripped.startswith(("%run", "%load")):
                 raise ManualValidation("Changed cell uses a file-executing or non-Python magic")
+            if protected is not None:
+                protected.add((i+1, i+1))
             shells[stripped] += 1
             python.append(line[:len(line)-len(stripped)] + "pass")
         else:
@@ -155,10 +157,22 @@ def capabilities(text):
             expanded = aliases.get(first, first) + dot + rest
             if any(k.startswith(s+".") or k.endswith("."+s) or k == s
                    for s in SENSITIVE for k in (key, expanded)):
+                if protected is not None:
+                    protected.add((node.lineno, node.end_lineno))
                 calls[ast.dump(node, include_attributes=False)] += 1
         elif isinstance(node, ast.Name) and node.id.startswith("__") and node.id not in {"__name__", "__file__"}:
             calls[node.id] += 1
     return shells, imports, calls, format_issues
+
+
+def edit_guidance(source):
+    """Give both editors the same line numbers used by the execution gate."""
+    spans = set()
+    try:
+        capabilities(source, protected=spans)
+    except ManualValidation:
+        return {"read_only": True}
+    return {"preserve_lines": sorted(spans)} if spans else {}
 
 
 def eligible(original, draft):
@@ -182,8 +196,11 @@ def eligible(original, draft):
             if PRIVATE.search(current) or quality.CREDENTIAL.search(current):
                 raise ManualValidation(f"Cell {i} may require private Colab credentials or Drive")
             if previous != current:
-                old_shell, old_import, old_calls, old_formats = capabilities(previous)
-                shell, imports, calls, formats = capabilities(current)
+                try:
+                    old_shell, old_import, old_calls, old_formats = capabilities(previous)
+                    shell, imports, calls, formats = capabilities(current)
+                except ManualValidation as exc:
+                    raise ManualValidation(f"Cell {i}: {exc}") from None
                 if shell - old_shell or calls - old_calls or any(
                         mod.split(".")[0] not in SAFE_ADDED_IMPORTS for mod in imports - old_import):
                     raise ManualValidation(f"Cell {i} changes shell, network, dynamic code or dependency setup")
