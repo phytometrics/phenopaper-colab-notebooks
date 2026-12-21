@@ -1,0 +1,7 @@
+{
+  "source_commit": "567b47cd95a87d664d3ea3bf7c446deb5a473427",
+  "notebook_sha256": "a662b971ca5fe20270ec207177900eedcd8234a61d6e744cdba0dbedca3091f5",
+  "preview_sha256": "71d6dcaa0ad2f927532b368ea3c737f23d542ef288de2f5491d21b776af0bc90",
+  "validated_on": "2026-12-10",
+  "preview_caption": "Primary Task-H log-loss contrasts from the authors' pipeline rerun in Colab: adding elapsed irrigation time Δt (M0→MT) improves prediction, the nominal schedule alone (M0→MS) does not (95% cluster-bootstrap CIs)"
+}

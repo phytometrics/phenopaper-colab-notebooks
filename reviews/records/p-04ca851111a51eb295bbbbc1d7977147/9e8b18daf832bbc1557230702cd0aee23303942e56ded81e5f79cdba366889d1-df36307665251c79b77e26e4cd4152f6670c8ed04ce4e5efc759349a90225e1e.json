@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-04ca851111a51eb295bbbbc1d7977147",
+  "source_commit": "567b47cd95a87d664d3ea3bf7c446deb5a473427",
+  "notebook_sha256": "9e8b18daf832bbc1557230702cd0aee23303942e56ded81e5f79cdba366889d1",
+  "preview_sha256": "7489cca8e5bdb5509a21e088f5a34dd94c1c28c9ae1bbc62611cb593138f8493",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "a662b971ca5fe20270ec207177900eedcd8234a61d6e744cdba0dbedca3091f5",
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The verified Colab rerun refits the primary Task-H models and matches the archived M0 to MT contrast mean and both confidence interval endpoints within one billionth. The saved outputs show the split, seed, fitting limits, bootstrap settings, and held-out baselines. Both input plots disclose undocumented units without clipping. Paper Section 3 was not supplied, so agreement is verified against the archive only.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "pass"
+    },
+    "findings": []
+  }
+}
