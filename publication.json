@@ -28032,6 +28032,38 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-69f139c9640f4d2059950c9973c63e1b",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "An Automated Confocal Micro-Extensometer Enables in Vivo Quantification of Mechanical Properties with Cellular Resolution.",
+      "journal": "The Plant cell",
+      "authors": [
+        "Robinson S, Huflejt M, Barbier de Reuille P, Braybrook SA, Schorderet M, Reinhardt D, Kuhlemeier C."
+      ],
+      "doi": "10.1105/tpc.17.00753",
+      "compute": "CPU",
+      "validated_on": "2026-12-21",
+      "demonstration": "Tracks the authors' two 64px landmarks through all 63 example bright-field frames with their GPL norm_xcorr tracker (py3-patched) and extracts a mean oscillation strain of 0.038 +/- 0.002 (ADAPTED strain extraction; no force log or calibration ships with the example, so no paper-level comparison is claimed).",
+      "semantic_tags": [
+        "crop:arabidopsis",
+        "modality:microscopy"
+      ],
+      "preview": {
+        "alt": "Real input frame (images.zip, InstallPackage aee24a0e) with the two landmark ROIs used by the reproduced ACMEtracker tracking.",
+        "caption": "Real input frame (images.zip, InstallPackage aee24a0e) with the two landmark ROIs used by the reproduced ACMEtracker tracking."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
