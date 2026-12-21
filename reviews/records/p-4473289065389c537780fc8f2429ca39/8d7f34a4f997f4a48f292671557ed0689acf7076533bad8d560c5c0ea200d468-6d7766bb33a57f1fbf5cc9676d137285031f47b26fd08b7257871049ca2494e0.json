@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4473289065389c537780fc8f2429ca39",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "8d7f34a4f997f4a48f292671557ed0689acf7076533bad8d560c5c0ea200d468",
+  "preview_sha256": "089ea355098a2aab3ae14c22c496a27947f4ee1f07ebdc5e27f3294aaf64deaa",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes standardized RMSE and Pearson r from fresh predictions using the released Car_A fit. It is a single-trait held-out evaluation, not a refit or paper-wide performance reproduction. A clean download run is not shown, the search figure is blank, and raw-unit recovery did not run.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          12,
+          16,
+          20
+        ],
+        "evidence": "Model predictions and metrics are computed, not hardcoded. The main inputs were already cached and checksum-verified. Setup shows only an exit code, the raw-data branch uses unloaded dplyr functions, and the search cell reports success after plotting errors and an empty fallback table.",
+        "change": "Record an empty-runtime run with package versions and verified downloads. Fix or remove the unused raw-data branch. Validate the search artifact before reporting success, or deliberately output a populated metrics table instead.",
+        "acceptance": "An unclipped Run all log shows package versions, verified fresh downloads, computed predictions, and a valid search plot or nonempty metrics table with truthful status messages."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          8,
+          18,
+          20
+        ],
+        "evidence": "The input figure summarizes both supplied splits and shows observed trait measurements, not predictions. The attached interval figure distinguishes observations from predictions. Cell 18's first PNG was present as a saved output but not attached after image preflight, so its rendering was not inspected.",
+        "change": "Attach a safely decodable export of the saved mean-prediction figure and label it separately from the GitHub thumbnail.",
+        "acceptance": "The attached export is inspectable and traceable to cell 18 and clearly distinguishes held-out observations, model predictions, and the identity line."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          8,
+          10,
+          18,
+          20
+        ],
+        "evidence": "The input axes omit standardization for reflectance and Car_A, and the trait histograms use separate bins and scales. The thumbnail conveys the main comparison, but its title and subtitle are clipped; the interval subtitle is also clipped. The attached search PNG is blank.",
+        "change": "Label standardized inputs and use common bins and a comparable frequency scale. Fit plot text within the exported canvas. Replace the blank search PNG with verified mean log predictive density by subset size or an explicitly labeled table.",
+        "acceptance": "Rendered outputs have readable units, complete titles, a legible thumbnail, comparable input distributions, and nonblank search evidence with the metric and subset size identified."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          14,
+          16,
+          19,
+          20,
+          21,
+          24,
+          25
+        ],
+        "evidence": "The held-out split and stored draws are reported. No refit or PLSR baseline is required for this scope. Prediction and fast search lack seeds. The clipped author check reports an r match but no aligned frame. The implied scale is a ratio of RMSEs, not an independent conversion, and Table 1 is unavailable.",
+        "change": "Seed prediction and search. Show complete reference metrics, sample counts, cohort checks, and comparison tolerance. Use verified raw scaling or aligned rows for conversion, or withdraw the raw-unit and paper comparison claims. Keep the search labeled as a demonstration.",
+        "acceptance": "Saved outputs document the split, posterior settings, seeds, and reproducible standardized metrics. Any author match is supported by complete cohort-specific evidence. Any retained raw-unit, baseline, or Table 1 claim has independent support."
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c6122665cc225259f0e4d37e864ce925",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "fe61f783bb12f8a893099fe3ebc623937a32f909a0b2db9aa623d4c0f8435053",
+  "preview_sha256": "7c87b9228689843428822df5d1d9d3a714f2a2ab11d80f823e49440c3df9cdd0",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs show three Octave runs and results computed from model CSVs, not hardcoded values. The layered input reader overwrites repeated trait columns, and the vegetation preview is empty. This is a simulation-only demonstration, not a performance reproduction. No paper passages were supplied to verify scenario fidelity.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          9,
+          11,
+          17,
+          19,
+          21
+        ],
+        "evidence": "The generated layer CSV repeats each trait header, but the Octave reader stores columns by header name, so later layers overwrite earlier ones. Successful exits and matching row counts do not verify that distinct layer values reached the solver.",
+        "change": "Preserve layer columns by position or give them unique identifiers. Print the parsed layer values and rerun all scenarios from a fresh checkout.",
+        "acceptance": "Fresh outputs show that each layer receives its intended traits, and all three scenario CSVs align to the same verified timestamps."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          16,
+          18,
+          20,
+          26
+        ],
+        "evidence": "The notebook uses a later SCOPE version and a notebook-defined constant. No paper passages were supplied to verify the scenario mapping, and the run does not establish that the example is unstressed or corroborates the field conclusion.",
+        "change": "Describe the comparison as a SCOPE example inspired by the paper. Remove unsupported claims of scenario equivalence and crop stress status, or substantiate them with evidence.",
+        "acceptance": "All narrative cells distinguish observations from this bundled simulation from paper results. Any retained claim of matching a paper scenario cites a supplied paper section."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          11,
+          14,
+          15,
+          23
+        ],
+        "evidence": "The attached forcing preview shows bundled inputs, and the meaningful thumbnail shows simulated outputs, not field observations or annotations. The attached vegetation preview has no data marks. No inline PNG for cell 23 is attached, so the thumbnail does not verify that inline render.",
+        "change": "Show the vegetation inputs actually used, including bracketing records or interpolated values, and attach a decodable inline comparison plot from the corrected run.",
+        "acceptance": "Attached figures show nonempty, traceable inputs and simulations from the same corrected run, with each figure clearly identified as input or model output."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          11,
+          15,
+          21,
+          23
+        ],
+        "evidence": "The notebook calls the window two complete days, but forcing starts after dawn on the first day. The vegetation panel uses a generic value axis for Vcmax and Cab. The cycle plot drops timestamp seconds and does not state the time convention.",
+        "change": "Describe the actual coverage and endpoint rule. Plot parsed timestamps with the time convention stated, and show Vcmax and Cab with their respective units.",
+        "acceptance": "Labels and captions match the logged timestamps and coverage, each quantity has its own units, and the three scenarios share a clearly labeled time axis."
+      }
+    ]
+  }
+}

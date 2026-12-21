@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2438ab145e3e5a208a6ee90bd39e7e9a",
+  "source_commit": "c1b82f92e109665c544403182857dee3e42684d1",
+  "notebook_sha256": "d6021bebda2c4040cc28563e029b0987f1adc990a002486905191af4c610b27c",
+  "preview_sha256": "88fa7eff225b495468fe6fd7342e41f4431026c5eadf171bfd6deae22c95117d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a workbook-based re-fit, not full reproduction of the published results. Experiment 2 has a misleading normalization label, and the species-wide rate agreement and yield comparison lack sufficient paper evidence. Hardware and fluorescence acquisition are out of scope.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          13,
+          19,
+          21,
+          25,
+          27,
+          29
+        ],
+        "evidence": "The thumbnail and attached plots show workbook-derived measurements, fitted outputs, and reference annotations, not raw fluorescence images. No Experiment 3 PNG is attached for inspection. The save report is not visual evidence, and an unavailable PNG is not a missing notebook output.",
+        "change": "Attach safely decodable Experiment 3 decay and yield renders, with captions that distinguish measured points, fitted rates, and regression outputs.",
+        "acceptance": "Inspectable renders show all eight irradiances and the yield regression, with clear provenance and distinct visual roles for observations and model outputs."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          20,
+          21
+        ],
+        "evidence": "Cell 21 multiplies Fv/Fm by one hundred without dividing by the time-zero baseline, but labels the axis as percent of that baseline. Cell 13 joins the pre-stress and post-stress readings under a title that implies measurements during exposure.",
+        "change": "Label cell 21 as Fv/Fm expressed as a percentage or implement the intended baseline normalization. In cell 13, mark the unmeasured exposure interval and avoid implying observations within it.",
+        "acceptance": "Rerendered figures match their plotted values and identify the observation times, measurements, fits, and dark-control guide without ambiguity."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          18,
+          19,
+          23,
+          26,
+          27,
+          29,
+          30
+        ],
+        "evidence": "Experiment 1 shows replicate R squared minima below the notebook's stated paper threshold, and the Fig. 4D-style comparison covers only two of eight species. Some Eq. 2 fits have negative R squared. Eq. 3 uses a free intercept despite describing a rate-to-irradiance ratio. The paper passages needed to verify these comparisons were not supplied.",
+        "change": "Provide the paper excerpts for Eqs. 1 through 3 and the Fig. 4D and Fig. 6I comparisons. Publish unclipped fit diagnostics, reconcile aggregation and intercept choices, and narrow any claim that the references do not support.",
+        "acceptance": "A rerun provides complete fit diagnostics and source-backed comparisons for every rate and yield claimed as recovered. Explain metric discrepancies and the intercept choice, or state the departures and limit the claim to an exploratory re-fit. No train split or seed is needed for deterministic in-sample fitting."
+      }
+    ]
+  }
+}

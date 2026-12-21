@@ -1,0 +1,73 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-06ccf323b9f40f7e9bf954fce74a5b77",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "91df443df6c798d132f34ff4bf36edd60ab2977611a4623f8f6a29899b176515",
+  "preview_sha256": "cd664296ef573e6e8068666f417b212966667b13a06aedcfa1f910731b5b3ec2",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a limited pretrained inference demo. Both branches compute predictions, and the CNN ranks a disease class first on two of the three nominally healthy samples. Exact parity with the author scripts and the notebook's claims about the paper are not established. Training and performance are out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          7,
+          15,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "evidence": "The notebook computes predictions from loaded models, but the CNN source excerpt is clipped and the download manifest omits crop_suggestion.py despite the closing claim that it was checksum verified. The paper passage for the Soil Input Test is unavailable. Finding coffee in the dataset does not establish that it is the expected label for the default input.",
+        "change": "Provide the relevant uncut author code and verify both ports against it. Correct the checksum claim and describe the crop label lookup as a membership check. Cite supplied paper passages for paper-specific assertions or remove those assertions.",
+        "acceptance": "A clean run shows verified downloads and computed predictions for both branches. Reviewable source and parity checks establish the CNN path and crop defaults, feature order, and ranking. No dataset membership check is presented as a matched-label test."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          5,
+          8,
+          9,
+          15,
+          17
+        ],
+        "evidence": "The thumbnail shows three leaf inputs and a visible watermark on the wood apple panel. Filenames and checksums identify the bundled files but do not validate their health status. Cell 8 calls Healthy the correct class without an independent annotation. The skipped saved PNG was not inspected.",
+        "change": "Identify each image as a bundled input, describe Healthy as a filename-derived designation unless independently annotated, and keep it separate from model predictions. Note the watermark and limited sample coverage. Supply a decodable copy of the input preview.",
+        "acceptance": "The input preview is inspectable and each panel maps to a verified file and its prediction row. Captions distinguish input provenance, nominal health status, and prediction, and do not imply that the three samples represent broader model performance."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          24,
+          25
+        ],
+        "evidence": "The thumbnail identifies the inputs, and the CNN chart uses class labels and a shared softmax scale. The crop table leaves score unexplained in the output and labels a percentage derived from unscaled mixed-unit distances as suitability. It does not explicitly contrast the forest result, coffee, with the nearest-ranked crop, maize.",
+        "change": "Label CNN values as app softmax scores, not calibrated confidence. Document known crop input units and flag unspecified ones. Rename suitability as a relative distance score and show the forest recommendation beside the distance ranking.",
+        "acceptance": "The rendered outputs label both scores and their scales, make the coffee versus maize comparison explicit, and explain that the distance percentage is neither a probability nor a validated agronomic suitability measure."
+      }
+    ]
+  }
+}

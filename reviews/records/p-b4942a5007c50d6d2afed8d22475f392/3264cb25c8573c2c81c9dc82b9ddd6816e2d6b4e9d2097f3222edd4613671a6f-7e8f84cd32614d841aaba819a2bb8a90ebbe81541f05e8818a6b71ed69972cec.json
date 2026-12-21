@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b4942a5007c50d6d2afed8d22475f392",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "3264cb25c8573c2c81c9dc82b9ddd6816e2d6b4e9d2097f3222edd4613671a6f",
+  "preview_sha256": "6dc7d6af45ce0a321d54bbd2bb6b1568f0dd4a1c52d0b826c4eb8ec7250770be",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support an end-to-end LeafNet run on the bundled sample, not a paper performance claim. The checkpoint description and median calculations need correction, and the saved full-size prediction comparison was not available for inspection.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          16
+        ],
+        "evidence": "The notebook fetches the pinned code and runs the CLI after clearing its output directory. The checkpoint load reports a different output shape than the prose describes. The dependency log is clipped, and the fetched files do not include the recipe cited for exact version fidelity.",
+        "change": "Correct the checkpoint description, print the resolved Python and package versions in a short standalone output, and provide the pinned recipe excerpt or qualify the fidelity claim.",
+        "acceptance": "A fresh CPU run records the resolved versions and creates both prediction images and the statistics file. The prose matches the printed checkpoint shapes, and any exact recipe claim is supported."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          14,
+          16,
+          17,
+          18
+        ],
+        "evidence": "The attached input is traceable to the bundled sample and is suitable for a single-image demo, not a representative dataset. The thumbnail shows the input and prediction views, but the saved comparison PNG from cell 18 was not attached and could not be inspected.",
+        "change": "Re-export and attach a decodable full-size comparison directly from the CLI files. Label both generated views as predictions, not manual ground truth.",
+        "acceptance": "The attached comparison is readable and traceable to the bundled input and the two files from the same run. Its labels distinguish raw input, predicted boundaries and stomata, and the predicted cell overlay."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          19,
+          20
+        ],
+        "evidence": "The thumbnail conveys the comparison, and the attached histogram labels area in square micrometers and frequency in cells. The table code selects the upper middle value for lists of even length rather than averaging the two middle values, so its median labels are not generally correct.",
+        "change": "Use a standard median calculation for all three summaries and regenerate the table from the CLI statistics.",
+        "acceptance": "The refreshed table agrees with standard medians computed from the exported values, and an even-length test confirms that the two middle values are averaged."
+      }
+    ]
+  }
+}

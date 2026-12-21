@@ -1,0 +1,50 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-32d87bb2ef71cec9e207bae15a603396",
+  "source_commit": "d79c1307f76791f15a1069efdec4e72112a4217b",
+  "notebook_sha256": "a2166a2a0fe44e26aa4cdfe9051988ec7e049b069225538c0faff2c10ff85fcd",
+  "preview_sha256": "2f96426d250d2c59f9f0fc5fb82b8bc146c2defc244134947f3bb39a9d19d2ed",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU retraining run with twenty seeded holdouts and three fixture predictions matching the listed references. This is not a paper performance reproduction. The thumbnail displays an invalid AUC, and the paper protocol and reference metrics cannot be independently verified from the supplied evidence.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          23,
+          27,
+          29
+        ],
+        "evidence": "The attached thumbnail shows AUC nan despite a finite Extra Trees AUC in the results. Cell 27 averages the loop variable left empty by the final regressor and records empty-mean warnings. The thumbnail is not independent verification of the saved cell 27 PNG.",
+        "change": "Read the AUC from the stored Extra Trees result, rerun the plot, and regenerate the thumbnail from the corrected output.",
+        "acceptance": "The attached plot and thumbnail show a finite Extra Trees AUC matching the exported result at the displayed precision, with no empty-mean warnings."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          22,
+          23,
+          27,
+          29,
+          30
+        ],
+        "evidence": "The code evaluates twenty seeded holdouts with same-split regressor comparisons and a chance ROC line. No passage from Regressor selection and performance is supplied to verify the claimed weighting protocol, threshold, or paper reference metrics.",
+        "change": "Supply the cited paper passage and document the protocol differences, or remove unsupported paper comparisons and present the metrics as results of this notebook's evaluation alone.",
+        "acceptance": "Each retained paper comparison is supported by a supplied passage from Regressor selection and performance, and the reduced holdout results are clearly separated from the paper benchmark."
+      }
+    ]
+  }
+}

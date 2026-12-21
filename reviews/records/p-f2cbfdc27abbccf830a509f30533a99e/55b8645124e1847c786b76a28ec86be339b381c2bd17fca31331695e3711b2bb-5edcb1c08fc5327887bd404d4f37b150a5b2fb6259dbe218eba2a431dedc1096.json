@@ -1,0 +1,101 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f2cbfdc27abbccf830a509f30533a99e",
+  "source_commit": "17d74dc4bb1489a92bd81033160fea505fa592e2",
+  "notebook_sha256": "55b8645124e1847c786b76a28ec86be339b381c2bd17fca31331695e3711b2bb",
+  "preview_sha256": "94c8f78111569ef1a681f411470e886334b171157663f5292ebf49150e6f86c4",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a computed one-tube run, not a paper performance claim. The gradient uses the wrong frames, and the thumbnail mixes spatial and time axes. Data S1 was not retrieved, and the chapter passages needed to verify protocol fidelity were not supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          23,
+          27,
+          29,
+          31
+        ],
+        "evidence": "Cell 23 exports one-based R row indices for retained frames. Cell 27 adds one again, shifting the frames used for the Section 3.4 gradient and invalidating the reported result even though the scripts exit successfully.",
+        "change": "Use the exported row indices directly, assert that they match the finite frames retained by the cutoff, and regenerate the profile, slope, figure and results table.",
+        "acceptance": "Saved outputs confirm that the gradient uses exactly the retained frames with no out-of-range indices and report the regenerated profile and slope."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          3
+        ],
+        "evidence": "If Rscript is absent, Python raises a file-not-found exception before the advertised installation fallback can run. The saved version check only demonstrates the branch where Rscript is already installed.",
+        "change": "Check for Rscript before invoking it, or catch the missing executable error and run the fallback.",
+        "acceptance": "A runtime without Rscript reaches the installation fallback and reports a working R version, or the notebook explicitly requires R to be preinstalled."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          11,
+          22,
+          23,
+          26,
+          27,
+          28,
+          29,
+          32
+        ],
+        "evidence": "Data S1 was not retrieved, and no chapter passages were supplied to verify Sections 3.3 and 3.4. The visible slope search also excludes the final full window without explaining why.",
+        "change": "Supply the relevant chapter excerpts or verified reference code, or narrow fidelity claims to an independent implementation. Include the final full window unless a documented rule excludes it.",
+        "acceptance": "The notebook separates verified chapter steps from local choices, documents the candidate window range, and shows a check that the selected window has the sharpest mean drop under the stated rule."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          12,
+          13
+        ],
+        "evidence": "The attached raw-input preview reverses the YC3.6 fluorophore roles. CFP is the donor and YFP is the acceptor. These are input channels from one example tube, not annotations or predictions.",
+        "change": "Correct the channel titles without changing the YFP over CFP ratio convention.",
+        "acceptance": "The regenerated preview labels CFP as donor and YFP as acceptor and identifies both panels as raw inputs from the named one-tube example."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          20,
+          21
+        ],
+        "evidence": "The thumbnail shares a horizontal axis between distance in pixels and time in minutes, compressing the growth trace. The attached Section 3.2 ratio map has too little visible contrast near the tip to clearly support the described bright wedge.",
+        "change": "Use independent axes for the overlay and growth trace and regenerate the thumbnail. Add a labeled near-tip view with disclosed color limits while retaining the full-range ratio map.",
+        "acceptance": "The thumbnail shows a readable growth trace and correctly labeled spatial and time axes. The ratio figure makes near-tip variation inspectable and discloses any display clipping."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          29,
+          30,
+          31
+        ],
+        "evidence": "Cell 31 plots the selected loess values as the red dashed line, although Section 3.4's figure description calls it a linear fit. The supplied record shows a figure output and a PNG save call, but the final PNG was not available for visual inspection.",
+        "change": "Plot the fitted straight line using the model predictions and attach a decodable regenerated final figure.",
+        "acceptance": "The attached figure distinguishes the pooled mean, loess curve and fitted line, with distance and ratio units and a slope that matches the regenerated table."
+      }
+    ]
+  }
+}

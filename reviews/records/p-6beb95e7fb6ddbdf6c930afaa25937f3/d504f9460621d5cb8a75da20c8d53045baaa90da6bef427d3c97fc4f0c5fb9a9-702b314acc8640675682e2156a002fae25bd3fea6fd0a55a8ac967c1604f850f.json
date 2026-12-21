@@ -1,0 +1,53 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6beb95e7fb6ddbdf6c930afaa25937f3",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "d504f9460621d5cb8a75da20c8d53045baaa90da6bef427d3c97fc4f0c5fb9a9",
+  "preview_sha256": "97b1f0771648f1ca9de78c7aa1321c9518e1409752eccfa3a5e162ecaefba5a1",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved CPU run reports exact agreement with the pinned repository metrics. This is a fusion-stage rerun on stored probabilities, not an independent reproduction of paper performance. Conflicting baseline figures, unavailable paper passages, and ground-truth-based pairing limit the conclusions.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          10,
+          11,
+          15,
+          20
+        ],
+        "evidence": "Cell 10 quotes CNN and RF baselines that differ from the loaded reference. Cell 15 shows exact agreement with the repository JSON, but its assertion checks only fusion ordering. No paper passage or section label was supplied to verify the claimed paper match.",
+        "change": "Reconcile the baseline figures, assert agreement for every reported metric at a stated tolerance, and either cite the supporting paper passage or limit the claim to the pinned repository reference.",
+        "acceptance": "Fresh output shows all five comparisons passing the stated tolerance. Narrative figures agree with the selected reference, and any paper claim is supported by an identified passage."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          6,
+          9,
+          12,
+          13,
+          15,
+          20
+        ],
+        "evidence": "Cell 12 describes pairing branch rows by ground-truth label before the seeded stratified split. This is not evaluation on matched observations. The clipped report does not establish source-row disjointness, evaluation on the same held-out pairs for all baselines, or optimizer convergence.",
+        "change": "Document the split seed, row reuse across the split, baseline evaluation cohort, ordinal encoding, and actual fit iterations or convergence status. Describe the result as an ablation on label-paired probabilities, not validation of paired field performance.",
+        "acceptance": "Unclipped code or diagnostic output establishes the split, any source-row overlap, baseline comparability, ordinal metric definition, and fit status. Interpretation stays within the label-paired repository experiment."
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ddbeb0473f878ffc8e5eddd3ac822449",
+  "source_commit": "7049284745b63bd7f266c7ffb35a999d41df220e",
+  "notebook_sha256": "f4df48eee127202af4d785d4a8ca7cf8536f3bbb4446d5c7cee77b375fb7eb98",
+  "preview_sha256": "fd0a3f25ef8ea81fdc60070a5b122961e02ddccf0c412b747037e7a63408167c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a CPU run that computes an ACCF feature map from one bundled example rather than displaying a hardcoded result. The supplied evidence supports an execution check but does not establish fidelity to the paper. Segmentation and field accuracy are outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          9,
+          10,
+          11,
+          12,
+          18,
+          19,
+          20
+        ],
+        "evidence": "Saved outputs report a verified download, computed map statistics and a CSV export. No paper passage or section label was supplied to check ACCF fidelity. The pinned source and separate run log are referenced but not supplied, so exact source parity and the fresh runtime claim remain unverified.",
+        "change": "Supply the pinned source excerpt, the relevant paper passages with section labels and a complete fresh CPU run record. If paper fidelity cannot be checked, narrow the claim to an execution check of the third-party implementation.",
+        "acceptance": "A fresh CPU run records the download verification and generated map outputs. For partial reproduction, the supplied references substantiate the claimed operations, conventions and parameters, with any differences disclosed."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "evidence": "The thumbnail shows a useful input and feature-map comparison with a colorbar in arbitrary units. The saved PNG from cell 14 was present but omitted from the attachments after preflight and was not inspected. Cell 16 scales each panel independently, so brightness cannot directly compare component contributions as cell 15 suggests.",
+        "change": "Attach a safely decodable export of the saved comparison. Clarify that the component panels show spatial patterns on separate scales, or label scales and display the weighted terms if the goal is to compare contributions.",
+        "acceptance": "The attached comparison visibly labels the input and computed feature map and includes a readable scale. The component figure and caption explain what can and cannot be compared across panels."
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-3148a9333970fc7042e2380a0e8a286d",
+  "source_commit": "96955eff0a1f31acc9264064fc70c5072c94950e",
+  "notebook_sha256": "a0ea64d556f7354ce9a87a32e3803364b44433b82bc0c0ac8541257e72cd6f48",
+  "preview_sha256": "ac00852ada0b6eaff1a89c26eb54ccd30a567ac627689fbc7f493d8672dc2ad2",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU rerun of the pinned inference stages, not training or paper performance. The notebook reports close agreement with released artifacts, but it does not verify the selected tray's recomputed latent row or enforce complete comparisons at the declared tolerances.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          29,
+          31,
+          33,
+          35,
+          39
+        ],
+        "evidence": "The mini latent row is printed but not compared. The measurement check covers only five fields and skips missing pairs; the latent check uses an inner join without asserting unique IDs or finite pairs. Reported maxima are not enforced against the declared tolerances.",
+        "change": "Compare the mini latent row as well as the full release. Require unique keys, complete matches and valid values for every field in scope. Declare field-specific units and tolerances and make the validation fail when they are not met.",
+        "acceptance": "Fresh-run output shows exact key coverage for the selected tray and all five hundred released profiles, plus passing tolerance checks for all declared measurements, the recomputed profile and both latent runs."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          15,
+          17,
+          19,
+          21,
+          37
+        ],
+        "evidence": "The thumbnail is a released reference overlay, and cell 21 shows released mask and crop inputs from the selected tray. Cell 37 records a saved input and recomputed QC figure, but its PNG was not attached and could not be inspected. This is not a missing notebook output.",
+        "change": "Attach a safely decodable rendering of the saved QC figure and include enough detail to read the axis, endpoints and width lines.",
+        "acceptance": "The rendering visibly pairs the identified input crop with its recomputed annotations and clearly distinguishes them from the released reference."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          19,
+          26,
+          33,
+          35
+        ],
+        "evidence": "The tray thumbnail gives sample context, and both plots distinguish recomputed values from the release. The profile axis says length-normalized without defining the scale, and Section 2.5 was cited in the notebook but not supplied. The profile title rounds the error too coarsely for the claimed precision.",
+        "change": "State the width normalization formula and scale from the pinned implementation. Show comparison errors at the precision used for validation, and identify the tray thumbnail as a released reference rather than a rerun result.",
+        "acceptance": "The profile scale is interpretable without the unavailable paper passage, the figures show errors at the stated tolerance precision, and the thumbnail is unambiguously labeled as released context."
+      }
+    ]
+  }
+}

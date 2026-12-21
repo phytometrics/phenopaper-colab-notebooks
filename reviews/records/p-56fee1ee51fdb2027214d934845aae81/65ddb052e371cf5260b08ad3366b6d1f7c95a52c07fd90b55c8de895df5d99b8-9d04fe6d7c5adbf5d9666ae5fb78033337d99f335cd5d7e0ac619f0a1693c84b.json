@@ -1,0 +1,81 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-56fee1ee51fdb2027214d934845aae81",
+  "source_commit": "4f497bee7ef9b3be309b58e52c37eee6b8c7e226",
+  "notebook_sha256": "65ddb052e371cf5260b08ad3366b6d1f7c95a52c07fd90b55c8de895df5d99b8",
+  "preview_sha256": "ec7fa89086f66cb380fb544f323377e051cf9ce8a1603cca47f97b03c4056a20",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs support a real single-site SvF run with metrics close to the bundled reference. They do not establish paper-level performance: no paper passages were supplied, and fresh artifact generation and fold execution are not fully verified. The disclosed single iteration is not itself a failure at this scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          7,
+          13,
+          19,
+          21,
+          23,
+          25
+        ],
+        "evidence": "The pinned checkout, successful solver exit and changed CV values support a real run. But the run directory already contains solution and residual files, and backing it up again can replace the pristine reference with prior run outputs.",
+        "change": "Keep the pinned reference read-only and use a fresh work directory seeded only with required inputs, including the penalty file. Verify that every result consumed downstream was written by the current run.",
+        "acceptance": "A clean run and a rerun both record fresh metrics, solution and residual outputs, and the reference files remain identical to the pinned checkout."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          9,
+          11,
+          23,
+          25,
+          27
+        ],
+        "evidence": "The input preview and response curves are visible. The thumbnail distinguishes measurements from modeled fluxes. The full-size fit and reference montage are not attached for inspection; figure records do not establish their visual contents or indicate that the notebook outputs were missing.",
+        "change": "Attach decodable full-size fit and reference images. Identify measured drivers and targets, fitted outputs and stored reference panels, and explain which spreadsheet rows enter the fit.",
+        "acceptance": "The full images are inspectable, each panel is traceable to its source, and the plotted coverage is reconciled with the workbook and model record."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          23,
+          25,
+          27
+        ],
+        "evidence": "The thumbnail conveys the measured-versus-modeled comparison. The input preview shares scales across unlike variables, obscuring temperature and fluxes. Author units are unspecified, and the response grid lacks explicit vertical-axis labels.",
+        "change": "Separate variables with different scales, label verified units or state that units are unavailable, and label response normalization. Compare like outputs on matching scales and distinguish the all-points fit from held-out predictions.",
+        "acceptance": "Each input trace is readable, axes identify units or normalization, and the fit and reference plots use comparable scales and clearly state what was fitted or held out."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          17,
+          18,
+          19,
+          21,
+          28
+        ],
+        "evidence": "Seven day-grouped folds and one iteration are declared, but the clipped logs do not verify fold membership, seed or determinism, or solve status by fold. The metrics table pairs rows by position. The stored result is a reproduction reference, not an independent predictive baseline.",
+        "change": "Report fold assignments, day overlap checks, seed or deterministic procedure, solver status and held-out metrics by fold. Match reference metrics by function name and disclose whether supplied penalties were chosen using these data.",
+        "acceptance": "Unclipped outputs verify every fold, show no shared days between training and validation within a fold, and allow the aggregate metrics and named reference comparison to be checked without implying paper-level performance."
+      }
+    ]
+  }
+}

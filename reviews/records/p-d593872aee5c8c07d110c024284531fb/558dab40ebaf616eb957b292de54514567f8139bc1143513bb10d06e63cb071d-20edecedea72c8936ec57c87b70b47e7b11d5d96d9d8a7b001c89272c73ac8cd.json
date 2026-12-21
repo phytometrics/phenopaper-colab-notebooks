@@ -1,0 +1,73 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-d593872aee5c8c07d110c024284531fb",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "558dab40ebaf616eb957b292de54514567f8139bc1143513bb10d06e63cb071d",
+  "preview_sha256": "4bcb3fd7eae32c80184e78e8d77c64dd6c728dc89673f2eeb74612a48ad23395",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support real CPU simulation runs and CSV-derived tables, not a paper performance claim. The setup omits a runtime dependency, and plot explanations need correction. Figure 1 was saved but unavailable for inspection. Paper passages and reference panels were not supplied, so figure fidelity remains unverified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          7,
+          9,
+          15,
+          19,
+          21,
+          23
+        ],
+        "evidence": "The notebook verifies the script downloads, and both saved runs report successful exits. Both runs attach tidyverse, but the setup neither installs nor checks it. The saved run shows it was available in that session, not that setup provides it.",
+        "change": "Install and check tidyverse or explicitly install all packages the scripts load. Run all cells on a fresh CPU runtime with an empty output directory.",
+        "acceptance": "Fresh-run logs show dependency checks, verified downloads, successful script exits, and newly generated PNGs and CSV-derived tables."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          15,
+          16,
+          17,
+          21,
+          22,
+          23,
+          24
+        ],
+        "evidence": "Figure 1 was present as a saved PNG at cell 17 and omitted after image preflight could not safely decode it. It was not inspected. Figure 2 shows simulated curves with species-range overlays, and Figure 3 shows simulated uncertainty bands. No paper panels or captions were supplied for comparison.",
+        "change": "Attach a safely decodable Figure 1 and supply reference panels and captions for paper Figures 1 through 3. Document the source of the species ranges and distinguish them from simulated outputs.",
+        "acceptance": "All three generated panels are inspectable and mapped to paper references, with simulation outputs, input settings, and measured-range overlays clearly distinguished."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          16,
+          17,
+          19,
+          20,
+          23,
+          24
+        ],
+        "evidence": "The thumbnail shows the low-conductance comparison but lacks a key. The attached plots use a generic proportional-values label, and Figure 2 duplicates the ambient CO2 key. Figure 3's red and blue bands compare uncertainty with and without correction, not bias against noise as cell 24 implies.",
+        "change": "Identify each curve, band, and reference line, define the Ci normalization and units, and reconcile the conductance symbols across the preview, plots, and tables. Correct the bias-versus-noise interpretation and make the thumbnail self-explanatory.",
+        "acceptance": "Legends or adjacent captions identify every plotted quantity and reference line, define units and normalization, and support any bias-versus-noise comparison with explicitly named quantities."
+      }
+    ]
+  }
+}

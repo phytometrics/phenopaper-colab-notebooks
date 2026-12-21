@@ -1,0 +1,63 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-64118216d3c05b591360cb6e01b26085",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "0dec84161e5f0a87b4722c9e32d7519c6b6df2426422227c28d4ed09becaceef",
+  "preview_sha256": "876df12d638f4f5cf86cb3c22674b717b6948e2f96406b4bf691399eb2342037",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved logs support a one-sample CPU run, not a performance reproduction. The claimed leaf-count match is unverified, and both mask panels use the reference mask. The paper section Image processing using SMART was not supplied, so exact agreement with the paper method cannot be verified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          17,
+          19,
+          21,
+          25,
+          26
+        ],
+        "evidence": "The saved run reports successful execution and exports geometric and color traits, but the only visible count of twenty-three comes from the author workbook. No run-derived watershed count supports the claimed match.",
+        "change": "Compute the leaf count from the current run's watershed output, independently of the reference workbook, or remove leaf-count reproduction from the declared scope.",
+        "acceptance": "An unclipped output reports the run-derived count and the separately loaded reference count, with a computed equality check, or the scope and conclusions no longer claim leaf-count reproduction."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          11,
+          13,
+          22,
+          23
+        ],
+        "evidence": "The input preview is tied to the pinned bundled sample. In cell 23 neither overlay title contains the lowercase substring our, so both panels use the reference mask. The attached thumbnail does not establish that the run prediction was shown. The skipped PNG was not inspected.",
+        "change": "Bind each overlay directly to its source mask, label the author mask as a pipeline reference rather than a manual annotation, and regenerate the figure and thumbnail.",
+        "acceptance": "The candidate includes a decodable figure and updated thumbnail, and the rendering code explicitly binds the run panel to the generated mask and the reference panel to the downloaded mask."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          21,
+          23,
+          26
+        ],
+        "evidence": "The trait comparison is clipped and omits geometric units. Cell 26 labels area in pixels rather than square pixels and claims exact ratio agreement despite a displayed mismatch in the second cluster. The overlays do not quantify mask agreement.",
+        "change": "Show an unclipped comparison with units, computed deltas, and a mask overlap or disagreement measure. Correct the ratio summary and avoid attributing geometric differences to library versions without evidence.",
+        "acceptance": "The comparison labels area in square pixels, lengths in pixels, and ratios as unitless. It reports mask agreement computed from the two source masks, and the written conclusions match the displayed values."
+      }
+    ]
+  }
+}

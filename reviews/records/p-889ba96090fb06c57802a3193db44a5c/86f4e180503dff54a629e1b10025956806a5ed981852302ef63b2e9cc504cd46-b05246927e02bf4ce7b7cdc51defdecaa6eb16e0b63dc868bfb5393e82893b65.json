@@ -1,0 +1,81 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-889ba96090fb06c57802a3193db44a5c",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "86f4e180503dff54a629e1b10025956806a5ed981852302ef63b2e9cc504cd46",
+  "preview_sha256": "4ffabff400f4eccf30bc9bc40ecc372b69333ae0d2ba7c0e3476d408df52cfc6",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a one-crop Baysor comparison, and the code computes results from output files rather than hardcoding them. The notebook needs a repeatable download step, clearer comparison plots, and evidence of the iterations completed. It does not reproduce paper performance.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          1,
+          5,
+          13,
+          15,
+          17
+        ],
+        "evidence": "Cell 5 overwrites the cached raw CSV with lowercase processed columns, so a second Run all fails the raw schema check. The runtime and download estimates also disagree with the saved timings and file sizes.",
+        "change": "Keep raw and processed data in separate files, use fresh run output directories, and update the resource estimates from a documented Colab run.",
+        "acceptance": "Show a clean CPU Run all and a repeat in the same runtime. Both must pass input validation, produce fresh segmentation files, and compute the comparison from those files."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          4,
+          5,
+          8,
+          9,
+          10,
+          11
+        ],
+        "evidence": "The thumbnail distinguishes the crop molecules, polyT annotation, and rasterized prior. Cell 11 had a saved PNG that was omitted from the attachments and not inspected. The mirror is named, but the supplied evidence does not establish equivalence to the example's original prior.",
+        "change": "Attach a decodable copy of the saved crop preview and document the link between the mirrored polygons and the example prior. If equivalence cannot be verified, describe the mirror-derived mask as an adaptation.",
+        "acceptance": "Provide an inspectable crop preview with identifiable annotation and prior layers, and either document the source correspondence or qualify the equivalence claim. Keep the dense crop labeled as nonrepresentative of the full section."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          17,
+          18,
+          19
+        ],
+        "evidence": "Cell 18 says colors are consistent across runs, but cell 19 assigns them independently and repeats them. The prediction panels have pixel labels but no explicit common crop limits. The noise bars show a difference that the rounded table hides.",
+        "change": "Label colors as arbitrary within each run unless cells are explicitly matched. Use identical crop limits, show a noise key, and report noise with enough precision to support the comparison.",
+        "acceptance": "Saved prediction panels show the same pixel bounds and do not imply cell correspondence by color alone. The table and chart report noise consistently with a stated denominator."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          20
+        ],
+        "evidence": "The commands request five hundred iterations, but the saved run outputs show elapsed time and no completed iteration counts or seed information. Transcript-only is a baseline for this crop comparison, not an accuracy benchmark. No train-test split is needed for this unsupervised demonstration.",
+        "change": "Save each run's iteration and termination logs, record seed settings or explain if seed control is unavailable, and keep the metrics descriptive. Do not equate this comparison with the paper's Extended Data figures without the relevant evidence.",
+        "acceptance": "Both runs document their effective parameters, completed iterations, termination status, and seed behavior. The notebook limits its conclusions to the observed crop and makes no paper performance claim."
+      }
+    ]
+  }
+}

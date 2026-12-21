@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-3c57af1c590b0d1a8b6b1f4845c86ba5",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "4a8e4a00601bde59fa16c9efc969b9f7c39611b91293712342b1d8fcae5472f1",
+  "preview_sha256": "4142ed84720a4de00567e1683985d52a396e2f9dff281a07f155c4ede8bfec86",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support an end-to-end run of the synthetic vignette, not a paper performance claim. The input preview misdescribes the simulated groups, and the figures and interpretation conflate differences in distance scale with phenological effects. Paper passages were not supplied, so fidelity to the paper was not independently verified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          12,
+          13
+        ],
+        "evidence": "The attached previews show synthetic inputs, not annotations or predictions. The trajectory caption says ten sampled pixels, but the code makes one hundred draws with possible repeats and does not label the groups. The central block retains a sinusoid at half the outer amplitude, so it is not nonseasonal.",
+        "change": "Correct the captions and show seeded samples from both groups with distinct labels. Mark the known simulation block separately from the input values.",
+        "acceptance": "Saved previews identify both simulated groups, report sampling and possible repeats accurately, and distinguish the known block from input values and computed Rao outputs."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "evidence": "The attached thumbnail uses one generic color scale for the synthetic input and both Rao outputs, obscuring input and Euclidean detail. The raw difference and larger TWDTW contrast do not establish artifact filtering because the distances have different scales and the block also changes initial values and noise.",
+        "change": "Use labeled native scales and state the units or that values are unitless. Replace the raw difference as interpretive evidence with a percentile-rank comparison, mark the simulated block, and limit conclusions to this run unless controlled simulations isolate the effect.",
+        "acceptance": "The saved comparison and thumbnail show legible spatial patterns and scales. The text distinguishes descriptive agreement from evidence of artifact filtering and does not treat a larger raw contrast as better separation."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          18,
+          19
+        ],
+        "evidence": "The cell 19 comparison PNG was saved in the notebook but omitted from the attachments after image preflight could not safely decode it. The attached GitHub thumbnail was viewable, but it does not verify the omitted render.",
+        "change": "Regenerate and attach a safely decodable comparison PNG from cell 19.",
+        "acceptance": "The attached cell 19 output opens and shows all three panels with legible labels and scales."
+      }
+    ]
+  }
+}

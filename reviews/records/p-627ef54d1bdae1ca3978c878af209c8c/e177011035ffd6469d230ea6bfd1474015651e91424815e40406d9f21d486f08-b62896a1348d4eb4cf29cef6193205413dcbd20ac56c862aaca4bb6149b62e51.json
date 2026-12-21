@@ -1,0 +1,73 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-627ef54d1bdae1ca3978c878af209c8c",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "e177011035ffd6469d230ea6bfd1474015651e91424815e40406d9f21d486f08",
+  "preview_sha256": "34695c095dddf366ac03945ae66ef5265e67c63a641587da29cf87421716474c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and outputs support a one-image CPU inference run, but the comparison reloads the generated prediction as the author reference. NMS also receives the wrong box format. The supplied evidence does not establish exact paper fidelity or benchmark performance.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          8,
+          15,
+          16,
+          24
+        ],
+        "evidence": "LOST returns corner coordinates, but OpenCV NMSBoxes interprets the last two values as width and height. This changes the overlap used to suppress discoveries.",
+        "change": "Convert corners to origin, width, and height before NMS. If preserving an author-code quirk for comparison, verify it against the pinned source and label that run separately.",
+        "acceptance": "Show the box conversion, verify suppression on boxes with known overlap, and regenerate the one-image results table."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          3,
+          4
+        ],
+        "evidence": "The setup says both downloads are checked against repository blob hashes, but only the ViT source is checked. The label map is loaded from an external download without verification.",
+        "change": "Pin and verify the label map or correct the setup text to state exactly which asset is verified.",
+        "acceptance": "In a fresh run, the download log and setup description agree on the label map source and verification status."
+      },
+      {
+        "axis": "images",
+        "priority": "critical",
+        "cells": [
+          10,
+          20,
+          22
+        ],
+        "evidence": "Cell 10 verifies the downloaded author prediction, but cell 20 overwrites it at the same path. Cell 22 then reads that path for both prediction panels. Neither panel is ground truth.",
+        "change": "Keep the downloaded author prediction separate from the generated image and verify the reference again immediately before plotting.",
+        "acceptance": "A fresh run logs separate paths and confirms that the plotted author reference still matches its expected hash after the generated overlay is saved."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          20,
+          22,
+          24,
+          25
+        ],
+        "evidence": "Confidence tags overlap in the attached overlay and are hard to read in the thumbnail. The table does not specify pixel units. The saved comparison PNG was omitted from the attachments and was not inspected.",
+        "change": "Use readable labels or keyed box IDs, specify pixel units and confidence meaning, and refresh the thumbnail and comparison using the intact author reference.",
+        "acceptance": "Attach a readable comparison and thumbnail that distinguish input, generated predictions, and the author reference. Report observed agreements or differences without treating the reference as ground truth."
+      }
+    ]
+  }
+}

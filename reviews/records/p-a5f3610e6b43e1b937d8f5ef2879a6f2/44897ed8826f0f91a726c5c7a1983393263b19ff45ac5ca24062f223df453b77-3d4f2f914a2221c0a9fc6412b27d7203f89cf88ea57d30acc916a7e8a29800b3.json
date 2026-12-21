@@ -1,0 +1,51 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a5f3610e6b43e1b937d8f5ef2879a6f2",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "44897ed8826f0f91a726c5c7a1983393263b19ff45ac5ca24062f223df453b77",
+  "preview_sha256": "a4b962c6f152de6a5e069c62802f157d96f342818625fee70fbc94ca590949d8",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "Saved logs and file-derived statistics support a single-image CLI run, not reproduction of a paper result or performance claim. The input, thumbnail, and histograms are visible, but the saved prediction figure was omitted from the attachments after image preflight and could not be inspected.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          7,
+          12,
+          13,
+          16,
+          17
+        ],
+        "evidence": "The commit and blob checks establish bundled input provenance. The thumbnail shows the two labeled output views, but the saved cell 17 PNG was present and not attached, so its rendering and agreement with the thumbnail cannot be verified. The cited Methods passage was not supplied.",
+        "change": "Attach a decodable export of the saved prediction figure. Label the annotation as model-generated, not ground truth, and distinguish the bundled example from any claim about the paper dataset or this image's acquisition settings.",
+        "acceptance": "The saved figure is inspectable and traceable to the bundled input and CLI outputs. Labels distinguish input, prediction preview, and generated annotation. Any acquisition or representativeness claim is supported or qualified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "evidence": "The thumbnail is meaningful and the histograms label area and frequency. The stoma histogram has twenty-seven entries versus thirty-two reported detections. The pavement-cell histogram has fifty-three entries, while the summary reports a cell count of seventy-seven and a half. The notebook does not explain what each count includes.",
+        "change": "Define the reported counts and histogram populations using the statistics implementation. Explain the fractional cell count and identify any filtering or weighting that accounts for the different totals.",
+        "acceptance": "The table and plot captions make clear which objects contribute to each count and distribution, and the reported totals are reconciled with the generated statistics."
+      }
+    ]
+  }
+}

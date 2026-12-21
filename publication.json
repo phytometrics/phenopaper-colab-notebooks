@@ -13171,7 +13171,12 @@
         "caption": "Authors' composite comparison for 3 apple genotypes: real example image, mean decoded ground truth, tSNP (targeted) and rSNP (random) SNP-to-image predictions."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-27b968e6f90cc2d48dfbdf44d668ee61/f6f4204383f4681493eb2a6f8517af1c9bba426203f7869cf4332999c6c698a2-e97623a34b2398dda706f6bf127e0ca1bf57780dfc2e72665a78c36d9bfe2f5d.json",
+        "notebook_sha256": "f6f4204383f4681493eb2a6f8517af1c9bba426203f7869cf4332999c6c698a2",
+        "preview_sha256": "65a4d55332023f3389b08f75462912f5986c0c69bace9affd9a68fa89292604c"
+      }
     },
     {
       "public_id": "p-1fd15ec6e451611d0b5a9604964bc00d",
@@ -13209,7 +13214,12 @@
         "caption": "F1 per class on arsmorris2 validation annotations: archived VGG16 max-probability labels (before) vs HMM post-processed labels (after)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-1fd15ec6e451611d0b5a9604964bc00d/ce70bd344b93507493184c9ae320950c221ab707f6b7f949b2d2c95eddddef8f-7ae4014f221f1fc0011f5b4127de1972e774e58bc2153c5472a3cf9fad30b371.json",
+        "notebook_sha256": "ce70bd344b93507493184c9ae320950c221ab707f6b7f949b2d2c95eddddef8f",
+        "preview_sha256": "c968312962cb2587b3c68ff46ce094a8613a57eb7e8b293fb4170416f134f9f4"
+      }
     },
     {
       "public_id": "p-a785f82e6559d4502f67899b766e588d",
@@ -13880,7 +13890,12 @@
         "caption": "Input wood section (left) and YOLOv8n Vessel model predictions with per-cell index and count overlay (right); model output, not reference annotation."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-1d51d08dd27a3d1b5e8b14607fceb435/45e8d8d61e5682c072c3ddeea33975d2ebbad7b90fecb6d3be67e86003e3aed6-eedbd5ecfe3c886e666b90f1714d5002aca51c3b5d8e299690595fd51a2624c1.json",
+        "notebook_sha256": "45e8d8d61e5682c072c3ddeea33975d2ebbad7b90fecb6d3be67e86003e3aed6",
+        "preview_sha256": "30e9bd3f4e5eeda0d4c7934d9f4fd5c924c2b67a44933815bd4c7db1a535ca29"
+      }
     },
     {
       "public_id": "p-7df6644e334ccd84661c955e353eb54b",
@@ -14492,7 +14507,12 @@
         "caption": "Input confocal z-stack slice (img_train/13.tif, top) with the expert reference guard-cell annotation (label-13.tif, red outline, bottom)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-70fdb01e849c8bbdf43c488b094ec642/5addfd138cd142a2db2ecfb26efdefe82b7ca145bce8bdf405b72ecc4aec55ca-f5a3e81bd4a1a677c1b4d4e21c6cf6c362beba5bc34ab1b14262faabe9c4f3b4.json",
+        "notebook_sha256": "5addfd138cd142a2db2ecfb26efdefe82b7ca145bce8bdf405b72ecc4aec55ca",
+        "preview_sha256": "c6a5236f0a9974c672b33f36e49528c770a1edc69e13fa8fa73ec17c68f1ffe3"
+      }
     },
     {
       "public_id": "p-32e9a302d0d1f027bfc60b4b48d812f4",
@@ -14571,7 +14591,12 @@
         "caption": "Arabidopsis example '1 - At': StomaAI v1.0 predictions from this run (left; blue masks and length keypoints, green = open, orange = closed) compared with the deposited human ground-truth annotations (right, red)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-d09aaac1e54e7ace6bc2213351a11bb3/ab7d11a8e8539d116956c1373a3671da136168fcebf90d11a66dec399f8e1ca7-4160944204370321b6960828ca3ec8962d1ba8d605031f3d2227bb61726634bd.json",
+        "notebook_sha256": "ab7d11a8e8539d116956c1373a3671da136168fcebf90d11a66dec399f8e1ca7",
+        "preview_sha256": "33d7d9547b4725c9891b8826ad291b801da8eca21b8f911b99403c424a516b8e"
+      }
     },
     {
       "public_id": "p-ebc814dedddbfd7d44591d73e853f98f",
@@ -14607,7 +14632,12 @@
         "caption": "Observed vs PLSR-predicted leaf mass per area (g m-2) for LOPEX93+Angers fresh leaves, with jackknife 95% error bars; matches the author vignette reference (RMSE 19, R2 0.67)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-ebc814dedddbfd7d44591d73e853f98f/c6fc132a816b2bc7a6b8ff93239b8d00927b0f200ebe83e807d751a660ea6e36-e54fc4a51d3f59981ad9192a391beeff4a0e8a7402d0f25c89687ce028cc7f10.json",
+        "notebook_sha256": "c6fc132a816b2bc7a6b8ff93239b8d00927b0f200ebe83e807d751a660ea6e36",
+        "preview_sha256": "5ba3b9b94c58b440136ed2ec7d14ef7dd848bfdeda6a7fcf4ba4774fa7e1c16a"
+      }
     },
     {
       "public_id": "p-f43203614936590241ddae9d5baaae47",
@@ -14644,7 +14674,12 @@
         "caption": "The 60 bundled DHSort example seed images (30 diploid, 30 haploid) downloaded and integrity-checked at pinned commit ef9cbe55"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-f43203614936590241ddae9d5baaae47/3d5ba9ce6db2e5a25d249ea983bb54ff66b27231c597491fc3d2c5a1eb8390e7-c05a76eb4da09fd17197dd7b961f4b7987aa8c509d519a6cc6eb6753a9bce321.json",
+        "notebook_sha256": "3d5ba9ce6db2e5a25d249ea983bb54ff66b27231c597491fc3d2c5a1eb8390e7",
+        "preview_sha256": "88843a34ad7a82a5b41c94a11ea9ac77077dc2a7d27bff2b1284a65f66d383ff"
+      }
     },
     {
       "public_id": "p-fa281ef3d2e7e699424318eae3ccb279",
@@ -14684,7 +14719,12 @@
         "caption": "Final visit of test fruit C1: partial input cloud, SCoRe completion, single-frame completion, and post-harvest reference scan"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-fa281ef3d2e7e699424318eae3ccb279/2fda5ef2555405106b176ce07e3cef2c53bca53120e7037b039732774fd8b826-1a5619cbac41764df309c2ac9bdfdabd360714ff10e43c16b6083d8fd2926054.json",
+        "notebook_sha256": "2fda5ef2555405106b176ce07e3cef2c53bca53120e7037b039732774fd8b826",
+        "preview_sha256": "a06ffea9653d0848bc676724b5c16562099fb12023fdb5b94b796ea9ee815682"
+      }
     },
     {
       "public_id": "p-45c048f1e570d6d1f4e79635b885c1fa",
@@ -14767,7 +14807,12 @@
         "caption": "IMG1.jpg (authors' Proof.m entry image) with the committed-threshold global mask and the segmented fruits"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-79285ea1c8988980e56b934421ee831c/d53bf782e75a803c0ed5858b3435cb2d223b9bf1e96898e9449c0edb86fdbeeb-5fc632997c3e4bb55b25615c3d334e2a0b04d29a62074f6f2c6428caf854e9ff.json",
+        "notebook_sha256": "d53bf782e75a803c0ed5858b3435cb2d223b9bf1e96898e9449c0edb86fdbeeb",
+        "preview_sha256": "400bf55397fbaf262fd953bff9f597be25f21c62512615c21deb2710e423fb86"
+      }
     },
     {
       "public_id": "p-f7eb9041bcbeb134561ba6360e365393",
@@ -14804,7 +14849,12 @@
         "caption": "Test kaki hyperspectral cubes (Specim FX10 pseudo-RGB) with the authors' reference ripeness annotation versus the HS-CNN prediction."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-f7eb9041bcbeb134561ba6360e365393/5a20774e0dae18e46dba485ba1aebc03221a7a685edecdbabae68b1ac958dc35-ab84c85d7a6d6902aec5477c6e5afd0065ca33e2397e81d48a993747221c28b6.json",
+        "notebook_sha256": "5a20774e0dae18e46dba485ba1aebc03221a7a685edecdbabae68b1ac958dc35",
+        "preview_sha256": "93a19e2598184b495d44131ef214583844832ac121621c232842c94df609fdae"
+      }
     },
     {
       "public_id": "p-a9033d538e3dfdc0c43a119e64732590",
@@ -14846,7 +14896,12 @@
         "caption": "Georeferenced apple-tree-row point cloud (UTM 31N) generated by the authors' MTLS pipeline from their ouster/go sample: 3-D view coloured by altitude and top view coloured by LiDAR intensity."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-a9033d538e3dfdc0c43a119e64732590/79d1f5d10d57b349d6bdf551349ac6a11cccdb9db485810e8b227dabe7d3b9b8-96267d8f670a742644c746df097017f9273300063ad4ecb9f6ddc5fe0305c2a3.json",
+        "notebook_sha256": "79d1f5d10d57b349d6bdf551349ac6a11cccdb9db485810e8b227dabe7d3b9b8",
+        "preview_sha256": "93ce2813f25ac05480abb936bd710256a3e2b81c30425b16d7956b965d8de316"
+      }
     },
     {
       "public_id": "p-81f1ec06f5153ef66e6cdfcf3b27d939",
@@ -14893,7 +14948,12 @@
         "caption": "Abies alba SEM input (left) and Detectron2 stomata instances detected with the authors' fine-tuned Mask R-CNN at score above 0.8 (right)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-81f1ec06f5153ef66e6cdfcf3b27d939/1f96b3e8de6677c59a68accdac3126d2f27b3d0d8413ffeac935ced67cc7304f-6f3aa3e97560317bf44608b09107c679ca6439104cf45f4619c1141936d3b5ab.json",
+        "notebook_sha256": "1f96b3e8de6677c59a68accdac3126d2f27b3d0d8413ffeac935ced67cc7304f",
+        "preview_sha256": "f8251ec8180c7147b0b95d642bd180f66b16e48af388166f212c20605fb9ccbb"
+      }
     },
     {
       "public_id": "p-939ca4b128a99e45d521ca0a1dd63255",
@@ -14932,7 +14992,12 @@
         "caption": "Original touching-soybean test input with SMPTS predicted seed regions (green bounding boxes) from this run"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-939ca4b128a99e45d521ca0a1dd63255/5f2897010e948a8b62808e2a5003967daa2ab46fe53fbf9c964e8e530217525a-211c21a21f40a3a360f98af47d62fdfc0b202c1980d12bc33a226bec6eb374d8.json",
+        "notebook_sha256": "5f2897010e948a8b62808e2a5003967daa2ab46fe53fbf9c964e8e530217525a",
+        "preview_sha256": "72b7bf47f5174ba909124795f6e5f9bd922967cb7675a819950faf56baf8420f"
+      }
     },
     {
       "public_id": "p-7365d85cbd51c482521196de28642c80",
@@ -14976,7 +15041,12 @@
         "caption": "Big_Beef tomato transplant: raw colorized LiDAR cloud (left), authors' ground-truth plant labels in green (middle), and this notebook's HSV+crop+SOR prediction in red (right)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-7365d85cbd51c482521196de28642c80/9ed5e30ac6adeb1aa1edf4cfc18ee7b8caef2f02cbeaf8d75d0c5ea7da0c5435-d96c53a86785fe06744756f7fe20eb6a041deba1d0206c9ddb06342448c0801f.json",
+        "notebook_sha256": "9ed5e30ac6adeb1aa1edf4cfc18ee7b8caef2f02cbeaf8d75d0c5ea7da0c5435",
+        "preview_sha256": "083013b4cb972d2fd107df07207a6aeba34063bfae4a8d8f3018c0bb86a858a5"
+      }
     },
     {
       "public_id": "p-d593872aee5c8c07d110c024284531fb",
@@ -15014,7 +15084,12 @@
         "caption": "Paper Figure 1 regenerated from author script S3: proportional Ci without (dashed) and with (solid) gcw correction and their error, per Ca level"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-d593872aee5c8c07d110c024284531fb/558dab40ebaf616eb957b292de54514567f8139bc1143513bb10d06e63cb071d-20edecedea72c8936ec57c87b70b47e7b11d5d96d9d8a7b001c89272c73ac8cd.json",
+        "notebook_sha256": "558dab40ebaf616eb957b292de54514567f8139bc1143513bb10d06e63cb071d",
+        "preview_sha256": "4bcb3fd7eae32c80184e78e8d77c64dd6c728dc89673f2eeb74612a48ad23395"
+      }
     },
     {
       "public_id": "p-187d7e1f38b2a4425eb3ebdba448a71f",
@@ -15056,7 +15131,12 @@
         "caption": "Input view: the authors' documented example treelist - 10 x 10 m estimation window with detected tree crowns (T1-T6; T6 center outside the window), rendered in-notebook from the example data."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-187d7e1f38b2a4425eb3ebdba448a71f/81296f6b29caf70b9af1c62627d483c038cd4493f8225c69fc8c7d8f12b0423f-8bf4998c902403d3c35642f38e8eb2842e56940f21fea070b3444c88c12a8beb.json",
+        "notebook_sha256": "81296f6b29caf70b9af1c62627d483c038cd4493f8225c69fc8c7d8f12b0423f",
+        "preview_sha256": "2ba07c2c59a546d5d52858f739a25a82c8a948361e27f700d9dc6e68a06153a1"
+      }
     },
     {
       "public_id": "p-889ba96090fb06c57802a3193db44a5c",
@@ -15096,7 +15176,12 @@
         "caption": "osmFISH crop: molecule positions with the published polyT segmentation reference (orange boundaries) and the rasterized prior label mask."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-889ba96090fb06c57802a3193db44a5c/86f4e180503dff54a629e1b10025956806a5ed981852302ef63b2e9cc504cd46-b05246927e02bf4ce7b7cdc51defdecaa6eb16e0b63dc868bfb5393e82893b65.json",
+        "notebook_sha256": "86f4e180503dff54a629e1b10025956806a5ed981852302ef63b2e9cc504cd46",
+        "preview_sha256": "4ffabff400f4eccf30bc9bc40ecc372b69333ae0d2ba7c0e3476d408df52cfc6"
+      }
     },
     {
       "public_id": "p-ca008032c9ca3c64326ec8bd0d086b9c",
@@ -15137,7 +15222,12 @@
         "caption": "FSF1E 256x256 tiles from the pinned author repository: original UAV images with reference panicle annotation (red mask contour) and binary ground-truth masks."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-ca008032c9ca3c64326ec8bd0d086b9c/60a6a45b5c97117ab651866b2ceee1328fe59f6d99f1d926c2129f5998d2ca43-b1bb9dc7ef056f7f591be88dd4c2dc6cf55e173e529a6ef1076d687f7556ee44.json",
+        "notebook_sha256": "60a6a45b5c97117ab651866b2ceee1328fe59f6d99f1d926c2129f5998d2ca43",
+        "preview_sha256": "2539e7177172fd8032baedb9023bc605e4b0e1e7735972c92cb3f98ae8a23b0a"
+      }
     },
     {
       "public_id": "p-bd188ccc5984126025c70ae096dbe58e",
@@ -15181,7 +15271,12 @@
         "caption": "Cross-method severity correlation figure produced by the authors' pipeline 05 (Method_Correlations.tiff) on Full_dataset.csv."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-bd188ccc5984126025c70ae096dbe58e/262da51e904464b885ee084dcceb9b6b8c86498331bbf772c0665447fd0152b0-21ea3cc73a1ce34f2ae293631a889a18f40d93753411f35f79aaaa89635cc593.json",
+        "notebook_sha256": "262da51e904464b885ee084dcceb9b6b8c86498331bbf772c0665447fd0152b0",
+        "preview_sha256": "48f5966613aec8791a275c373e0e962fc7c291313aa54387c6155e03f333b63b"
+      }
     },
     {
       "public_id": "p-c9cf8016d89b7b8785af1c446d491bb5",
@@ -15225,7 +15320,12 @@
         "caption": "Terre Blanche LiDAR track (794 3-m segments, Lambert-93 coordinates), coloured by applied dose (% of homologated dose) from the authors' pinned embedded CSV (commit f9bb1302)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-c9cf8016d89b7b8785af1c446d491bb5/9152058d3a107bef19c923769344c6d1ca982cf3a1e88e87e2b9f2ddd3cf53b1-684972a59c816cd32163fbf3a3b105df67f36d5fe9df2c21e728a4b830cea02e.json",
+        "notebook_sha256": "9152058d3a107bef19c923769344c6d1ca982cf3a1e88e87e2b9f2ddd3cf53b1",
+        "preview_sha256": "cd6d18d3b4627efb0ef1c797e4981c006310dca3203810572d9e043824ec63d4"
+      }
     },
     {
       "public_id": "p-7a487d84381348cc82551ad54c2f009c",
@@ -15263,7 +15363,12 @@
         "caption": "Final frame RGB input with predicted propagated plant labels (colors) from segment_image_series; plants overlap but keep individual labels."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-7a487d84381348cc82551ad54c2f009c/c28e0c02b933666bda7ecbbbe74ec9c8f73794baf9e88a589ca2e66e820adf85-06dff6fe28535e48e7ab40e7c0ba14c149435587b4feb96e193a8be0b48f485a.json",
+        "notebook_sha256": "c28e0c02b933666bda7ecbbbe74ec9c8f73794baf9e88a589ca2e66e820adf85",
+        "preview_sha256": "2c43e8bcc0685b08185ec5a02242db40178e1e13708d0a023b1592343482d05c"
+      }
     },
     {
       "public_id": "p-8ab44259e0d2d9499fae14862ff64d29",
@@ -15298,7 +15403,12 @@
         "caption": "Triples per named graph in the PHENO embedded Virtuoso store deployed from the pinned forestbiotech-lab/PHENO database (notebook-generated visualization)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-8ab44259e0d2d9499fae14862ff64d29/815e436c0a7c0949ca3434cad5053cb4bda74ba3736dbc3c6769988451e6fea6-be29f4c8981ff5b38c6331b97102cd2d5a38efa3e0c497e08bb77843e0644154.json",
+        "notebook_sha256": "815e436c0a7c0949ca3434cad5053cb4bda74ba3736dbc3c6769988451e6fea6",
+        "preview_sha256": "54f9a59428b8476b9002908d56c62fa00a528beacd5198f36407c0aaa94eb37e"
+      }
     },
     {
       "public_id": "p-138ef376d9f1b750598646d91e8672d2",
@@ -15333,7 +15443,12 @@
         "caption": "Notebook-created summary of germination proportions by day incubation temperature (T_day) across all 4680 MedGermDB tests (236 species); not a figure from the paper."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-138ef376d9f1b750598646d91e8672d2/8d4d9c46c7bbf24daceb7ffa97560d99f19e2ce6c2335a17b336b57e18f82aa1-9cd17004c1f855ff7f1d9a5d19375746c12ec7f820ff1bb8d647f3863645683a.json",
+        "notebook_sha256": "8d4d9c46c7bbf24daceb7ffa97560d99f19e2ce6c2335a17b336b57e18f82aa1",
+        "preview_sha256": "3eeb48aaaf8f2e4099606c6671c7655cfc924a24cca4c65614b727cbddb20317"
+      }
     },
     {
       "public_id": "p-64118216d3c05b591360cb6e01b26085",
@@ -15377,7 +15492,12 @@
         "caption": "Input fad7_12.jpg with the run's SMART segmentation-mask overlay, the author reference-mask overlay (pinned commit), and dominant-color clustering."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-64118216d3c05b591360cb6e01b26085/0dec84161e5f0a87b4722c9e32d7519c6b6df2426422227c28d4ed09becaceef-24919b03a7b7c72542db5f0c92a1bf3743fc1b94b1dca954402f76207c21c451.json",
+        "notebook_sha256": "0dec84161e5f0a87b4722c9e32d7519c6b6df2426422227c28d4ed09becaceef",
+        "preview_sha256": "876df12d638f4f5cf86cb3c22674b717b6948e2f96406b4bf691399eb2342037"
+      }
     },
     {
       "public_id": "p-f28439f7df6527fb54b27a0b1d3ec281",
@@ -15418,7 +15538,12 @@
         "caption": "DOA and POI distributions computed from the paper's analysis-ready wide_by_time table (30 rows), from the author's pinned script"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-f28439f7df6527fb54b27a0b1d3ec281/8288aaf47f6d05f051f229946acb6f054517ea0b0957cb66020fe9da09750d0a-c0156a9cd55fde698c9ee05f847034d4e83654ff75f8d30df7615c15bc493521.json",
+        "notebook_sha256": "8288aaf47f6d05f051f229946acb6f054517ea0b0957cb66020fe9da09750d0a",
+        "preview_sha256": "fa38431ed967a7b9187abe45120f3b2f083cfa299d3b40158a1755e6299b2300"
+      }
     },
     {
       "public_id": "p-c055c0ddae4b1c4e56db07964736b38d",
@@ -15455,7 +15580,12 @@
         "caption": "Compartmental resource allocation predicted by this run vs the authors' committed reference (PlantCellRBA outputs)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-c055c0ddae4b1c4e56db07964736b38d/d1a55cea3b08441c9e324e185f9c4a8a424873256a42c9ee1b7023b3f7cf3801-2767a0fa639ac84774f7aed4cc3d967091c0f83d41c8e2064e7fde082ecc431d.json",
+        "notebook_sha256": "d1a55cea3b08441c9e324e185f9c4a8a424873256a42c9ee1b7023b3f7cf3801",
+        "preview_sha256": "11d67134da58eb315b88f8ce6090b7a8f16941602e69d34ee1a5b4c53ae9c114"
+      }
     },
     {
       "public_id": "p-973c138af941010fb3f7a9a212efe9bc",
@@ -15489,7 +15619,12 @@
         "caption": "Observed vs predicted leaf traits (Cab, Car, Cw, Cm): grey = LOPEX+ANGERS training, colors = held-out validation sites, from the demo PINN run"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-973c138af941010fb3f7a9a212efe9bc/4e967bd5683598edd98edc0a627b76bf4c8543638b7799fd3be2b9d0f9908819-69cf6afefe0f6ff99ac7b99656255aa140de85d4449e6034dbb5e7268cd12780.json",
+        "notebook_sha256": "4e967bd5683598edd98edc0a627b76bf4c8543638b7799fd3be2b9d0f9908819",
+        "preview_sha256": "681b8d49466ac3d0117a0f9f13bde2c8d6042cfdad47d4319dbda1cf55784b57"
+      }
     },
     {
       "public_id": "p-b4942a5007c50d6d2afed8d22475f392",
@@ -15530,7 +15665,12 @@
         "caption": "Input sample.png (left) with LeafNet output: annotation of cell walls (green) and stomata (blue), and per-cell colored segmentation overlay."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-b4942a5007c50d6d2afed8d22475f392/3264cb25c8573c2c81c9dc82b9ddd6816e2d6b4e9d2097f3222edd4613671a6f-7e8f84cd32614d841aaba819a2bb8a90ebbe81541f05e8818a6b71ed69972cec.json",
+        "notebook_sha256": "3264cb25c8573c2c81c9dc82b9ddd6816e2d6b4e9d2097f3222edd4613671a6f",
+        "preview_sha256": "6dc7d6af45ce0a321d54bbd2bb6b1568f0dd4a1c52d0b826c4eb8ec7250770be"
+      }
     },
     {
       "public_id": "p-4473289065389c537780fc8f2429ca39",
@@ -15568,7 +15708,12 @@
         "caption": "Predicted vs observed Carotenoid Area (Car_A) on the held-out CABO test set: full Bayesian model posterior means with the 1:1 line (n=1,764, Pearson r 0.434)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-4473289065389c537780fc8f2429ca39/8d7f34a4f997f4a48f292671557ed0689acf7076533bad8d560c5c0ea200d468-6d7766bb33a57f1fbf5cc9676d137285031f47b26fd08b7257871049ca2494e0.json",
+        "notebook_sha256": "8d7f34a4f997f4a48f292671557ed0689acf7076533bad8d560c5c0ea200d468",
+        "preview_sha256": "089ea355098a2aab3ae14c22c496a27947f4ee1f07ebdc5e27f3294aaf64deaa"
+      }
     },
     {
       "public_id": "p-3c57af1c590b0d1a8b6b1f4845c86ba5",
@@ -15606,7 +15751,12 @@
         "caption": "Three-panel comparison from the executed notebook: mean of the simulated input time series, phenological Rao's Q with TWDTW, and Euclidean Rao's Q (rasterdiv 0.3.6 paRao, window 5, alpha 2)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-3c57af1c590b0d1a8b6b1f4845c86ba5/4a8e4a00601bde59fa16c9efc969b9f7c39611b91293712342b1d8fcae5472f1-35e7ed61423f0059dd58c216d99451e06014b648269dac5ac19c3248cf4970b8.json",
+        "notebook_sha256": "4a8e4a00601bde59fa16c9efc969b9f7c39611b91293712342b1d8fcae5472f1",
+        "preview_sha256": "4142ed84720a4de00567e1683985d52a396e2f9dff281a07f155c4ede8bfec86"
+      }
     },
     {
       "public_id": "p-739793d2399e728d5daa8a1b195b2269",
@@ -15653,7 +15803,12 @@
         "caption": "Hegyi competition index (vol_concave, maxR = 6 m) binned over the smoothed 0.1 m CHM of the author's sample plot - the thinning-prioritization layer reproduced from the pinned CompTreeR workflow."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-739793d2399e728d5daa8a1b195b2269/056f56e5f07ae694b4375deb1dbc4db91459b8c89c6c2639d1d080a22d61ff06-c1a6360c980d5b7dd380aa3eca7021aced01507627a63eff9115564ae2447676.json",
+        "notebook_sha256": "056f56e5f07ae694b4375deb1dbc4db91459b8c89c6c2639d1d080a22d61ff06",
+        "preview_sha256": "2aee2b23bc573f2afafc612b12b7e6d90a44246c65be79318365cf5c0b1836f7"
+      }
     },
     {
       "public_id": "p-9888479560ca2e5f2161c3567b7f5862",
@@ -15693,7 +15848,12 @@
         "caption": "Open-loop vs UKF-assimilated plant fresh mass against the 04:00 load-cell observations (cps_n04, cycle 2, DAT 0-108)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-9888479560ca2e5f2161c3567b7f5862/2c28e026991d46854bc3bcfd18fa48f4c59f80ed74071dbc5bb2af71c8df32e6-0e436aaeb393116b485f557e740a6fb37419078e418fee9b97a3129983000685.json",
+        "notebook_sha256": "2c28e026991d46854bc3bcfd18fa48f4c59f80ed74071dbc5bb2af71c8df32e6",
+        "preview_sha256": "f62c09b45baa33c8bc8ef1f6e551c94e595386a257e6e25b1f1b8b847f7d03ef"
+      }
     },
     {
       "public_id": "p-6e1b872a804d5cf5b1c17b595fbf38ec",
@@ -15774,7 +15934,12 @@
         "caption": "Posterior-predicted An-Ci and Y(II)-Ci response curves (1000 posterior samples, gray) over the observed rice IR64 points for replication 1, from the authors' own Step 3 output"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-a61f290c567c7bbcfc79e8a0f69a3255/17ed896d888f240784bd314712ab0cfa42bb483b4c1356a638202c90a782351e-33689e4f267ef6512262a2d09f87ed7e5299eccd0364b823bd9c515e6acde8f5.json",
+        "notebook_sha256": "17ed896d888f240784bd314712ab0cfa42bb483b4c1356a638202c90a782351e",
+        "preview_sha256": "13476a9766833589efbea51e31b4cecf492222e5f316e5145adecfa9c73be4ca"
+      }
     },
     {
       "public_id": "p-0ea759148d5f9bd8d1c7f6cd9da464c9",
@@ -15841,7 +16006,12 @@
         "caption": "Observed vs predicted foliar nitrogen (%) at crown level from the authors' ensemble PLSR (aggregated group, held-out validation crowns in red, calibration crowns in grey, dashed 1:1 line)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-0ea759148d5f9bd8d1c7f6cd9da464c9/01cda4c50ff84fa79dcc969aa5a17ace14b680e4e3c8c67fedeb4a14aa8d5afb-8c7cae7eec9794e93cc36dac009ff07b28ce6410fd168b42849f86bf1677d043.json",
+        "notebook_sha256": "01cda4c50ff84fa79dcc969aa5a17ace14b680e4e3c8c67fedeb4a14aa8d5afb",
+        "preview_sha256": "93e02c6a72329a53985671c3bfe90341ff8c48f704a735b6e6b5207451daf900"
+      }
     },
     {
       "public_id": "p-46d37a3b4d66873738dcb1531ee1bdca",
@@ -15882,7 +16052,12 @@
         "caption": "Grad-CAM overlays for one correctly classified MangoLeafBD grouped-test image per class: original input with EfficientNetB0 attention heatmap."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-46d37a3b4d66873738dcb1531ee1bdca/980a99f6b1b45befcdaba0029549c200241c905b5479caf0ef60aae317eb301c-cbf715e67c54ca349a0f0019730ca034fb42539e13fee458e6ca3885f42e96fd.json",
+        "notebook_sha256": "980a99f6b1b45befcdaba0029549c200241c905b5479caf0ef60aae317eb301c",
+        "preview_sha256": "67e4bec00ecbb9b4c53213b85186379fe29de7c39e1e43a1689bd23747526d59"
+      }
     },
     {
       "public_id": "p-627ef54d1bdae1ca3978c878af209c8c",
@@ -15922,7 +16097,12 @@
         "caption": "Input pear-orchard sample (left), this notebook's automatic annotation (center), and the author's pre-computed reference for the same image and parameters (right)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-627ef54d1bdae1ca3978c878af209c8c/e177011035ffd6469d230ea6bfd1474015651e91424815e40406d9f21d486f08-b62896a1348d4eb4cf29cef6193205413dcbd20ac56c862aaca4bb6149b62e51.json",
+        "notebook_sha256": "e177011035ffd6469d230ea6bfd1474015651e91424815e40406d9f21d486f08",
+        "preview_sha256": "34695c095dddf366ac03945ae66ef5265e67c63a641587da29cf87421716474c"
+      }
     },
     {
       "public_id": "p-06ccf323b9f40f7e9bf954fce74a5b77",
@@ -15957,7 +16137,12 @@
         "caption": "The three bundled healthy-leaf sample inputs (Ramphala, Lakshmanphala, Wood Apple) used for CNN disease detection, exactly as distributed in the author's Figshare record."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-06ccf323b9f40f7e9bf954fce74a5b77/91df443df6c798d132f34ff4bf36edd60ab2977611a4623f8f6a29899b176515-7196a00d4c08257ce968b114c6777170062da7705c00773971dd1734f6ef0d42.json",
+        "notebook_sha256": "91df443df6c798d132f34ff4bf36edd60ab2977611a4623f8f6a29899b176515",
+        "preview_sha256": "cd664296ef573e6e8068666f417b212966667b13a06aedcfa1f910731b5b3ec2"
+      }
     },
     {
       "public_id": "p-0ab7fba09c2a46cd0cec4ef8db687835",
@@ -15991,7 +16176,12 @@
         "caption": "Spinach example: ground-truth depth vs PlantMDE prediction with per-organ Pearson correlation overlay (mean 0.816) at pinned commit e0592af."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-0ab7fba09c2a46cd0cec4ef8db687835/22410c0f23259e4b7c473ea230397e81c1dfd6e9773e68458f85ec56f3c80d47-921c97f2f0cf98ce4a19b38047eb11e2278c962cdaca7b0582759ddcb09f4a48.json",
+        "notebook_sha256": "22410c0f23259e4b7c473ea230397e81c1dfd6e9773e68458f85ec56f3c80d47",
+        "preview_sha256": "0336fed2944349db601acd4f3cf762a6e32648f724caf6f35afd8e0a62874fc6"
+      }
     },
     {
       "public_id": "p-434b06b113a87f45238a86408dff8108",
@@ -16088,7 +16278,12 @@
         "caption": "Author sample halved-tuber scans with ground-truth labels (hollow_heart vs others)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-888ea3a86cab5524b2fb2d9980de2b64/e480fee85ef12a09ce91d2ba4d7901caad5500e0b55013ce868f2c6146c90806-f9bd98aff154da23f4cb464017600a277efc8b14ba85f5908fe54ba321fa8469.json",
+        "notebook_sha256": "e480fee85ef12a09ce91d2ba4d7901caad5500e0b55013ce868f2c6146c90806",
+        "preview_sha256": "932b872df3fcae6f16a7f1654f4dc1a8805c8c05d5cd444806e5ee601157bf6f"
+      }
     },
     {
       "public_id": "p-51129a1dd360cad6da8a7b15817ed28d",
@@ -16127,7 +16322,12 @@
         "caption": "Held-out test patch 0_4_1044: reference stomata annotation (green, left) vs the released YOLOv3 detections (red, right); 4 of 5 reference boxes matched at IoU 0.5 or higher."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-51129a1dd360cad6da8a7b15817ed28d/1e58d1beaa287ac8da94c9e6bc255d042c0e0491668e62e8d4c64e5cdadaa918-5fb10aac52fd3646c155ad7e019bf88436666e16ace846ff9f26cc4fe23a0192.json",
+        "notebook_sha256": "1e58d1beaa287ac8da94c9e6bc255d042c0e0491668e62e8d4c64e5cdadaa918",
+        "preview_sha256": "a4129ae73f521c50eb48f3365c2528517da30744609d7db3bc86a7050403ac2f"
+      }
     },
     {
       "public_id": "p-a5f3610e6b43e1b937d8f5ef2879a6f2",
@@ -16168,7 +16368,12 @@
         "caption": "Left: LeafNet preview of sample.png with segmented pavement cells colored and detected stomata marked. Right: the tool's annotation image (cell walls green, stomata blue)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-a5f3610e6b43e1b937d8f5ef2879a6f2/44897ed8826f0f91a726c5c7a1983393263b19ff45ac5ca24062f223df453b77-3d4f2f914a2221c0a9fc6412b27d7203f89cf88ea57d30acc916a7e8a29800b3.json",
+        "notebook_sha256": "44897ed8826f0f91a726c5c7a1983393263b19ff45ac5ca24062f223df453b77",
+        "preview_sha256": "a4b962c6f152de6a5e069c62802f157d96f342818625fee70fbc94ca590949d8"
+      }
     },
     {
       "public_id": "p-38822584108104d5d5e7b396d9598ee4",
@@ -16209,7 +16414,12 @@
         "caption": "Authors' demo image (left) with the repository's reference annotation overlay (right): green_fruit/flower boxes, segmentation polygons, and calyx keypoints from the pinned label file."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-38822584108104d5d5e7b396d9598ee4/693c30fbc3f55e0bafe384ffbe85d47a1033acd40cfe6657c143cb7dee0845d8-66ca5abdcdc3d8c1a90c8d07e380b855f22d3902d0246db9a782d0b546114ec1.json",
+        "notebook_sha256": "693c30fbc3f55e0bafe384ffbe85d47a1033acd40cfe6657c143cb7dee0845d8",
+        "preview_sha256": "7b691d654980bc6b813e8c99a31a4a5f44b20cfecd44f51c0d8fedea7b0db9a9"
+      }
     },
     {
       "public_id": "p-74406c771fce81281ee1993df6ca70be",
@@ -16249,7 +16459,12 @@
         "caption": "Reproduced Figure 1-style diurnal composite (30-min averaging): H+LE and Rn-G by time of day with energy surplus (grey) and deficit (black) shading, from the authors' released data and verbatim plotting code."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-74406c771fce81281ee1993df6ca70be/0adbfb32bd0d8f26cd662fdc1d20e269a897c128ad41c3ee1a3890944d5ea654-800814724416b778e4c09668766a0111638a3a9f36b458881d6bb449b17398c1.json",
+        "notebook_sha256": "0adbfb32bd0d8f26cd662fdc1d20e269a897c128ad41c3ee1a3890944d5ea654",
+        "preview_sha256": "9a92c1d0514ef107cd98ad16d42b9d885637e932f9125931504e1ae5edcb503d"
+      }
     },
     {
       "public_id": "p-8017e25ee1d8f1179850f06f27e05459",
@@ -16285,7 +16500,12 @@
         "caption": "Authors' camera leaf samples with OLA threshold outlines and measured areas (mm2); AI-assisted port of the OLA ImageJ macro"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-8017e25ee1d8f1179850f06f27e05459/4e3a7b5c9b2843d6fa7a31956ed22823c82cb82faaa5c5cb4799c188db963a0f-52ffe2e23e651232de7c5131a4ac2f93e95fc4dc6a87b04ac7985c285fcdc836.json",
+        "notebook_sha256": "4e3a7b5c9b2843d6fa7a31956ed22823c82cb82faaa5c5cb4799c188db963a0f",
+        "preview_sha256": "652359dd2c128bbcdc8185ed16a7d9d88210ea20393672546bd82eee72b017b5"
+      }
     },
     {
       "public_id": "p-23d854b36cc7977e0d56816908f179fe",
@@ -16321,7 +16541,12 @@
         "caption": "Top: the authors' bundled sample camera images (inputs). Bottom: the OLA macro's own drawing outputs (Outlines & labels) — each detected leaf particle outlined and numbered."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-23d854b36cc7977e0d56816908f179fe/ef6328ac21d03d70bbb1550f9c6edbf5d4b1ab7ea2c14fa1ac14fcfea68700e6-83fb2d8723d39c3d5ff77ddd3e8c58d5b8306d290eae68d317dfaa625879ab0c.json",
+        "notebook_sha256": "ef6328ac21d03d70bbb1550f9c6edbf5d4b1ab7ea2c14fa1ac14fcfea68700e6",
+        "preview_sha256": "f043d569e7f57ce4d8d787eb111a71a9cc6c3deb7e24d5ed8bc0c37102212d84"
+      }
     },
     {
       "public_id": "p-9935ba78b65bcda15acc4004d71b4bed",
@@ -16362,7 +16587,12 @@
         "caption": "Reproduced Fig. 2: reported vs independently measured in-cuvette air temperature (empty chamber) for LI-6400XT and LI-6800, from the authors' pinned make_fig2.R and licor_trials_all.csv."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-9935ba78b65bcda15acc4004d71b4bed/5e2fcca50c0fb39976dfe5dd8fff304b7edfe60104153827225fb7ddb1debbaa-d01cb210c57e07e04530b7c576360d2e80672a3c96b3e75db76cbbd5e1d8945d.json",
+        "notebook_sha256": "5e2fcca50c0fb39976dfe5dd8fff304b7edfe60104153827225fb7ddb1debbaa",
+        "preview_sha256": "a6fdef0318dc82355e829f309401fa46b2254971f8f85a98c431e2a7c201391d"
+      }
     },
     {
       "public_id": "p-67afd7ca882ff4339577b2697ec2104e",
@@ -16449,7 +16679,12 @@
         "caption": "Original deposited S. coutinhoi composition with measured seed regions (red) and centreline-corrected DM6 model regions (blue) overlaid; per-seed J mean 90.28 vs published 90.7 (Table 4)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-fbb38ad1b0359d1d5c678140ab439154/25619886486170700d2ad5ce20f560b625bb2ce3946d66ad17caf5c8f5bd414e-d4404d6bb89f0a0aada50efe1c3fe6417ba580d7416d1e5b6dccc49d6b9f26f9.json",
+        "notebook_sha256": "25619886486170700d2ad5ce20f560b625bb2ce3946d66ad17caf5c8f5bd414e",
+        "preview_sha256": "68b0c1082f32069ff06bf74c27be039c8e431b699da313ec16125ac75964e433"
+      }
     },
     {
       "public_id": "p-3911da5272e798d234428300d7198638",
@@ -16536,7 +16771,12 @@
         "caption": "Detected stoma centers (red x, model prediction) overlaid on the Carapa_procero_demo.jpg micrograph after 50-epoch VGG19 training and mean-shift clustering"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-91bdfd332c1f55db2a44b47f989ce995/66db342ae404d837962ea9994a3d01d5b4d178b625f7f8b6b8b654bcad71388a-c031b8efe93bd957dcfca57d963b420a9f39cb9b8949017f82ef1728d424c65d.json",
+        "notebook_sha256": "66db342ae404d837962ea9994a3d01d5b4d178b625f7f8b6b8b654bcad71388a",
+        "preview_sha256": "a84a8a1f0c6ee7bb41c69635d570c6298ccdba103f6d0ce54cf390a174c9e9fc"
+      }
     },
     {
       "public_id": "p-6beb95e7fb6ddbdf6c930afaa25937f3",
@@ -16576,7 +16816,12 @@
         "caption": "Fusion meta-learner confusion matrix on the multi-species validation set, saved by the author's train_fusion.py (actual rows vs predicted columns)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-6beb95e7fb6ddbdf6c930afaa25937f3/d504f9460621d5cb8a75da20c8d53045baaa90da6bef427d3c97fc4f0c5fb9a9-702b314acc8640675682e2156a002fae25bd3fea6fd0a55a8ac967c1604f850f.json",
+        "notebook_sha256": "d504f9460621d5cb8a75da20c8d53045baaa90da6bef427d3c97fc4f0c5fb9a9",
+        "preview_sha256": "97b1f0771648f1ca9de78c7aa1321c9518e1409752eccfa3a5e162ecaefba5a1"
+      }
     },
     {
       "public_id": "p-e537263e974a487a9b585dabfaba613e",
@@ -16617,7 +16862,12 @@
         "caption": "Cartographic projection of the Drosophila blastoderm membrane channel (CAAX-mCherry) onto the 512x512 UV map at 0 um normal offset - the curved epithelium unrolled into 2D."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-e537263e974a487a9b585dabfaba613e/ea654d45f5d730e274f6c16c6bbfdcf4a6b94c83fbdaa28ad028ddec7ad4ec68-f651bb0dcbc190b19ca021f6e7a045ae67d9637c14cef89104e92203802b4db0.json",
+        "notebook_sha256": "ea654d45f5d730e274f6c16c6bbfdcf4a6b94c83fbdaa28ad028ddec7ad4ec68",
+        "preview_sha256": "3e0d6961204274b9c7ef506554278b911f27b2ce37c09de8f8fecf2816bd9f25"
+      }
     },
     {
       "public_id": "p-c6122665cc225259f0e4d37e864ce925",
@@ -16665,7 +16915,12 @@
         "caption": "Simulated diurnal cycles of F760 at 760 nm for the three ChlF emission-efficiency scenarios with shortwave forcing (left) and the midday fluorescence spectrum (right); SCOPE 2.1 on the bundled mSCOPE_ts example, 2006-06-17."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-c6122665cc225259f0e4d37e864ce925/fe61f783bb12f8a893099fe3ebc623937a32f909a0b2db9aa623d4c0f8435053-40ba665e898de0e7cadb7c95f1322d718e14128d55feda2c84b4a085b2487f64.json",
+        "notebook_sha256": "fe61f783bb12f8a893099fe3ebc623937a32f909a0b2db9aa623d4c0f8435053",
+        "preview_sha256": "7c87b9228689843428822df5d1d9d3a714f2a2ab11d80f823e49440c3df9cdd0"
+      }
     },
     {
       "public_id": "p-0b2abe7b96bc135697b6921d84cf8eea",
@@ -25701,7 +25956,12 @@
         "caption": "Controlled-scene litchi photo S13_FRO_01 with released ground-truth annotation (green) and the authors' saved G05 detections (red) used by the mass pipeline"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-59621d38bd9a8209d690e4fc408e6ddc/a4dbd95ced91194386ed2efba5299745fee60f0e0074df5c1515f243fffd71f9-958315f1f42a23ffa7333f8c234d797696362d22277a1b97c9a224540353f869.json",
+        "notebook_sha256": "a4dbd95ced91194386ed2efba5299745fee60f0e0074df5c1515f243fffd71f9",
+        "preview_sha256": "b2111f0d5a93b6ff4954327afa4386ebcea493bbb45d60bbe1608f2ecbecbefa"
+      }
     },
     {
       "public_id": "p-bd00372223737bdd41402d27d929238c",
@@ -25736,7 +25996,12 @@
         "caption": "harvard DB ROI 1000, 2016: raw 3-day GCC vs LOESS-smoothed series with 95% band and estimated rising/falling transition dates at 10/25/50% amplitude (this run's phenocamr output)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-bd00372223737bdd41402d27d929238c/bb532aed93f0e05aefa519c1cd741bebe368d5991126a485f0271dde5044ead4-26af4ea497dd89c911a349f1e69fbff8b67ab7bb57213b8bd6e511b15bb8a2bf.json",
+        "notebook_sha256": "bb532aed93f0e05aefa519c1cd741bebe368d5991126a485f0271dde5044ead4",
+        "preview_sha256": "6b60f233c233b68b28345141bd34f5c75335bee8dd7a881046b95a61e316fc66"
+      }
     },
     {
       "public_id": "p-32d87bb2ef71cec9e207bae15a603396",
@@ -25768,7 +26033,12 @@
         "caption": "ROC curve and test-MSE comparison of nanite's rating regressors measured on the ts_zef18 training set (Extra Trees AUC 0.955, accuracy 87.8% at threshold 4.5)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-32d87bb2ef71cec9e207bae15a603396/a2166a2a0fe44e26aa4cdfe9051988ec7e049b069225538c0faff2c10ff85fcd-6d46edffd18a254792e05064c05e1c9c35a65330c11cffe05058767234d075d4.json",
+        "notebook_sha256": "a2166a2a0fe44e26aa4cdfe9051988ec7e049b069225538c0faff2c10ff85fcd",
+        "preview_sha256": "2f96426d250d2c59f9f0fc5fb82b8bc146c2defc244134947f3bb39a9d19d2ed"
+      }
     },
     {
       "public_id": "p-2922976c00ffd75741d4007705a69f4c",
@@ -25814,7 +26084,12 @@
         "caption": "Released mobile greenhouse frame with the released six-stage ripeness mask overlay and the authors' released YOLO reference boxes (Zenodo 22071809 v1.0.0)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-2922976c00ffd75741d4007705a69f4c/3034251a1a26540ef7a0e79ea8fae4f403dae2ec5e41fd3c67fcf6ff521f499a-84af3c9e999ad4197234a5c2da3ab919b636fb735be2f0496056415fe2216615.json",
+        "notebook_sha256": "3034251a1a26540ef7a0e79ea8fae4f403dae2ec5e41fd3c67fcf6ff521f499a",
+        "preview_sha256": "4cff04e66e5197f58abd1ecf95ce95200413a332dde643cc412051974c69bba9"
+      }
     },
     {
       "public_id": "p-3148a9333970fc7042e2380a0e8a286d",
@@ -25862,7 +26137,12 @@
         "caption": "Released MKProfiler measurement overlay for the re-measured tray sample 20250420092011922.jpg (plant 24-HN-955-12): author pipeline output with directed main axes, bottom/top endpoints and centroids."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-3148a9333970fc7042e2380a0e8a286d/a0ea64d556f7354ce9a87a32e3803364b44433b82bc0c0ac8541257e72cd6f48-7834d0d8d97c095c70d8d000088223a02e00a04e768c3ee2f96215882d181e83.json",
+        "notebook_sha256": "a0ea64d556f7354ce9a87a32e3803364b44433b82bc0c0ac8541257e72cd6f48",
+        "preview_sha256": "ac00852ada0b6eaff1a89c26eb54ccd30a567ac627689fbc7f493d8672dc2ad2"
+      }
     },
     {
       "public_id": "p-f4030e8375915123ea57e6b98e24503a",
@@ -25895,7 +26175,12 @@
         "caption": "Author measurement crop with the author's own YOLO polygon spot annotations overlaid (ground-truth labels, not predictions)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-f4030e8375915123ea57e6b98e24503a/1cd34169fcbf484428f2f9950637ba70784b569eb6f6c8ef8e3381fb6db51c44-e0d6fd7ec8a8817bef71d26bb138bdeaa4979c37e878b1143ebb42b556391251.json",
+        "notebook_sha256": "1cd34169fcbf484428f2f9950637ba70784b569eb6f6c8ef8e3381fb6db51c44",
+        "preview_sha256": "f57d5a1c0962076a418d13627dc85be665f8070e97dc7a006b4f9cacb042c0e6"
+      }
     },
     {
       "public_id": "p-6473985716c88129433bc596caafce10",
@@ -25933,7 +26218,12 @@
         "caption": "Input vs generated: real seedling 85-480-B73-1 first scan (author mesh, left) and the new B73 plant grown by the released generator at seed 3001, last day (right)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-6473985716c88129433bc596caafce10/83c5c500a8e45b0739e9d3c795ab0d32ef74d050f184ad51e4a5d9d51bcc4b1a-9980ebca43de832168c35fefbf665c6a1aa299f08e7c5ea6ae9c0a1565b556ea.json",
+        "notebook_sha256": "83c5c500a8e45b0739e9d3c795ab0d32ef74d050f184ad51e4a5d9d51bcc4b1a",
+        "preview_sha256": "1f0bd6b1df7c74b47122524f2e4db94b97c9056f1270d23b4821fa85f389170a"
+      }
     },
     {
       "public_id": "p-56fee1ee51fdb2027214d934845aae81",
@@ -25967,7 +26257,12 @@
         "caption": "Measured vs modeled transpiration E(t) and net photosynthesis A(t) for the author-bundled single-site Scots pine record (Pine_Petr.xlsx), identified with the authors' SvF pipeline and 7-fold cross-validation in Colab."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-56fee1ee51fdb2027214d934845aae81/65ddb052e371cf5260b08ad3366b6d1f7c95a52c07fd90b55c8de895df5d99b8-9d04fe6d7c5adbf5d9666ae5fb78033337d99f335cd5d7e0ac619f0a1693c84b.json",
+        "notebook_sha256": "65ddb052e371cf5260b08ad3366b6d1f7c95a52c07fd90b55c8de895df5d99b8",
+        "preview_sha256": "ec7fa89086f66cb380fb544f323377e051cf9ce8a1603cca47f97b03c4056a20"
+      }
     },
     {
       "public_id": "p-5a41a357107f9062977449638e473faa",
@@ -26005,7 +26300,12 @@
         "caption": "Paired NewXylem-vs-Cavitools coupling coefficients C per batch (left) and dPsi(PEP,12) threshold differences (right), recomputed in Colab from the authors' deposited per-run outputs"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-5a41a357107f9062977449638e473faa/47a288c494f2e2d65936422a8a6370468dcb1aad156e9709807da7b535a9ee61-1e350c6d52977601e063169185f45ed61dd7a2e80e15a188a7ce691a45dfa894.json",
+        "notebook_sha256": "47a288c494f2e2d65936422a8a6370468dcb1aad156e9709807da7b535a9ee61",
+        "preview_sha256": "06f5cf3d79b6e50c964cb3f46a58cd3ffff2719a7e6d48163e74d40404ed6d80"
+      }
     },
     {
       "public_id": "p-604b2b7a1eee367928f05ec8b1d49020",
@@ -26042,7 +26342,12 @@
         "caption": "Occluded-citrus test radar map: green solid box is the operator reference annotation, orange dashed box is the reproduced model prediction (median-IoU true positive)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-604b2b7a1eee367928f05ec8b1d49020/adc27f801b93ce8049da6826cb857c0d73bc2e7ac5eb0cc098be9eb1e34d2beb-70e9cb34d5593feaf1ddef3da28b2a114dc1c7b9489932e519db39d992d6dd43.json",
+        "notebook_sha256": "adc27f801b93ce8049da6826cb857c0d73bc2e7ac5eb0cc098be9eb1e34d2beb",
+        "preview_sha256": "aff3b42f3fe25349b12a413930fda4225d55b76fc13f38a0201ecc66b84be8c5"
+      }
     },
     {
       "public_id": "p-ddbeb0473f878ffc8e5eddd3ac822449",
@@ -26078,7 +26383,12 @@
         "caption": "Bundled sample mealybugs.jpg (input) beside its ACCF map computed in this run (no ground-truth annotations exist)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-ddbeb0473f878ffc8e5eddd3ac822449/f4df48eee127202af4d785d4a8ca7cf8536f3bbb4446d5c7cee77b375fb7eb98-9fa463bb949c8514c40d05cf25052d59ffceddb803eb3ec039759f6f14473bcf.json",
+        "notebook_sha256": "f4df48eee127202af4d785d4a8ca7cf8536f3bbb4446d5c7cee77b375fb7eb98",
+        "preview_sha256": "fd0a3f25ef8ea81fdc60070a5b122961e02ddccf0c412b747037e7a63408167c"
+      }
     },
     {
       "public_id": "p-2765a41262772161b0c7489c7293281a",
@@ -26111,7 +26421,12 @@
         "caption": "Predicted vs measured foliar nitrogen (% DW) for the authors' deposited model applied to their deposited 100-sample test dataset (1:1 line shown; notebook-created plot)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-2765a41262772161b0c7489c7293281a/87de66c3be07f2087985836e741d46f25fcc4e5ac0be26ebd52e8d2d24ca36de-bb9c70dc46dca39935e73d0821151aa1b98279a9d28d689ff8b8a91afe77f297.json",
+        "notebook_sha256": "87de66c3be07f2087985836e741d46f25fcc4e5ac0be26ebd52e8d2d24ca36de",
+        "preview_sha256": "caa275f68d88e0e4a312b6d2adfdfc0d18c9360ee34ce0320a040645fd40adbe"
+      }
     },
     {
       "public_id": "p-19c074b4341e797b2ec5c64a89c6d82e",
@@ -26164,7 +26479,12 @@
         "caption": "Leave-one-site-out transferability: measured log(AGB) vs dS-model predictions per held-out site (TPK/CBS/DLS/DHS/SEL) with 1:1 lines"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-19c074b4341e797b2ec5c64a89c6d82e/59713c56c3fb0e4952d3f215aaabd12b3a142b9528b9b1575bc7d2b3c9866e11-0625b39e4aa909c85f496a6a7bbcabd91dbedb85eb4d5759c9940bb9fdb8ecb6.json",
+        "notebook_sha256": "59713c56c3fb0e4952d3f215aaabd12b3a142b9528b9b1575bc7d2b3c9866e11",
+        "preview_sha256": "2a9e5963b73240887776e8541ae9215116b35d5f69b5ec5b609096bc37bf578c"
+      }
     },
     {
       "public_id": "p-36377dbf31f6c82f75c45b0cea1db90c",
@@ -26197,7 +26517,12 @@
         "caption": "CABO hold-out: observed vs predicted Carotenoid-Area with posterior 10-90% intervals (released Bayesian horseshoe model)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-36377dbf31f6c82f75c45b0cea1db90c/f7152109761e14c216701e05a2ab6016e791b7d83af0a8980a7c2f8fb07e5616-5661ce6fec009b1a43131ea3da58672d650db540bb709ce9221d297988a402bf.json",
+        "notebook_sha256": "f7152109761e14c216701e05a2ab6016e791b7d83af0a8980a7c2f8fb07e5616",
+        "preview_sha256": "af42d243d2d219eb7bab998b22651ff2c0d59a67ec15cf7f4d11b70433c331b3"
+      }
     },
     {
       "public_id": "p-19a73cd19c76ba9eb2383f17fef4a0dd",
@@ -26232,7 +26557,12 @@
         "caption": "Deposited canopy height models (site SG): natural regeneration, applied nucleation and plantation treatments in 2013 and 2023 - the authors' Figure 1 inputs, rendered from the pinned repository data"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-19a73cd19c76ba9eb2383f17fef4a0dd/8b11a84b58a904e99d1246ae087eb3b451f1c37fdd479062a2ed5127a0b35b57-8d13f58af9d03ca771aa4589c2c790f4e18fb6217d849d44ede3e3ba47c2fc2d.json",
+        "notebook_sha256": "8b11a84b58a904e99d1246ae087eb3b451f1c37fdd479062a2ed5127a0b35b57",
+        "preview_sha256": "62f4fd0141293ec02f5cdeb977f76c1d4e0a347a50a362740fdaa8d9147b0997"
+      }
     },
     {
       "public_id": "p-5b4b9299093c164a266cf26622784fc3",
@@ -26265,7 +26595,12 @@
         "caption": "Image00001: input photo vs. the authors' flood-fill reference vs. the flower selection measured by this run"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-5b4b9299093c164a266cf26622784fc3/292f8f9bc87ac4d3a654112b0acd543787173cc459e4408b0dee49f23fb94d8b-bf9f524648a493e14a1bc8a7a87b310dd5a89dae9702bc0940a5fb8a228df975.json",
+        "notebook_sha256": "292f8f9bc87ac4d3a654112b0acd543787173cc459e4408b0dee49f23fb94d8b",
+        "preview_sha256": "f438c56e62e681a83a08ca175ba3ef43d6cf8489e7d4adec082eb8c0daf4323c"
+      }
     },
     {
       "public_id": "p-cff2f379358585ee79857f45b4a15c10",
@@ -26299,7 +26634,12 @@
         "caption": "Jena Experiment tube T23 minirhizotron images (time points 1 and 2) with all author rhizoTrak treeline annotations reconstructed from the pinned project XML"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-cff2f379358585ee79857f45b4a15c10/5c9acdbdd495b34b67c96dc3cbc066f826028af6cbc3ae21c03e2e6246f9a07f-54816de7b229b786a64c8d6f111cc579c45fc6987329b3e17b4fbffcd8322e90.json",
+        "notebook_sha256": "5c9acdbdd495b34b67c96dc3cbc066f826028af6cbc3ae21c03e2e6246f9a07f",
+        "preview_sha256": "2803bd3aee6bacc38a0fecc4d2b444d7bf176835af725819d82e50b3fa6ad04f"
+      }
     },
     {
       "public_id": "p-f2cbfdc27abbccf830a509f30533a99e",
@@ -26330,7 +26670,12 @@
         "caption": "Input YFP kymograph of Arabidopsis pollen tube 020813-A with the CHUKNORRIS smoothed tip track (red) and the derived growth-rate series"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-f2cbfdc27abbccf830a509f30533a99e/55b8645124e1847c786b76a28ec86be339b381c2bd17fca31331695e3711b2bb-5edcb1c08fc5327887bd404d4f37b150a5b2fb6259dbe218eba2a431dedc1096.json",
+        "notebook_sha256": "55b8645124e1847c786b76a28ec86be339b381c2bd17fca31331695e3711b2bb",
+        "preview_sha256": "94c8f78111569ef1a681f411470e886334b171157663f5292ebf49150e6f86c4"
+      }
     },
     {
       "public_id": "p-8453fd8445cd729f128fc828a9bb9646",
@@ -26359,7 +26704,12 @@
         "caption": "Original bundled test photograph (left) and the authors' ACTION=0 colorimetric extraction (right) with measured area and green metrics (instaGraminoid, pinned commit ddfc2ffe)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-8453fd8445cd729f128fc828a9bb9646/53054036ffc53d32cf37015b69e600662e616ab6622030777e6573ca9d844e39-49fabff3fe7b67ca78ab54c0a6184a5c972095f1de041ec83259cda6ecb2cc0d.json",
+        "notebook_sha256": "53054036ffc53d32cf37015b69e600662e616ab6622030777e6573ca9d844e39",
+        "preview_sha256": "3547621b8a9fd19067bf43a684584325a6a80b6ce09ab6cd4a6c75fa0f05b9f5"
+      }
     },
     {
       "public_id": "p-7456dfdca5bfc8d4bb3d0fbfab5e352a",
@@ -26394,7 +26744,12 @@
         "caption": "RIT50 half-life plot from the pinned podshatteR code: fitted decay curves with 95% CI ribbons and half-life markers for the example lines 10722 and 10723."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-7456dfdca5bfc8d4bb3d0fbfab5e352a/4a844c99eefc53f50255fcf210d4bc9462c8941bfc4d83e3ecbadbdecc667da4-7191ca42e7615163d22a3c224aadabc8090623c95da1565660665f50a31ccdf1.json",
+        "notebook_sha256": "4a844c99eefc53f50255fcf210d4bc9462c8941bfc4d83e3ecbadbdecc667da4",
+        "preview_sha256": "85cff34d8a7c394c2712cfe8f7026f98c72c4117fb69ca12928d8e35712f0de7"
+      }
     },
     {
       "public_id": "p-52d9eaac36379121dde45efcd2c51fa8",
@@ -26428,7 +26783,12 @@
         "caption": "HTTEM fit to hordeum: observed cumulative germination (red) vs model prediction (black) across 6 temperatures x 6 water potentials"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-52d9eaac36379121dde45efcd2c51fa8/e9bd264d6ba1e9d7c235b892e68f406e8c03d371b04c6607befcade06b05d405-4a091b53d3a15a7102c457d5ca2e68593e04f1522219821f22d71b8d63e1c17b.json",
+        "notebook_sha256": "e9bd264d6ba1e9d7c235b892e68f406e8c03d371b04c6607befcade06b05d405",
+        "preview_sha256": "0a38066aa714fd5021e058840f9fe3f26d985d9d911c7d45a704326014303910"
+      }
     },
     {
       "public_id": "p-bc60d74bef19068c8c1bddbf5dcbc647",
@@ -26471,7 +26831,12 @@
         "caption": "50G treatment: per-plant manual morphology (height, diameter) and SPAD index vs days after transplant, compiled from the deposited IoT4Lettuce tables"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-bc60d74bef19068c8c1bddbf5dcbc647/4bc8be7d7070dd66ae76dad345dd949ae831f2bf6f09c1cfbb1f9cc8edf3fbea-b3ba97dddbbe9842aa65ac3e554f39507c9900ed58f4a141d7c3e6ce1a9b471e.json",
+        "notebook_sha256": "4bc8be7d7070dd66ae76dad345dd949ae831f2bf6f09c1cfbb1f9cc8edf3fbea",
+        "preview_sha256": "dfdce86193d4964382d765777b71d468992539a41e35927e13f009f0c40e75c2"
+      }
     },
     {
       "public_id": "p-3ece9b7f2c5fc79ab10c45cebee6a435",
@@ -26509,7 +26874,12 @@
         "caption": "Measured NRMSE (%) of the FvCB-augmented surrogate versus training-set size for Anet, gs, Ci and Tleaf on the deposited 1M-row test design (replicate 1; notebook-created plot, paper Figure 2 counterpart)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-3ece9b7f2c5fc79ab10c45cebee6a435/267edbd46da5ca19f2c4824379be75668730d1f996899fc27da552394fcfe88f-f4b4e7abe3f568e1b2aebd65915f52a5a7aed2064d93c53acb90bb4d0dadb895.json",
+        "notebook_sha256": "267edbd46da5ca19f2c4824379be75668730d1f996899fc27da552394fcfe88f",
+        "preview_sha256": "2d5323178cc012100cad474de11a3ff130888c84ec705766ab2262966bc5723e"
+      }
     },
     {
       "public_id": "p-bae2d10531f4e7211983c0877eb08260",
@@ -26544,7 +26914,12 @@
         "caption": "Input field photos (image_0050/0100/0150) with their ground-truth labels colorized in the author palette (soil maroon, canopy green, residue yellow)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-bae2d10531f4e7211983c0877eb08260/ed0784738cfdb8cf4386f6c185d9b67ec18af09724370b1c4b5ef0f1f07d4b0e-b800840c18e59a2a5ff33d805982f7c03719d467cfedc7ebd0dd2015ec5f358c.json",
+        "notebook_sha256": "ed0784738cfdb8cf4386f6c185d9b67ec18af09724370b1c4b5ef0f1f07d4b0e",
+        "preview_sha256": "9b7efb6d4ef990b71cc797acc036a78c5a0980a5a25b9b91e42b934780d26e3d"
+      }
     },
     {
       "public_id": "p-2438ab145e3e5a208a6ee90bd39e7e9a",
@@ -26576,7 +26951,12 @@
         "caption": "Fv/Fm recovery kinetics of 8 macroalgal species after 30-min high-light stress with Eq. (1) exponential fits, re-fitted from the authors' released raw data (Experiment 1)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-2438ab145e3e5a208a6ee90bd39e7e9a/d6021bebda2c4040cc28563e029b0987f1adc990a002486905191af4c610b27c-44231f573c0b5e58afaf49dd58aab2d3555f8025056e09978d9304076fb80c39.json",
+        "notebook_sha256": "d6021bebda2c4040cc28563e029b0987f1adc990a002486905191af4c610b27c",
+        "preview_sha256": "88fa7eff225b495468fe6fd7342e41f4431026c5eadf171bfd6deae22c95117d"
+      }
     },
     {
       "public_id": "p-aa39f7253d3610a36cd5ccbb9a726505",
@@ -26611,7 +26991,12 @@
         "caption": "Scenario-1 prediction accuracy (Pearson r, mean+-sd over 10 paired 80/20 CV replicates) for heading date (HD) and BBCH30 in the RIL population, 2022: phenomic (PP) and combined (GP+PP) models clearly outperform genomic (GP)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-aa39f7253d3610a36cd5ccbb9a726505/952db55c2b7b2617dd443c20876b02ec5304be19ba36a7f22108200178c188ac-7abab28f8e5ba095fece6c1c5db7605c10acc46937aac47fb41cb9efc2e482fd.json",
+        "notebook_sha256": "952db55c2b7b2617dd443c20876b02ec5304be19ba36a7f22108200178c188ac",
+        "preview_sha256": "0da38dae872dc888bdaaee44e554017cc3f8a90a073df19e10b19e8ff8833a0a"
+      }
     }
   ]
 }

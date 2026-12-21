@@ -1,0 +1,81 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-973c138af941010fb3f7a9a212efe9bc",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "4e967bd5683598edd98edc0a627b76bf4c8543638b7799fd3be2b9d0f9908819",
+  "preview_sha256": "681b8d49466ac3d0117a0f9f13bde2c8d6042cfdad47d4319dbda1cf55784b57",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a real download, training run, and evaluation at the declared demo scale, not reproduction of paper performance. A mislabeled input, misleading plot metrics, and unresolved loss shapes and validation checks need correction. The cell 29 figure is recorded in the notebook, but its skipped PNG was not inspected. No paper passages or section labels were supplied.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          17,
+          18,
+          19
+        ],
+        "evidence": "The curve labeled FFT validation is the last row of part_a, which contains only LOPEX and ANGERS training spectra. The midpoint labeled ANGERS is not checked against source membership after filtering. The curves are inputs, not trait annotations or predictions.",
+        "change": "Select spectra using verified dataset membership, take the FFT example from the held-out input tensor, and document how the illustrative rows were selected.",
+        "acceptance": "The regenerated preview identifies each curve by verified dataset, split, and sample identifier, includes a genuine FFT input, and states whether the examples are illustrative or representative."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "evidence": "The thumbnail has a generic prediction label but no trait names, observed-axis label, or units. The plot code uses normalized values, labels MSE as RMSE and relative error as MAE, and caps the Cw axes. Repeated deterministic passes do not estimate uncertainty. The loss plot labels update steps as epochs.",
+        "change": "Label traits, observed and predicted axes, and units or normalization. Correct the metric names and definitions, identify squared Pearson correlation explicitly, remove unsupported uncertainty bars, and avoid arbitrary axis caps. Label loss by update step and regenerate the thumbnail.",
+        "acceptance": "Attach a readable evaluation figure and thumbnail with named traits, clear scales, a site legend, and an identity line. Plotted and tabulated metrics agree with their definitions, and the loss figure labels the actual update count."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          17,
+          21,
+          23,
+          24,
+          25
+        ],
+        "evidence": "The single-seed run logs about one thousand updates, not full dataset passes. Labeled and unlabeled targets have different ranks, but the same decoder receives rank-two trait predictions from both paths. Without explicit shape alignment, at least one reconstruction comparison can broadcast. The detached loss adds no gradient, and ratio_w is unused.",
+        "change": "Align prediction and target shapes before every loss and document the active gradient paths. Remove or clearly label inactive terms and parameters. Describe the budget as optimizer updates and rerun the corrected demo.",
+        "acceptance": "A fresh run logs the seed and completed update count, asserts exact prediction and target shape equality for each loss, and shows finite gradients for parameters described as trainable. Evaluation outputs come from that run."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          13,
+          16,
+          17,
+          25,
+          29,
+          31
+        ],
+        "evidence": "The random split indices are created before seeding and never used. Periodic scores mix training ANGERS with external sites and retain zero references excluded by final plots. The final table pools training and validation points; only FFT has a separate table. Except for BNL, spectra and trait rows are paired without explicit identifier checks.",
+        "change": "Document the actual site split and remove unused partition code. Verify sample alignment and site separation, use a consistent trait availability mask, and report per-site counts and metrics separately from training. Keep paper benchmarks out of scope.",
+        "acceptance": "Saved outputs verify alignment and split membership and show per-site, per-trait counts and correctly named metrics for all five held-out sites, with unavailable traits marked and no training samples in held-out summaries."
+      }
+    ]
+  }
+}

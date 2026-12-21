@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-70fdb01e849c8bbdf43c488b094ec642",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "5addfd138cd142a2db2ecfb26efdefe82b7ca145bce8bdf405b72ecc4aec55ca",
+  "preview_sha256": "c6a5236f0a9974c672b33f36e49528c770a1edc69e13fa8fa73ec17c68f1ffe3",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and figures support pretrained inference on two example volumes, with no hardcoded scores in the shown code. The overlap check uses a training sample and does not reproduce paper performance. The notebook omits a promised TIFF and counts background as a guard-cell instance. Exact paper fidelity was not verified.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          24,
+          25,
+          26,
+          27
+        ],
+        "evidence": "The declared workflow promises result.tif. The shown code writes prediction.tif, labels.tif and a measurement CSV, but never writes result.tif.",
+        "change": "Generate and validate result.tif, or revise the declared scope to identify the CSV as a substitute rather than the original artifact.",
+        "acceptance": "Fresh-run output confirms that every declared artifact exists and can be reopened. Any substitution is explicit."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          10,
+          11,
+          13,
+          18,
+          19,
+          23,
+          24,
+          32
+        ],
+        "evidence": "The notebook uses a repaired workflow, not an unchanged script. The saved diff is clipped, no paper sections were supplied, and cached assets bypass digest checks despite the blanket verification claim.",
+        "change": "Save a complete diff, verify cached assets as well as downloads, and describe this as an adapted inference workflow unless exact equivalence can be demonstrated.",
+        "acceptance": "Saved outputs document all patches and digest checks. Any retained claim of exact equivalence is backed by the relevant source and a comparison."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          25,
+          26,
+          27
+        ],
+        "evidence": "The table and count treat background label zero as an instance, reporting eight rows for seven foreground labels. The green contour shows foreground against background, not boundaries between instance IDs. The scaled values have no verified physical unit.",
+        "change": "Exclude background from counts, the table and the CSV. Use per-instance outlines or colors. Label voxel counts and mark the scaled values as having unknown physical units unless calibration is verified.",
+        "acceptance": "The regenerated table and CSV contain one row per nonzero label present in the final mask. The figure distinguishes visible instances, and the measurement labels do not imply unverified units."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          29,
+          30,
+          31
+        ],
+        "evidence": "The attached comparison distinguishes input, expert reference and prediction. It uses the pre-dust mask, as do the scores. Cell 31 records a second figure, but its projection PNG was not attached and could not be inspected.",
+        "change": "Label the scored and plotted mask as pre-dust, or use the final mask for both. Supply a decodable copy of the saved projection figure.",
+        "acceptance": "The score and comparison identify the same mask stage, and the reference and prediction projections can both be inspected."
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-7456dfdca5bfc8d4bb3d0fbfab5e352a",
+  "source_commit": "dfa8a87dd56304ed97d1726453aa5b793b655aa2",
+  "notebook_sha256": "4a844c99eefc53f50255fcf210d4bc9462c8941bfc4d83e3ecbadbdecc667da4",
+  "preview_sha256": "85cff34d8a7c394c2712cfe8f7026f98c72c4117fb69ca12928d8e35712f0de7",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support execution of the example analysis, not reproduction of mutant results. The plots need clearer units and extrapolation labels, the saved half-life PNG was omitted from review, and numerical agreement with the app is not demonstrated.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          8,
+          13,
+          19
+        ],
+        "evidence": "The input and fit PNGs show the documented example, not mutant data. The saved half-life PNG in cell 19 was present but omitted after preflight could not safely decode it. The thumbnail is not a substitute for inspecting that output.",
+        "change": "Attach a safely decodable export of the saved half-life view and identify the documented example as the source for all views.",
+        "acceptance": "The attached half-life output can be opened and checked against the example observations, fitted curves, and reported RIT50 markers."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          8,
+          11,
+          15,
+          18,
+          19
+        ],
+        "evidence": "The attached plots use Time and Value without units. Three of four RIT50 estimates exceed the last observation at forty seconds. The input plot contradicts the claim that counting continued until all pods shattered. The fit view also uses different vertical scales across lines.",
+        "change": "Label axes as shaking time in seconds and intact pod count. Distinguish observations, fitted curves, curve confidence ribbons, and extrapolated RIT50 markers. Correct the input description and state how the line comparison was calculated.",
+        "acceptance": "Plots and thumbnail caption identify units and visual layers, flag every estimate beyond observed time, and clarify that ribbons describe curve uncertainty rather than RIT50 uncertainty. Cross-line comparisons use shared scales or disclose differing scales."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          14,
+          15,
+          17,
+          19,
+          20,
+          22
+        ],
+        "evidence": "The code runs nonlinear fits and reports four half-lives. The claimed diagnostic match supplies no reference values, tolerance, convergence record, or numerical comparison of the confidence bands. Paper passages for the notebook's Fig. 3c and Fig. 5c references were not supplied.",
+        "change": "Report convergence for each fit and compare the example half-lives and confidence bands against the pinned app under documented package versions and tolerances. A train-test split and predictive baseline are not needed for this example fit.",
+        "acceptance": "Reference and notebook outputs are shown side by side for every example fit, with convergence status and differences checked against stated tolerances. No mutant performance claim is made."
+      }
+    ]
+  }
+}

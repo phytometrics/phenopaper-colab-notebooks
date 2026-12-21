@@ -1,0 +1,71 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-cff2f379358585ee79857f45b4a15c10",
+  "source_commit": "be9f6fb1e0530524fdfe0acca690d0bc1a3046d3",
+  "notebook_sha256": "5c9acdbdd495b34b67c96dc3cbc066f826028af6cbc3ae21c03e2e6246f9a07f",
+  "preview_sha256": "2803bd3aee6bacc38a0fecc4d2b444d7bf176835af725819d82e50b3fa6ad04f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a computed T23 sample export, not bit-exact CSV reproduction. The no-clip mode reports exact values for the tested detailed fields, while the aggregates differ and pass only within tolerance. The notebook excludes the GUI and the comparison it attributes to Section 3.2.1. No paper passages were supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          19,
+          21,
+          25,
+          28,
+          29
+        ],
+        "evidence": "Cell 19 reports exact parsed values for the tested fields across 898 detailed rows, but children is unchecked and the guard permits tolerance. Cell 21 reports nonzero aggregate differences. Cell 25 writes only the detailed file, and neither CSV is checked byte for byte.",
+        "change": "Either narrow the claim to the verified field and tolerance checks or emit both reference-format CSVs and verify exact equality.",
+        "acceptance": "Fresh saved outputs verify every claimed field in both exports with separate row counts and explicit tolerances, or show byte equality for both files if bit-exact wording remains."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          17,
+          18,
+          19,
+          28
+        ],
+        "evidence": "The Python clipping mode drops two reference rows and reports metric changes, but cell 17 is clipped. The no-clip match supports a compatibility mode for this sample, not the claimed historical cause or parity with pinned Java. Rows with different layer identifiers are not byte-identical as full rows.",
+        "change": "Report the full clip comparison and distinguish equality of measurements from equality of rows. Test both versions directly or qualify the historical explanation and Java parity as unverified.",
+        "acceptance": "Saved outputs show exact, tolerance-only, changed and dropped counts plus affected keys. Any retained release-specific claim is backed by source or direct exporter evidence."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          4,
+          5,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "evidence": "The thumbnail and author reference distinguish overlays from source material, with no predictions claimed. The cell 11 PNG was not attached for inspection. Its code connects consecutive preorder nodes rather than parent-child edges, which can create false lines on branches. Image downloads use a mutable branch.",
+        "change": "Provide a decodable cell 11 PNG, render actual parent-child edges, and pin the image assets or assert expected digests. Keep the two annotated dates and all-living sample limitation explicit.",
+        "acceptance": "The attached render shows both labeled annotated dates. A branching example verifies that only actual edges are drawn, and the download checks verify fixed image assets."
+      }
+    ]
+  }
+}

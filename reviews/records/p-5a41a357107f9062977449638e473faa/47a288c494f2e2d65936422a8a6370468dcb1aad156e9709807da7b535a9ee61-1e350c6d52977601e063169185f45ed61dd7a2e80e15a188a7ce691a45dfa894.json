@@ -1,0 +1,81 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-5a41a357107f9062977449638e473faa",
+  "source_commit": "426b67ae46598297f4c60190c89a6683030c3da8",
+  "notebook_sha256": "47a288c494f2e2d65936422a8a6370468dcb1aad156e9709807da7b535a9ee61",
+  "preview_sha256": "06f5cf3d79b6e50c964cb3f46a58cd3ffff2719a7e6d48163e74d40404ed6d80",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a statistical rerun from deposited per-run tables, not a pixel-level reproduction. The code computes results from data, but the paper passages and complete comparison output are unavailable, so the claimed match to all ten headline quantities cannot be independently verified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          10,
+          14,
+          16,
+          18,
+          19,
+          20,
+          24,
+          25
+        ],
+        "evidence": "Saved logs show a checksum match, agreement between deposited tables, and positive coupling in both pipelines for all twenty-nine runs. The Abstract, Table 1, and section 2.5 are not supplied. The headline check uses notebook-transcribed references and a P-value interval that can accept values that round differently from the stated reference.",
+        "change": "Supply the cited paper passages and an unclipped fresh-run comparison. Check reported values at their printed precision, distinguish rounded values from inequality claims, and document how ties and zero differences are handled in the exact paired test.",
+        "acceptance": "A fresh run shows the verified download, all paired counts, and all ten computed values beside their source values and locators. Each check follows the source precision or inequality, and the exact-test handling is verified for the observed pairs."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          17,
+          18,
+          24,
+          25
+        ],
+        "evidence": "The notebook reports eleven finite threshold pairs for the later batch while citing Notes S1 for two low-normalization samples whose thresholds were not reported. The supplied evidence does not reconcile the analysis set with that caveat.",
+        "change": "Show the run-level threshold inclusion list and explain whether the cited Notes S1 exclusions apply to this comparison or to a different analysis.",
+        "acceptance": "The visible pair list accounts for both named samples, and the analyzed counts and signed-rank inputs agree with the documented scope of the paper comparison."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          11,
+          12,
+          21,
+          22
+        ],
+        "evidence": "The attached input preview shows curated image-derived series and gas-exchange measurements for one run, not raw frames, annotations, or predictions. The claim that the run is representative and appears in Fig. 1 is unverified. The result PNG was present but omitted after preflight could not safely decode it; only the separate thumbnail was inspected.",
+        "change": "Provide a safely decodable copy of the saved result figure and either substantiate the run selection with the Fig. 1 caption or describe it as an illustrative single-run preview.",
+        "acceptance": "Both notebook plots can be inspected with their data provenance and roles labeled. The preview does not imply access to raw imagery or cross-batch representativeness without supporting evidence."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          21,
+          22
+        ],
+        "evidence": "The thumbnail conveys both comparisons, but coupling annotations crowd the title and do not clearly key colors to methods. The input preview labels values reaching about eight as layer proportion without specifying a scale. The threshold axis says Cat minus NX without identifying the positive magnitudes used for subtraction.",
+        "change": "Separate annotations from titles, add a method key, verify and label the layer scale and time origin, and define the threshold difference explicitly as a subtraction of magnitudes.",
+        "acceptance": "The full-size figures and thumbnail remain readable. Both methods are identifiable, input units and time origins are supported, and the threshold axis formula agrees with the code and the stated interpretation of a positive difference."
+      }
+    ]
+  }
+}

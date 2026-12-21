@@ -1,0 +1,118 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-19a73cd19c76ba9eb2383f17fef4a0dd",
+  "source_commit": "65b91100a6b603df9fc2293a4b80d464488f2c1b",
+  "notebook_sha256": "8b11a84b58a904e99d1246ae087eb3b451f1c37fdd479062a2ed5127a0b35b57",
+  "preview_sha256": "62f4fd0141293ec02f5cdeb977f76c1d4e0a347a50a362740fdaa8d9147b0997",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook contains substantive R analyses and pinned downloads, but clipped outputs do not establish that the validation checks passed. Fix the canopy comparison and seed the stochastic scripts. The reduced bootstrap and power runs are suitable as disclosed demonstrations, not as evidence of paper-level performance.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          35
+        ],
+        "evidence": "The code downloads pinned inputs, checks their sizes and blob identities, and launches real R computations. Clipped logs do not establish a clean run. The author scripts are embedded, so the input checks do not verify the verbatim-source claim.",
+        "change": "Save a compact fresh-runtime run manifest with download verification, package versions, script exits and assertion results. Verify the embedded scientific code against the pinned source and show the adaptations.",
+        "acceptance": "Candidate outputs show verified downloads, environment versions, successful script exits, and computed assertion results. A source comparison accounts for every adaptation."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          14,
+          36
+        ],
+        "evidence": "The CHM check drops missing differences and only counts rows after a left join. An unmatched row or missing metric can escape validation. Even complete agreement on these two CHMs cannot verify derivation of the full deposited table.",
+        "change": "Require exactly one deposited match per raster and check each raster and metric pair for missingness and numeric agreement under a stated tolerance. Limit the conclusion to the two tested records.",
+        "acceptance": "Saved output accounts for all thirty-two pairs, identifies both matched records, reports missingness explicitly, and shows that every comparable pair meets the declared tolerance."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          4,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "evidence": "The GitHub thumbnail shows illustrative SG canopy-height rasters, not the AC rasters used for derivation, annotations, or predictions. The SG examples cover three treatments and two years at one site, not the full dataset. Cell 10 had a saved PNG, but it was omitted after decode preflight and was not inspected.",
+        "change": "Label the thumbnail and preview as author-deposited SG examples for Figure 1, distinct from the AC derivation inputs and the metric table used for modeling. Attach a safely decodable version of the saved preview.",
+        "acceptance": "The attached preview and captions identify site, treatment, year, source and analytical role, and do not imply that one site's images represent the full dataset."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          11,
+          16,
+          27
+        ],
+        "evidence": "The thumbnail is relevant, but its panels use different height scales and are ordered by treatment and year, contrary to cell 11's row labels. The dendrogram has hard-to-read labels and lacks numeric height ticks. The yearly plot cannot distinguish metrics within a category and marks Strong without showing the adjusted significance requirement.",
+        "change": "Use a shared height scale labeled in metres and align the panel order with the caption. Make the dendrogram labels and cutoff readable. Label or facet yearly curves by metric and distinguish the effect-size cutoff from the full Strong classification.",
+        "acceptance": "Updated images and thumbnail are legible at display size. Height colors are comparable across panels, captions match panel positions, and readers can identify metrics, cutoffs, and classification criteria."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          21,
+          27,
+          30,
+          31,
+          32,
+          33,
+          35
+        ],
+        "evidence": "The setup seed does not carry into fresh R processes. Clipped outputs obscure valid-fit counts for LOSO and the reduced simulations in author sections 4.2, 4.2b and 4.9. LOSO measures refit stability, not held-out prediction. A predictive split is not required for this inferential scope.",
+        "change": "Set and report seeds in each stochastic script. Export site omissions, attempted and valid fits, and power at each tested design point. Label bootstrap and power estimates as reduced-run demonstrations.",
+        "acceptance": "Candidate outputs show per-stage seeds, LOSO coverage, and attempted and valid replicate counts by metric and design. Reduced runs are not used to substantiate full-run thresholds or predictive performance."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          16,
+          19,
+          21,
+          23,
+          25,
+          26,
+          27,
+          28,
+          29,
+          36
+        ],
+        "evidence": "The Table 1, S7 and S5 match outputs are clipped. The abstract passage is unavailable. For author sections 4.6 and 4.8, cell 29 compares pooled ranges using raw p-values without establishing the abstract's metric subset or significance convention. Cell 36 nevertheless claims headline agreement.",
+        "change": "Expose complete keyed comparisons to the deposited tables and report missing rows or fits. Provide a verified abstract passage and match the metric, year, and p-value definitions, or remove the headline agreement claim.",
+        "acceptance": "Unclipped results show reference and computed values, complete metric coverage, and declared tolerances for Table 1, S7 and S5. Any retained abstract claim is supported by a supplied passage and a like-for-like comparison."
+      }
+    ]
+  }
+}

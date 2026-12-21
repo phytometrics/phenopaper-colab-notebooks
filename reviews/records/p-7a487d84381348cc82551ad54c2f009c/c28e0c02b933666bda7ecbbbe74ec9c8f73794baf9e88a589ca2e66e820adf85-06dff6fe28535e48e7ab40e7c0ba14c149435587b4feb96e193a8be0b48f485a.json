@@ -1,0 +1,78 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-7a487d84381348cc82551ad54c2f009c",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c28e0c02b933666bda7ecbbbe74ec9c8f73794baf9e88a589ca2e66e820adf85",
+  "preview_sha256": "2c43e8bcc0685b08185ec5a02242db40178e1e13708d0a023b1592343482d05c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU run that computes seven final labels on one bundled series. This goes beyond an execution check but does not reproduce paper performance or verify plant identities. The installed method is not tied to the cited revision, and several figure captions and diagnostics need correction.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          5,
+          16,
+          17,
+          24
+        ],
+        "evidence": "The notebook computes labels with PlantCV 4.11.3, but does not establish that its behavior matches the cited historical revision. Cell 24 refers to the abstract; no paper passage was supplied to check method fidelity.",
+        "change": "Run the cited revision, show that the installed implementation matches it, or describe the run as a demonstration of the installed release without claiming historical equivalence.",
+        "acceptance": "Saved outputs identify the implementation actually executed and support the stated level of fidelity without relying on unavailable paper text."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          8,
+          9,
+          17
+        ],
+        "evidence": "Cell 9 checks PNG signatures for only the first image and mask and samples mask dimensions. The method receives independently sorted lists without checking that each image and mask share a timestamp.",
+        "change": "Pair images and masks by timestamp and check that every pair decodes and has matching dimensions before propagation. Make the validation description match the checks.",
+        "acceptance": "An unclipped saved validation summary confirms that all fifty-four timestamp-matched pairs decoded at the expected dimensions before the method ran."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          15,
+          18,
+          19
+        ],
+        "evidence": "The attached seed overlay shows red contours labeled blue. Cell 18 promises a mask comparison, but cell 19 and the thumbnail show predicted labels beside input RGB. The thumbnail is meaningful, but no cell 19 PNG is identified in the supplied attachment list.",
+        "change": "Correct the contour caption and describe the actual comparison, or add the author mask as a clearly labeled input panel. Attach the regenerated cell 19 figure.",
+        "acceptance": "The saved figures agree with their captions and clearly distinguish seed contours, input RGB, author foreground masks, and propagated labels."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          9,
+          20,
+          21,
+          23,
+          24
+        ],
+        "evidence": "The chart uses frame index, but its hourly caption can imply uniform elapsed time across daytime gaps. The missing-label check drops frames with no labels at all. Label presence and area do not verify identity or establish that a disappearance is due to occlusion.",
+        "change": "Label the horizontal axis as sampled frame index or plot actual timestamps. Include every frame in the missing-label check, and describe area and presence as diagnostics rather than identity validation.",
+        "acceptance": "The regenerated chart states the time basis and pixel area units. The diagnostic covers all fifty-four frames, including any with no labels, and does not infer identity accuracy or occlusion from counts alone."
+      }
+    ]
+  }
+}

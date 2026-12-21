@@ -1,0 +1,81 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-5b4b9299093c164a266cf26622784fc3",
+  "source_commit": "eb7c782951b78bca4e09a2c9d75e3f39f61224bb",
+  "notebook_sha256": "292f8f9bc87ac4d3a654112b0acd543787173cc459e4408b0dee49f23fb94d8b",
+  "preview_sha256": "f438c56e62e681a83a08ca175ba3ef43d6cf8489e7d4adec082eb8c0daf4323c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs show a real Fiji batch run on eight images, with results computed from generated CSVs. This is subset agreement with the authors' reference outputs, not a reproduction of the performance claim attributed to Results §1, whose text was not supplied. The macro is patched, and the saved comparison panel could not be visually verified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          5,
+          19,
+          21,
+          23
+        ],
+        "evidence": "The saved logs show successful downloads and eight successful JVM runs. The Fiji download uses a moving latest target with a fixed checksum. The final assertion checks only joined rows and allows a perimeter difference of up to one millimeter despite the exact-match claim. The detailed comparison output is clipped.",
+        "change": "Pin a retrievable Fiji release, require successful JVM exits and a one-to-one join covering the exact intended filenames, and assert exact spot and perimeter agreement plus the stated area tolerance.",
+        "acceptance": "A clean run verifies the pinned archive and prints an unclipped comparison for all eight unique filenames, with exact spot and perimeter agreement and no area difference greater than one square millimeter."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          6,
+          16,
+          17,
+          23,
+          30
+        ],
+        "evidence": "The notebook calls the executed macro unmodified even though the driver changes threshold behavior. It also claims altitude agreement without a corresponding check and attributes the area discrepancy to JPEG decoding without a controlled comparison.",
+        "change": "Describe the macro as author code with a disclosed threshold patch and injected settings. Check altitude explicitly or drop the claim. Report the area discrepancy without assigning an untested cause.",
+        "acceptance": "The scope and conclusion consistently describe the patched macro, and every reported agreement is backed by visible output. Any causal explanation is either tested or clearly labeled as a hypothesis."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          15,
+          19,
+          24,
+          25
+        ],
+        "evidence": "The input grid shows the eight selected photos in varied orientations, but this consecutive subset does not establish representativeness of the full dataset. Code distinguishes author reference imagery from the run cutout, but the saved comparison PNG was skipped at preflight, not missing from the notebook. The cutout existence check does not rule out a stale file.",
+        "change": "Clear prior cutouts before running the macro, verify that it creates the displayed cutout, and attach a safely decodable comparison PNG. Keep the image claims limited to the selected subset.",
+        "acceptance": "A clean rerun records creation of the displayed cutout, and the attached panel visibly distinguishes the source photo, author reference output, and fresh macro output for the same image."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "evidence": "The agreement plots have physical units, labeled axes, and a perfect-agreement line. The thumbnail conveys the comparison, but its right panel calls the measured selection yellow while the visible mask is magenta. This observation is from the thumbnail, not the skipped saved PNG.",
+        "change": "Align the thumbnail and notebook captions with the visible mask color and label the middle panel explicitly as an author-generated reference output, not independent ground truth.",
+        "acceptance": "The thumbnail and safely decodable notebook figure use legible, accurate labels for the input, author reference, and current-run result, and the agreement plots retain their units and reference line."
+      }
+    ]
+  }
+}

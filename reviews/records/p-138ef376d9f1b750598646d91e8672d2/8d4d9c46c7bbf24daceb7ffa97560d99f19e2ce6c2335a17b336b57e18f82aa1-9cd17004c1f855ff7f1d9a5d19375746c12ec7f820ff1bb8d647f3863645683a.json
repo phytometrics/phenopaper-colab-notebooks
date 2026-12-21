@@ -1,0 +1,74 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-138ef376d9f1b750598646d91e8672d2",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "8d4d9c46c7bbf24daceb7ffa97560d99f19e2ce6c2335a17b336b57e18f82aa1",
+  "preview_sha256": "3eeb48aaaf8f2e4099606c6671c7655cfc924a24cca4c65614b727cbddb20317",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a data-driven join and a one-species demonstration, but the join script was edited and parity with the Shiny tables was not tested. The attached thumbnail is informative; the notebook plot PNG was not inspected. No training or paper performance claim is in scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          7,
+          8,
+          10,
+          17
+        ],
+        "evidence": "The notebook verifies the pinned CSVs and reports computed join dimensions, but it runs an embedded script with a changed input filename. That contradicts the verbatim claim. The reported Abstract counts are plausibility checks, not verification of the joined rows.",
+        "change": "Download and verify the pinned author script, then copy the verified germination CSV to the filename the script expects without editing the script.",
+        "acceptance": "A fresh CPU run records verification of the script and all three inputs, executes the unchanged script, and exports both joined tables with checks that every input test is retained."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          14,
+          17
+        ],
+        "evidence": "The saved outputs show taxonomy, habitat and reference tables from the base R port, but no comparison with the pinned Shiny logic is shown. The clipped console output and truncated habitat labels do not establish parity.",
+        "change": "Run the pinned Shiny table logic for Achillea maritima and compare its results with the port using the same inputs and preprocessing.",
+        "acceptance": "Saved checks confirm that all three tables match in column names, row order and values, including duplicate handling and the DOI list."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          15,
+          16
+        ],
+        "evidence": "The attached GitHub thumbnail shows a descriptive summary of observed germination tests, not predictions or a paper figure. Cell sixteen records a figure and contains a PNG save call, but no decodable bytes for that notebook PNG were available for inspection.",
+        "change": "Attach a decodable export from the fresh notebook run and state whether the GitHub thumbnail is derived from it.",
+        "acceptance": "The notebook plot is inspectable and matches the computed summary. The thumbnail has documented provenance and represents that summary."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          16
+        ],
+        "evidence": "The thumbnail labels temperature units, germination proportion and standard errors. The bars pool tests across species and conditions with uneven group sizes, but the explanation does not warn that between-bar differences are not estimates of a temperature effect.",
+        "change": "Label the comparison as descriptive and unadjusted, and explain how varying species, treatments and night temperatures can affect the group means.",
+        "acceptance": "The revised figure or adjacent caption states the comparison limits and retains readable units, group counts, the inclusion threshold and the meaning of the error bars."
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-81f1ec06f5153ef66e6cdfcf3b27d939",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1f96b3e8de6677c59a68accdac3126d2f27b3d0d8413ffeac935ced67cc7304f",
+  "preview_sha256": "f8251ec8180c7147b0b95d642bd180f66b16e48af388166f212c20605fb9ccbb",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a three-species CPU pipeline run, not reproduction of paper performance. The kNN evaluation leaks information across splits, the image preview covers one field, and the confusion matrix labels overlap. The paper Methods and Supplementary Figure S1A were not supplied, so fidelity to them is unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          12,
+          19,
+          20,
+          22
+        ],
+        "evidence": "The thumbnail shows one preprocessed Abies alba SEM field beside model predictions, not manual annotations. Cell 20 identifies the source file and field width, but the thumbnail does not show the other species or the crops used downstream. Cell 22's processing and skip log is clipped.",
+        "change": "Save a compact manifest of selected, processed and skipped SEM files, with reasons and crop counts. Show a traceable input, prediction overlay and sampled crop for each species.",
+        "acceptance": "Saved panels link to the pinned source files, give physical scale, and distinguish inputs, model predictions and sampled crops. The manifest reconciles the feature totals by source image and species."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          24,
+          26,
+          28
+        ],
+        "evidence": "The thumbnail is meaningful and the PCA curve labels explained variance in percent. The confusion matrix's predicted species labels overlap. The ranking plot shows normalized scores but not crop or source image counts, and raw pairwise win counts have unequal denominators.",
+        "change": "Make the confusion matrix labels legible at notebook display size. Label normalized complexity as unitless, add crop and source image counts per species, and show pairwise win fractions with their denominators.",
+        "acceptance": "Saved figures have nonoverlapping labels and clear measures. Readers can distinguish crop counts from source image counts and compare pairwise results without mistaking match volume for win rate."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          14,
+          18,
+          22,
+          24,
+          25,
+          26,
+          28
+        ],
+        "evidence": "Segmentation uses pretrained weights and kNN has no iterative training. Crop sampling and holdout are seeded, but both evaluations split crops rather than source SEMs. Fourier scaling and PCA see all crops, and cross-validation scaling also sees all folds. Field width remains a predictor, no baseline is shown, and pair totals imply only one processed Pseudotsuga field.",
+        "change": "Report source-image counts and label the current accuracy as a same-image diagnostic only. If claiming held-out-image performance, add enough independent fields for every species, group splits by source image or specimen, fit transforms within each training fold, and compare with a majority baseline and a field-width-only baseline.",
+        "acceptance": "Either the saved outputs explicitly limit accuracy to a same-image diagnostic, or they show disjoint groups, per-class support, fold-local preprocessing, and kNN and baseline metrics on identical splits. Neither result is presented as reproducing the paper's performance."
+      }
+    ]
+  }
+}
