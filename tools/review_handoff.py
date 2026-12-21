@@ -12,6 +12,7 @@ import shlex
 import sqlite3
 import subprocess
 import sys
+import time
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
@@ -260,6 +261,54 @@ def verify_release(base, commit, pid):
         raise ValueError("Revision notes are missing the passed re-review link")
 
 
+def receipt_ref(branch):
+    if not (BRANCH.fullmatch(branch) or RELEASE_BRANCH.fullmatch(branch)):
+        raise ValueError("Not a generated publication branch")
+    return "refs/phenopaper/verified/" + branch
+
+
+def merge_verified(branch, expected):
+    """Only resume a verified Mac export, never trust a GitHub branch name alone."""
+    ref = receipt_ref(branch)
+    if not records.SHA.fullmatch(expected) or git("for-each-ref", "--format=%(refname) %(objectname)", ref) != f"{ref} {expected}":
+        print("No matching local verification for", branch)
+        return
+    fields = ("state,number,baseRefName,baseRefOid,headRefName,headRefOid,isDraft,"
+              "isCrossRepository,mergeStateStatus,reviewDecision")
+    for delay in (0, 2, 5):
+        if delay:
+            time.sleep(delay)
+        pr = json.loads(run("gh", "pr", "view", branch, "--repo", REPO, "--json", fields))
+        if pr["mergeStateStatus"] != "UNKNOWN":
+            break
+    if (pr["state"] != "OPEN" or pr["baseRefName"] != "main" or pr["headRefName"] != branch
+            or pr["headRefOid"] != expected or pr["isDraft"] or pr["isCrossRepository"]
+            or pr["reviewDecision"] not in ("", None, "APPROVED")):
+        print("Publication requires inspection", branch)
+        return
+    git(*FETCH_MAIN, timeout=120)
+    base = git("rev-parse", "origin/main")
+    if pr["baseRefOid"] != base:
+        print("GitHub base changed while checking", branch)
+        return
+    number = str(pr["number"])
+    if git("rev-list", "--parents", "-n", "1", expected) != f"{expected} {base}":
+        # Rebuild from current public bytes instead of merging an outdated catalog.
+        run("gh", "pr", "close", number, "--repo", REPO)
+        git("update-ref", "-d", ref, expected)
+        print("Closed outdated verified export for restaging", number)
+        return
+    if pr["mergeStateStatus"] != "CLEAN":
+        print("Waiting for GitHub checks", number, pr["mergeStateStatus"])
+        return
+    run("gh", "pr", "merge", number, "--repo", REPO, "--merge", "--match-head-commit", expected)
+    merged = json.loads(run("gh", "pr", "view", number, "--repo", REPO, "--json", "state,headRefOid"))
+    if merged != {"state": "MERGED", "headRefOid": expected}:
+        raise ValueError("GitHub did not confirm the verified publication merge")
+    git("update-ref", "-d", ref, expected)
+    print("Merged verified publication", number, expected, flush=True)
+
+
 def handoff(args):
     require_origin()
     reviewed = args.reviewed_releases
@@ -270,6 +319,10 @@ def handoff(args):
                              "headRefName,headRefOid,number,url,mergeable,isCrossRepository"))
         exports = [pr for pr in prs if BRANCH.fullmatch(pr["headRefName"])
                    or RELEASE_BRANCH.fullmatch(pr["headRefName"])]
+        if args.merge_verified and len(exports) == 1 and not exports[0]["isCrossRepository"]:
+            existing = exports[0]
+            merge_verified(existing["headRefName"], existing["headRefOid"])
+            return True
         if len(exports) == 1 and BRANCH.fullmatch(exports[0]["headRefName"]) and (
                 exports[0]["mergeable"] == "CONFLICTING" and not exports[0]["isCrossRepository"]):
             if reviewed:
@@ -324,8 +377,13 @@ def handoff(args):
     if git("rev-parse", "origin/main") != base:
         raise ValueError("GitHub main moved. Retry from the new publication tip.")
     git("push", "origin", f"{ref}:{ref}", timeout=180)
+    if args.merge_verified:
+        # Written only after both hosts validated the same immutable commit.
+        git("update-ref", receipt_ref(branch), commit, "0"*40)
     print(run("gh", "pr", "create", "--repo", REPO, "--base", "main", "--head", branch,
               "--title", title, "--body", body))
+    if args.merge_verified:
+        merge_verified(branch, commit)
     if stale_review:
         current = json.loads(run("gh", "pr", "view", str(stale_review["number"]), "--repo", REPO,
                                  "--json", "headRefOid,state,mergeable"))
@@ -345,7 +403,10 @@ def main():
     local.add_argument("--dgx-state", required=True)
     local.add_argument("--dgx-python", default="/usr/bin/python3")
     local.add_argument("--limit", type=int, default=100)
-    local.add_argument("--prepare-only", action="store_true")
+    publication = local.add_mutually_exclusive_group()
+    publication.add_argument("--prepare-only", action="store_true")
+    publication.add_argument("--merge-verified", action="store_true",
+                             help="Merge only locally verified publications against their exact base")
     modes = local.add_mutually_exclusive_group()
     modes.add_argument("--reviewed-releases", action="store_true", help="Offer reviewed replacements with recorded redistribution clearance")
     modes.add_argument("--include-reviewed-releases", action="store_true", help="Offer a cleared replacement before exporting first reviews")
