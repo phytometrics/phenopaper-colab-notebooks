@@ -1,7 +1,7 @@
 # PhenoPaper Colab notebooks
 
 <!-- publication-summary:start -->
-<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 659 AI-verified notebooks" /></a></p>
+<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 660 AI-verified notebooks" /></a></p>
 <!-- publication-summary:end -->
 
 AI-verified Google Colab demonstrations for selected plant phenotyping papers. Each notebook runs a small, documented part of a paper’s workflow; it does not establish paper-wide performance or reproduce every experiment.
@@ -37,7 +37,7 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 
 | Current notebook status / 公開版のレビュー状態 | Count / 件数 |
 | --- | ---: |
-| 未レビュー / Not yet reviewed | 341 |
+| 未レビュー / Not yet reviewed | 342 |
 | レビュー通過 / Review passed | 0 |
 | レビュー後改訂 / Revised after review | 8 |
 | 要改訂 / Revision requested | 310 |
@@ -50,7 +50,7 @@ Each status refers to the current public version. **Revised after review** opens
 
 No matching public review is recorded for notebooks labeled **Not yet reviewed**. **未レビュー**は、公開中の版に対応するレビュー記録がない状態です。
 
-Browse all 659 AI-verified notebooks in the alphabetical catalog pages below.
+Browse all 660 AI-verified notebooks in the alphabetical catalog pages below.
 
 #### Detailed catalog with previews
 
@@ -67,7 +67,7 @@ Browse all 659 AI-verified notebooks in the alphabetical catalog pages below.
 - [Page 11: notebooks 501–550](catalog/page-011.md)
 - [Page 12: notebooks 551–600](catalog/page-012.md)
 - [Page 13: notebooks 601–650](catalog/page-013.md)
-- [Page 14: notebooks 651–659](catalog/page-014.md)
+- [Page 14: notebooks 651–660](catalog/page-014.md)
 
 <!-- notebook-index:end -->
 
@@ -83,12 +83,12 @@ Browse all 659 AI-verified notebooks in the alphabetical catalog pages below.
 
 <!-- publication-table:start -->
 
-Showing the 2 most recently published notebooks of 659.
+Showing the 2 most recently published notebooks of 660.
 
 | Paper and run details | Preview |
 | --- | --- |
+| **Quantifying cell densities and biovolumes of phytoplankton communities and functional groups using scanning flow cytometry, machine learning and unsupervised clustering.**<br><sub><b>Journal:</b> PloS one<br><b>Authors:</b> Thomas MK, Fontana S, Reyes M, Pomati F.</sub><br><sub>public_id: <code>p-ec0f9815ab243c0db92cca2d60680d80</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-ec0f9815ab243c0db92cca2d60680d80) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1371/journal.pone.0196225) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-ec0f9815ab243c0db92cca2d60680d80.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-ec0f9815ab243c0db92cca2d60680d80.ipynb) ![Validated 2026-12-21](https://img.shields.io/badge/validated-2026--12--21-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Executed the authors&#x27; R Scripts 1, 2, 5 and 8 on their Zenodo example data (biovolume and data-cleaning random forests, 100k subset rebuild, flowPeaks functional-group clustering with per-cluster densities and biovolumes); Script 4 raw-data cleaning is represented by the authors&#x27; cleaned example files and cluster-to-taxon naming is out of scope.</sub><br><sub><b>Review:</b> 未レビュー / Not yet reviewed</sub><br><br><sub><b>Semantic tags:</b> environment:laboratory, task:morphology, trait:architecture</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-ec0f9815ab243c0db92cca2d60680d80.ipynb"><img src="assets/previews/p-ec0f9815ab243c0db92cca2d60680d80.png" width="400" alt="Lab-culture training data: SFCM forward-scatter length versus microscopy biovolume (log-log), coloured by the authors&#x27; functional-group labels (Zenodo 977773 example)." /></a><br><sub>Lab-culture training data: SFCM forward-scatter length versus microscopy biovolume (log-log), coloured by the authors&#x27; functional-group labels (Zenodo 977773 example).</sub> |
 | **A multi-task deep learning-based approach to identify and assess dry root rot disease in chickpea.**<br><sub><b>Journal:</b> Applications in plant sciences<br><b>Authors:</b> Priya P, Johnson J, Durgadevi A, Vinayachandran N, Pillai M, Maitraya B, Bagavathiannan MV, Senthil-Kumar M.</sub><br><sub>public_id: <code>p-a9054ee37fbd531f77ffafad5cc8674e</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-a9054ee37fbd531f77ffafad5cc8674e) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1002/aps3.70075) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-a9054ee37fbd531f77ffafad5cc8674e.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-a9054ee37fbd531f77ffafad5cc8674e.ipynb) ![Validated 2026-12-08](https://img.shields.io/badge/validated-2026--12--08-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Runs the released ViT MTL 2Cls-1R model on eight chickpea root examples from the author repository. Exports predicted classes and severity scores as a CSV. This inference demonstration does not estimate test-set performance.</sub><br><sub><b>Review:</b> [レビュー後改訂 / Revised after review](archive/p-a9054ee37fbd531f77ffafad5cc8674e/README.md#revision-3f511e6fb43b) · v2</sub><br><br><sub><b>Semantic tags:</b> crop:chickpea, modality:rgb, organ:root, task:classification, task:stress_disease, trait:disease_symptoms</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-a9054ee37fbd531f77ffafad5cc8674e.ipynb"><img src="assets/previews/p-a9054ee37fbd531f77ffafad5cc8674e.png" width="400" alt="Eight root images from scipdatabase/DRR_Disease_Prediction, showing folder labels, predicted classes and severity scores without reference severity annotations." /></a><br><sub>Eight root images from scipdatabase/DRR_Disease_Prediction, showing folder labels, predicted classes and severity scores without reference severity annotations.</sub> |
-| **From Pixels to Diagnosis: Implementing and Evaluating a CNN Model for Tomato Leaf Disease Detection**<br><sub><b>Journal:</b> Information<br><b>Authors:</b> Zamir Osmenaj · Evgenia-Maria Tseliki · Sofia H. Kapellaki · George Tselikis · Nikolaos D. Tselikas</sub><br><sub>public_id: <code>p-0b2abe7b96bc135697b6921d84cf8eea</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-0b2abe7b96bc135697b6921d84cf8eea) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.3390/info16030231) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-0b2abe7b96bc135697b6921d84cf8eea.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-0b2abe7b96bc135697b6921d84cf8eea.ipynb) ![Validated 2026-12-18](https://img.shields.io/badge/validated-2026--12--18-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.18.34 · spark-local/GLM-5.3-Flash-EXL3 · variant: high · reasoning effort: high</sub><br><sub><b>Demonstration:</b> Evaluates the released CNN checkpoint on 1,100 tomato leaf test images from the author repository in Colab. Reports accuracy and cross-entropy in nats. Training and equivalence to the paper protocol are outside this demonstration.</sub><br><sub><b>Review:</b> [レビュー後改訂 / Revised after review](archive/p-0b2abe7b96bc135697b6921d84cf8eea/README.md#revision-d17a749064b6) · v2</sub><br><br><sub><b>Semantic tags:</b> crop:tomato, environment:field, organ:leaf, task:classification, task:stress_disease, trait:disease_symptoms</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-0b2abe7b96bc135697b6921d84cf8eea.ipynb"><img src="assets/previews/p-0b2abe7b96bc135697b6921d84cf8eea.png" width="400" alt="Tomato leaf examples from Zamir Osmenaj&#x27;s repository: one test image per class with its reference label, CNN prediction and confidence." /></a><br><sub>Tomato leaf examples from Zamir Osmenaj&#x27;s repository: one test image per class with its reference label, CNN prediction and confidence.</sub> |
 
 <!-- publication-table:end -->
 

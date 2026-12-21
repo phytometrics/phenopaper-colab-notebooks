@@ -27080,6 +27080,39 @@
         "revision_notes": "archive/p-a9054ee37fbd531f77ffafad5cc8674e/README.md#revision-3f511e6fb43b",
         "initial_notebook_path": "archive/p-a9054ee37fbd531f77ffafad5cc8674e/initial.ipynb"
       }
+    },
+    {
+      "public_id": "p-ec0f9815ab243c0db92cca2d60680d80",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Quantifying cell densities and biovolumes of phytoplankton communities and functional groups using scanning flow cytometry, machine learning and unsupervised clustering.",
+      "journal": "PloS one",
+      "authors": [
+        "Thomas MK, Fontana S, Reyes M, Pomati F."
+      ],
+      "doi": "10.1371/journal.pone.0196225",
+      "compute": "CPU",
+      "validated_on": "2026-12-21",
+      "demonstration": "Executed the authors' R Scripts 1, 2, 5 and 8 on their Zenodo example data (biovolume and data-cleaning random forests, 100k subset rebuild, flowPeaks functional-group clustering with per-cluster densities and biovolumes); Script 4 raw-data cleaning is represented by the authors' cleaned example files and cluster-to-taxon naming is out of scope.",
+      "semantic_tags": [
+        "environment:laboratory",
+        "task:morphology",
+        "trait:architecture"
+      ],
+      "preview": {
+        "alt": "Lab-culture training data: SFCM forward-scatter length versus microscopy biovolume (log-log), coloured by the authors' functional-group labels (Zenodo 977773 example).",
+        "caption": "Lab-culture training data: SFCM forward-scatter length versus microscopy biovolume (log-log), coloured by the authors' functional-group labels (Zenodo 977773 example)."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
