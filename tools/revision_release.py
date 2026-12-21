@@ -121,12 +121,15 @@ def gather(folder,pid,entry,original,old_preview,before,commit):
     return draft,report,hardware,runs,output,index,preview,cell
 
 
-def bundle(out, *, pid, entry, draft, report, hardware, runs, output, index, preview, cell, before_path, after_path):
+def bundle(out, *, pid, entry, draft, report, hardware, runs, output, index, preview, cell, before_path, after_path, reviewed_scope=None):
     before=val.read(before_path,60_000); after=val.read(after_path,60_000)
     payload={"public_id":pid,"source_commit":report["source_commit"],"compute":entry["compute"],
              "draft_sha256":val.sha(draft),"output_sha256":val.sha(output),"preview_sha256":val.sha(preview),
              "preview_index":index,"preview_cell":cell,"primary_runtime":hardware,
              "runtimes":{hw:path.name for hw,(path,_) in runs.items()}}
+    if reviewed_scope is not None:
+        payload["reviewed_scope"] = quality.revision_loop.scope_text(reviewed_scope)
+        payload["scope_binding"] = val.sha(reviewed_scope.encode() + after)
     out.mkdir(mode=0o700,parents=True,exist_ok=True)
     for path,data in {"draft.ipynb":draft,"before.json":before,"after.json":after,"preview.png":preview}.items():
         (out/path).write_bytes(data)
@@ -156,6 +159,11 @@ def checked_bundle(folder):
             or manifest["preview_sha256"]!=val.sha(preview) or manifest["preview_index"]!=index
             or manifest["compute"]!=entry["compute"] or manifest["primary_runtime"]!=hardware):
         raise ValueError("Release dossier does not match the independent pass and executed artifacts")
+    if "reviewed_scope" in manifest or "scope_binding" in manifest:
+        scope = quality.revision_loop.scope_text(manifest.get("reviewed_scope"))
+        if val.sha(scope.encode() + val.read(folder/"after.json",60_000)) != manifest.get("scope_binding"):
+            raise ValueError("Description differs from the independently reviewed scope")
+        entry = {**entry, "demonstration": scope}
     return pid,entry,report,runs[hardware][0],output,index,after
 
 
@@ -225,6 +233,8 @@ def prepare(folder,run_dir,caption,summary,clearance,*,demonstration=None):
     if not clearance:
         raise ValueError("Check the original notebook and both previews for redistribution before archive clearance")
     pid,entry,report,primary,output,index,after=checked_bundle(folder)
+    if demonstration is not None and "reviewed_scope" in load(folder/"release.json") and demonstration != entry["demonstration"]:
+        raise ValueError("Cannot override an independently reviewed description")
     scope = entry["demonstration"] if demonstration is None else demonstration
     pub.clean_text(scope,"demonstration")
     if not run_dir.is_dir() or any(run_dir.iterdir()):

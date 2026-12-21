@@ -60,6 +60,38 @@ class WorkerQueueTest(unittest.TestCase):
         self.assertIsNone(worker.claim(self.db,"revision",self.now))
         self.assertEqual(self.row(self.old)["revision_rank"],32)
 
+    def test_open_legacy_findings_never_allocate_a_new_runtime(self):
+        from types import SimpleNamespace
+        import sys
+        from unittest.mock import Mock
+        worker.sync(self.db,self.baseline,"x"*40,self.now,self.baseline)
+        record = self.root/"before.json"
+        with self.db:
+            self.db.execute("UPDATE versions SET review='revise',revision='validation_running',record=?", (str(record),))
+        row = self.row(self.old)
+        val = worker.validation
+        target = worker.candidate_path(self.root,row)
+        target.parent.mkdir(parents=True)
+        def notebook(line):
+            return json.dumps({"nbformat":4,"metadata":{},"cells":[{"cell_type":"code",
+                "source":line,"outputs":[],"metadata":{},"execution_count":None}]}).encode()
+        old, draft = notebook("print(1)"), notebook("print(2)")
+        target.write_bytes(draft)
+        val.durable_json(target.parent/"revision.json",dict(public_id=row["pid"],draft_sha256=val.sha(draft),
+            original_sha256=val.sha(old),source_commit="x"*40,review_record=str(record),unresolved_findings=[0]))
+        tree = f"100644 blob {row['notebook_blob']}\tnotebooks/{self.old}.ipynb\n100644 blob {row['preview_blob']}\tassets/previews/{self.old}.png"
+        module = SimpleNamespace(AllocationUncertain=RuntimeError,AllocationWait=TimeoutError,admission=Mock())
+        with (patch.dict(sys.modules,{"colab_allocation":module}),
+              patch.object(worker.quality,"source",return_value=({"compute":"CPU"},old,None)),
+              patch.object(worker.quality,"git",return_value=tree.encode()),
+              patch.object(worker.records,"load_record",return_value={"source_commit":"x"*40,"result":{"decision":"revise"}}),
+              patch.object(val,"run_runtime") as run):
+            self.assertEqual(worker.validation_one(self.db,self.root,row,SimpleNamespace()),"repair_queued")
+            run.assert_not_called()
+            module.admission.assert_not_called()
+        self.assertEqual(self.row(self.old)["revision"], "repair_queued")
+        self.assertTrue(json.loads((target.parent/"validation.json").read_text())["preflight_only"])
+
     def test_pilot_requeues_only_selected_version_and_bounds_repairs(self):
         worker.sync(self.db,self.baseline,"x"*40,self.now,self.baseline)
         row = self.row(self.old)

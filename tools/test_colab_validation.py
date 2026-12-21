@@ -302,10 +302,12 @@ class ColabValidationTest(unittest.TestCase):
                 val.durable_json(target.parent/"validation.json",{"version":row["id"],"status":"repair_queued",
                     "draft_sha256":val.sha(draft),"notebook_error":{"cell":23,"type":"FileNotFoundError","file":name}})
 
+                val.durable_json(target.parent/"revision.json",{"scope_proposal":"A draft-specific proposed description."})
                 def opencode_revision(args, pinned_original):
                     self.assertEqual(args.opencode, Path("/fixture/opencode"))
                     self.assertEqual(pinned_original, original)
                     self.assertEqual(args.working, draft)
+                    self.assertEqual(args.published_scope, "A draft-specific proposed description.")
                     self.assertEqual(args.repair_findings[0]["cells"],[23,25])
                     self.assertIn(name,args.repair_findings[0]["evidence"])
                     args.candidate.parent.mkdir()
@@ -313,7 +315,7 @@ class ColabValidationTest(unittest.TestCase):
                     return {"patch_protocol":2}
 
                 with (
-                    patch.object(worker.quality,"source",return_value=({},original,None)),
+                    patch.object(worker.quality,"source",return_value=({"demonstration":"Old scope"},original,None)),
                     patch.object(worker.records,"load_record",return_value={"source_commit":commit}),
                     patch.object(worker.quality,"revise",side_effect=opencode_revision) as revise,
                 ):

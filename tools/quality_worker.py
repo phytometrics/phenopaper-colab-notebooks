@@ -348,7 +348,7 @@ def agent_selected(db, row):
 def repair_available(db, root, row, folder):
     base = root/"candidates"/row["pid"]/row["id"]
     attempt = len(folder.relative_to(base).parts)
-    return attempt < (2 if agent_selected(db, row) else 1)
+    return attempt < 2
 
 
 def defer_disconnected_revision(db, row, reason, now):
@@ -646,6 +646,14 @@ def validation_one(db, root, row, args):
                       review_record=row["record"],required_runtimes=runtimes,
                       changed_cells=validation.eligible(original,draft),unresolved_findings=meta.get("unresolved_findings"),
                       original_outputs=validation.output_counts(validation.notebook(original)))
+        if meta.get("unresolved_findings") and not any(target.parent.glob("colab-*/attempt.json")):
+            if not repair_available(db,root,row,target.parent):
+                raise validation.ManualValidation("Local findings still open after the final repair")
+            reason = "Legacy draft needs local repair before Colab allocation"
+            report.update(status="repair_queued",preflight_only=True,reason=reason,finished_at=validation.stamp())
+            validation.durable_json(target.parent/"validation.json",report)
+            validation_terminal(db,row["id"],"repair_queued",reason)
+            return "repair_queued"
         for hardware in runtimes:
             if STOP.is_set():
                 raise AllocationWait("Validation stopped safely before starting the next runtime")
@@ -723,6 +731,8 @@ def validation_one(db, root, row, args):
 
 def prior_candidate_findings(folder, pid, entry, original, old_preview, before):
     report = release.load(folder/"validation.json")
+    if report.get("preflight_only") and folder.name == "repair":
+        return prior_candidate_findings(folder.parent,pid,entry,original,old_preview,before)
     if report.get("status") != "validation_passed":
         return []
     commit = before["source_commit"]
@@ -770,10 +780,13 @@ def publication_evidence(root, row, entry, original):
     return evidence
 
 
-def rereview_cache(folder, paper):
+def rereview_cache(folder, paper, scope=None):
     # A new output-evidence packet needs a distinct cache even when the
     # executed candidate and paper evidence remain the same.
-    identity = json.dumps({"paper":paper,"output_evidence":2},sort_keys=True)
+    inputs = {"paper":paper,"output_evidence":2}
+    if scope is not None:
+        inputs["scope_proposal"] = scope
+    identity = json.dumps(inputs,sort_keys=True)
     return folder/("rereview-v2-" + records.digest(identity.encode()))
 
 
@@ -790,7 +803,11 @@ def rereview_one(db,root,row,args):
         raise ValueError("The executed draft is not the current queued version")
     repair_findings = prior_candidate_findings(folder.parent,row["pid"],entry,original,old_preview,before) if folder.name=="repair" else []
     paper = publication_evidence(root,row,entry,original)
-    cache = rereview_cache(folder,paper)
+    scope = metadata.get("scope_proposal")
+    if scope is not None:
+        scope = quality.revision_loop.scope_text(scope)
+        entry = {**entry, "demonstration": scope}
+    cache = rereview_cache(folder,paper,scope)
     cache.mkdir(mode=0o700,exist_ok=True)
     preview_file = cache/"preview.png"
     preview_file.write_bytes(preview)
@@ -817,7 +834,7 @@ def rereview_one(db,root,row,args):
     validation.durable_json(folder/"rereview-cache.json",{"directory":cache.name})
     if after["result"]["decision"]=="pass":
         release.bundle(folder/"release",pid=row["pid"],entry=entry,draft=draft,report=report,hardware=hw,
-            runs=runs,output=output,index=index,preview=preview,cell=cell,before_path=before_path,after_path=path)
+            runs=runs,output=output,index=index,preview=preview,cell=cell,before_path=before_path,after_path=path,reviewed_scope=scope)
         validation_terminal(db,row["id"],"release_ready","Independent review passed; GitHub replacement evidence ready")
     elif after["result"]["decision"]=="revise" and repair_available(db,root,row,folder):
         validation_terminal(db,row["id"],"repair_queued","Independent re-review requests changes; repair queued")
@@ -841,7 +858,11 @@ def repair_one(db,root,row,args):
     if report.get("draft_sha256")!=val_digest(working) or report.get("version")!=row["id"]:
         raise ValueError("Repair evidence is not for this draft")
     detail = report.get("notebook_error")
-    if report.get("status")=="validation_passed":
+    if report.get("preflight_only") is True:
+        # This legacy draft has no execution evidence. Preserve the last real
+        # re-review when its parent did have one.
+        additional = prior_candidate_findings(target.parent,row["pid"],entry,original,old_preview,before)
+    elif report.get("status")=="validation_passed":
         additional = prior_candidate_findings(target.parent,row["pid"],entry,original,old_preview,before)
         if not additional:
             raise ValueError("No actionable re-review finding")
@@ -866,6 +887,7 @@ def repair_one(db,root,row,args):
         raise ValueError("Stopped before starting GLM authoring")
     result = quality.revise(SimpleNamespace(public_id=row["pid"],commit=before["source_commit"],before_review=before_path,
         candidate=output,opencode=args.opencode,stop=STOP,working=working,repair_findings=additional,
+        published_scope=release.load(target.parent/"revision.json").get("scope_proposal",entry["demonstration"]),
         paper_evidence=publication_evidence(root,row,entry,original),agent_revision=agent_selected(db,row),
         check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
     draft = validation.read(output,quality.MAX_NOTEBOOK)
@@ -918,7 +940,7 @@ def revise_one(db, root, row, args):
     target = candidate_path(root,row)
     metadata = quality.revise(SimpleNamespace(public_id=row["pid"],commit=commit,before_review=Path(row["record"]),
         candidate=target,opencode=args.opencode,stop=STOP,paper_evidence=publication_evidence(root,row,entry,original),
-        agent_revision=agent_selected(db,row),
+        agent_revision=agent_selected(db,row),published_scope=entry["demonstration"],
         check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
     records.dump(target.parent/"revision.json",{"public_id":row["pid"],"source_commit":commit,
         "original_sha256":records.digest(original),"draft_sha256":records.digest(target.read_bytes()),
