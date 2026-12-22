@@ -1,0 +1,86 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-02f6f83e31a71dc69ce32db56b013ca3",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f9ec718f9317b5883cf8592f6cde5a04f8149d53a2a24f26f265fe40622a9b56",
+  "preview_sha256": "2620e9249c34dc98426087e18fb37f4805d51d3bbe85d5c42c4e3f41171ee82f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes J from images for thirty Albillo Real seeds and documents the scale discrepancy. However, the saved per-seed scores do not support the reported mean, and the supplied images do not verify that each score uses the correct recovered model. This is a single-cultivar method demonstration, not a performance reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          20,
+          22,
+          24,
+          25
+        ],
+        "evidence": "The saved outputs show downloads and computed scores, but the thirty displayed J values average about ninety-one point six nine percent, not the printed ninety-one point seven six percent. Rounding cannot account for the difference.",
+        "change": "Regenerate the per-seed table, summary, comparison plots and CSV from the same run and the same score series.",
+        "acceptance": "Recomputing the mean, sample standard deviation and extrema from the complete exported scores matches the saved summaries at their stated precision."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          15,
+          16,
+          20,
+          21,
+          22
+        ],
+        "evidence": "The equation rasterizer only draws inside the target silhouette bounding box. Model pixels beyond that box are discarded, so the reported union can omit model-only area. The plate-based calculation also crops both masks without checking that the full matched model fits.",
+        "change": "Rasterize the full transformed equation model and verify that each paired seed and plate-derived model is fully contained before computing overlap.",
+        "acceptance": "A test with a model wider than its target shows that exterior model pixels count in the union. The saved scores use complete masks, with no silent cropping."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          4,
+          17,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The thumbnail usefully distinguishes a PSD photo from a recovered curve, but it shows one seed and uses a fixed brightness cutoff rather than the scored Otsu mask. Thirty curve components do not establish thirty closed, correctly paired model regions. The thumbnail is not the saved plot from cell 18.",
+        "change": "Use the existing inputs to save labeled black and white annotation crops, recovered model bodies, and the actual scored seed masks for representative cases, including low and high J. Add pairing and fill checks for all seeds.",
+        "acceptance": "Decodable examples distinguish the PSD input, author annotations, and derived masks. Saved checks establish one closed, filled, correctly matched model per scored seed, with no neighboring component included."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          10,
+          13,
+          14,
+          15,
+          16,
+          19,
+          20,
+          21,
+          22,
+          25
+        ],
+        "evidence": "The supplied material has no paper passages verifying the claims about Table 2, Table 6, section 3.1 or Figure 3. The manual and automated plots also compare different seed masks, so their score gap cannot be attributed to alignment alone. The attached silhouette and model plots do not resolve either issue.",
+        "change": "Provide the relevant paper excerpts for retained comparisons or remove unsupported agreement and fidelity claims. Describe the two J tracks as different pipelines unless they are evaluated on identical seed masks. Keep the scale assumptions explicit.",
+        "acceptance": "Retained paper comparisons are traceable, the paper-anchored area is not presented as independent validation, and J plots label percent units without implying that alignment alone explains the gap."
+      }
+    ]
+  }
+}
