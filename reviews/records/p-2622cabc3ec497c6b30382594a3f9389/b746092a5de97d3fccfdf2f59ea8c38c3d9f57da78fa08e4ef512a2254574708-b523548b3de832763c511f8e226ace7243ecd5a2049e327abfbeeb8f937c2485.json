@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2622cabc3ec497c6b30382594a3f9389",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "b746092a5de97d3fccfdf2f59ea8c38c3d9f57da78fa08e4ef512a2254574708",
+  "preview_sha256": "e6e638f7e8b349abe4ea80290513dbc8afac7e61230289e7e3a24d494fc693f4",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a run of the screening function and a workbook-based HMF model fit. They do not establish paper-level agreement: several screening rates differ from the notebook's reported paper values, and the model input and specification are not verified as equivalent. GWAS and field experiments are out of scope.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          13,
+          18,
+          29
+        ],
+        "evidence": "The thumbnail is a representative simulation output, not raw input, annotation, or a field prediction. Cell 18's third PNG was saved but not attached and was not inspected. Cells 13 and 29 save plots in code, but their supplied outputs contain no inline PNGs.",
+        "change": "Attach a safely decodable copy of the omitted PNG and explicitly display the workbook histogram and fitted-estimate chart in their generating cells.",
+        "acceptance": "Inspectable outputs identify the histogram as observed workbook data, the screening curves as computed probabilities, and the genotype chart as fitted estimates."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          30
+        ],
+        "evidence": "Cell 17 says true discovery rate decreases with the threshold, but the thumbnail shows it rising. Threshold axes do not name their fractional units, and the red marker is unlabeled. The comparison for Simulation outcomes for questions 1 and 2 is clipped and has no supplied paper passage.",
+        "change": "Correct the trend description, label the units and selected threshold, disclose the narrower plotting range, and show a complete comparison with cited paper excerpts or mark the reference values as unverified.",
+        "acceptance": "The caption agrees with the curves, the plotted range and marker are explicit, and the complete table shows discrepancies without claiming agreement beyond the available evidence."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          23,
+          25,
+          27,
+          29,
+          30
+        ],
+        "evidence": "The fitted genotype table includes a near-boundary HMF estimate with a very large standard error. Convergence and estimability are not reported. Equivalence of the workbook and filtered input is unverified, as is alignment of the fixed-year GLM with Statistical analysis of phenotypic data.",
+        "change": "Report fit warnings, convergence, iteration count, estimability, and uncertainty. Compare inputs, model specifications, and estimates with author artifacts if available; otherwise describe this as a workbook refit. Explain that a split, seed, and predictive baseline are not required for this deterministic estimation task.",
+        "acceptance": "Saved outputs identify unstable estimates and show fit diagnostics. The notebook either demonstrates equivalence against an author reference or limits the claim to the implemented workbook analysis."
+      }
+    ]
+  }
+}

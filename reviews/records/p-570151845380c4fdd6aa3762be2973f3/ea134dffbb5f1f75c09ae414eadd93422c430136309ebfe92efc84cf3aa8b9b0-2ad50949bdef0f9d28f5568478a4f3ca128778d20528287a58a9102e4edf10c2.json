@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-570151845380c4fdd6aa3762be2973f3",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ea134dffbb5f1f75c09ae414eadd93422c430136309ebfe92efc84cf3aa8b9b0",
+  "preview_sha256": "3440d8865427af6c724b75b419648090c799b8d449d97dc60bedd9a0b0f35f72",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a data-driven recalculation, not an independent rerun or a verified match to the paper. The breakage result moves in the opposite direction from the notebook's claim. The attached heatmap and fit thumbnail were reviewable; the unavailable PNG was not inspected. No model training or predictive benchmark is in scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          19,
+          20
+        ],
+        "evidence": "Cell 13 retains Unbroken colonies and shows interstitial-volume tau falling from about zero point four five to zero point four zero. Cells 12 and 20 claim the increase was reproduced. The alternative cumulative-break filter is not run in the supplied code, and the paper passage is unavailable.",
+        "change": "Correct the filter description and direction in both languages and the conclusion. Run any alternative filters you report, and label the breakage-timing explanation as unverified.",
+        "acceptance": "An unclipped output gives the filter, sample size, tau, and p-value for each reported cohort. The comparison and conclusion identify the decrease and mark the reported increase as not reproduced."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The Results passages are unavailable. Cell 19 compares all off-diagonal pairs with ranges cell 8 attributes to TLE pairs in Figure 2. For Figure 3 it equates reported r with R squared by numerical proximity. Cell 17 matches the field validation values quoted in cell 16, but that is not an independent paper check.",
+        "change": "Compute the TLE-only ranges separately. Distinguish R squared from observed-versus-fitted r. Supply the relevant Results and figure captions or label the comparisons as unverified, and provide an unclipped comparison table.",
+        "acceptance": "Each comparison identifies the same statistic and cohort on both sides, or is explicitly marked unverified or not comparable. The conclusion claims no more than those comparisons support."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          4,
+          5,
+          7,
+          20
+        ],
+        "evidence": "The code downloads from a pinned commit and prints a digest and table shape, but it does not assert an expected digest or row count. The claim that the download was verified is unsupported.",
+        "change": "Check the download against a trusted expected digest and validate the declared row count and required columns before analysis, or describe the current output as inspection rather than verification.",
+        "acceptance": "A clean-run record shows the download and successful checks, or all verification claims are removed and the output is described accurately."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          19
+        ],
+        "evidence": "The fit thumbnail labels growth axes in centimeters and cubic centimeters and shows observed points with fitted curves. Its p-values come from correlating observations with predictions fitted to those same observations, not from a valid test of the quadratic regression. The summary table also rounds those p-values to zero.",
+        "change": "Remove those p-values from the plot and table, or replace them with a justified regression test and name the hypothesis. Distinguish points from fitted curves in the caption and note that the panels use different axis scales.",
+        "acceptance": "The regenerated plot, thumbnail, and table agree on the fit metric. Any retained p-value has a named, justified test and is shown without rounding to zero."
+      }
+    ]
+  }
+}

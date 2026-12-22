@@ -1,0 +1,81 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-447c3f5fed9ffacd051467132402e2db",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "3042a3e552f3ad00e347b60ded57ef2c22dfa2c0296d0026e933e7d586d750e8",
+  "preview_sha256": "5a3c4bae2221e711e09d9c9a41f6510dbb266891dccd6be32bf9fb9f960a77aa",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "Saved T4 outputs support a full held-out inference run with computed predictions, but not the claimed reproduction of Appendix S2, Table S1. The notebook gives conflicting reference counts and mislabels the confusion matrix. The paper passage was not supplied. Retraining and large-scale inference are out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          1,
+          6,
+          10,
+          12,
+          14,
+          17,
+          18
+        ],
+        "evidence": "Saved output shows checksum verification and forward passes for all three models. The weight download alone took about eighty-eight minutes, exceeding the stated ten to twenty minutes total. One ViT loaded with one output, contrary to the documented two-output scoring path for both ViTs.",
+        "change": "Report observed download and inference times separately. Document the output shape and score conversion actually used for each checkpoint and verify those conversions against the pinned author code.",
+        "acceptance": "A clean T4 run records verified downloads, model output shapes, author-equivalent score conversions, and computed predictions for every test record. Runtime guidance reflects the observed run."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          8,
+          10,
+          16,
+          24
+        ],
+        "evidence": "The preview separates specimen inputs from expert labels but uses the first four rows. Decision examples show only agreements. Cell 24 saved PNG output 1 was present but not attached after image preflight and was not reviewed. Basename lookup checks coverage but not uniqueness.",
+        "change": "Verify unique specimen-to-file matches, show specimen IDs, and select examples by a declared rule that covers both expert classes, errors, and abstentions. Attach decodable copies of both decision figures.",
+        "acceptance": "Outputs verify one-to-one image matching and show traceable examples with distinct expert and ensemble labels, including disagreements and equivocal calls. Both saved decision figures are available for inspection."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          24,
+          25,
+          26
+        ],
+        "evidence": "The matrix displays predicted-present counts under the absent label and vice versa. Its title refers to grey cells that are not shown. Shared grey threshold lines do not identify their models. The thumbnail shows only successful present calls, not the held-out comparison.",
+        "change": "Align prediction labels with matrix columns, include equivocal counts, label the color scale in images, and identify thresholds by model. Use a readable thumbnail that summarizes the held-out evaluation.",
+        "acceptance": "The rendered matrix matches the computed counts and labels both axes and count units. Score thresholds are attributable to each model. The thumbnail makes the evaluation scope and outcome clear."
+      },
+      {
+        "axis": "training",
+        "priority": "critical",
+        "cells": [
+          0,
+          7,
+          8,
+          20,
+          21,
+          22,
+          27
+        ],
+        "evidence": "The computed matrix matches the two headline counts and rounded decisive-call recalls, but differs from the released JSON and from the notebook's own account of Appendix S2, Table S1. Cell 22 prints predictive values, not recalls. Filtering and threshold-boundary explanations are unverified.",
+        "change": "Supply Appendix S2, Table S1 and its evaluation protocol. Reconcile record membership, all counts, and abstention handling across the run and both references. Compute clearly named metrics with explicit denominators. Narrow the claim if full agreement cannot be shown.",
+        "acceptance": "Saved outputs compare all cells and denominators against the verified table and released JSON separately. They show full agreement under the documented protocol or explicitly report a partial reproduction with discrepancies. Retraining is not required."
+      }
+    ]
+  }
+}

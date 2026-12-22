@@ -1,0 +1,76 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-116ad61400d168b145488899a4e023d4",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "5fc616cb8482ed0ce2b579815e3ac322395ced9b50f309a6a1077b1f045383ed",
+  "preview_sha256": "73893171d54cfbc36d8d282e4255adcafe2c60e5849c0ed34cd34484d12b2b26",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and tables show computed Octave traits for one face of each of two repository ears. This is a partial analyser reproduction, not CNN inference or paper performance validation. The paper passages were not supplied, and the saved input preview was not separately inspectable.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          13,
+          15
+        ],
+        "evidence": "The saved log reports success for both ears, and the table is read from the generated CSV. But the exception handler writes a NaN row, so the exit code and row count can both pass when trait extraction fails.",
+        "change": "Propagate per-ear failures and validate the expected ear and face keys and every numeric trait before publishing the table.",
+        "acceptance": "A fresh run produces one finite trait row per expected ear face, and a deliberately missing input causes the run to fail."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          10,
+          11,
+          12,
+          18
+        ],
+        "evidence": "The patch description omits the median filter shim and class declaration edits. The changed morphology and filtering do not establish numerical equivalence to the MATLAB workflow. The paper ranges in cell 18 are not independently checkable from the supplied evidence.",
+        "change": "Document all edits and distinguish the adapted Octave run from verified MATLAB equivalence. Cite the relevant paper passages for the plausibility claims or remove those claims.",
+        "acceptance": "The patch inventory matches the code, and any retained equivalence or paper comparison is backed by a same-input reference or a located paper passage, as appropriate."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "evidence": "The pinned download log identifies both samples, and the thumbnail shows RGB inputs beside mask contours. The DL2 masks are prior model predictions, not verified annotations. The reconstructed ROI is not shown to match an original mask, and the saved cell 9 PNG was not separately inspected.",
+        "change": "Label DL2 as a precomputed prediction used as input, label the ROI as reconstructed, and show that ROI beside the RGB image and DL2 overlay for each demonstration ear.",
+        "acceptance": "A decodable preview distinguishes RGB, reconstructed ROI and prior DL2 predictions for both ears without implying manual ground truth or dataset representativeness."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          7,
+          13,
+          16,
+          17
+        ],
+        "evidence": "The attached plot identifies both ears and labels its axes, but it uses a fixed conversion while the table uses the class calibration. The prose describes an axis-to-boundary distance while the plot says diameter, and the staging log labels foreground pixels as grains.",
+        "change": "Export each ear's class calibration with its profile, verify whether the profile is full diameter or axis-to-boundary distance, and label the mask pixel count correctly.",
+        "acceptance": "The regenerated plot states the measured quantity and units, uses the same calibration as the table, and shows how its maximum relates to the tabulated diameter."
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-0d7cdc834f0208fdfc68b402628bdfd7",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "45f5dbb016c04b46777c6a79843e5df2cb5e808e0ff1df78065631a9ec137235",
+  "preview_sha256": "4d69313edb0a884f458ef8499e971ec089ce4598a254088c8bed77711f9349ce",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs show a pretrained DeepPod port computing a count on one scan. This goes beyond an execution check but does not reproduce paper performance: the counting function is modified, the annotation totals disagree, and the reported patch accuracy does not establish parity with the original model.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          5,
+          20,
+          21,
+          23,
+          24,
+          25,
+          30
+        ],
+        "evidence": "Saved logs show verified downloads and a count computed from inference, not a hardcoded result. Cell 25 edits the downloaded counting function before running it, and the demo drivers are adapted, so the declared verbatim pipeline is inaccurate.",
+        "change": "Describe the adapted drivers and the counting guard consistently, or run the unmodified counting function on this sample.",
+        "acceptance": "A clean run shows the download, inference and count stages, and the scope and prose accurately identify which code ran unchanged and which code was adapted."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          17,
+          18,
+          19,
+          28,
+          29
+        ],
+        "evidence": "The download logs identify the selected GigaDB scan, and the thumbnail separates input from annotations. One selected scan does not establish representativeness. Sixty-six tip points and forty-four base points contradict the claim that both totals are independent counts of the same fruit.",
+        "change": "Report tip and base totals as annotation observations unless a cited annotation protocol or verified manual count supports a fruit reference for this scan. Otherwise remove the count error against tips.",
+        "acceptance": "The notebook documents the selection rule, limits the example to one scan, and either supplies a justified reference count or clearly states that no verified fruit count is available."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          19,
+          25,
+          26,
+          27,
+          29
+        ],
+        "evidence": "The thumbnail is meaningful as an input and annotation preview, not a prediction. The result PNG separates input and prediction but lacks an on-figure class legend. Its object panel shows the region map passed into counting, not a map shown to contain the final split instances.",
+        "change": "Add a readable class legend and pixel scale. Label the region map as a pre-count intermediate or plot actual final instances. Label table units and distinguish annotation totals from verified counts.",
+        "acceptance": "The rendered figure identifies input, prediction classes, pixel scale and processing stage at display size. The count comparison states its units and reference status without implying that the region panel depicts the final instances."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          1,
+          10,
+          11,
+          12,
+          13,
+          30
+        ],
+        "evidence": "No retraining is claimed, so training seeds and iterations are not required. The same validation database informed preprocessing and supplied the reported accuracy. The unreversed comparison and the eighty percent floor support a sanity check, not conversion parity. No paper passage or original-model outputs were supplied.",
+        "change": "Label the validation result as a conversion sanity check and disclose preprocessing selection. Cite the paper section and log for the quoted benchmark or mark it unverified. If claiming parity, compare original and converted predictions on the same fixed inputs.",
+        "acceptance": "The output gives the validation split, correct and total predictions, and the preprocessing comparison without calling it independent. Any retained paper benchmark is traceable, and any parity claim has original-model comparison evidence."
+      }
+    ]
+  }
+}

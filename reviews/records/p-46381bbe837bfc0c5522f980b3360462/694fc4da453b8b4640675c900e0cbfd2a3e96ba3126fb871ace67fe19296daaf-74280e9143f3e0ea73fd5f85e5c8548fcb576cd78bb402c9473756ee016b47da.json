@@ -1,0 +1,55 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-46381bbe837bfc0c5522f980b3360462",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "694fc4da453b8b4640675c900e0cbfd2a3e96ba3126fb871ace67fe19296daaf",
+  "preview_sha256": "6e6b1369b0edf99733f3a3c89e2f3f80bcd409c0c835f7d4f71bf8259966aacc",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs show inference with the released checkpoint and count comparisons on twenty sub-images. This is not a training or paper performance reproduction. Fix download resumption and runtime pinning, and narrow the claim of agreement with the authors' overlay.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          8,
+          10,
+          18,
+          20,
+          22
+        ],
+        "evidence": "Saved outputs show an archive download, model loading, and metrics computed from inference. The archive downloader appends without checking whether the server honored the byte range. YOLOv5 loads from a moving branch and installed dependencies are unpinned. The saved per-image table is clipped.",
+        "change": "Pin the tested inference stack and YOLOv5 revision. Validate the returned byte range before appending, restart cleanly if the range is ignored, and verify completed assets. Attach the complete generated count CSV.",
+        "acceptance": "A clean run produces all twenty count pairs and recomputable summary metrics. An interrupted download resumes at the verified offset or restarts without corrupting the archive."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          12,
+          14,
+          16,
+          24,
+          26,
+          27
+        ],
+        "evidence": "The input preview and thumbnail distinguish reference polygons from predicted boxes. Cell 24 has no separately attached PNG. The sorted sample includes many tiles sharing a filename stem and some PNGs whose role is not documented. The repository comparison shows visible differences in box placement, but cell 27 claims agreement without defining it.",
+        "change": "Document the source groups and whether sampled PNGs are raw inputs. Describe the sample as illustrative. State what matches and differs in the repository overlay, or define and report a box matching criterion before claiming agreement. Keep that comparison separate from any unverified paper claim.",
+        "acceptance": "An unclipped manifest identifies all twenty inputs and their annotations, and the conclusion limits itself to the evidence shown. Any claimed overlay agreement is backed by a stated criterion and results."
+      }
+    ]
+  }
+}

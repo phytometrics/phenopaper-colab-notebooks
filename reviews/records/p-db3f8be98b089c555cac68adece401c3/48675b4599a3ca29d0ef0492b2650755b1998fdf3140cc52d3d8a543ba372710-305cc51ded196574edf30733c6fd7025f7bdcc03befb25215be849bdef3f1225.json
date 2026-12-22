@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-db3f8be98b089c555cac68adece401c3",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "48675b4599a3ca29d0ef0492b2650755b1998fdf3140cc52d3d8a543ba372710",
+  "preview_sha256": "46255d3232589c264d41afa382c4727ca1341157695e8157ba31bd77aa6445bb",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a Colab CPU run of pinned downloads, saved-model inference, retraining and a reduced feature-count experiment. They do not establish paper-level performance: the saved-model test rows are not verified as unseen, feature ranking can leak across splits, and the paper's RESULTS passage was not supplied.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          16,
+          18
+        ],
+        "evidence": "The attached histogram shows measured targets, not predictor inputs. The two attached cell 16 panels show saved-model predictions against measurements. The retrained pair and feature-count panel have display records but no attached bytes, so their contents and representativeness cannot be checked. The preflight-skipped PNG was not inspected.",
+        "change": "Attach decodable copies of the unreviewed output panels, map each file to its cell and output, and label any predictor preview separately from measured targets and model predictions.",
+        "acceptance": "Both retrained panels and the feature-count panel are inspectable and match the corresponding run outputs. Captions identify the data source, model and plotted subset, and distinguish measurements, predictions and statistical annotations."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          9,
+          10,
+          12,
+          14,
+          18,
+          20
+        ],
+        "evidence": "The histogram and visible scatters omit physical units. The thumbnail conveys the projected-area fit but labels its prediction axis pred2 and does not identify the model. The feature-count code draws standard errors without labeling them, and the comparison table places scores from unverified or different splits side by side.",
+        "change": "Use observed and predicted axis labels with verified units or an explicit units-unavailable note. Label the thumbnail's target, model and evaluation subset. Explain the fit bands and feature-count error bars, and flag which scores use different or unverified splits.",
+        "acceptance": "The thumbnail and panels are interpretable on their own. Units or their absence, observed versus predicted values, and uncertainty are explicit. The comparison separates paired evaluations from contextual reference scores."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          11,
+          12,
+          13,
+          14,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "evidence": "A seeded split does not establish that the saved models never saw its test rows. Figure 8B rankings come from an earlier fit that can include later test rows, and changing the seed with feature count confounds the comparison. No paired baseline is shown. Retrained root-volume r is about two tenths below the value attributed to RESULTS, whose passage was not supplied.",
+        "change": "Label saved-model scores as inference checks unless original training membership is verified. For each replicate, reuse the same split across feature counts, rank using only its training rows, and add paired all-feature and training-mean baselines. Report actual split sizes and describe the observed RESULTS gap without attributing it to split variance alone.",
+        "acceptance": "Run outputs document seeds, partitions, fold and replicate counts, training-only rankings, and complete paired metrics for both traits, including RMSE for the mean baseline. Paper comparisons cite supplied Figure 8 and RESULTS evidence or are marked unverified. The reduced run makes no paper-performance claim."
+      }
+    ]
+  }
+}

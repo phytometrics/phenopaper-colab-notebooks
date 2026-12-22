@@ -1,0 +1,74 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-cd491f1c0d8b2d53c198839547951c56",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "62beada1fee45d1b000df772a9f072171d31431298b42a80bee2e51a4d12054f",
+  "preview_sha256": "a399ff4c1df653d1c24011e9e44d34a381927ecb81747e5d6e1ada2b0bdd5c56",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a full validation pass with the released checkpoint, not just a smoke test. The computed accuracy rounds to the notebook's stated paper value, but no paper passage or CPU run is supplied, and the GPU model is not verified. The Grad-CAM demo needs correction.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          1,
+          3,
+          7,
+          11,
+          17,
+          19,
+          21,
+          23,
+          32
+        ],
+        "evidence": "Saved outputs show a pinned download, a loaded checkpoint, and metrics computed from predictions for ten thousand eight hundred sixty-one images. The hardware cell labels any detected GPU as T4-class. No CPU run or paper passage is supplied.",
+        "change": "Save clean CPU and T4 runs with actual device identification, or narrow the hardware claim to what the record shows. Supply the paper passage and its section or table label for the claimed accuracy match, or qualify the reference as unverified.",
+        "acceptance": "Every claimed device has a complete saved validation log identifying the device and reporting computed metrics. Any claim of matching the paper is backed by a labeled passage identifying the configuration, split, and metric."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          7,
+          9,
+          12,
+          13,
+          15,
+          28,
+          31
+        ],
+        "evidence": "The thumbnail shows validation inputs with ground-truth folder labels, not predictions. All eight are apple scab because the preview takes the first unshuffled batch. The Grad-CAM example reuses the first image, so neither view shows class diversity.",
+        "change": "Keep the first-batch sanity check, but add a deterministic preview drawn from several validation classes. Use it as the thumbnail and distinguish folder labels from predictions and generated heatmaps.",
+        "acceptance": "The attached thumbnail shows inputs from several named classes in the pinned validation split, with the selection rule and ground-truth source stated. The Grad-CAM example remains explicitly illustrative."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          25,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "evidence": "The confusion matrix labels axes and count units, but its scale hides rare errors. For Path2, the Grad-CAM code reverses the order of the branch features relative to Path1 without checking the original head. The attached Path2 panel does not show the leaf beneath the coarse map.",
+        "change": "Verify branch order and score agreement with the original model for both paths. Resize each heatmap to input dimensions, normalize after rectification, and label the target and intensity scale. Add an off-diagonal error view or a complete named error table.",
+        "acceptance": "Saved checks show that both Grad-CAM paths use the original head's feature order and reproduce its target score. The attached panels show both maps aligned with the same visible leaf, and named true-to-predicted error counts are readable."
+      }
+    ]
+  }
+}

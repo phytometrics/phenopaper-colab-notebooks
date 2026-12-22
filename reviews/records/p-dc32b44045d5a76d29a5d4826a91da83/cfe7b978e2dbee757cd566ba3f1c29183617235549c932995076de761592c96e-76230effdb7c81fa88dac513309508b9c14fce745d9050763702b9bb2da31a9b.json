@@ -1,0 +1,54 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-dc32b44045d5a76d29a5d4826a91da83",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "cfe7b978e2dbee757cd566ba3f1c29183617235549c932995076de761592c96e",
+  "preview_sha256": "71ce5fae81dd641393c3c0cb04a908c79ce7f0b771190feb4129815a687cc391",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook uses real CPU inference code and reports five folder-label matches on a deterministic one-per-class sample. The supplied record does not establish exact parity with the deployed app or permit a like-for-like latency comparison. This is not a training or accuracy reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          7,
+          9,
+          11,
+          14,
+          15,
+          18
+        ],
+        "evidence": "Saved logs report verified downloads and a CPU session. The code computes predictions without using folder labels as inputs, but the per-image log is clipped. The pinned app excerpt and paper Sections 3.7 and 4.9 were not supplied, so exact parity remains unverified.",
+        "change": "Provide the pinned app excerpt, relevant paper passages, and a complete fresh CPU run. Compare preprocessing tensors, class order, and prediction probabilities against the app on the same five inputs.",
+        "acceptance": "The complete run shows both verified downloads and all five result rows. The parity check confirms identical class order and preprocessing tensors and matching probabilities within a stated tolerance."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          15,
+          16,
+          17,
+          18
+        ],
+        "evidence": "The thumbnail shows the input photos with separate folder and model labels. The probability plot lacks a percent axis label. The separate prediction PNG was saved but not attached and was not inspected. The timing code measures only the model call, and the Table 8 protocol was not supplied.",
+        "change": "Label the probability axis in percent and identify panel titles as folder labels. Attach a decodable copy of the saved prediction PNG. Describe the timer as model-call latency and keep Table 8 as context unless the protocols can be matched.",
+        "acceptance": "The attached prediction figure clearly distinguishes folder labels from model predictions. The probability plot labels its units and panel titles. The latency comparison states what was timed and does not imply benchmark equivalence without supporting protocol evidence."
+      }
+    ]
+  }
+}
