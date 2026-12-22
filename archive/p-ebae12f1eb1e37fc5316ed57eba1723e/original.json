@@ -1,0 +1,7 @@
+{
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a8f70b8c1bc3ea20414e0d86013a2432dfd27a1fd55e7e9e100d50a2b34f8e7b",
+  "preview_sha256": "17600e9349bb8884b782512f3e4bae18224d22be481179238e06526aedab3d50",
+  "validated_on": "2026-10-09",
+  "preview_caption": "Author test image dfs1.jpg (fruit-class1) with its computed normalized grey, B, G and R histograms (256 bins over [0,1])"
+}
