@@ -1,0 +1,69 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-e88e02e32c4282a27c3e0b0eef2b803f",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "0f6bedc2078acae9c284bd37fb355fdfb4cda872cdae5ada02e2a9d03dbee6c2",
+  "preview_sha256": "b1c50ecbee99ed20a5ab3db37e69c6ee34f9a3952486c70e7400e23797daf41d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "Saved outputs support retraining both models on the pinned public matrix, a partial reproduction. Numerical agreement on a random split does not establish reproduction of the paper's reported temporal holdout performance.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "training",
+        "priority": "critical",
+        "cells": [
+          0,
+          4,
+          5,
+          6,
+          9,
+          10,
+          12,
+          13,
+          14,
+          23
+        ],
+        "evidence": "The notebook reports two hundred twenty-five released rows and uses a seeded random regression split, versus the August holdout it attributes to the paper. Paper passages are unavailable, and the clipped schema output does not establish holdout membership. Dividing RMSE by ten does not establish the paper's normalization.",
+        "change": "Either narrow the claim to retraining on the released matrix and remove unsupported paper and README performance comparisons, or supply source passages and evidence identifying the evaluation cohort, split, and moisture transform, with results computed under that protocol.",
+        "acceptance": "The notebook consistently claims only released-matrix retraining and reports its seeded splits and observed metrics with units, or shows a verified paper-matched cohort, split, normalization, and computed metrics. Numerical agreement alone does not qualify."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          6,
+          12,
+          14,
+          17,
+          18
+        ],
+        "evidence": "The thumbnail shows a confusion matrix, but cell 18 assigns status names to implicit numeric class order. The clipped output does not verify the mapping or establish that the held-out Target labels are direct sensor ground truth.",
+        "change": "Set class order explicitly and verify status names against a documented mapping or the released one-hot columns. If the mapping cannot be verified, use numeric class labels. Label rows as held-out Target labels unless sensor provenance is established, and regenerate the thumbnail.",
+        "acceptance": "The saved matrix and thumbnail use the same verified class order or numeric labels, clearly distinguish reference labels from predictions, and show counts consistent with the reported classifier metrics."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          16,
+          20
+        ],
+        "evidence": "The feature plot calls regression tree impurity reduction Gini importance. The regression plot shows a fitted trend and an identity line without identifying which is which.",
+        "change": "Label the feature bars as normalized impurity-based importance and distinguish the fitted trend from the identity line in the regression plot or its caption.",
+        "acceptance": "The saved feature plot names the computed importance correctly, and the saved regression plot or adjacent caption identifies both lines while retaining the raw moisture scale and RMSE units."
+      }
+    ]
+  }
+}
