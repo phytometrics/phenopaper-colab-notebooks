@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-69f139c9640f4d2059950c9973c63e1b",
+  "source_commit": "dae7a2ddf4bcf55aecb5aa82d93997d287a8f048",
+  "notebook_sha256": "b24219112d6ef76232bce255c7d7d66eed9255ad2f15fe81a668a81d9877a545",
+  "preview_sha256": "0d61d94a6cdf45a571b57ce9c781651e01aca56fb880c98c48fd8d84e137a65e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support an end-to-end tracking run on one example sequence and an adapted strain estimate from three cycles. They do not establish that the ROI coordinates came from the authors or that distance extrema identify force states. No paper-level performance comparison is demonstrated.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          5,
+          11,
+          13,
+          17
+        ],
+        "evidence": "Saved logs show archive checks, recovery of a known synthetic shift, tracking across all 63 frames, and strain computed from tracked distances rather than a hardcoded result. Cell 0 nevertheless says both not yet executed and validated in Colab.",
+        "change": "Reconcile the execution status with the saved outputs and identify the runtime and run that generated them.",
+        "acceptance": "One consistent fresh CPU run record shows verified downloads, a passing shift check, tracking across 63 frames, and the computed strain table."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          8,
+          9,
+          12,
+          13,
+          20
+        ],
+        "evidence": "The pinned archive and thumbnail identify the example input. The thumbnail boxes are starting selections, not tracking predictions. No supplied evidence ties their coordinates to the authors, and match scores alone do not show that the boxes follow the intended tissue.",
+        "change": "Call the coordinates notebook-selected unless their author provenance can be documented. Show predicted boxes on several later frames alongside the input preview, and identify the sequence as a single example rather than a representative sample of the study.",
+        "acceptance": "The scope and captions distinguish raw input, initial selections, and tracker predictions. Early, middle, and late frame overlays use computed positions, and any claim of author-selected coordinates has a source."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The distance plot labels seconds and pixels, and the thumbnail shows the input and both starting ROIs. The plot calls extrema loaded peaks and zero-force troughs without a force log. No supplied passage from Methods, Oscillation experiments, or Figure 4A verifies the paper attribution or reference values.",
+        "change": "Label extrema as distance peaks and troughs and describe the trough baseline as an assumption of the adapted estimator. Mark which peaks contribute to the mean. Remove the Figure 4A values or supply the source passage and keep them separate as noncomparable context.",
+        "acceptance": "The saved plot and narrative distinguish observed distances from inferred force states, identify the three cycles used for strain, and either substantiate or omit the Figure 4A reference values."
+      }
+    ]
+  }
+}

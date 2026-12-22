@@ -1,0 +1,58 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-7f085a3a8c238d6f2a7e0569b7ef521d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "5012e8713428b6d460bd5eec107bbfae33c1ad4038e71bf5fa4718bc1fc5a9de",
+  "preview_sha256": "a084dc63c76396a684fe5f9420c405897637a08cde1f75cb7c04b192cac7ddf7",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a data-to-estimate run and close agreement with committed plot estimates for one environment. They do not establish paper-level performance: no paper passages were supplied, and the metric comparison is clipped. No deep learning training is claimed.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "pass",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          9,
+          11,
+          13,
+          15,
+          29
+        ],
+        "evidence": "The dataset record, archive member and stack shape identify the reported RGB source. The attached plots show derived GLI and a fitted curve, not RGB inputs. The previews use the first six plot IDs and the first plot, with no evidence that these examples represent the full set.",
+        "change": "Show actual RGB clips for a documented sample spanning flights and maturity patterns. Label source imagery, derived GLI, field observations and model estimates separately.",
+        "acceptance": "Attached previews identify the archive member, plot IDs and flight dates, explain sample selection, and distinguish RGB inputs from derived values, ground truth and predictions."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          13,
+          17,
+          18,
+          19,
+          21,
+          23,
+          24,
+          25,
+          27,
+          32
+        ],
+        "evidence": "The GLI check covers one flight and a subset of plots. SEG uses random bootstrap restarts without a recorded seed. The thumbnail shows different evaluation counts for LOESS and SEG and estimates generally below ground truth. The metric output is clipped, and no paper section or table was supplied to verify the evaluation protocol.",
+        "change": "Provide the relevant paper passages and an auditable diff against the pinned R script. Save the full metric comparison with units, join counts, exclusions, signed bias and a shared-subset comparison. Record the SEG seed and package versions. Explain the evaluation subset and whether ground truth informed threshold selection.",
+        "acceptance": "An unclipped table distinguishes committed metrics, metrics recomputed from committed predictions and fresh-run metrics for both methods. Evaluation counts, exclusions, tolerances and SEG settings are documented. Paper-specific claims match supplied section or table evidence or are narrowed to repository agreement."
+      }
+    ]
+  }
+}

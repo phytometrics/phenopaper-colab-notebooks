@@ -7527,7 +7527,12 @@
         "Tan C, Li C, Perkins-Veazie P, Oh H, Xu R, Iorizzo M."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-44844a141a913a88054c011c6f6323cb/e0622b8324c39d66216eb9049ef2e7eda68f460ef41db8aee679e3bb5da41bc5-b2387090303e31ad22282c280a72740d3bfdbc0bf6052138b59993d26c4a25ff.json",
+        "notebook_sha256": "e0622b8324c39d66216eb9049ef2e7eda68f460ef41db8aee679e3bb5da41bc5",
+        "preview_sha256": "30470f50dda189eaadb72ab940d6cb87952cfae1744ec48b3397a54ccdf80bfe"
+      }
     },
     {
       "public_id": "p-e6c97314f8fd238c832e9295bff1dccb",
@@ -7610,7 +7615,12 @@
         "Francisco E. Gomez"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-7f085a3a8c238d6f2a7e0569b7ef521d/5012e8713428b6d460bd5eec107bbfae33c1ad4038e71bf5fa4718bc1fc5a9de-2c4b0e19b8fc8d3ed93053166ec3325b87900a4227f16a5f97cdafe99b0147b5.json",
+        "notebook_sha256": "5012e8713428b6d460bd5eec107bbfae33c1ad4038e71bf5fa4718bc1fc5a9de",
+        "preview_sha256": "a084dc63c76396a684fe5f9420c405897637a08cde1f75cb7c04b192cac7ddf7"
+      }
     },
     {
       "public_id": "p-7ed948baa8dc690f07be5826e57e318c",
@@ -7646,7 +7656,12 @@
         "Vito Paolo Pastore"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-7ed948baa8dc690f07be5826e57e318c/a2165831288b9911cba2fc70115ed07847db99cf3119d3e19cf8440f62b87daa-ddbae48b6e41d942c7e89a4f8c3788c935953e995af147d999f5dad414bbea57.json",
+        "notebook_sha256": "a2165831288b9911cba2fc70115ed07847db99cf3119d3e19cf8440f62b87daa",
+        "preview_sha256": "4d1cf531b20d165a9c4cfbbc5a0829937547221359b368b0fd7395f2e1adab84"
+      }
     },
     {
       "public_id": "p-0d2eb12e796dec66496f74d8e0aa04b7",
@@ -7734,7 +7749,12 @@
         "Sven Reichardt"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-57f543a1057afd26a3fea631a7af9780/a7ba0e1dfe68552ca4636ae3bdcbd69fb09be7feba0bd0c74b14045a8eaf386b-0ea59238c3b26ccfde8fd547eb127f5ba3f9010c01c5ace5a607ad7762417d03.json",
+        "notebook_sha256": "a7ba0e1dfe68552ca4636ae3bdcbd69fb09be7feba0bd0c74b14045a8eaf386b",
+        "preview_sha256": "a17a1457cece5e6c93654e3ea00c41705bb1e51029a72898f7673645e3ba889d"
+      }
     },
     {
       "public_id": "p-2fefe25503b28bfc4e9dc5bb5e548e9d",
@@ -8000,7 +8020,12 @@
         "Wenzhen Yuan"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-679adbc34da980ccda3bce4f119b1f58/6a539db1b4267cd48916792f4f13b5df465fbe561ddabc6384724bcdeeb1a23d-654c976827e587473902f555967bb1bfcb8b153e48c120f68db1d05adb67fa26.json",
+        "notebook_sha256": "6a539db1b4267cd48916792f4f13b5df465fbe561ddabc6384724bcdeeb1a23d",
+        "preview_sha256": "e656a0ff89a1ef51809e2b3caf9ea9363768dc308c1665a1264af2766c0f8e43"
+      }
     },
     {
       "public_id": "p-aec5f4a3b637086223a53c458d9c0bd3",
@@ -12684,7 +12709,12 @@
         "caption": "PC1-PC3 fruit-shape morphospace rendered from author-published REML PC scores (additional visualization created for this notebook)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-76b3fc60078b3d0914bdc7784044dc1e/96165b172ae204e69fa34333357e2eb1c4e377a8d0027f7d742cbf84c6ed73fc-0e397d11f593db278f0102c485f669b660d7ff1ff461dc1a25a2e339f87e06f8.json",
+        "notebook_sha256": "96165b172ae204e69fa34333357e2eb1c4e377a8d0027f7d742cbf84c6ed73fc",
+        "preview_sha256": "16c0e259b51e342c7f79ac010f087ac0f5cc15b210afef3438f91949ab6873ea"
+      }
     },
     {
       "public_id": "p-b72c635278b9713daa70b49a32b1a3b9",
@@ -28000,7 +28030,12 @@
         "caption": "Recomputed per-cluster biovolume dynamics over the 2014 Greifensee sampling period (notebook-created visualization of Script 8 outputs)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-1d43e9448655bf19951d4497935e2e98/82e0715fab7cda0f877446ea9d885131091677b4fd7e71977ba98fa331b3a5fa-807359f3a4b6e717248f0f8c418001572693e6bd29573b8cc98b6181ce66da1d.json",
+        "notebook_sha256": "82e0715fab7cda0f877446ea9d885131091677b4fd7e71977ba98fa331b3a5fa",
+        "preview_sha256": "cef5adf146ea2eb91b33a1ddb093d6f60bef630eb315f3b7a1f836233b8d4127"
+      }
     },
     {
       "public_id": "p-a4a043880c43a15c12bdd8e9d93cacb0",
@@ -28031,7 +28066,12 @@
         "caption": "pos.det row/position overlay for LOT_PICEA ring year 2010 (RAPTOR 1.0.1, author defaults): 1075 cells detected, 915 assigned to rows and positions."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-a4a043880c43a15c12bdd8e9d93cacb0/ae2b59e594803ad6299d844a4dbac26483696e6b6e34eebefe190cc35ef3d628-1d8364cfbf7b991c6205714ea8cfb73b27b574682da026ce126f264abe4804ff.json",
+        "notebook_sha256": "ae2b59e594803ad6299d844a4dbac26483696e6b6e34eebefe190cc35ef3d628",
+        "preview_sha256": "7ade97cfb369b3a9235384c528af2ae00f4fb66378451fa33142da321260c2a3"
+      }
     },
     {
       "public_id": "p-69f139c9640f4d2059950c9973c63e1b",
@@ -28063,7 +28103,12 @@
         "caption": "Real input frame (images.zip, InstallPackage aee24a0e) with the two landmark ROIs used by the reproduced ACMEtracker tracking."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-69f139c9640f4d2059950c9973c63e1b/b24219112d6ef76232bce255c7d7d66eed9255ad2f15fe81a668a81d9877a545-30a0556b11bea30c6c2b69b326f00d2107f3496a18ce1c5828c995fcefb0fb3b.json",
+        "notebook_sha256": "b24219112d6ef76232bce255c7d7d66eed9255ad2f15fe81a668a81d9877a545",
+        "preview_sha256": "0d61d94a6cdf45a571b57ce9c781651e01aca56fb880c98c48fd8d84e137a65e"
+      }
     },
     {
       "public_id": "p-2e16a9e8447593fc99adde92ed634552",
@@ -28098,7 +28143,12 @@
         "caption": "Hough-transform stem points (red) overlaid on the Scots pine TLS sample cloud (plan and front views)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-2e16a9e8447593fc99adde92ed634552/234ac3a7a0bdb3da488b1ff5574f9e42eb4ea6e46c72a31aacb407629dd04024-1415834b33d37a56e16b0e1aa57179be3b3781bbe53510ad9ed79e4ebba0a9c4.json",
+        "notebook_sha256": "234ac3a7a0bdb3da488b1ff5574f9e42eb4ea6e46c72a31aacb407629dd04024",
+        "preview_sha256": "6a1e0354fc40228fcff8fe47af6fb2a23c773b73b549e7ae7f7afc2712e7b540"
+      }
     },
     {
       "public_id": "p-d40a4617dca3c6cc0510f9aa2e54e63f",

@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2e16a9e8447593fc99adde92ed634552",
+  "source_commit": "83962a3453c05c22a7a2b1d2856f5136add7c7cf",
+  "notebook_sha256": "234ac3a7a0bdb3da488b1ff5574f9e42eb4ea6e46c72a31aacb407629dd04024",
+  "preview_sha256": "6a1e0354fc40228fcff8fe47af6fb2a23c773b73b549e7ae7f7afc2712e7b540",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real single-tree TreeLS run, not reproduction of the paper benchmark. The field table is downloaded and the error is computed, but same-tree identity and height matching are not fully established. The thumbnail is meaningful; the separately saved stem overlay was omitted from the attachments and could not be inspected.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          14,
+          16,
+          18
+        ],
+        "evidence": "The thumbnail and attached input and fit plots show the single example. Cell 14 had a saved overlay PNG, but its attachment was skipped after image preflight could not safely decode it. The thumbnail does not verify that separate saved output.",
+        "change": "Re-export and attach a decodable copy of the cell 14 output with a caption distinguishing normalized input points from Hough predictions and field measurements.",
+        "acceptance": "The cell 14 PNG is inspectable and shows Hough predictions on the same normalized sample cloud, with no implication that the predictions are manual annotations."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          14,
+          18
+        ],
+        "evidence": "The input preview uses height colors without a scale. The overlay labels gray as all points, although the code colors only points not selected by Hough gray. The RANSAC scatter shows only matched segments without stating that four IRLS segments are excluded.",
+        "change": "Add a height color key, label gray as points not selected by Hough and the vertical axis as height above ground, and state the matched and excluded counts on the comparison.",
+        "acceptance": "The rendered figures identify units, color meanings and comparison coverage without relying on the code or implying that excluded segments agreed."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          15,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "evidence": "No model training or split is needed for these seeded geometric fits. The validation selects by species rather than a documented tree match and silently clamps heights outside the fitted range. Clipped rows prevent checking all pairings. Cell 21 treats the paper Abstract figures as a yardstick without supplied paper evidence.",
+        "change": "Document the cloud to field tree mapping, publish all matched rows and flag or exclude clamped heights. Report effective fit settings and compare IRLS and RANSAC to field diameters on common supported heights. Remove the Abstract comparison or provide the passage and explain why the scopes differ.",
+        "acceptance": "Outputs show the matched tree ID, every evaluated height and both methods on common support. The declared single-tree RMSE and bias are independently recomputable, or the claim is updated. No paper-level agreement is inferred."
+      }
+    ]
+  }
+}

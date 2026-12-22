@@ -1,0 +1,89 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-57f543a1057afd26a3fea631a7af9780",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a7ba0e1dfe68552ca4636ae3bdcbd69fb09be7feba0bd0c74b14045a8eaf386b",
+  "preview_sha256": "a17a1457cece5e6c93654e3ea00c41705bb1e51029a72898f7673645e3ba889d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved logs support a real three-epoch subset training and evaluation run, not reproduction of the full-dataset performance cited in Section 4. Revise the download verification claims, audit split independence, and make the confusion matrix interpretable. Paper passages were not supplied, so exact author fidelity remains unverified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          12,
+          13,
+          19,
+          23,
+          27,
+          29
+        ],
+        "evidence": "The index is hash-checked, but the image downloader only checks header dimensions before writing. It neither verifies image hashes nor forces full decoding. Training and test metrics are computed from model outputs, but the clipped training log shows worker shutdown assertions despite reaching evaluation.",
+        "change": "Correct the verification claims or check image digests against a trusted manifest. Fully decode each image, fix the worker shutdown issue, and verify that the advertised exports exist before reporting success.",
+        "acceptance": "An unclipped fresh Colab run completes downloads, training, and evaluation without worker assertions, reports the checks actually performed, and confirms the advertised exports."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          11,
+          14,
+          15,
+          16,
+          17,
+          27
+        ],
+        "evidence": "The thumbnail shows eleven annotated training examples, not one for every stage as cell 14 says. Cell 17 shows four camera views of one capture. Neither preview establishes subset coverage or shows individual predictions. Cell 15 lists a figure, but its PNG bytes were not separately available. Supplemental Table S1 was not supplied.",
+        "change": "Describe both previews as selected examples. Report how the subset covers plants, captures, and cameras. Add traceable test examples with ground-truth BBCH and predicted BBCH clearly separated from the training annotations.",
+        "acceptance": "Preview captions match the panels, example IDs trace to the pinned mirror and split, and test examples distinguish inputs, annotations, and predictions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          23,
+          25,
+          26,
+          27,
+          29,
+          30
+        ],
+        "evidence": "The thumbnail conveys the task and the curves distinguish training from validation, but their epoch axis starts at zero while the log starts at one. The attached confusion matrix has no readable class labels, axis labels, or color scale. Blank rows and rows with several marks cannot be reconciled with two test images per class without knowing the axis convention.",
+        "change": "Use epoch numbers that match the log. Label true and predicted BBCH axes, identify the normalization direction, add a percentage scale, and show raw counts or class support. Remove or substantiate the claim about adjacent-stage confusion attributed to Section 4 and Figure 6.",
+        "acceptance": "The displayed matrix and exported counts agree with the saved predictions, class support, and reported test accuracy. Epoch labels match the log, and any claimed confusion pattern is supported by the displayed counts."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          10,
+          11,
+          19,
+          21,
+          22,
+          23,
+          27,
+          30
+        ],
+        "evidence": "The code takes the first twelve sorted paths per class and splits individual images without checking plant or capture overlap. The seed controls subset partitioning, not model initialization, loader shuffle, or augmentation. No baseline is reported. Three epochs fit the declared demo, but exact author settings cannot be verified from the supplied paper evidence.",
+        "change": "Audit split overlap by plant and capture and group related views for an independent test, or explicitly limit the result to an image-level smoke test. Seed training randomness, report uniform guessing as a two percent baseline, and substantiate or qualify exact author fidelity.",
+        "acceptance": "A rerun reports split membership, group overlap, training seeds, epoch metrics, test support, and the baseline. Any remaining overlap is reflected in the scope, and the subset result is not compared numerically with the full-dataset validation result cited in Section 4."
+      }
+    ]
+  }
+}
