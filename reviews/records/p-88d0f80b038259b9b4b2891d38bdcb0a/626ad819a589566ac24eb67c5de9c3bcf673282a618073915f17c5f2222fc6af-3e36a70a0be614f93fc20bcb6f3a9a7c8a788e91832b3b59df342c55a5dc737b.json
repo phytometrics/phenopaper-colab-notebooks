@@ -1,0 +1,63 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-88d0f80b038259b9b4b2891d38bdcb0a",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "626ad819a589566ac24eb67c5de9c3bcf673282a618073915f17c5f2222fc6af",
+  "preview_sha256": "9078b4cd72cce56dfd03bba5feb48e91c69be7880678266332b761150c97081e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a real rrBLUP run on one author-defined fold, but the comparison does not establish exact agreement with the saved author predictions. This goes beyond an execution check but does not reproduce paper-wide performance.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          14,
+          15
+        ],
+        "evidence": "The attached GitHub thumbnail shows predictions against author-estimated targets for the best-correlated trait, not raw inputs or annotations. The notebook PNG was skipped at preflight and was not inspected. Its absence from the attachments does not establish a missing notebook output.",
+        "change": "Attach a safely decodable export from the notebook and label the thumbnail as a selected single-fold example.",
+        "acceptance": "The notebook figure can be inspected, and the figure and thumbnail identify their provenance, target and prediction roles, and trait selection."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          14,
+          15
+        ],
+        "evidence": "The thumbnail has a useful equality line, but both axes omit units or scale and the title calls Pearson correlation accuracy. Predictions look nearly flat, so ranking and agreement in value should not be conflated. The plot code pairs values by position rather than genotype ID.",
+        "change": "Align values by genotype ID, label both axes with verified units or scale, and name Pearson correlation explicitly. Pair the selected scatter with a complete fold summary that includes an error metric.",
+        "acceptance": "The displayed plot uses matched genotypes, identifies units or scale and Pearson correlation, and links the selected example to results for all eleven traits."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          10,
+          11,
+          12,
+          13,
+          16
+        ],
+        "evidence": "The fixed split logs forty-five training and twenty-three held-out genotypes. The clipped comparison uses rounded positional correlations, which cannot prove exact agreement with the author baseline. The downloaded author driver is not executed, and the cited Methods section Workflow of the KineticGP framework was not supplied.",
+        "change": "Check split disjointness and ID mapping, document whether the solver needs a seed, and distinguish the custom driver from the sourced author function. Align both prediction tables by trait and genotype, then report elementwise differences instead of inferring equality from correlation.",
+        "acceptance": "Unclipped output verifies split integrity and complete key coverage, reports discrepancies for all eleven traits, and supports exact equality or uses a stated numerical tolerance. The conclusion stays limited to this fold and does not claim unverified paper medians."
+      }
+    ]
+  }
+}

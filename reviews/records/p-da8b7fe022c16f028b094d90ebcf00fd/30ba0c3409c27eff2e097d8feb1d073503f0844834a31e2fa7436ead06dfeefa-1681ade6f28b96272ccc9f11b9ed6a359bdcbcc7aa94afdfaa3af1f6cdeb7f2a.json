@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-da8b7fe022c16f028b094d90ebcf00fd",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "30ba0c3409c27eff2e097d8feb1d073503f0844834a31e2fa7436ead06dfeefa",
+  "preview_sha256": "e4f83f206107476dad265baeccc9627f2c47b386eb079cfcedc4873851aace4c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a full model retrain and a computed test RMSE on a disclosed seeded split. They do not reproduce the performance attributed to Table 6. The reduced ensemble does not establish full model split sensitivity, and the paper passages were not supplied.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          0,
+          17,
+          18
+        ],
+        "evidence": "The attached GitHub thumbnail shows observed targets and model predictions, not satellite inputs or annotations. Satellite preprocessing is out of scope. Cell 18 has a figure representation in the supplied transcript, but the unavailable PNG was not inspected.",
+        "change": "Attach a decodable plot from the evaluated run and state how the thumbnail was derived and which test rows it represents.",
+        "acceptance": "The supplied plot and thumbnail provenance identify the observed targets, model predictions, and coverage of the held-out split."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          16,
+          17,
+          18
+        ],
+        "evidence": "The thumbnail is a meaningful observed versus predicted scatter with the computed RMSE, but neither axis nor the RMSE gives units. There is no equality line and the axes use different scales. The claimed correspondence to Fig. 6 cannot be verified.",
+        "change": "Label both axes and RMSE in quintal, identify the test split, and use matched scales with an equality line. Caption the thumbnail with the computed RMSE and the value attributed to Table 6, distinguishing their provenance.",
+        "acceptance": "The rendered figure makes overprediction and underprediction easy to judge and clearly distinguishes the notebook result from the reported benchmark."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          6,
+          13,
+          14,
+          15,
+          16,
+          19,
+          20,
+          21
+        ],
+        "evidence": "The seeded full run gives 12445.78 quintal, above the 9766.72 attributed to Table 6. The reported value is also below every reduced ensemble result, contrary to the spread interpretation. A matching row count does not establish the Table 5 split, and there is no same-split baseline.",
+        "change": "Report the mismatch and label the reduced runs exploratory. Add a training mean baseline on the same test split, check whether the archived split files match the published evaluation, and supply the relevant Table 5 and Table 6 evidence. Use the full configuration for any split sensitivity claim.",
+        "acceptance": "A rerun reports model and baseline RMSE on the same held-out rows. The conclusion states what split is verified and retains partial reproduction unless a comparable full model evaluation demonstrates agreement under a stated criterion."
+      }
+    ]
+  }
+}

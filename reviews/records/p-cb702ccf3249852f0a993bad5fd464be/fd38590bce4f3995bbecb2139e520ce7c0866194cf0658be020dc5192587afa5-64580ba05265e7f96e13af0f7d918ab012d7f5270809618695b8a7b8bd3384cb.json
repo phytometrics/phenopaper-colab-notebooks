@@ -1,0 +1,49 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-cb702ccf3249852f0a993bad5fd464be",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "fd38590bce4f3995bbecb2139e520ce7c0866194cf0658be020dc5192587afa5",
+  "preview_sha256": "be59b687b5575eff090f1126b61f924e80cd1d5e2cdf2670f78d95df6cfcc7fa",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The saved logs support an end-to-end software demo on one bundled movie. The outputs are computed, not hardcoded. No paper passages were supplied, so this does not establish partial or performance reproduction. Use frame units for uncalibrated timing and attach the saved overlay for review.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          6,
+          12,
+          20
+        ],
+        "evidence": "The pinned download and frame preview establish input provenance. The thumbnail shows early, middle, and late algorithm overlays, not manual annotations. Cell 20's first PNG was saved but omitted from the attachments after preflight could not safely decode it. The thumbnail does not verify that saved output.",
+        "change": "Re-export and attach the saved overlay. Label the raw frames as input and the tracks as algorithm predictions. State that the panels illustrate only the bundled movie.",
+        "acceptance": "The saved overlay is attached and decodable, with frame labels and a clear distinction between raw input, predicted tracks, and any manual annotations."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          10,
+          12,
+          16,
+          20
+        ],
+        "evidence": "The histogram labels germination in seconds using a default conversion, not a verified acquisition interval. The AVI playback rate does not establish that interval either. The thumbnail shows track progression, but the notebook provides only the first raw frame for comparison with the overlays.",
+        "change": "Report germination by frame index in the table and histogram. If retaining default-derived seconds, explicitly mark them as nominal rather than measured. Pair the selected overlays with raw frames at the same indices.",
+        "acceptance": "The table and histogram use frame units unless acquisition timing is verified. Any default-derived values are marked nominal, and each displayed overlay has a matching raw frame labeled with the same index."
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-adf65bce9a7077b3dc0142a48ae262b1",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1a75f4f3e497041528c1d2d46625f513b9b21924dbf78c0693cc64daac926763",
+  "preview_sha256": "7fb582de94ff320396b7a5adee0242900ba6e96f1b485a29c0b6aaf03a5f73cf",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a reduced two-trait run, not reproduction of paper performance. The thumbnail shows component selections, but the split record and paired comparisons are incomplete. Paper section 3.2 was not supplied, so fidelity to the paper remains unverified.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          4,
+          7,
+          8,
+          12,
+          17
+        ],
+        "evidence": "The saved run reports successful completion, and the summaries read a generated CSV. The data digest is printed but not checked against an expected value as promised, and the install output does not show the package versions claimed in the validation record.",
+        "change": "Check the CSV digest against a recorded expected digest and save the actual R package versions in a fresh run.",
+        "acceptance": "Fresh saved outputs show the digest check, package versions, successful driver completion, and summaries generated from that run."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          13,
+          14,
+          16,
+          17
+        ],
+        "evidence": "The attached thumbnail shows derived fold counts, not input images, annotations, or predictions. Its separate axis ranges hinder comparison, and marginal counts cannot show same-fold agreement. The results text promises held-out RMSE, but no RMSE is displayed. The R diagnostic PNGs were not inspected.",
+        "change": "Use shared axes within each trait and show paired component-count agreement. Display the two recorded MSE-model RMSEs with trait units and identify the methods, or narrow the results text to component selection.",
+        "acceptance": "Saved figures make the three selectors directly comparable and show same-fold agreement. Any promised RMSE comparison is displayed with units and explicitly limited to the evaluated methods."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          10,
+          12,
+          14,
+          17
+        ],
+        "evidence": "The driver requests twenty repetitions of five outer folds and runs all three selectors, but no seed or fold membership is recorded. The clipped log and aggregate summaries do not establish fold coverage or explain the warnings. Outlier filtering precedes splitting, and section 3.2 is unavailable to verify fidelity.",
+        "change": "Record the seed and per-trait fold assignments, validate fold coverage, and capture and explain the warnings. Audit whether outlier filtering uses held-out outcomes. Supply section 3.2 and a driver comparison, or limit the claim to an author-code demonstration.",
+        "acceptance": "Saved outputs show complete paired results for both traits across all declared folds and repeats, reproducible assignments, and accounted-for warnings. Preprocessing is leakage-safe or any leakage is disclosed and affected RMSE claims are withdrawn. Paper claims are supported or narrowed."
+      }
+    ]
+  }
+}

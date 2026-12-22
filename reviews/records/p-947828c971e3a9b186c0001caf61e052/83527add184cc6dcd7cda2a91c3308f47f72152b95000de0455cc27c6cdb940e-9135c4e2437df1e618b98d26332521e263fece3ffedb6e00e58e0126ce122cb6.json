@@ -1,0 +1,52 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-947828c971e3a9b186c0001caf61e052",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "83527add184cc6dcd7cda2a91c3308f47f72152b95000de0455cc27c6cdb940e",
+  "preview_sha256": "58af44f49a1d4873d2f49659a10af52dfdf3fe4ac1fc6a01d08f664d4908b47a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs show a runnable, single-image classical workflow with computed areas, not paper-level validation. The six values match the embedded reference, but its source is not independently shown and the assertion does not enforce exact equality. Area labels and the reported range also need correction.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          14,
+          19,
+          20
+        ],
+        "evidence": "The saved logs show pinned input and helper downloads, and cell 14 computes the areas. Cell 20 compares against a literal attributed to the author demo, but the upstream saved output is not supplied. Its assertion accepts differences smaller than one square pixel despite the exact-match claim.",
+        "change": "Retrieve the pinned author demo and extract its saved reference output, or provide a verifiable excerpt. Check the complete position set and require exact equality for every computed area.",
+        "acceptance": "A fresh run shows the pinned reference and computed values side by side for all six positions, with exactly zero difference at each position. The check fails for a missing position or any nonzero difference."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          14,
+          17,
+          18,
+          19,
+          21
+        ],
+        "evidence": "The table compares both calibrations, but raw pixels is a misleading label for contour moment area, which can be fractional. The summary range omits position five without stating an exclusion. The thumbnail shows the input and red scale clearly. The final chart image was not available for inspection.",
+        "change": "Label the raw measure as contour area in square pixels. Report the full range or explicitly explain any exclusion of position five. Keep both calibration columns labeled in square millimeters and attach a decodable results chart.",
+        "acceptance": "The saved table and interpretation use consistent area units and account for all six positions. The attached chart is legible and identifies the rosette positions, area units, and calibration used."
+      }
+    ]
+  }
+}

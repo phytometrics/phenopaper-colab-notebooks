@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-aaa04d55ed02d6b59bb4dbe28c44b888",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f24011ffafe8511d2ae96d4073f795d922ba7a99816218488961805784999354",
+  "preview_sha256": "238de55f7ce2b107b4fd82d06663f97d1bd8f36e304009986caee68dfeef1179",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "The notebook trains real models on pinned tabular data and reports a held-out CAM recall gain. Its performance claim covers only supervised classification. Oversampling before cross-validation leaks duplicates across folds, and the claimed match to the paper cannot be verified from the supplied evidence.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "training",
+        "priority": "critical",
+        "cells": [
+          14,
+          16,
+          18
+        ],
+        "evidence": "The notebook oversamples the binary training set before cross-validation, so copies of the same taxon can appear in both training and validation folds. The separately reported held-out recall gain does not have this leakage.",
+        "change": "Use identical folds of the original training rows for both models. Oversample only each fold's training rows and evaluate both models on untouched validation rows. Retain the separate held-out comparison.",
+        "acceptance": "Show fold construction and checks that validation taxa never enter fold training. Report accuracy and CAM precision and recall for both models on the same untouched folds and test set."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          6,
+          8,
+          10,
+          14,
+          16,
+          18,
+          22,
+          23
+        ],
+        "evidence": "The Results, ML section passage is unavailable. The accuracy checks accept anything between ninety and ninety-nine percent, and the CV calls leave boosting rounds implicit. There is no matched majority baseline, and clipped reports and author tables do not establish metric agreement.",
+        "change": "Supply the cited passage and pinned author settings. Make rounds, seeds and fold rules explicit. Add majority baselines and an unclipped comparison of like-for-like metrics with a justified tolerance.",
+        "acceptance": "Provide the cited source and fresh outputs showing the protocol, matched baselines, and observed and reference scores with variability. Limit the claim to the notebook's own results if paper agreement remains unverified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          12,
+          18,
+          20
+        ],
+        "evidence": "The GitHub thumbnail shows multiclass predictions and feature gain, not specimen inputs. The attached cell 20 PNG compares the binary models on a common scale but omits true and predicted axis labels and the normalization denominator. Its CAM diagonal shows precision, not recall.",
+        "change": "Label both axes and name the normalization denominator. Add row-normalized matrices or a companion recall comparison with CAM support and precision.",
+        "acceptance": "The saved binary figure identifies true and predicted classes and what each fraction means. Its recall comparison reconciles with the unclipped held-out report."
+      }
+    ]
+  }
+}

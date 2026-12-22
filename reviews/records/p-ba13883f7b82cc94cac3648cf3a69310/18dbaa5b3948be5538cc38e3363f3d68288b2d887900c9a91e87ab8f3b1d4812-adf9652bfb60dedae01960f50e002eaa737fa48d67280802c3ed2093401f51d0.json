@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ba13883f7b82cc94cac3648cf3a69310",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "18dbaa5b3948be5538cc38e3363f3d68288b2d887900c9a91e87ab8f3b1d4812",
+  "preview_sha256": "f76679f4c31c5808b32b950c2fef689ff1338d7abc87ccbf3dce00718ccfaec5",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU execution check of the tabular pipeline, not an independent rerun or a paper performance reproduction. The code mislabels unavailable subset sizes, and PCA row alignment is unverified. No paper passages or section labels were supplied, so fidelity to the paper cannot be confirmed.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          8,
+          14,
+          18,
+          20
+        ],
+        "evidence": "The attached plots show observed targets, fitted coefficients, and model scores, not raw CT images, annotations, or individual predictions. The PCA thumbnail is visible, but the saved PCA PNG was omitted after preflight and was not inspected. Cell 20 mixes dataframe labels with PCA row positions after filtering.",
+        "change": "Align PCA scores, observed trait colors, and the marked accession by a shared row position or accession identifier. Attach a decodable full-size PCA PNG and report which accessions were plotted.",
+        "acceptance": "A checked output shows that every retained accession appears once per panel with its own observed trait value, and that the star identifies the intended accession. The full-size PNG is available for inspection."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          8,
+          14,
+          17,
+          18,
+          20
+        ],
+        "evidence": "The stepwise boxplots do not identify train versus test, and the promised feature-usage matrix is absent. Histogram x axes, coefficient axes, and thumbnail colorbars lack scale or unit labels. The thumbnail conveys the PCA result but does not explain the cyan star.",
+        "change": "Label target scales, coefficients per standardized predictor unit, train and test boxes, and PCA colorbars. Explain the star and add the feature-usage matrix or remove the promise.",
+        "acceptance": "Saved figures and a legible thumbnail identify the plotted quantities, scales, comparisons, and marked accession without guessing. The notebook description matches the outputs."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          6,
+          10,
+          12,
+          14,
+          15,
+          16,
+          18,
+          22
+        ],
+        "evidence": "Deterministic train and test splits are saved, but subset search reuses the first hundred splits rather than fresh ones. The four-feature kernel pool is reported as five- and six-feature models. Screening and scaling use all rows, and alpha and subset choices reuse scored splits. Lasso convergence warnings remain, and key tables are clipped.",
+        "change": "Report actual subset sizes and unavailable sizes. Describe split reuse and label legacy scores as selection scores. Resolve or quantify convergence warnings and provide complete tables. If claiming predictive performance, evaluate with selection confined to training folds and include a mean-predictor baseline.",
+        "acceptance": "Unclipped outputs show all targets, actual feature counts, split provenance, convergence status, and clearly labeled R squared scores. No selected score is presented as independent performance. Any such claim includes held-out results and a baseline."
+      }
+    ]
+  }
+}
