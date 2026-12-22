@@ -1,0 +1,61 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-50e1c2fb18dfbb4e76ee141d512cf54b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "07c37a2fab5e7de62691f2ed9b8d3f24d36566306b7528ff5dda61a6efeef57e",
+  "preview_sha256": "6872c53f569946889e8c8bab1601017408a9c7e7942a410f05e9e6968041440e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a data-driven R run for melon, cowpea, and tomato. The notebook does not verify that the Wilcoxon tests pair the same discs, and the thumbnail labels ratios as percentages. Agreement with the paper remains unverified. Raw microscopy and model training are outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "not_applicable",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          8
+        ],
+        "evidence": "Cell 8 sets paired to TRUE but passes long-form data without matching or checking stained and unstained records by experiment and leaf. The test pairs by position. The saved table gives no pair counts and rounds some p values to zero.",
+        "change": "Match conditions by experiment and leaf within each crop and outcome. Check for duplicate keys, report exclusions and complete-pair counts, and print signed changes, test statistics, and p values without rounding them to zero.",
+        "acceptance": "Saved outputs show unique matched keys, complete-pair counts and exclusions for every test, signed changes with a stated direction, and p values in scientific notation where needed."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          6,
+          7,
+          8,
+          11
+        ],
+        "evidence": "The notebook asserts archive fidelity and expected agreement with Tables S2 and S3. The supplied evidence includes neither an archive diff nor the cited paper passages, and the saved summary output is clipped. These gaps leave the reproduction claim unverified.",
+        "change": "Show a diff against the archived R script and add a compact side-by-side comparison with the relevant values from Tables S2 and S3. Mark unavailable reference values as unverified.",
+        "acceptance": "Candidate outputs verify the declared script edits and show the notebook and reference values for each claimed match, with discrepancies reported and unavailable comparisons left unverified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          6,
+          9,
+          10
+        ],
+        "evidence": "The visible count panels show measured egg counts by stain condition and counter. The melon thumbnail is relevant but labels raw ratios as percentages. The other three saved PNGs were not attached and could not be visually assessed. The Figure 2 and Figure 3 comparison is unverified.",
+        "change": "Format the ratios as percentages or relabel them as ratios, regenerate the thumbnail, and attach decodable copies of the saved plots omitted from review. Caption what each line or point represents.",
+        "acceptance": "The regenerated thumbnail and all three difference plots use units consistent with the plotted values. All six saved plots are inspectable, and captions distinguish paired measured counts from between-counter summaries."
+      }
+    ]
+  }
+}

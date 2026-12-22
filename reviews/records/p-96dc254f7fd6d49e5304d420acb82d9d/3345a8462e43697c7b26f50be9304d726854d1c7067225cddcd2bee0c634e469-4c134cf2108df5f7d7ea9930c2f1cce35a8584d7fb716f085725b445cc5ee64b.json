@@ -1,0 +1,54 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-96dc254f7fd6d49e5304d420acb82d9d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "3345a8462e43697c7b26f50be9304d726854d1c7067225cddcd2bee0c634e469",
+  "preview_sha256": "a359695f009fffe341160f5ba889eec2e114d887e965d0c929a42734defad65c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook plots published GWAS results rather than rerunning the analyses. A missing import blocks a clean CPU run, and the Figure 2 threshold interpretation conflicts with the visible plots. The attached comparisons use pinned repository references, but no paper passages were supplied to verify fidelity to the paper.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          3,
+          5,
+          11,
+          17,
+          23
+        ],
+        "evidence": "Cell 5 calls shutil before cell 11 imports it, so a fresh runtime stops despite the saved download log. The plotting code uses downloaded CSVs rather than substituting the reference PNGs. Cell 23 also uses a deprecated Matplotlib argument.",
+        "change": "Import shutil before cell 5, use a supported boxplot argument, and rerun all cells in order on a fresh CPU runtime.",
+        "acceptance": "Fresh Run all completes without hidden state, shows the verified input downloads, and generates both GWAS figures from the pinned scripts and CSVs."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          12,
+          15,
+          19,
+          21,
+          22,
+          23,
+          24
+        ],
+        "evidence": "The Figure 2A thumbnail and comparison show points above the dashed line, conflicting with cell 24. Cell 21 counts strictly above the cutoff, not at or above. The boxplot bytes were not supplied, and the Figures 2 and 3 paper captions were unavailable.",
+        "change": "Check the Figure 2A threshold against the plotted p-values and correct the interpretation. State the strict bootstrap cutoff consistently. Supply readable comparisons, the boxplot, and the paper captions, or limit the fidelity claim to the pinned repository figures.",
+        "acceptance": "A data-derived threshold count agrees with Figure 2A and its text. The bootstrap cutoff is consistent. Readable panels show axis units and annotations, the boxplot identifies the BLUP values in degrees, and any paper fidelity claim is backed by the supplied captions."
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b7be1e0f7d7414d15b12905b922078b4",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "8dfc789a1692110f4f6fd173ed969bd574edb933a5b691788ff0593c7c47b8de",
+  "preview_sha256": "c954056032787dec78bfba4ec83197cde4c7f29ec9823700579f2ef33c634cf5",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a data-driven recalculation for Section 3.3, not exact agreement with the paper. All computed pairwise mean differences are below two point three percent, but two differ from the notebook's quoted values and the Bhattacharyya results do not match. The paper passage and full-size PNG were not available for inspection.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "evidence": "Saved logs report downloads and matching byte counts for both CSVs. Neither SHA-256 digest was matched to a deposit record, despite the notebook's verification claim. The fallback does not distinguish an absent record from a digest mismatch.",
+        "change": "Parse the manifest by exact file path and declared algorithm, distinguish missing records from mismatches, and make the documentation reflect the checks actually performed.",
+        "acceptance": "Fresh Colab outputs show verification for both files, or explicitly disclose size-only verification if no usable checksums exist. A digest mismatch must stop execution."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          22,
+          23
+        ],
+        "evidence": "The code computes results from CSVs. Two pairwise differences disagree with values quoted for Section 3.3, only the quoted Jaccard range is compared, and the Bhattacharyya range differs. No paper passage was supplied to verify the methods, units, or reported values independently.",
+        "change": "Provide relevant excerpts from Sections 2.4.2 and 3.3. Document the reference aggregation, units, and pairwise denominator, and separate computed results, threshold agreement, exact matches, and the Bhattacharyya adaptation.",
+        "acceptance": "Unclipped outputs compare each available paper value at the reported precision. Discrepancies remain explicit, the adaptation is not counted as reproduced, and the conclusion is limited to the tested devices and conditions."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          19,
+          20
+        ],
+        "evidence": "The attached thumbnail is consistent with the three computed boxplots. The boxes summarize measured inputs, and the gray reference line and metric text are annotations, not predictions. Cell 20 shows a figure representation and a PNG save call. The skipped PNG was not inspected.",
+        "change": "Attach a safely decodable full-size export and identify how the thumbnail was derived from the plot generated in cell 20.",
+        "acceptance": "The full-size export is inspectable and matches the notebook output, with traceable provenance for the thumbnail and all three device pairs represented."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          9,
+          17,
+          19,
+          20
+        ],
+        "evidence": "The thumbnail conveys the three paired comparisons on a shared scale, but its text is small and the Bhattacharyya annotations do not identify the adapted method. The code labels scaled conductance and identifies the reference line, but the source units could not be independently verified.",
+        "change": "Label Bhattacharyya values as adapted in the figure or caption, document the source units and scale factor, and enlarge key labels for the thumbnail.",
+        "acceptance": "The exported plot has traceable units, readable labels, a clear water-displacement reference, and an explicit distinction between computed adaptation values and paper-reported values."
+      }
+    ]
+  }
+}

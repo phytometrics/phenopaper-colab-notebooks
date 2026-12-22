@@ -1,0 +1,102 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-53c30ffda67420ce4c09594eec1ecbce",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "75bf28736bfd8a7f67fba814f8aff8b6fb62acabcf02a080f120f13ba692d340",
+  "preview_sha256": "5f950628c59b7ed5d818c7b5f7dcdabe28a0ede745661b5847365683078d0e9e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU run of the 2018 pipeline with computed predictions, not just a smoke test. They do not establish paper performance reproduction: preprocessing used held-out data, depth estimates are unstable, and the paper passages and Table 2 were not supplied for independent verification.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          4,
+          28
+        ],
+        "evidence": "The pinned download code checks size and hash for fresh downloads. A same-size cached file is printed as OK without comparing its hash to the expected hash. The final provenance message claims all files were verified.",
+        "change": "Check both size and expected hash before using any file, whether downloaded or cached. Fail clearly or replace files that do not match.",
+        "acceptance": "A clean CPU Run all reaches the computed outputs, and a rerun with a same-size modified cache entry rejects or replaces it before preprocessing."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          9,
+          10,
+          17,
+          18,
+          24,
+          26
+        ],
+        "evidence": "The thumbnail shows RF importance, cell 10 shows measured profile summaries, cell 18 shows measurements and fit overlays, and cell 24 separates observations from predictions. Root scans and annotations are out of scope. The input preview pools rows rather than weighting tubes equally, and the fit examples select the most sampled tubes without showing how typical they are.",
+        "change": "Document the source and role of each image, state the profile weighting, and accompany the densest-tube examples with a cohort summary or a disclosed typical-case selection.",
+        "acceptance": "Captions distinguish measurements from model outputs and state what population each preview represents. The depth examples are contextualized by cohort fit coverage and failure rates."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          10,
+          15,
+          16,
+          18,
+          23,
+          24,
+          25,
+          26
+        ],
+        "evidence": "In cell 18, extreme D50 markers stretch the centimeter axes and compress the measured profiles. The sigmoid uses the observed maximum instead of its fitted amplitude, and no exponential curve is shown. Cell 26 selects the Fig. 6 comparison band using truncated left edges, not the stated midpoints.",
+        "change": "Plot the actual fitted curves over the measured depth range and flag off-range estimates separately. Define the importance band using exact interval edges or midpoints. Label both prediction axes with the target scale and units.",
+        "acceptance": "Measured profiles and actual fits are readable, out-of-range estimates remain visible as flags, and the importance comparison names the included intervals and matches its stated selection rule."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          13,
+          14,
+          21,
+          22,
+          24,
+          29
+        ],
+        "evidence": "The seeded five-fold outer and two-fold inner searches compute pooled Pearson correlation, bootstrap intervals and normalized RMSE. Imputation and spatial correction precede splitting, so held-out features inform preprocessing and held-out outcomes inform target correction. Table 2 values are comparison references, not a same-split baseline.",
+        "change": "Separate the author-style run from a fold-local evaluation. Fit imputation and spatial trends on training data at each CV level, and compare with a same-fold training-mean baseline using an error metric.",
+        "acceptance": "Saved fold records show that validation and test rows never fit preprocessing. Report RF, GB and baseline errors on the same held-out rows. Clearly label any globally corrected run as an author-style comparison, not independent predictive performance."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          11,
+          15,
+          16,
+          19,
+          20,
+          21,
+          22,
+          24,
+          29
+        ],
+        "evidence": "Paper evidence for Methods and Table 2 is unavailable. The RF results are near the notebook's quoted values, but GB is lower for both targets. Cell 20 is clipped and shows weak SI agreement where visible. Cell 16 counts nonmissing estimates as fitted despite extreme D50 values.",
+        "change": "Supply the relevant Methods and Table 2 excerpts and the complete comparison output. Document numerical departures, report invalid and out-of-range depth fits, and describe unmatched results as partial rather than validated.",
+        "acceptance": "The paper references are independently checkable, all RF, GB, SI and D50 comparisons are visible, and the notebook distinguishes valid depth estimates from optimizer returns and states which results were not reproduced."
+      }
+    ]
+  }
+}

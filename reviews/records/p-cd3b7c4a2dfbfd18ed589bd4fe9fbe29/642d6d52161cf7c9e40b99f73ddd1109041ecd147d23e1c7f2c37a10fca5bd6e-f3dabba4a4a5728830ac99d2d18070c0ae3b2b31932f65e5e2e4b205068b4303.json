@@ -1,0 +1,55 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-cd3b7c4a2dfbfd18ed589bd4fe9fbe29",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "642d6d52161cf7c9e40b99f73ddd1109041ecd147d23e1c7f2c37a10fca5bd6e",
+  "preview_sha256": "512116daed53eb0c681fb5f8552a629fb9d6ef3552d4edf8888f007f748fb748",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a checksum-verified download and computed tables for a single-image Python adaptation. The Voronoi seeds are not cell interiors, so the zone masks and derived ratios need correction. This is not a paper performance reproduction.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          6,
+          9,
+          12,
+          13,
+          15,
+          17,
+          20
+        ],
+        "evidence": "The input is traced to the author archive and selected for channel compatibility. Cell thirteen fills holes in the inverted wall mask and inverts again, leaving a subset of wall pixels rather than lumen seeds. It reports only sixty-four middle-lamella pixels, and dilation can extend zone masks outside the wall. The overlay is algorithm output, not ground truth.",
+        "change": "Seed Voronoi assignment from verified lumen interiors, constrain zone masks to the wall, and regenerate the overlay and tables. Compare against the author macro on the same input or remove the claim that the resulting ratios are close.",
+        "acceptance": "Show seed and zone overlays confirming that seeds lie in distinct cell interiors, plus checks that the zones are disjoint and cover exactly the wall mask. Report zone support and recomputed ratios. Any retained claim of agreement is backed by a same-input macro comparison."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "evidence": "The thumbnail meaningfully pairs a raw reporter with the generated overlay, and the attached chart compares reporters by zone. Its axis calls RM1 a percent of reporter signal, but the denominator is a sum of zone means, not total signal. The notebook cites ratiometric_dev, but the paper passage was not supplied.",
+        "change": "Label RM1 as a percentage of summed zone mean intensities, identify the channels by role, and refresh the chart and thumbnail after correcting the masks. Attach a readable overlay or crop that shows all three zones.",
+        "acceptance": "The new chart and tables state the denominator consistently and match the corrected run. The preview names the input channels, and the attached overlay distinguishes raw input from computed zones with a readable legend."
+      }
+    ]
+  }
+}

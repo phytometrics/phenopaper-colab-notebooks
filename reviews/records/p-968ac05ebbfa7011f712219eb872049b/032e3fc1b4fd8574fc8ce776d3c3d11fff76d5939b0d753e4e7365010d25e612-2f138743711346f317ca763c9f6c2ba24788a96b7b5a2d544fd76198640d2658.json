@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-968ac05ebbfa7011f712219eb872049b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "032e3fc1b4fd8574fc8ce776d3c3d11fff76d5939b0d753e4e7365010d25e612",
+  "preview_sha256": "674e82441debbaecbbb8e4ccd7b1f316cf2cfc15b63a32a22a1bf5f3a80fcbad",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a computed one-tree pipeline, not the paper's accuracy claims. Fix the OBB angle calculation and show a true registration overlay. The saved cluster PNG was not attached and could not be inspected. No training is involved.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          22,
+          23
+        ],
+        "evidence": "The angle always uses the first OBB axis, but length uses the longest extent. Those need not describe the same axis. The angle formula also divides by zero for an exactly vertical axis.",
+        "change": "Use the OBB axis corresponding to the longest extent and compute its inclination with a formula that handles vertical axes. Disclose the change from the ported routine.",
+        "acceptance": "Show passing checks for a box whose longest extent is not first and for horizontal and vertical axes. Rerun the sample and publish the resulting per-cluster CSV and summary."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          12,
+          14,
+          15,
+          18,
+          19,
+          26
+        ],
+        "evidence": "The saved log reports trunk ICP residual RMSE, which drives the extraction cutoff. It does not show a whole-tree RMSE for this sample. The cited paper passages in Section 2.2, Equation 1 and Section 2.3 were not supplied, so method fidelity cannot be verified.",
+        "change": "Supply the cited passages and clarify which RMSE the paper uses for extraction. If the notebook uses a different residual or cutoff, identify it as a deviation.",
+        "acceptance": "The supplied passages and saved outputs establish how the notebook defines and computes the cutoff and distinguish it from the reported whole-tree RMSE."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          5,
+          9,
+          17,
+          24,
+          25
+        ],
+        "evidence": "The attached input and registration previews name the pinned sample. The saved cluster PNG was present but not attached after image preflight, so it was not inspected. The green and orange thumbnail does not itself identify the sample or distinguish algorithm output from annotations.",
+        "change": "Attach a decodable export of the saved cluster figure and caption it and the thumbnail with the sample, processing stage, and color meanings. Identify clusters as algorithm outputs, not manual annotations.",
+        "acceptance": "The cluster figure is inspectable and traceable to the same pinned tree as the previews. Captions clearly distinguish raw inputs, registered clouds, and extracted clusters without implying that one tree represents the validation set."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          15,
+          16,
+          17,
+          24,
+          25
+        ],
+        "evidence": "The attached registration figure shows separate panels, not the claimed overlay. Hidden axes prevent scale checks. The cluster plotting code clears panel titles and draws no reference tree, despite describing a tree overlay. The thumbnail has no labels.",
+        "change": "Plot both clouds in shared coordinates before and after registration with matching views, metre scales, and a legend. Preserve cluster titles and plot the clusters against the reference tree. Label the thumbnail.",
+        "acceptance": "Saved figures let readers compare trunk alignment before and after registration and locate extracted clusters on the tree. Legends, units, and the thumbnail identify the plotted inputs and results."
+      }
+    ]
+  }
+}

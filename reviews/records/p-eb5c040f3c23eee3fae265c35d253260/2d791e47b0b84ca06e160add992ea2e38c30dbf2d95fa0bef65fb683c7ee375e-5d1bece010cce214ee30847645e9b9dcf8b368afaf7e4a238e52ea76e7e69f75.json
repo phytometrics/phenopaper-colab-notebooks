@@ -1,0 +1,82 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-eb5c040f3c23eee3fae265c35d253260",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2d791e47b0b84ca06e160add992ea2e38c30dbf2d95fa0bef65fb683c7ee375e",
+  "preview_sha256": "1af14329555e8b0f290a24cd2b162f43a9473df81bd00b44890cdefc995eb877",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a blue oak re-execution using computed results, not a remote-sensing or paper-performance reproduction. Three bootstrap steps are unseeded, the slope plots lack comparable scales, and the saved results PNG was not available for inspection.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          5,
+          7,
+          8,
+          9,
+          25
+        ],
+        "evidence": "Saved output reports successful size and hash checks, but the documented PV paths differ from the download paths. Setup prints package names, not versions as claimed, and the launcher discards standard error on successful runs.",
+        "change": "Correct the documented paths, record resolved package versions, and retain warnings from successful R steps.",
+        "acceptance": "A fresh CPU run verifies the documented files and records the R version, package versions, and any warnings."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          11,
+          23
+        ],
+        "evidence": "The attached input scatter shows observed midday measurements by week, not annotations or predictions. The attached thumbnail shows slope estimates and intervals. The saved results PNG was present in the notebook but omitted after preflight could not safely decode it, so it was not inspected.",
+        "change": "Re-export and attach a decodable results PNG from the candidate run, and document whether the thumbnail comes from that same output.",
+        "acceptance": "The saved figure is inspectable and its panels match the candidate run's slope estimates and intervals."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          18,
+          19,
+          22,
+          23,
+          24
+        ],
+        "evidence": "The thumbnail is relevant, but its panels use different vertical scales without slope units. The input labels leaf water content in grams, while the PV code uses mass ratios. The supplied evidence does not establish that the field and PV slopes share a common unit.",
+        "change": "Verify and label both water-content definitions and slope units. Use a shared vertical scale if the slopes are commensurate, and label the time axes and interval meaning on the figure.",
+        "acceptance": "Readers can identify every unit and interval and compare slope magnitudes on a shared scale, or see an explicit explanation of why a direct comparison is not valid."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          25
+        ],
+        "evidence": "A thousand rounds per bootstrap are declared, but the seed in cell 11 does not reach the separate diel, spatial, or temporal R processes. Slope tables are clipped, and the mixed model prints only fixed effects despite interpreting random-slope variation. Section 3.1, Figure 2, and Table 2 were not supplied.",
+        "change": "Seed each bootstrap process and save complete slope and interval tables plus model diagnostics and random-slope standard deviations. Compare with pinned author outputs or supplied paper values where available, and qualify any unverified claims.",
+        "acceptance": "Two fresh runs in the recorded environment agree under the declared seeds. Complete outputs support the stated comparisons, including the PV reference, and distinguish verified results from claims not checked against the paper. A predictive split is not required."
+      }
+    ]
+  }
+}
