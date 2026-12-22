@@ -1,0 +1,7 @@
+{
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "9152058d3a107bef19c923769344c6d1ca982cf3a1e88e87e2b9f2ddd3cf53b1",
+  "preview_sha256": "cd6d18d3b4627efb0ef1c797e4981c006310dca3203810572d9e043824ec63d4",
+  "validated_on": "2026-10-27",
+  "preview_caption": "Terre Blanche LiDAR track (794 3-m segments, Lambert-93 coordinates), coloured by applied dose (% of homologated dose) from the authors' pinned embedded CSV (commit f9bb1302)."
+}

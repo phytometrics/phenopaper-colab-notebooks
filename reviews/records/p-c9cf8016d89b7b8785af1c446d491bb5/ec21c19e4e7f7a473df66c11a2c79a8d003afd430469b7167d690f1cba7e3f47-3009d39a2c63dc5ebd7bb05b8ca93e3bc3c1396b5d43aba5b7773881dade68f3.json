@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c9cf8016d89b7b8785af1c446d491bb5",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ec21c19e4e7f7a473df66c11a2c79a8d003afd430469b7167d690f1cba7e3f47",
+  "preview_sha256": "3dfe1e639908f9fae222c4a62559d735b23f485e182a56670393260f8fcc03da",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "9152058d3a107bef19c923769344c6d1ca982cf3a1e88e87e2b9f2ddd3cf53b1",
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The verified Colab run computes service statistics from eight pinned tracks, cross-checks the reported summaries in Python, and saves all six scenario rows. For both hypotheses, the paired tracks have matching segment counts, aligned coordinates, and zero dose mismatches. The replacement thumbnail is readable. This checks analysis of precomputed doses, not model calibration, exact web-view parity, or paper-level performance.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": []
+  }
+}
