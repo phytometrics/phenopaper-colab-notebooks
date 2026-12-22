@@ -28130,7 +28130,12 @@
         "caption": "Scaled sinking profiles (sqrt scaled RFU x 3.8 mm) for the three replicate wells with per-well segmented-regression fits: fast phase forced through the 3.8 mm intercept (solid) and slow phase after the breakpoint (dashed), reproducing the construction of paper Fig 4B"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-d40a4617dca3c6cc0510f9aa2e54e63f/03f9ccea8cbdc8ba909cdc3d6707297c41e3dba2804282a9f3207ea198c2a31a-42e8f9481e3799bb19b35fcde57b099d5aa657245cf5f3db45b7765d69c61181.json",
+        "notebook_sha256": "03f9ccea8cbdc8ba909cdc3d6707297c41e3dba2804282a9f3207ea198c2a31a",
+        "preview_sha256": "45f45f969b4d729aa197c7c4ca04486fae0ab0ae2076b909b2a55fb198231d82"
+      }
     }
   ]
 }
