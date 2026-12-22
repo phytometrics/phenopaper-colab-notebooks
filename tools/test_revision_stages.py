@@ -83,3 +83,31 @@ class StageTest(unittest.TestCase):
                 self.assertIsNone(worker.claim(db,"revision",1000))
             finally:
                 db.close()
+
+    def test_previous_format_retry_is_atomic_and_once_only(self):
+        import retry_local_stage as retry
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            db = worker.connect(root)
+            try:
+                pid = "p-"+"b"*32
+                worker.sync(db,{pid:("a"*40,"b"*40,"2026-12-21")},"c"*40,1)
+                record = root/"review.json"
+                record.write_text(json.dumps({"source_commit":"c"*40}))
+                with db:
+                    db.execute("UPDATE versions SET review='revise',revision='attention',message=?,record=?",
+                               (retry.OLD_ERRORS[0],str(record)))
+                version = db.execute("SELECT id FROM versions").fetchone()[0]
+                with (patch.object(worker.quality,"source",return_value=({},b"original",None)),
+                      patch.object(worker.records,"load_record",return_value={"result":{"decision":"revise"}})):
+                    with self.assertRaises(ValueError):
+                        retry.enqueue(db,root,[version,"absent"])
+                    self.assertEqual(db.execute("SELECT revision FROM versions").fetchone()[0],"attention")
+                    retry.enqueue(db,root,[version])
+                    self.assertEqual(db.execute("SELECT revision FROM versions").fetchone()[0],"queued")
+                    with db:
+                        db.execute("UPDATE versions SET revision='attention',message=?",(retry.OLD_ERRORS[0],))
+                    with self.assertRaises(ValueError):
+                        retry.enqueue(db,root,[version])
+            finally:
+                db.close()

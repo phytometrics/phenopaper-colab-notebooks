@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import json
 import os
-from pathlib import Path
 import re
 import tempfile
 
@@ -14,6 +13,10 @@ import revision_loop as loop
 
 class NeedsEvidence(ValueError):
     """External work would be necessary to meet the current acceptance criteria."""
+
+
+class FormatProblem(ValueError):
+    """Only static diagnostics, never include generated content."""
 
 
 class StageFailure(ValueError):
@@ -34,9 +37,13 @@ def ask(stage, prompt, generate, parse):
         except (model.RevisionUnavailable, NeedsEvidence):
             raise
         except ValueError as exc:
+            reason = str(exc) if isinstance(exc, FormatProblem) else "Invalid structured response"
             if attempt:
-                raise StageFailure(f"{stage}: {type(exc).__name__} (invalid local response)") from None
-            prompt += "\nRetry only this step. Return exactly the requested JSON with no other keys."
+                raise StageFailure(f"{stage}: {reason}") from None
+            print(f"Retry local {stage}: {reason}", flush=True)
+            prompt += f"\n{reason}. Retry only this step. Return exactly the requested JSON with no other keys."
+            if stage == "description":
+                prompt += ' Return only {"demonstration":"One sentence under 35 words, plain text."}'
 
 
 def screen(findings, scope, paper, generate):
@@ -89,11 +96,14 @@ claiming results, markup or claims of a verified run. Do not invent new facts.
 Return only {"demonstration":"One short English sentence, 20 to 35 words."}"""
     def parse(value):
         if not isinstance(value,dict) or set(value)!={"demonstration"} or not isinstance(value["demonstration"],str):
-            raise ValueError("Missing description")
+            raise FormatProblem("Expected only a demonstration string")
         text = " ".join(value["demonstration"].split())
         if len(text)>520:
-            raise ValueError("Description too long")
-        return loop.scope_text(text)
+            raise FormatProblem("Description exceeds 520 characters")
+        try:
+            return loop.scope_text(text)
+        except ValueError:
+            raise FormatProblem("Description failed plain text or safety checks") from None
     return ask("description",prompt,generate,parse)
 
 
@@ -111,8 +121,11 @@ Return only checks. Use this schema, filling in every supported fix with its act
 """ + json.dumps({"checks":[{"finding":i,"cell":None,"quote":""} for i in range(len(findings))]})
     def parse(value):
         if not isinstance(value,dict) or set(value)!={"checks"}:
-            raise ValueError("Expected only checks")
-        return loop.audit(dict(value,demonstration=scope),cells,findings)
+            raise FormatProblem("Expected only checks")
+        try:
+            return loop.audit(dict(value,demonstration=scope),cells,findings)
+        except ValueError:
+            raise FormatProblem("Use one check per finding with exact indexes and source locators") from None
     return ask("source checks",prompt,generate,parse)
 
 
