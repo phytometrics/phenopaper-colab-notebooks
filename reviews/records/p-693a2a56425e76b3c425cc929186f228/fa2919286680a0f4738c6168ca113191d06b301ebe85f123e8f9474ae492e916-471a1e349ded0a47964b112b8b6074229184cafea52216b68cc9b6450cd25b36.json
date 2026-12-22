@@ -1,0 +1,72 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-693a2a56425e76b3c425cc929186f228",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "fa2919286680a0f4738c6168ca113191d06b301ebe85f123e8f9474ae492e916",
+  "preview_sha256": "dd52ef5ad06e4e1492464e82945366e315912122b68aa3451bf9f950e164f28d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "The notebook shows substantial SVM training and matching displayed archive scores for five feature sets. The thumbnail clips the bars because percentage values are plotted on a fraction scale. Fresh result generation and agreement with the paper's benchmark are not fully established. The claim is limited to WT division prediction from precomputed features.",
+    "axes": {
+      "execution": "revise",
+      "images": "not_applicable",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24
+        ],
+        "evidence": "The saved training logs total about five hours and seventeen minutes, not the advertised fifteen to sixty minutes. The comparison checks modification times against a reference copy made in another cell, so a results-only rerun can accept stale output.",
+        "change": "Keep archived CSVs separate and ensure each training run starts without result files at its output paths. Record actual package versions and report measured training and end-to-end times separately.",
+        "acceptance": "A clean CPU run records the environment and timings, produces all five result CSVs, and cannot compare stale or archived files as current results."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          23,
+          24
+        ],
+        "evidence": "Cell 24 plots percentage values on a zero-to-one axis and draws a fractional paper reference line. In the attached GitHub thumbnail, all bars are clipped at the top, hiding the differences between feature sets.",
+        "change": "Use a single accuracy unit for both bar series and the reference line. Label the unit and replace the thumbnail with the corrected plot.",
+        "acceptance": "The rendered plot and thumbnail show all five bar pairs without clipping, distinguish the run from the archive, and label any verified paper benchmark in the same unit."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          11,
+          14,
+          16,
+          18,
+          20,
+          22,
+          23,
+          24,
+          25
+        ],
+        "evidence": "Logs show substantial grid searches, and the table agrees with the archive to the displayed precision. They do not establish exact equality, the effective seed, fold membership, or fold-local scaling. Abstract, Results: Topology and surface area accurately predict cell division events, and Materials and Methods: Prediction of dividing cells were not supplied for verification.",
+        "change": "Provide the cited passages and an unclipped audit of plant splits, seed or determinism, scaling, and metric aggregation. Compare unrounded archive values with a declared tolerance and report the area baseline under the same test aggregation.",
+        "acceptance": "Evidence verifies the P2 and P9 holdout, nested tuning, and test aggregation. The notebook distinguishes archive agreement from paper agreement and limits its claim to the verified feature sets, metrics, and baselines."
+      }
+    ]
+  }
+}

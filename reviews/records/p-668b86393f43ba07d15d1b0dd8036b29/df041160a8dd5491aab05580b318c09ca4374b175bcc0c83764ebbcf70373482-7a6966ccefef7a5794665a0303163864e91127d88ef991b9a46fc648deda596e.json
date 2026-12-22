@@ -1,0 +1,49 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-668b86393f43ba07d15d1b0dd8036b29",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "df041160a8dd5491aab05580b318c09ca4374b175bcc0c83764ebbcf70373482",
+  "preview_sha256": "66f09563acf3265da3a129e6ce1d87dab40c0b0f21df383d9a25d9743cc8ece2",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved run shows the pinned author script compiling three sample CSVs and reporting a parsed-table match to the shipped reference. This supports a sample-level reproduction, not segmentation or model performance. The paper subsection Data management and analysis was not supplied for independent verification, and the saved plot PNG was not inspected.",
+    "axes": {
+      "execution": "revise",
+      "images": "not_applicable",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          9,
+          11,
+          15
+        ],
+        "evidence": "The reference is downloaded separately from the generated CSV. Cell 11 reports a match but asserts only shape, and default missing-value parsing can treat distinct CSV fields as equal. This does not enforce the exact string match claimed in cell 15.",
+        "change": "Preserve literal field values when reading both CSVs and assert equality of headers, row order, and fields. Describe the result as parsed-table equality unless raw bytes are also checked.",
+        "acceptance": "A fresh saved run shows the generated CSV passing the literal-field comparison, and a same-shape field mismatch causes validation to fail."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          13,
+          14
+        ],
+        "evidence": "The attached thumbnail identifies the leaves and labels area in square millimeters. The code computes histogram bins separately for each leaf and plots raw counts for unequal sample sizes, making the overlays hard to compare. The saved PNG was not attached and could not be inspected.",
+        "change": "Use common bin edges and show per-leaf percentages with sample sizes in the legend. Attach a decodable rendering of the updated plot.",
+        "acceptance": "The rerun uses identical bin edges for all leaves, and the attached plot shows readable area units, a percentage axis, and sample sizes for all three leaves."
+      }
+    ]
+  }
+}

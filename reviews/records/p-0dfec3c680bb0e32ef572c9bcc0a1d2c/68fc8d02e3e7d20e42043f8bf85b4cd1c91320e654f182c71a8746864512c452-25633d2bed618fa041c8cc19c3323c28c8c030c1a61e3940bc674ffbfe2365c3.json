@@ -1,0 +1,91 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-0dfec3c680bb0e32ef572c9bcc0a1d2c",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "68fc8d02e3e7d20e42043f8bf85b4cd1c91320e654f182c71a8746864512c452",
+  "preview_sha256": "9183a25ec59a2efdcbe54cbcc075fff15331f0136c62256bb04285b224660a57",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs show data retrieval and computed model results, but the trait code never calls the authors' analyzer, height agreement is built into calibration, and the plot labels raw coordinates as scaled. The seeded models are a partial demonstration, not a reproduction of paper performance.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          0,
+          11,
+          12,
+          14,
+          18,
+          19
+        ],
+        "evidence": "Cell 12 imports ConvexHullAnalyzer but computes the traits with SciPy and NumPy. Cell 14 fits scale to the reference height, so height agreement is guaranteed. The saved comparison is clipped, but its visible tail shows a relative difference just over one percent.",
+        "change": "Run the pinned analyzer for the claimed hull traits, identify any separately implemented traits, join by the full plant ID, and use documented calibration independent of the reference traits. Set an explicit tolerance and report any misses.",
+        "acceptance": "A clean CPU run shows the analyzer calls, one exact plant ID match, the calibration source, and an unclipped five-trait comparison with units, relative errors, and a verdict against the stated tolerance."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          1,
+          2,
+          9,
+          10
+        ],
+        "evidence": "The setup log shows the Open3D wheel alone exceeds the stated download estimate. Cell 9 describes the first sorted segmented member, but cell 10 selects a named fused member. The CRC check is bypassed when the local header CRC is zero.",
+        "change": "Separate setup and data transfer estimates, document the actual member selection, and validate the extracted bytes against the central directory CRC.",
+        "acceptance": "A clean run reports setup and data transfers separately, identifies the documented fused archive member, and records a successful CRC check."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          9,
+          10,
+          15,
+          16
+        ],
+        "evidence": "The attached thumbnail depicts three views of the named Alsen sample as input data, not annotations or predictions. It does not establish representativeness beyond that sample. Cell 16 has a saved figure record, but its render cannot be verified from the attached thumbnail alone. The skipped PNG was not inspected.",
+        "change": "Attach a decodable export from the point-cloud cell and caption it with the exact archive member, its role as input, and the single-sample selection rule.",
+        "acceptance": "The attached export is inspectable and traceable to the logged plant member. Its caption distinguishes input from ratings and predictions and makes no dataset-wide representativeness claim."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          16,
+          18
+        ],
+        "evidence": "Cell 16 plots raw coordinates but labels horizontal axes as scaled and gives vertical axes no units. The thumbnail conveys the three views, but it does not resolve that mismatch. The saved trait comparison is clipped.",
+        "change": "Label both axes in every view with raw coordinate units, or convert the plotted coordinates using documented calibration. Regenerate the thumbnail and show the full trait comparison with verified length and volume units.",
+        "acceptance": "All three projections and the thumbnail use labels that match the plotted coordinates. The complete comparison identifies computed and reference values, units, and relative differences."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          6,
+          7,
+          8,
+          18,
+          19
+        ],
+        "evidence": "Real fits and held-out MAE are shown for both seeded splits, but there is no naive baseline. Day thirty-five MAE is more than twice the attributed Table VIII value. Section VI-A and VI-B and Tables VI through VIII were not supplied, so feature and preprocessing fidelity cannot be verified.",
+        "change": "Report a training-median baseline on each same test set and log plant IDs, split counts, and feature scaling. Supply the cited passages or label those choices unverified. Discuss the day thirty-five gap without attributing it to the split alone.",
+        "acceptance": "Both reruns show disjoint plant IDs, per-variety split counts, explicit preprocessing, and model and baseline MAE on the same held-out rows. The paper values are contextual references, not reproduced performance."
+      }
+    ]
+  }
+}

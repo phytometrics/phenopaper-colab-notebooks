@@ -1,0 +1,61 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-28f074ee4e709feeb203a3120b869fa0",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "b75a9eb05d5a53efe1999afdcbb1f13a91b405b6ff624f5275c5a41cd18c7c58",
+  "preview_sha256": "2add315f779b37c61152a6aea8cdf6fff5f2497cff119c3f0eda09462d0d4615",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and code support end-to-end execution of the single-trait pipeline, not an independently rerun check or a paper-performance reproduction. The validation metrics are computed rather than hardcoded, but sample alignment is unaudited, the paper comparison is unverified, and a displayed plot has a clipped label.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          8,
+          12
+        ],
+        "evidence": "The attached spectra show model inputs, while the scatter and thumbnail compare measured nitrogen with predictions. The thumbnail represents the validation task, but its source file is not identified. The preflight-skipped PNG was saved in the notebook but not inspected; that is not a missing output.",
+        "change": "Identify the thumbnail source and attach safely decodable copies of the saved plots needed for review. Caption inputs, measured targets, predictions, and interval overlays.",
+        "acceptance": "The thumbnail is traceable to a generated validation plot, and the saved figures can be inspected with captions that distinguish inputs, measurements, and model outputs."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          8,
+          12
+        ],
+        "evidence": "The attached component-selection plot clips its horizontal label and gives no RMSEP unit. The spectra are plotted without a unit conversion but labeled percent, with no supplied confirmation of the source scale. Scatter colors and shapes are unexplained, and the spectra lack a key for their summaries.",
+        "change": "Fix the component plot layout, verify the source reflectance scale, label error units and normalization, and add keys or captions for the plot encodings.",
+        "acceptance": "Rendered labels are complete, reflectance units match the plotted values, RMSEP is labeled in nitrogen percentage points, and readers can identify the groups, spectral summaries, and interval types."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          8,
+          10,
+          11,
+          12,
+          13
+        ],
+        "evidence": "The saved run reports seventy calibration and eighteen validation samples and six components. The final model matrices pair spectra and targets by row position without checking IDs. Wavelengths are selected before leave-one-out scoring, and the saved prediction intervals use validation residuals. The abstract and Fig. 4 are cited in the notebook but not supplied.",
+        "change": "Join spectra and targets by ID and export split IDs and predictions. Report the seed, actual ReliefF iterations, and a calibration-mean baseline. Disclose fixed-feature cross-validation and validation-derived intervals, and substantiate or remove the paper comparison and the explanation for the metric gap.",
+        "acceptance": "A rerun verifies unique matched IDs and disjoint splits. Exported predictions reproduce the metrics and baseline on the same holdout. Cross-validation and interval limits are explicit, and any retained paper comparison is supported by the abstract or Fig. 4 and uses comparable metrics."
+      }
+    ]
+  }
+}

@@ -35,14 +35,14 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 
 ### Review status
 
-**レビュー結果公開済み / Published reviews**　601 / 669 (89.8%)　·　**合格合計 / Passed**　8
+**レビュー結果公開済み / Published reviews**　620 / 669 (92.7%)　·　**合格合計 / Passed**　8
 
 | Current notebook status / 公開版のレビュー状態 | Count / 件数 |
 | --- | ---: |
-| レビュー記録未公開 / No published review | 68 |
+| レビュー記録未公開 / No published review | 49 |
 | 初回合格 / Passed on first review | 0 |
 | 改訂後に再レビュー合格 / Passed after revision | 8 |
-| 要改訂 / Revision requested | 593 |
+| 要改訂 / Revision requested | 612 |
 | 根拠不足 / Insufficient evidence | 0 |
 
 各Notebookは公開中の版で1回だけ集計します。記録未公開には審査中・公開待ちも含みます。要改訂のまま修正作業が進んでいる場合があります。改訂後の合格件数は初回合格と分けています。

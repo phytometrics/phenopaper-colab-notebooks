@@ -1,0 +1,77 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-509b4366cbaad85fe7ae50a6209dbfdb",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "603825b37dfe19ef77bf520bf92881d9afb8596fccfa3fa3c5abffded597d8a6",
+  "preview_sha256": "f6bd970533158543508f3cc546d05017c5756e69ab01d440a839aadcb7e8d42d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook recomputes TAIR candidate selection and scores pinned GPT-4o predictions. It does not rerun live RAG or reproduce the paper's performance comparisons. The optional live cell stops when given a key, the scoring log is clipped, and the plot labels row positions as item ID order.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          1,
+          11,
+          17,
+          18
+        ],
+        "evidence": "The notebook promises an optional live rerun, but the code prompts for a key or reads one from the environment, then deliberately stops if a key is available.",
+        "change": "Remove the key prompt and describe the cell as documentation only, or implement a working live rerun behind explicit opt-in.",
+        "acceptance": "A fresh CPU Run all completes without prompting for credentials. Any retained live rerun claim is backed by an opt-in execution log."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16
+        ],
+        "evidence": "Saved logs report verified downloads and computed candidates. The score code reads pinned predictions rather than hardcoding metric values, but the clipped log hides the complete score summary and the setup log omits package versions. No paper passages were supplied to verify fidelity to the paper.",
+        "change": "Publish an unclipped fresh-run log with package versions, all four metric means, and checks that every gold item is scored once. Verify the copied selection and scoring code against the pinned source.",
+        "acceptance": "The candidate shows all four means computed from a per-item table covering all one hundred gold descriptors and documents source-code equivalence without claiming unverified paper agreement."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          14,
+          16
+        ],
+        "evidence": "The attached GitHub thumbnail shows score bars, not phenotype inputs, gold annotations, or predictions. The saved notebook PNG was omitted after preflight could not decode it safely. It was not inspected, so its agreement with the thumbnail and score table is unverified.",
+        "change": "Attach a decodable export from the scoring run and state whether the thumbnail is derived from it. Identify the phenotype text as input, gold terms as reference annotations, and pinned RAG terms as predictions.",
+        "acceptance": "The figure can be inspected and traced to the scored CSV, its coverage is documented, and the thumbnail's provenance and the roles of the source data are clear."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          14,
+          15,
+          16
+        ],
+        "evidence": "The plot uses CSV row position but labels it item ID order, even though the visible score rows are not sorted by item ID. Overlaid bars can obscure one metric. The plotted means compare two metrics, not methods or paper results.",
+        "change": "Sort by item ID or label the axis as row position. Separate the two series and explain how agreement on empty annotations affects the unitless scores.",
+        "acceptance": "The regenerated plot and thumbnail use accurate ordering labels, show both metrics clearly, and disclose the empty-annotation convention without suggesting a baseline comparison."
+      }
+    ]
+  }
+}

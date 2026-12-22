@@ -1,0 +1,76 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ca62c72d99e31786d8df4af17a50ccc1",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f933b1a52939ea5f66bf98e575b204958f41f5e6f5f74d507b913072205a6c6a",
+  "preview_sha256": "f7a610904cc8b4b7bbee7659832654f33b2bf467d21ca00817396c99345ddc58",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real run of dicot trait extraction on one canola fixture using supplied SLEAP predictions. They do not establish a complete reference match or verify equivalence to the paper's method. No model training, inference, or paper-level performance is reproduced.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          14,
+          19
+        ],
+        "evidence": "The saved run reports seventy-two merged rows and all one hundred fifteen numeric traits. The inner join does not enforce unique or identical frame keys, and the comparison skips missing pairs without checking missingness or asserting a tolerance. The clipped output does not establish full coverage.",
+        "change": "Check frame keys, trait schema, and missing and nonfinite values explicitly. Declare numeric tolerances and make unexpected differences fail the cell.",
+        "acceptance": "An unclipped executed summary confirms one-to-one coverage of all seventy-two frames and all one hundred fifteen traits, matching missingness, and zero unexpected tolerance failures."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          7,
+          11,
+          19
+        ],
+        "evidence": "The supplied paper identifier differs from the notebook citation. No paper passages or section labels were supplied to verify the claimed correspondence to the paper's trait-extraction stage.",
+        "change": "Identify the paper version being reproduced and cite the relevant method passages, or narrow the claim to reproducing the repository fixture.",
+        "acceptance": "The notebook either documents the stage correspondence using labeled passages from the identified paper version or limits the claim to fixture-level verification."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          8,
+          9,
+          10,
+          16
+        ],
+        "evidence": "The attached thumbnail clearly labels predicted points on the frame-zero image, not manual annotations. Cell sixteen's attached PNG shows trait profiles, not other input views. No decodable cell ten PNG was supplied for inspection, and one thumbnail cannot establish representativeness across the rotation.",
+        "change": "Attach a decodable notebook preview and show a small set of views selected by an explicit rule, with raw frames and predicted overlays clearly distinguished.",
+        "acceptance": "Inspectable outputs identify the fixture and frame indices, distinguish raw images from predictions, and show how the illustrated views were selected."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          16,
+          18
+        ],
+        "evidence": "The thumbnail is meaningful and the attached profile plot has labeled axes and length units. But the primary length drops sharply at several views, which does not support the stated stability interpretation. The plot shows computed traits only, not agreement with the reference.",
+        "change": "Describe the observed variation without treating it as stability evidence. Add a labeled reference overlay or residual view that makes the fixture comparison visible.",
+        "acceptance": "The interpretation acknowledges the sharp changes, and the comparison identifies computed and reference values or explains the residuals, with units and labeled axes."
+      }
+    ]
+  }
+}

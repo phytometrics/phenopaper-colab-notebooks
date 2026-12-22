@@ -1,0 +1,67 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-cdc0de3c4676cb6979306758217e42dc",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "d59414f8c6e37cda394db42ae30c4b3f8e78a9755f9bcd787a72771dfa0221b5",
+  "preview_sha256": "12d924a72f6033b23dceda16b3edc635cb27656ae4b13463339672609d946c80",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support end-to-end execution and show habitat estimates computed from posterior draws. The notebook targets a partial reproduction, but the paper comparison cannot be independently verified. The attached thumbnail shows point estimates without uncertainty, and the saved notebook figure was omitted from the review attachment.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          16,
+          19,
+          20
+        ],
+        "evidence": "The attached GitHub thumbnail shows posterior point estimates, not raw inputs or annotations. The notebook saved and displayed a separate PNG, but that output was omitted from the attachment and skipped by image preflight. The thumbnail does not establish what the notebook PNG shows.",
+        "change": "Attach a safely decodable export of the saved figure and document how both the figure and thumbnail were generated from the posterior summary.",
+        "acceptance": "Both rendered images can be checked against the plotted data, and their captions identify the source run, what is shown, and any uncertainty omitted from the thumbnail."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The thumbnail conveys the habitat grouping and zero reference but shows no intervals and does not define AA as a dimensionless log ratio. The plot code requests intervals but assigns leaves within each habitat the same position and color, so intervals can overlap. The habitat benchmark comparison is in the table, not the thumbnail.",
+        "change": "Separate leaf estimates within each habitat, label AA as a dimensionless log ratio, and show or clearly disclose uncertainty in the thumbnail. Keep the habitat comparison distinct from the per-leaf display.",
+        "acceptance": "The rendered figure makes individual estimates and their ninety-five percent posterior intervals readable, labels both habitats and the zero reference, and the thumbnail states whether it shows intervals."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          10,
+          13,
+          14,
+          16,
+          17,
+          18,
+          22
+        ],
+        "evidence": "Four chains completed four thousand iterations each; one transition hit maximum treedepth. The seed is declared, but fit diagnostics are not shown. No predictive split is needed for this estimand. The paper's Methods and Results subsection Amphistomy advantage is greater in coastal leaves are unavailable, so the benchmark cannot be verified independently. Thirteen logs yield twelve summaries without a file-to-leaf mapping.",
+        "change": "Provide the cited paper excerpts, map raw files to analyzed leaves, and print fit settings and diagnostics from the saved model. State an agreement tolerance for the habitat estimates and contrast and report the comparison against it.",
+        "acceptance": "Outputs reconcile raw files and analyzed leaves, confirm the seed and sampling settings, and report convergence, effective sample sizes, divergences, and treedepth. The habitat estimates and contrast are checked against cited paper values using a stated tolerance."
+      }
+    ]
+  }
+}

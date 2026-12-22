@@ -1,0 +1,83 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-28d396da9e31523d20a4971b9e1cf174",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "32e31325b7208033fe5d374aaa88e64081b823c23f8b68d1e471954afbe28530",
+  "preview_sha256": "749414fcd2fb750af568ca42ac803d8e27890da41db98d74bf94c048f459b7a3",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a headless VGA run on three bundled samples, but the thumbnail places detections away from the grains. Image evidence is incomplete, and the unavailable Methods and Table 3 passages prevent independent verification of paper fidelity. No training or performance reproduction is claimed.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          15,
+          16,
+          17,
+          19,
+          27
+        ],
+        "evidence": "The saved macro run reports success and lists sample CSVs and PNGs. The clipped startup log shows a Java error without visible confirmation. The checksum handler catches mismatches, the run accepts a generic file count, and the prose promises a totals CSV that the patch removes.",
+        "change": "Make checksum mismatches fatal, run in a clean output directory, require successful exit and the named sample CSVs and PNGs, and correct the totals CSV description.",
+        "acceptance": "A fresh Colab run shows the verified download, startup marker and exit status, successful macro completion, and validated per-sample files and prediction columns. The description matches the exported files."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          14,
+          15,
+          19,
+          23,
+          28
+        ],
+        "evidence": "Methods, Table 3, and Discussion are cited but not supplied. The patch and CSV summaries support an implementation demo, not exact paper fidelity. The calibration check tests plausibility, not correctness.",
+        "change": "Supply the cited passages and verify the exported predictions against the documented equations, or narrow the claim to running the pinned macro with the stated settings and calibration assumption.",
+        "acceptance": "Exact paper claims are backed by cited settings and equations plus numerical checks on exported rows, or replaced by an implementation-only claim that makes the calibration assumption explicit."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          8,
+          10,
+          11,
+          13,
+          17,
+          25
+        ],
+        "evidence": "The pinned archive and sample selection are documented. The A input is visible, but B and C inputs and their processed images are not attached. The listed processed PNG files are not missing outputs. The saved plot in cell 25 was skipped in preflight and was not inspected.",
+        "change": "Attach readable raw and processed views for A, B, and C. Label macro detections as predictions, distinguish any manual annotations, and retain the exclusion of touching-grain samples.",
+        "acceptance": "Each in-scope input can be visually matched to its named processed output, with provenance and image roles clear. The samples are presented as bundled non-touching examples, not as representative of the paper dataset."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          17,
+          21,
+          24,
+          25
+        ],
+        "evidence": "The visible GitHub thumbnail puts the detection cluster above and left of the grains. Cell 25 plots macro coordinates and ellipse lengths directly on the original image without demonstrating that they share its pixel coordinate system. The MGW table does label predictions in milligrams.",
+        "change": "Verify and apply the transform from macro coordinates to source pixels, including ellipse dimensions and orientation. Regenerate the thumbnail with a readable matched input and detection comparison.",
+        "acceptance": "The replacement thumbnail and readable notebook plot show centroids centered on visible grains and ellipses aligned with them. Panels identify the sample, pixel scale, and detection marks, and are clearly labeled as input and output."
+      }
+    ]
+  }
+}
