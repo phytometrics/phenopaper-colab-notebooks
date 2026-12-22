@@ -1,0 +1,84 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f9a489165e744785cca13c6c4acd9895",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ce7714e25a1ea759f2bf24065939cd90e4dad07fda0e21d8225e7d9c01d127a8",
+  "preview_sha256": "1e1585d8b6aa61cb8b962a1452248526ea73529fed77416129f8c0967720c8c2",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The saved outputs support a computed single-root CPU demonstration, not paper-level reproduction. The supplied images show model outputs derived from the RSML input. The sensitivity axes, uptake ratios, and unsupported reference claims need correction. No training is required.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          5,
+          6
+        ],
+        "evidence": "The saved download is about one and a half megabytes, not about six kilobytes. The code prints a SHA-256 digest but does not compare it with an expected value. XML parsing does check well-formedness.",
+        "change": "Correct the stated size and describe the digest as recorded rather than verified, or add a check against a documented expected digest.",
+        "acceptance": "The size and integrity statements match the displayed output and the checks the code actually performs."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          9,
+          10,
+          13,
+          16,
+          17
+        ],
+        "evidence": "Solver results are computed, but tutorial references are hardcoded. The base agrees at displayed precision only, and the scaled cases differ. No supplied passage verifies the tutorial values or parameter match, or the claims tied to paper section 2.5 and Figures 4 and 5. The discrepancy does not establish how the upstream outputs were produced.",
+        "change": "Remove unsupported tutorial and paper comparisons and the speculation about upstream execution, or substantiate retained claims with cited evidence. Describe any verified base agreement at its actual precision.",
+        "acceptance": "Computed results are clearly separated from sourced references. No exact agreement, upstream execution history, or paper consistency is asserted without evidence."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          16,
+          17
+        ],
+        "evidence": "The computed uptake is about three point two times baseline when radial conductivity is increased tenfold and about one point four times baseline when axial conductance is increased tenfold. Neither language summary reports those ratios, and the two perturbations do not establish a general limiting regime.",
+        "change": "Derive both ratios from the computed table and update both language summaries. Describe the larger response to radial scaling for this root and these tested changes.",
+        "acceptance": "Both summaries agree with the computed table and limit the interpretation to the tested root, pressures, and perturbations."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          16
+        ],
+        "evidence": "Grid rows vary radial conductivity and columns vary axial conductance, but the plotting call maps rows to the vertical axis and columns to the horizontal axis while labeling them the other way around. The equal-factor center check cannot reveal the swap.",
+        "change": "Transpose the plotted grid or swap the axis labels, then regenerate the saved heatmap and thumbnail from the corrected plot.",
+        "acceptance": "The displayed axis mapping agrees with both unequal-factor cases in the computed results table, and the saved heatmap and thumbnail use that mapping."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          12
+        ],
+        "evidence": "The attached root map has a title that overlaps the colorbar exponent. Segment colors come from PlantGL, while the legend uses a separately constructed linear Matplotlib scale, so the code does not establish that the legend decodes the plotted colors.",
+        "change": "Adjust the layout and use one explicit flux-to-color mapping for both segments and colorbar, or document and verify that the two mappings agree.",
+        "acceptance": "The saved root map has a legible title and flux scale, and its legend correctly represents the colors used on the segments."
+      }
+    ]
+  }
+}

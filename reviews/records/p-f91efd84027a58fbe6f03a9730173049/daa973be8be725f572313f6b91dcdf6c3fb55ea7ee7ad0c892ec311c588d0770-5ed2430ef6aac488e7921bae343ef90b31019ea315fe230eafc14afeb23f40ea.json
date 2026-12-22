@@ -1,0 +1,61 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f91efd84027a58fbe6f03a9730173049",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "daa973be8be725f572313f6b91dcdf6c3fb55ea7ee7ad0c892ec311c588d0770",
+  "preview_sha256": "61f13a2ce55dc36cf9faf694a34c914e159feaad52824ae41da7ac4a6282edc3",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real WISER fit on the embedded apple subset, but the effective whitening method is not independently established. The attached thumbnail shows fitted breeding values; the notebook PNG was not inspected. This example does not test the benchmark in Tables 1 and 2.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          9,
+          10,
+          13
+        ],
+        "evidence": "The saved outputs show a pinned checkout and a completed fit. The call omits the whitening and regularization arguments, and the diagnostic prints ZCA-cor as a literal. The clipped output and supplied source do not independently establish the effective defaults.",
+        "change": "Show the relevant defaults from the pinned function definition or provide an existing run record that reports the settings actually used. Do not present the literal label as runtime verification.",
+        "acceptance": "The evidence ties ZCA-cor whitening and the stated regularization settings to the executed pinned call."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          1,
+          2
+        ],
+        "evidence": "The runtime check ignores the patch component even though the documented minimum includes it. The saved run used a runtime above that minimum.",
+        "change": "Compare the full parsed R version against the documented minimum.",
+        "acceptance": "The guard rejects versions below the documented minimum, including versions that differ only in the patch component."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          8,
+          11,
+          12,
+          13
+        ],
+        "evidence": "The thumbnail shows a distribution of fitted values, not genotype identifiers as cell 11 claims. The axis names raw trait units without specifying the physical unit. No passage was supplied to verify the interpretation attributed to paper section 2.1 or the quoted predictive ability gain.",
+        "change": "Describe the plot as an unlabeled distribution of fitted values. Give the physical unit if documented, or state that it is unverified. Remove or substantiate the paper-specific interpretation and quoted gain.",
+        "acceptance": "The caption matches the visible marks, unit wording reflects available documentation, and the results narrative does not make unsupported paper claims."
+      }
+    ]
+  }
+}

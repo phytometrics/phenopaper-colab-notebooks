@@ -1,0 +1,49 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-07c9da3eccfa6f320360b76303c5390b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "59dd8f277df9ac85b8dcfba356fda419956223de8d5b6c72a036962c941faa82",
+  "preview_sha256": "d7f11ccf40ea1e169738f218dc4c410f67b7363141e67617949ab56e11825d53",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a single CPU run from Blender mask generation through pretrained texturing. The thumbnail illustrates the intended image and annotation pair, but the final saved notebook PNG was not attached and could not be inspected. The mask preview is misleading. Training and paper performance are outside scope.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          8,
+          13,
+          14,
+          15,
+          16
+        ],
+        "evidence": "The thumbnail shows a textured plant and a color-coded annotation, but it does not establish what the saved final cell displayed. The final PNG was present in the notebook but omitted from the attachment after preflight could not safely decode it. The logs establish paths and dimensions, not visual alignment or correct handling of occlusion.",
+        "change": "Attach a safely decodable copy of the saved final panel and tie both panels to the logged plant seed. Identify the textured composite as generated output and the instance mask as a geometry-derived annotation, not a segmentation prediction.",
+        "acceptance": "The attached final panel shows the logged run's textured image and corresponding annotation, with matching visible leaf regions and distinct instance colors. Limit occlusion and visual quality claims to what the supplied evidence supports."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          10
+        ],
+        "evidence": "The per-leaf overlay is almost entirely green, so it does not distinguish the rendered leaf masks from the background. The ground-truth preview reads the saved color annotation as grayscale and applies a new hue map, obscuring the original categorical encoding.",
+        "change": "Decode the foreground using the mask format's actual encoding and show the individual masks or a readable overlay with a distinct background. Display the saved ground-truth colors directly or use a labeled categorical palette.",
+        "acceptance": "The regenerated preview clearly separates foreground from background, makes individual leaf masks inspectable, and labels the overall render, texturing inputs, and ground-truth annotation according to their roles."
+      }
+    ]
+  }
+}

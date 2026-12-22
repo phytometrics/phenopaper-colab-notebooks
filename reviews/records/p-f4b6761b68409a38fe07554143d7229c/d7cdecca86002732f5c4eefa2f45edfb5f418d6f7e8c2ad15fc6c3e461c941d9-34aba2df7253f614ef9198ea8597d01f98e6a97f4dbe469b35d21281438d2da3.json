@@ -1,0 +1,82 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f4b6761b68409a38fe07554143d7229c",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "d7cdecca86002732f5c4eefa2f45edfb5f418d6f7e8c2ad15fc6c3e461c941d9",
+  "preview_sha256": "8124463310348df33909136692e6f82cbe62e25974eaad68efc2dc36d512d9a1",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs show a substantive CPU reanalysis of deposited fits for one control experiment, not a refit or a paper performance reproduction. The thumbnail and two attached plots are informative. The notebook needs to distinguish deposited values from recomputed quantities, correct the conductivity and modulus labels, and remove or substantiate the pooled-paper comparisons.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          8,
+          11,
+          12,
+          19
+        ],
+        "evidence": "The code converts deposited onset times, computes the pressure step and summaries, and reads deposited growth and hydromechanical values. It does not derive growth rate from Tau or derive the hydromechanical parameters from the fitted curves, despite the opening promise to recompute them.",
+        "change": "Describe each quantity as read, converted, or calculated. Keep the objective as reanalysis of deposited fits rather than implying a refit or a new parameter derivation.",
+        "acceptance": "The opening, methods, and conclusion agree with the code and saved outputs about which quantities are deposited and which are recalculated."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          8,
+          15,
+          16,
+          19
+        ],
+        "evidence": "No paper passage is supplied to verify the pooled growth medians or the Fig. 5 sample size, variable mappings, effect sizes, or claimed agreement. The saved Spearman results support the local analysis, not the paper comparison.",
+        "change": "Remove the unsupported pooled comparisons and equivalence claims, or provide the relevant paper passages and deposited field definitions. Retain the single-experiment statistics.",
+        "acceptance": "Every retained paper comparison is supported by supplied evidence and distinguishes the two cohorts and variable definitions, or the notebook reports only the local results."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          14,
+          16,
+          18,
+          19
+        ],
+        "evidence": "The stated reciprocal product of time and an elastic modulus in pressure units has no length dimension, but the output and plots label the thickness-normalized quantity in length per time per pressure. The scatter also labels compression-only Ecomp as E, which elsewhere denotes the mean of compression and relaxation.",
+        "change": "Use the deposited conductivity field name and verify its dimensions and scaling before labeling physical units. If the definition is unavailable, show unscaled deposited values and mark units as unverified. Label the scatter and correlation as compression modulus and avoid implying the linear guide represents Spearman correlation.",
+        "acceptance": "Saved tables and plots consistently distinguish compression modulus from mean modulus, use supported conductivity units and scaling or explicitly unverified units, and distinguish any linear guide from the rank statistic."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "evidence": "The thumbnail distinguishes measured area from the reconstructed fit, but the legend calls the shifted onset Ts while the summary uses Ts since imbibition. The plot code also takes fit parameters from the first retained row rather than explicitly selecting the documented summary row.",
+        "change": "Label the plot time and onset as relative to experiment start, and select each gemma's fit parameters explicitly from its summary row.",
+        "acceptance": "The regenerated overlay and thumbnail identify the onset time origin and show measured area against the fit reconstructed from the documented summary row."
+      }
+    ]
+  }
+}
