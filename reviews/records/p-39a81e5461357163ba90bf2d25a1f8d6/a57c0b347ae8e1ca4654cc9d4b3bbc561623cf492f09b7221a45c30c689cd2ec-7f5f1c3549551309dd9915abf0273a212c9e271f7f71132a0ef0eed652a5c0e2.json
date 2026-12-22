@@ -1,0 +1,73 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-39a81e5461357163ba90bf2d25a1f8d6",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a57c0b347ae8e1ca4654cc9d4b3bbc561623cf492f09b7221a45c30c689cd2ec",
+  "preview_sha256": "8c22bb8e11abc65849e3ba726aa4a045d8e1d445dc35f188e1b109acfd7ab260",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a table-to-plot run, and the reported values are computed from the tables. The notebook does not verify agreement with the paper or reproduce upstream imaging. Script provenance, plot labeling, and incomplete image evidence need attention. No training is in scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          2,
+          3,
+          5,
+          9,
+          13,
+          17,
+          21,
+          22
+        ],
+        "evidence": "Saved logs record downloads and computed results, but the executed R files are inline adaptations, not the verified downloads. No diff ties the adaptations to those downloads. The package installer uses a moving repository despite the version pinning claim.",
+        "change": "Apply explicit patches to the verified scripts or show complete diffs against them. Pin dependency versions and record a clean runtime run.",
+        "acceptance": "A clean run reports dependency versions, verifies downloads, shows all script changes, and regenerates the plots and numeric summaries from the workbooks."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          22
+        ],
+        "evidence": "The thumbnail and first three cell 15 plots are visible. The fourth cell 15 PNG was saved but omitted from the attachments after preflight. Cells 11 and 19 show image object entries without reviewable bytes. The plots derive from measured or estimated table values, not raw images, annotations, or model predictions.",
+        "change": "Re-export the skipped PNG in a decodable format and attach the cell 11 and 19 renders. Map each render and the thumbnail to its generating cell and workbook sheets. Supply paper figure excerpts or captions for claimed correspondence.",
+        "acceptance": "All declared figure groups can be inspected with traceable sources. Supplied paper evidence supports the stated panel correspondence, or unverified correspondence is explicitly labeled."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          13,
+          15,
+          17,
+          19
+        ],
+        "evidence": "The thumbnail shows relevant morphometry but does not identify infected and control rows. The biomass panel uses different colors from the shared legend below it. The summary code leaves time unlabeled and does not key the culture line styles. Morphometry scale limits can discard observations before boxplots are computed.",
+        "change": "Label thumbnail rows, use consistent culture colors and line styles, and key them in standalone figures. Label summary time in hours. Use coordinate zoom for display limits and report nonmissing and clipped counts by group.",
+        "acceptance": "The renders identify cultures, quantities, and units without relying on notebook prose. Boxplots use all eligible observations, and any points outside the displayed range are disclosed."
+      }
+    ]
+  }
+}

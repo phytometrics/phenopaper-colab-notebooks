@@ -1,0 +1,55 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2b897db4c4c96991c5e7e563953acd79",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "8fa455a7a15f7659193fdaff1331bb2f044a9dd8a4028326a6e1c3740f498ede",
+  "preview_sha256": "1a576e139f73cb8894b22479b79085cbce1b356b33378695e8269f2ae63ebaec",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real one-sepal computation from archived inputs, not an independent rerun or a paper-wide reproduction. They do not establish the claimed deterministic tolerance or master-curve agreement. The attached thumbnail and spectrum are meaningful, but the plots need clearer units and statistical labels. The skipped saved PNG was not inspected.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          16,
+          17,
+          18,
+          22,
+          23
+        ],
+        "evidence": "The code verifies the archive and computes outputs rather than inserting results. Cell 18 is clipped and rounds errors to four decimals, so it cannot establish a tolerance of one trillionth. It does not compare the full CFT spectrum or the master-fit coefficients, and no paper passages were supplied to verify figure fidelity.",
+        "change": "Save a compact validation report from a fresh CPU run. Compare full arrays with shape checks, identify which quantities the deterministic claim covers, define a separate bootstrap agreement criterion, and compare the master fit with author-code output.",
+        "acceptance": "Saved outputs show the verified download, full-precision errors and passing checks for all claimed deterministic quantities, the observed bootstrap differences against a stated criterion, and a master-fit comparison against a traceable reference or a narrower claim."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          12,
+          16,
+          19,
+          20,
+          21,
+          22
+        ],
+        "evidence": "Cell 12 computes the posterior median for alpha, but cells 16 and 19 call it most probable. The spectrum omits axis units or a dimensionless designation. The master-curve thumbnail distinguishes the fit and recomputed points, but leaves gray reference points and the meaning of the red error bars unlabeled.",
+        "change": "Label alpha as the posterior median and SD as the transformed posterior median. State units or dimensionless status, identify the plotted growth intervals, and label the gray stored results and red bootstrap standard deviations.",
+        "acceptance": "Regenerated plots and captions agree with the code and identify quantities, units or dimensionless status, interval timing, computed spectra, fitted lines, stored reference points, recomputed points, and the meaning of error bars."
+      }
+    ]
+  }
+}

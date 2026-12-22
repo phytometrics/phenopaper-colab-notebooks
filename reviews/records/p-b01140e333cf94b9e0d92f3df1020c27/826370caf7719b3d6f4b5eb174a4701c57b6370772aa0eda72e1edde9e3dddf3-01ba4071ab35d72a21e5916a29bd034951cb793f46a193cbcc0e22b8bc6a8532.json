@@ -1,0 +1,77 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b01140e333cf94b9e0d92f3df1020c27",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "826370caf7719b3d6f4b5eb174a4701c57b6370772aa0eda72e1edde9e3dddf3",
+  "preview_sha256": "01739bab69241251990693250287fc4d17430fae9ca21ec8391ef8233780e3a4",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support an end-to-end run for one season, but stepwise selection used held-out outcomes. All four reported correlations round to the stated reference of zero point five eight, but the Table 2 passage was not supplied, so the paper match is unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          16,
+          17
+        ],
+        "evidence": "The attached thumbnail distinguishes observed yield BLUEs from model predictions. The saved notebook figure was omitted from the review attachments after image preflight, so its rendering and agreement with the thumbnail were not inspected. The omitted attachment is not a missing notebook output.",
+        "change": "Supply a safely decodable copy of the saved figure from the reviewed run and identify whether the thumbnail was derived from it.",
+        "acceptance": "The supplied figure can be inspected and is traceable to the run. The thumbnail represents that figure, and both distinguish observed yield estimates from model predictions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          16,
+          17
+        ],
+        "evidence": "The thumbnail has yield units, model labels and an equality line, but its cross-validation title does not disclose that stepwise selection used all trials. The scatter export assigns merged stepwise predictions to BLUE rows by position without verifying the trial and entry keys.",
+        "change": "Join plotted predictions to observed BLUEs by trial and entry, verify one-to-one pairing, and label the author-style stepwise series as using full-data selection if it is retained.",
+        "acceptance": "The exported plot data verify a complete one-to-one match on trial and entry, and the figure distinguishes author-style stepwise results from any evaluation with selection confined to training folds."
+      },
+      {
+        "axis": "training",
+        "priority": "critical",
+        "cells": [
+          12,
+          13,
+          15,
+          18
+        ],
+        "evidence": "Stepwise selection uses yield outcomes from all ten trials before the outer holdout loop. Refitting on nine trials does not undo that leakage. The reported stepwise correlation is not a fully held-out performance estimate.",
+        "change": "Keep the author-style result as a labeled replication if needed, and rerun selection within each outer training fold before claiming held-out stepwise performance.",
+        "acceptance": "Each fold records its selected formula and score, and the code shows that neither selection nor fitting accesses the held-out trial. The two protocols are reported separately."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          8,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18
+        ],
+        "evidence": "Shrinkage tuning uses unseeded caret defaults with no saved inner split or tuning record. No predictive baseline is shown. Table 2 and Materials and Methods, Statistical Analysis are cited but not supplied, so the reference values and protocol fidelity cannot be verified.",
+        "change": "Record seeds, fold assignments, tuning grids and selected settings. Report per-trial Pearson correlations and their unrounded means, and add a prespecified simple baseline on the same folds if interpreting predictive skill. Supply the cited paper excerpts or qualify the match as unverified.",
+        "acceptance": "A seeded rerun regenerates the fold results. Any skill claim includes a same-fold baseline, and any claimed paper match is supported by the supplied Table 2 and methods evidence for the stated season and model subset."
+      }
+    ]
+  }
+}

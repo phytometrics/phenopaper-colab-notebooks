@@ -1,0 +1,67 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-5c9a697cdcf4a609715f4223aa5e9646",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1a2e4faaf84a0781677bb1628279fd079ead8d18a0662617f13e43018a1a8629",
+  "preview_sha256": "d2207e7271b94b193b85a740665751947b263d1021f0482af9411bf3982668e5",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes parameters and field accuracy from archived QSM tables, but the saved run does not match the supplied manifest. Agreement with paper Table 4 is unverified. GroIMP and branch-angle and internode RMSE are outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          8,
+          10,
+          14,
+          18,
+          22
+        ],
+        "evidence": "The manifest contains one hundred thirty-eight files, but the saved log reports one hundred forty-one. The saved tree list includes 60_20, which the manifest-derived list cannot produce. Several downstream results are clipped.",
+        "change": "Reconcile the manifest and saved outputs, then rerun from a fresh Colab runtime and provide unclipped cohort, metric, and parameter summaries.",
+        "acceptance": "The verified file count and tree IDs match the manifest, and the fresh run produces complete summaries and the CSV without reusing stale outputs."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          10,
+          17,
+          18,
+          23
+        ],
+        "evidence": "The reported height relative RMSE is higher and DBH relative RMSE lower than the notebook's quoted Table 4 values. Table 4, Equations 1 through 4, and the cited author code were not supplied, so agreement in cohort and method cannot be verified.",
+        "change": "Supply the cited passages and code excerpts, identify excluded trees, audit the diameter cylinder selection, and report how the rerun differs from Table 4.",
+        "acceptance": "The cohort, units, formulas, and adaptations are traceable to the supplied evidence, and any remaining Table 4 discrepancy is reported without claiming reproduced performance."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          12,
+          13,
+          15,
+          20
+        ],
+        "evidence": "The thumbnail clearly distinguishes field measurements from TLS estimates and labels their units. The first-order angle panel puts unconverted Scots pine angles beside horizontally corrected Guyana angles without labeling that difference.",
+        "change": "Spell out Scots pine and label both angle conventions directly in the figure or separate them into panels.",
+        "acceptance": "The rendered figure identifies Scots pine and makes clear which first-order angles share a reference convention and can be compared directly."
+      }
+    ]
+  }
+}

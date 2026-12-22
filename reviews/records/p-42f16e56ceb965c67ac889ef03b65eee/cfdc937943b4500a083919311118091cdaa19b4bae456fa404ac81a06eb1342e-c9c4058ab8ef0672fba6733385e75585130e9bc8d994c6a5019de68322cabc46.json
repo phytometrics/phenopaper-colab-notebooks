@@ -1,0 +1,75 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-42f16e56ceb965c67ac889ef03b65eee",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "cfdc937943b4500a083919311118091cdaa19b4bae456fa404ac81a06eb1342e",
+  "preview_sha256": "dd7d95ae1060c9e0c143b673ca5e1407aa071fa8c61c694ad18bd58ae3fa454b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes the declared trace based workflow, and saved outputs support execution but do not independently verify a fresh Colab run. The LDA scores are resubstitution only, not performance reproduction. Figure labeling needs revision, and the supplied evidence does not establish correspondence with the paper.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "insufficient_evidence",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          2,
+          4,
+          6,
+          14,
+          18,
+          40,
+          42
+        ],
+        "evidence": "The code downloads and verifies a pinned archive and computes the reported results rather than hardcoding them. Saved outputs include version and checksum logs and a computed summary, but the landmark logs are clipped and do not establish a fresh Colab CPU run.",
+        "change": "Save a clean Colab CPU run with runtime details and compact completion checks instead of long per leaf logs.",
+        "acceptance": "An unclipped record from a fresh Colab CPU runtime shows archive verification, retained shape dimensions, completion of all stages, and a generated summary CSV."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          6,
+          14,
+          18,
+          24,
+          34,
+          36,
+          38,
+          40
+        ],
+        "evidence": "The thumbnail depicts a landmarked leaf, the eigenleaf grid shows reconstructions, and the genotype matrix shows predictions against labels. No raw trace overlay is attached to assess landmark placement. Cells 24, 38, and 40 show figure text in the supplied record, not inspectable PNG bytes. This does not establish that notebook outputs were missing.",
+        "change": "Attach decodable exports for the GPA mean, developmental matrix, and synthetic grid. Add trace examples selected by a stated rule across cohorts and distinguish input traces, detected landmarks, and generated shapes.",
+        "acceptance": "The exports are viewable and tied to their cells. Trace examples identify source leaf IDs and show input and landmark overlays separately. A readable synthetic subset states how it was selected from all five hundred shapes."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          10,
+          22,
+          28,
+          32,
+          34,
+          36,
+          38,
+          40,
+          42
+        ],
+        "evidence": "Both LDA fits predict on their training rows, as disclosed. The default SVD LDA needs neither a split seed nor an iteration budget for this scope. The sampling cell sets a seed, but earlier PCA fits leave randomness implicit. Genotype labels are checked by count, not leaf identity, and no descriptive baseline is reported.",
+        "change": "Use a deterministic PCA solver or explicit seeds, record GPA iterations and final disparity, verify genotype labels by leaf ID, and report class supports and majority class baselines as in sample context only.",
+        "acceptance": "A rerun reproduces the reported metrics within declared tolerances, confirms GPA convergence and label alignment, and reports both confusion matrices and baselines without implying held out performance."
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-62932b4d8903b310dda0752a343426c5",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "4ec55ad158f7f76b010880ce51b0eadc0c7f2595d3e4f31b6ae93c1a9e3645d5",
+  "preview_sha256": "3878b1ee53226f7dd49fc1cbc765620042d01ef485ba6f3a285a53cb9cc4ecf0",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "Saved Colab outputs support execution and show computed scores for a narrow Results and Fig. 5 comparison, not a paper-wide reproduction. The validation uses held-out data in preprocessing, and the plot filters drop both biomass panels. Paper passages were not supplied, so agreement with the paper remains unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          0,
+          15,
+          16
+        ],
+        "evidence": "The thumbnail is a notebook-generated comparison of observed and predicted root length for raw and adjusted models. It is not a root-scan input or annotation and does not show the biomass result. The dot plot attachment was viewable. The omitted scatter PNG was saved in the notebook but not attached after image preflight could not safely decode it.",
+        "change": "Use a thumbnail that represents both headline traits, or label it explicitly as a root-length subset. Re-export and attach a decodable version of the saved scatter plot.",
+        "acceptance": "The thumbnail accurately represents its stated scope, and the attached scatter plot clearly distinguishes measured responses from model predictions for both headline traits."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          15,
+          16
+        ],
+        "evidence": "Cell 16 replaces dots but not underscores in trait names, so its filters omit both biomass scatter panels and several intended dot-plot traits. The thumbnail shows only root length. The scatter labels do not distinguish standardized raw observations from biomass residuals or disclose that predictions use fold-specific response scaling.",
+        "change": "Filter using exact trait identifiers and assign display labels separately. Put observations and predictions on the same response scale and identify standardized raw values and adjusted residuals explicitly.",
+        "acceptance": "A decodable scatter shows all four headline comparisons on clearly labeled, comparable scales. The dot plot includes every declared trait, with raw and adjusted methods distinguishable."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          12,
+          14,
+          17
+        ],
+        "evidence": "The deterministic leave-one-plant-out loop runs, but PCA, response scaling and biomass adjustment use data outside the training folds. Predictions are scored by regressing observed values on predictions, not by measuring prediction error directly. The adjusted target list includes Nursery_ID, not cPC1 as documented. Results and Fig. 5 are cited, but the paper passages are unavailable.",
+        "change": "Separate the deposited-protocol rerun from a fold-local evaluation. Fit PCA, response scaling and biomass adjustment within each training fold, use explicit trait names, and report prediction error against training-mean and biomass-only baselines where appropriate. Supply the cited paper passages and verify the rebuilt table against a reference.",
+        "acceptance": "Show one prediction per held-out plant and target, with no identifier modeled as a response. Report fold-local metrics and baselines separately from the deposited-protocol scores. Document reference-table agreement and trace all four paper benchmarks to Results or Fig. 5."
+      }
+    ]
+  }
+}
