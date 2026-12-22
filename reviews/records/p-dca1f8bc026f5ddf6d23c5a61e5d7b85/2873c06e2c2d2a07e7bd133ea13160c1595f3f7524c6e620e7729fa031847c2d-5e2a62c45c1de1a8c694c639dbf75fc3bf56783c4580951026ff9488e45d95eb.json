@@ -1,0 +1,84 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-dca1f8bc026f5ddf6d23c5a61e5d7b85",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2873c06e2c2d2a07e7bd133ea13160c1595f3f7524c6e620e7729fa031847c2d",
+  "preview_sha256": "9977aec7db81d6bc857960f7402ec39daa8d22abfaed47c6f947c9e994891970",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook contains executable model-fitting and evaluation code and saved results for all three models. It is a partial reproduction, not a paper-performance reproduction. The supplied record does not verify the claimed sampling runs or fidelity to paper Table 2. The diagnostic plot also obscures the model comparison.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          1,
+          3,
+          5,
+          15,
+          17,
+          19,
+          20
+        ],
+        "evidence": "The download code checks pinned file sizes and digests, and the reported metrics are computed rather than hardcoded. Cell 3 is silent and cell 15 shows only one clipped progress line. The saved results do not independently establish a fresh Colab run through all six fits and three prediction calls.",
+        "change": "Attach a fresh Run all record for this notebook showing dependency versions, both file checks, sampler completion for each fit, and completion of the prediction and reporting cells.",
+        "acceptance": "An unclipped record from an empty runtime shows both pinned files verified and all six fits, three posterior predictions, and final reports completing without errors."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          6,
+          7,
+          19
+        ],
+        "evidence": "The attached cell 7 PNG shows an input spectrum per group and a distribution of observed LAI labels. The code selects the first sorted training row per group, not a random row as stated. The thumbnail conveys the prediction comparison. Cell 19 records a figure, but its own PNG is not separately attached for inspection.",
+        "change": "Describe the spectra as illustrative first sorted training rows, and label the boxplots as observed LAI from both splits. Identify the thumbnail as a model prediction comparison.",
+        "acceptance": "The captions match the selection code and clearly distinguish input spectra, observed labels, and posterior predictions without implying the example spectra are representative."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          17,
+          19
+        ],
+        "evidence": "Cell 17 overlays the three Pareto k series on one axis, but the attached plot names only the full hierarchical model and does not distinguish the series. Cell 19 omits LAI units and uses CI for posterior predictive intervals.",
+        "change": "Use labeled model panels or distinct series with a legend for Pareto k. Add LAI units to both prediction axes and label the intervals as posterior predictive.",
+        "acceptance": "Rendered diagnostics let readers attribute flagged observations to the correct model. The prediction figure and thumbnail clearly distinguish observed LAI, predicted LAI, and predictive intervals."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          5,
+          10,
+          11,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The seeded groupwise split, pooled baseline, PSIS-LOO, and test RMSE are present. Four chains are claimed but not set explicitly or verified in the clipped output. Basis fitting and scaling use test spectra. Paper Table 2 and supporting passages are unavailable, so exact port fidelity and the paper recommendation are unverified.",
+        "change": "Set the chain count explicitly and report realized draws, divergences, R-hat, and effective sample sizes for all fits. Qualify RMSE as using preprocessing informed by test spectra, report paired LOO uncertainty, and support or remove the unverified paper comparisons and exact equivalence claims.",
+        "acceptance": "Saved diagnostics verify the disclosed sampling budget and qualify any convergence or Pareto k issues. The notebook distinguishes its fixed-split results from paper performance and supports any retained paper comparison with supplied evidence."
+      }
+    ]
+  }
+}

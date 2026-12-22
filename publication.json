@@ -1427,7 +1427,12 @@
         "Leugering, J."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-dca1f8bc026f5ddf6d23c5a61e5d7b85/2873c06e2c2d2a07e7bd133ea13160c1595f3f7524c6e620e7729fa031847c2d-5e2a62c45c1de1a8c694c639dbf75fc3bf56783c4580951026ff9488e45d95eb.json",
+        "notebook_sha256": "2873c06e2c2d2a07e7bd133ea13160c1595f3f7524c6e620e7729fa031847c2d",
+        "preview_sha256": "9977aec7db81d6bc857960f7402ec39daa8d22abfaed47c6f947c9e994891970"
+      }
     },
     {
       "public_id": "p-0dfec3c680bb0e32ef572c9bcc0a1d2c",
