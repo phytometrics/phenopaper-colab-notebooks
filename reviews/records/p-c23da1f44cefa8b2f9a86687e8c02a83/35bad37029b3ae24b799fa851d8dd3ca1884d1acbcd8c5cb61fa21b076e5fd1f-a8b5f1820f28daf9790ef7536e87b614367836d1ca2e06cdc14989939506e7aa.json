@@ -1,0 +1,56 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c23da1f44cefa8b2f9a86687e8c02a83",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "35bad37029b3ae24b799fa851d8dd3ca1884d1acbcd8c5cb61fa21b076e5fd1f",
+  "preview_sha256": "4b15c13a3b5730bad3764542f35d6ba7f236eb5103a74202ad4cea1cbe9d6568",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved GPU outputs support an end-to-end inference run on six RhizoNet Fig. 3 crops, including convexification and root-pixel counts. This reproduces part of the workflow, not segmentation performance. The thumbnail shows substantial over-segmentation. The notebook should distinguish source crops from model inputs and present the reference comparisons as exploratory.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          0,
+          12,
+          16,
+          17,
+          21,
+          22,
+          23,
+          38
+        ],
+        "evidence": "RhizoNet Fig. 3 supplies six real but downsampled JPEG crops, not original scans. Cell 17 shows the source crops, while cell 23 masks and resizes them before inference. No EcoBOT paper passages are supplied to verify the claim that this exactly reproduces its image-analysis step.",
+        "change": "Label the crops as source images, show the arrays actually fed to the model, and describe the run as an adapted released-model demonstration. Remove exact-equivalence claims unless supported by the relevant paper passages and preprocessing evidence.",
+        "acceptance": "Saved outputs distinguish source crops, actual model inputs, reference annotations, and predictions for all six examples. The text states that resizing does not recover original scan detail and does not imply the six examples represent the EcoBOT dataset."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          25,
+          29,
+          33,
+          35,
+          37,
+          38
+        ],
+        "evidence": "The thumbnail distinguishes inputs, annotations, and predictions, but the full comparison PNG is not attached. The metric table is clipped, and the same annotations select the foreground class and score it. The no-mask comparison also changes scaling and interpolation, so it does not isolate masking or establish the cause of over-segmentation.",
+        "change": "Attach a readable comparison with aligned RhizoNet Fig. 3 annotation and published prediction panels, and show the full per-scan metrics. Fix the foreground mapping independently or label agreement as exploratory. Label counts as pixels on the resampled grid, not physical biomass, and qualify the diagnostic or hold other preprocessing fixed.",
+        "acceptance": "All six comparisons and the complete metric table are inspectable. Captions explain the reference thresholds, class selection, and pixel units. The conclusion reports the observed mismatch without claiming independent validation, a causal explanation, or reproduction of RhizoNet Table 2 performance."
+      }
+    ]
+  }
+}

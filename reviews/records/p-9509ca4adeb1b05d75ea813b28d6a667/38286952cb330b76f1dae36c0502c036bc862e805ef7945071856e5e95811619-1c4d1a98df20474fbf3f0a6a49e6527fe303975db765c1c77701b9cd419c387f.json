@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-9509ca4adeb1b05d75ea813b28d6a667",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "38286952cb330b76f1dae36c0502c036bc862e805ef7945071856e5e95811619",
+  "preview_sha256": "3cdc5f723dc5d85b5588cbdd15df89d4decfc59da71a5f74b0658834e554f77b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs show pretrained inference and R height extraction, not paper performance. The curve driver can misalign observations after filtering, and the height comparison covers only retained pairs. The thumbnail is meaningful, but the growth plot obscures plant identity. No paper excerpts were supplied to verify the notebook's Methods and Discussion claims.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          22,
+          23,
+          25,
+          27,
+          29
+        ],
+        "evidence": "The driver builds the outlier mask after dropping missing heights, then combines it with the original row mask. R can recycle the shorter mask and mispair curve values and rows. The reported height comparison uses the filtered growth table and checks matrix shape, not plant identity.",
+        "change": "Keep plant and timestamp keys through both filters, verify curve alignment and monotonicity, and compare unfiltered late heights by plant and timestamp. Distinguish sourced R scripts from copied driver logic.",
+        "acceptance": "A fresh run shows keyed curve alignment, nondecreasing fits, and late-height comparison counts covering matched, missing, and unmatched observations before curve filtering."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          1,
+          7,
+          19,
+          21,
+          30
+        ],
+        "evidence": "Cell 7 skips digest checks for same-size cached files but reports all files verified. The batch completion line and aggregate metrics are visible, but clipping prevents inspection of every per-photo result.",
+        "change": "Verify cached files against the pinned manifest and emit a compact batch audit alongside the complete per-photo results.",
+        "acceptance": "Fresh and cached runs report actual digest checks. An unclipped audit confirms all twenty-three generated masks and reference matches, with per-photo metrics available."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          12,
+          13,
+          16,
+          17,
+          19,
+          21
+        ],
+        "evidence": "The attached preview distinguishes the raw photo, pipeline input mask, and shipped reference. The thumbnail compares a prediction with the reference for the first late-stage photo only. Visible batch logs show lower foreground recall on later dates. Cell 17's plot was not inspected as a separate attachment.",
+        "change": "Keep the first example and add a batch-selected low-agreement example. Show the raw input, shipped mask, notebook prediction, and shipped reference with explicit labels.",
+        "acceptance": "Decodable images show both examples with filenames, selection rules, and distinct labels. Shipped references are not presented as independent annotations."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          23,
+          26,
+          27,
+          29
+        ],
+        "evidence": "The attached growth plot labels dates, stages, and pixel heights, but overlays all six plants without plant identifiers despite describing facets. The attached height scatter has labeled pixel axes and an equality line, but shows only the retained pairs.",
+        "change": "Facet the displayed growth curves by plant with shared scales and regenerate the height scatter from the keyed, unfiltered comparison. State pairing coverage next to the plot.",
+        "acceptance": "Attached figures identify each plant and explain points, fitted lines, and pixel units. The scatter retains the equality line and reports coverage against all eligible late-height observations."
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-976ab37dbd74e4ac6793ec6fce37e741",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "3ad97ce990aca9335fc397d7e335a9cf9fab25be11c474db917f7d04b3a64ac3",
+  "preview_sha256": "203382b098c6670aa7df90240fb3ac577b068bd51cdf26324a0f776052699c3d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU run of one pinned starch module on one author demo tray, not paper-level performance. No paper passage was supplied to verify the claimed method correspondence. The overlay ordering is mislabeled, and the mask display needs verification.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          21,
+          22,
+          24
+        ],
+        "evidence": "The input grid documents one demo tray, not a validation sample. The thumbnail distinguishes input from module output, but the pale center visibly darkens, so the legend alone does not establish which class is highlighted. Cell 22 has a figure record but no attached PNG to inspect.",
+        "change": "Attach a decodable saved panel from cell 22 and show the actual starch mask used for the rating beside matching inputs and overlays across the observed rating range. Label the mask as a module output, not an annotation.",
+        "acceptance": "The attached panels identify matching inputs and outputs, and a pixel-level check confirms which class is highlighted and how the computed mask yields the reported fraction. Claims remain limited to the demo tray."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          23,
+          24,
+          25,
+          26
+        ],
+        "evidence": "The overlay grid is sorted from lower to higher starch fraction but says most starch first. The scatter labels both axes in percent, but its equality line starts at eighty percent and misses the lower data range. The clipped join output does not establish that all eighteen pairs matched uniquely.",
+        "change": "Correct the sort caption, extend the equality line across the plotted data range, and report the matched pair count with checks for duplicates and unmatched names.",
+        "acceptance": "The saved grid caption agrees with the visible order. The equality line spans the data range, and the saved output confirms eighteen unique pairs. The scatter remains labeled as an implementation comparison, not validation."
+      }
+    ]
+  }
+}

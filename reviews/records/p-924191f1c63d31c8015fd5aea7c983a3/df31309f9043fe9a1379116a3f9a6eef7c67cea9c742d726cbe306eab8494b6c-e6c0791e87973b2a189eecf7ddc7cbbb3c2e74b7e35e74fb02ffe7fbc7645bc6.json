@@ -1,0 +1,60 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-924191f1c63d31c8015fd5aea7c983a3",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "df31309f9043fe9a1379116a3f9a6eef7c67cea9c742d726cbe306eab8494b6c",
+  "preview_sha256": "310cd7fcc7fa86007b7d2fae4ef12a75ed1b571e07e0e9b5cbf7c4f14ecda6f4",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved GPU run supports one-sample inference with downloaded assets and computed predictions, not paper-level performance. The input pair and detection overlay are visible. The thumbnail conveys the task, but its diameter labels are hard to read. The separate notebook size-overlay PNG was unavailable for inspection.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          10,
+          12,
+          14,
+          19,
+          20,
+          22,
+          24,
+          28,
+          31
+        ],
+        "evidence": "Download checks, a successful GPU exit and CSV excerpts support real inference rather than hardcoded results. The clipped logs do not show every prediction row. No CPU run or upstream comparison is supplied to verify the CPU and verbatim reuse claims.",
+        "change": "Attach a compact, unclipped run record and compare the embedded code with the pinned release. Demonstrate CPU execution or mark it untested.",
+        "acceptance": "A clean GPU run records asset versions, successful exit and every detection row with all six method outcomes. The upstream comparison identifies any adaptations, and CPU support is demonstrated or explicitly marked untested."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          20,
+          22,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "evidence": "The thumbnail identifies predictions and millimeters, but small blue labels overlap boxes or blend into foliage. The separate cell 26 PNG was not inspectable. The table compares six methods, but the failure legend omits the RANSAC no-fit case, and clipped bounds cannot establish plausibility or validate Fig. 9.",
+        "change": "Provide a decodable size overlay with high-contrast labels and apple IDs matching the table. Mark failed and bound-limited estimates explicitly. Describe the comparison as agreement or disagreement between methods, not as evidence of accuracy.",
+        "acceptance": "The overlay and thumbnail are readable at their intended sizes, and overlay IDs match the millimeter table. Failures are not displayed as diameters, bound-limited values are flagged, and Fig. 9 is not presented as validated by this sample."
+      }
+    ]
+  }
+}
