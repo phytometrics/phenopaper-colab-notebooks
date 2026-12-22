@@ -11691,53 +11691,6 @@
       }
     },
     {
-      "public_id": "p-ebae12f1eb1e37fc5316ed57eba1723e",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.18.34",
-        "model": "spark-local/GLM-5.3-Flash-EXL3",
-        "parameters": {
-          "variant": "high",
-          "reasoning_effort": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "Domain‐independent adaptive histogram‐based features for pomegranate fruit and leaf diseases classification",
-      "journal": "CAAI Transactions on Intelligence Technology",
-      "authors": [
-        "Mohanmuralidhar Prajwala",
-        "Prabhuswamy Prajwal Kumar",
-        "Shanubhog Maheshwarappa Gopinath",
-        "Palaiahnakote Shivakumara",
-        "Mahadevappa Basavanna",
-        "Daniel Lopresti"
-      ],
-      "doi": "10.1049/cit2.12390",
-      "compute": "CPU",
-      "validated_on": "2026-10-09",
-      "demonstration": "Executed the paper's feature-extraction subsection on all nine author test images (grey/B/G/R 256-bin histograms with full and half-split Chi-Square distances per Ap_Chi_ALLFeatures.py); the ANN/CNN classification stage is not reproduced (no weights in the repository).",
-      "semantic_tags": [
-        "modality:rgb",
-        "organ:fruit",
-        "organ:leaf",
-        "task:classification",
-        "task:stress_disease",
-        "trait:disease_symptoms"
-      ],
-      "preview": {
-        "alt": "Author test image dfs1.jpg (fruit-class1) with its computed normalized grey, B, G and R histograms (256 bins over [0,1])",
-        "caption": "Author test image dfs1.jpg (fruit-class1) with its computed normalized grey, B, G and R histograms (256 bins over [0,1])"
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-ebae12f1eb1e37fc5316ed57eba1723e/a8f70b8c1bc3ea20414e0d86013a2432dfd27a1fd55e7e9e100d50a2b34f8e7b-df8161b4525b3ce1977d299c5617310ffc0efb04642d2b07c3fcd9c1a3103756.json",
-        "notebook_sha256": "a8f70b8c1bc3ea20414e0d86013a2432dfd27a1fd55e7e9e100d50a2b34f8e7b",
-        "preview_sha256": "17600e9349bb8884b782512f3e4bae18224d22be481179238e06526aedab3d50"
-      }
-    },
-    {
       "public_id": "p-47e17b81a5372dfb828faa1ddedd4da1",
       "generation": {
         "harness": "OpenCode",
@@ -28999,6 +28952,55 @@
         "preview_sha256": "3dfe1e639908f9fae222c4a62559d735b23f485e182a56670393260f8fcc03da",
         "revision_notes": "archive/p-c9cf8016d89b7b8785af1c446d491bb5/README.md#revision-ec21c19e4e7f",
         "initial_notebook_path": "archive/p-c9cf8016d89b7b8785af1c446d491bb5/initial.ipynb"
+      }
+    },
+    {
+      "public_id": "p-ebae12f1eb1e37fc5316ed57eba1723e",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash-EXL3",
+        "parameters": {
+          "variant": "high",
+          "reasoning_effort": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Domain‐independent adaptive histogram‐based features for pomegranate fruit and leaf diseases classification",
+      "journal": "CAAI Transactions on Intelligence Technology",
+      "authors": [
+        "Mohanmuralidhar Prajwala",
+        "Prabhuswamy Prajwal Kumar",
+        "Shanubhog Maheshwarappa Gopinath",
+        "Palaiahnakote Shivakumara",
+        "Mahadevappa Basavanna",
+        "Daniel Lopresti"
+      ],
+      "doi": "10.1049/cit2.12390",
+      "compute": "CPU",
+      "validated_on": "2026-12-21",
+      "demonstration": "Executes the paper's feature-extraction subsection on the nine author test JPEGs (pinned commit 5530ba9): 256-bin histograms of OpenCV-weighted grey, R, G and B channels, grey-referenced Chi-Square distances (full and P1/P2 half-split) and peak values per Ap_Chi_ALLFeatures.py with three documented adaptations; the ANN/CNN stage stays out of scope. Values are an execution check of the adapted extractor only, not verified against any documented reference for these images.",
+      "semantic_tags": [
+        "modality:rgb",
+        "organ:fruit",
+        "organ:leaf",
+        "task:classification",
+        "task:stress_disease",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "Input image and grey, red, green and blue channel histograms by bin index.",
+        "caption": "Input image and grey, red, green and blue channel histograms by bin index."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-ebae12f1eb1e37fc5316ed57eba1723e/03f86159feebefc2936ac49e65cab038214ac75890e681e61445cdc032b98984-4b731184260ebf25deed0a90ca16137ade8a73aa36e64f18efd9444e50747845.json",
+        "notebook_sha256": "03f86159feebefc2936ac49e65cab038214ac75890e681e61445cdc032b98984",
+        "preview_sha256": "dc1b14dbc3955f668d1637aba16f899270262022493ae7a50181d2903333745d",
+        "revision_notes": "archive/p-ebae12f1eb1e37fc5316ed57eba1723e/README.md#revision-03f86159feeb",
+        "initial_notebook_path": "archive/p-ebae12f1eb1e37fc5316ed57eba1723e/initial.ipynb"
       }
     }
   ]

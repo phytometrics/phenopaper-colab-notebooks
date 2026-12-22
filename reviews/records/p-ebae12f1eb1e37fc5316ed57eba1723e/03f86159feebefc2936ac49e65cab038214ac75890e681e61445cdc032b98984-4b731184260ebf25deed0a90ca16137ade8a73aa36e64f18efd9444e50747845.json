@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ebae12f1eb1e37fc5316ed57eba1723e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "03f86159feebefc2936ac49e65cab038214ac75890e681e61445cdc032b98984",
+  "preview_sha256": "dc1b14dbc3955f668d1637aba16f899270262022493ae7a50181d2903333745d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "a8f70b8c1bc3ea20414e0d86013a2432dfd27a1fd55e7e9e100d50a2b34f8e7b",
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "execution_check",
+    "summary": "The fresh CPU run computes features from all nine pinned author test JPEGs. The input grid shows the full test set, the thumbnail correctly labels bin indices, and the bar chart caption warns that raw-count distances depend on pixel totals as well as histogram shape. The notebook correctly describes weighted greyscale and treats the workbook comparison as exploratory, not proof of feature parity. Classification training and performance are out of scope.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": []
+  }
+}
