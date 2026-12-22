@@ -149,6 +149,14 @@ findings, the one retry uses only the highest-priority half of the current
 findings (rounded up), taking critical before high and high before normal. Earlier and deferred items remain open for the full
 source audit. The round limit, execution and independent review still apply.
 
+When a patch and its corrective retry are rejected, the next local round
+uses the isolated OpenCode cell editor. A result explicitly reporting no safe
+automatic edit stops immediately. Syntax feedback includes only the affected
+cell and edited line number. The existing 20-version pilot accepts an explicit
+version for an older syntax rejection on a repair only when the prior executed
+draft and review still match and the repair contains only a screening checkpoint.
+All source, execution and independent review checks still apply.
+
 For earlier response-format failures, preview with
 `python3 tools/retry_local_stage.py` on DGX. With the revision worker drained,
 use `--enqueue VERSION ...` for up to five selected version hashes. This is

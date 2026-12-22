@@ -13,6 +13,17 @@ META = {"unresolved_findings":[0],"edited_cells":[0],"patch_protocol":2}
 
 
 class RevisionLoopTest(unittest.TestCase):
+    def test_failed_patch_switches_to_agent_without_skipping_checks(self):
+        edit = Mock(side_effect=[RevisionOutputError("patch rejected"), ({"cells":CELLS}, META)])
+        inspect = Mock(return_value=(SCOPE,[],[]))
+        loop.iterate(b"{}",FINDINGS,SCOPE,edit,inspect)
+        self.assertEqual([call.args[2] for call in edit.call_args_list],[False,True])
+        inspect.assert_called_once_with({"cells":CELLS},SCOPE,[0])
+        edit = Mock(side_effect=RevisionOutputError("GLM found no safe automatic edit; manual revision needed"))
+        with self.assertRaisesRegex(RevisionOutputError,"no safe"):
+            loop.iterate(b"{}",FINDINGS,SCOPE,edit,inspect)
+        self.assertEqual(edit.call_count,1)
+
     def test_scope_and_cited_code(self):
         checks = [{"finding":0,"cell":0,"quote":"Time in s"},
                   {"finding":1,"cell":-1,"quote":"small repository sample"}]

@@ -61,7 +61,10 @@ def iterate(working, findings, scope, edit, inspect, *, first_agent=False, progr
     changed = set(state.get("changed", []))
     scope = state.get("prior_scope", scope)
     for turn in range(state.get("turn", 0), 3):
-        direct = (first_agent and turn == 0) or turn == 2
+        # A rejected patch already consumed the corrective retry. Switch
+        # interfaces once instead of asking for the same patch again.
+        fallback = bool(history and history[-1].get("patch_rejected"))
+        direct = (first_agent and turn == 0) or turn == 2 or fallback
         if state.get("turn") == turn and "doc" in state:
             doc, meta = state["doc"], state["meta"]
         else:
@@ -70,7 +73,9 @@ def iterate(working, findings, scope, edit, inspect, *, first_agent=False, progr
             except model.RevisionOutputError as exc:
                 if turn == 2 or (history and "edit_error" in history[-1]):
                     raise
-                history.append({"edit_error": str(exc)[:200]})
+                if "no safe automatic edit" in str(exc):
+                    raise
+                history.append({"edit_error": str(exc)[:200], "patch_rejected": not direct})
                 continue
             changed.update(meta["edited_cells"])
             if progress:
