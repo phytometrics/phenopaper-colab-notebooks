@@ -1,0 +1,89 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-7a5704f55833f08e19e9f134202c93d5",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "50bdd4da5e5fe54962e6c6714cd4f94ed7222d31bed11c6b1b00abd3c212953b",
+  "preview_sha256": "10b43f249e468ac40d3fb8173959fc3f0d8bfa15936d2adddce4b8102695dc20",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "Saved Colab outputs support execution of the full tabular workflow, not merely a smoke test. Computed scores match the declared values, but the resampling scores are used for model selection and do not establish independent performance. The paper comparison remains unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          3,
+          7,
+          8,
+          10,
+          19,
+          20
+        ],
+        "evidence": "The attached histogram shows measured targets from the pinned input table before modeling exclusions, not CT inputs or annotations. The attached scatter compares measurements with predictions for the first split's test subset, not all accessions as claimed. Its representativeness is not established.",
+        "change": "Identify the histogram as a raw target preview and the scatter as an illustrative first seeded test split. Distinguish measured targets from model predictions and state which accessions each plot includes.",
+        "acceptance": "Captions identify the source table and plotted subsets, distinguish measurements from predictions, and do not call the first split representative without evidence."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          7,
+          8,
+          17,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The histogram has no axis labels and shows PercentKernel on a percentage scale despite the fraction description. The scatter uses generic score labels even though PercentKernel is rescaled to a fraction. The GitHub thumbnail meaningfully shows model size, train and test curves, and the stated paper reference.",
+        "change": "Label histogram counts and target scales, use target-specific units on both scatter axes, and label the thumbnail test curves as selection scores and the reference lines by their verified source.",
+        "acceptance": "Rendered plots label accession counts, breeding score scales, and kernel weight as percent or fraction as plotted. The thumbnail remains legible and distinguishes train scores, selection scores, and reference values."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          11,
+          12,
+          14,
+          16,
+          20,
+          22,
+          23
+        ],
+        "evidence": "The full run uses seeded accession splits, but screening and scaling use data outside each training split, and feature combinations are selected and reported on the same resamples. The final estimator is Lasso, not OLS. No predictive baseline is shown; the paper reference line is not one.",
+        "change": "Preserve the historical workflow as a reference and label its scores as selection scores. For an independent performance claim, fit preprocessing and feature selection inside training folds and compare against a training-mean baseline on untouched outer test folds.",
+        "acceptance": "Saved outputs distinguish historical replay from independent evaluation. Any independent claim includes outer split seeds and sizes, model and baseline R2 on the same test folds, and a summary of score variability."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          11,
+          12,
+          13,
+          14,
+          16,
+          22,
+          23
+        ],
+        "evidence": "The computed export matches the declared scores to three decimal places. No paper passages or pinned author outputs are supplied to verify the Section 2.6 procedure, the Section 3.5 and Figure 5 comparison, or the claimed OLS and Lasso discrepancy. Clipped candidate tables do not establish parity.",
+        "change": "Supply the relevant paper passages and pinned author code and outputs, and compare estimators, split counts, feature sets, and scores in an unclipped table. If those references remain unavailable, narrow the claim to an executed pipeline demonstration.",
+        "acceptance": "Reference evidence and complete candidate outputs support each claimed match, with discrepancies explained, or the scope and conclusions explicitly withdraw the unverified paper performance claim."
+      }
+    ]
+  }
+}

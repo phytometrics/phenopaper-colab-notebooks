@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-fa3906fba18509294e40956ca07453b8",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "b57a2f8a13eda47075f71d7142d62812278076d84fcc91f45eb4824844baf2c7",
+  "preview_sha256": "13bf22911c3f835774e33f920e05a8a6319aa58b9d54bbdc54ec76430bcd9d7e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real Octave inversion on five repository example leaves, not reproduction of published Vcmax performance. The advertised fallback has a stopping bug, and parameter units are absent from the results. The link to the paper's Methods and Method 3 remains unverified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          7,
+          8,
+          11,
+          12,
+          14
+        ],
+        "evidence": "The saved logs show verified downloads and a completed Octave run. The tree API helper does not catch rate limit HTTP errors as advertised. The fallback solver overwrites the previous objective before testing improvement, so it stops after its first accepted step.",
+        "change": "Handle retryable HTTP errors and test improvement before overwriting the objective. Alternatively, require the optim package and remove the fallback claim.",
+        "acceptance": "A fresh run identifies the solver used and regenerates the result files. A controlled rate limit test shows bounded retries. If retained, a forced fallback run shows that it can continue beyond one accepted step."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          8,
+          9,
+          10,
+          15,
+          16
+        ],
+        "evidence": "The input preview shows all five repository leaves. The thumbnail and attached fit distinguish measurements from model outputs, with no annotations presented as ground truth. The other fit PNG was saved but not attached after preflight and was not inspected. The paper's Methods were not supplied to support the FluoWat type attribution.",
+        "change": "Document the example spectra's acquisition provenance or describe them only as repository examples. Attach a safely decodable copy of the omitted fit if both saved comparison panels are to be reviewed.",
+        "acceptance": "The stated provenance is supported or narrowed to what the pinned repository establishes. The preview and fit views are identified as example data and are not presented as representative of the paper dataset."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          15,
+          16
+        ],
+        "evidence": "The thumbnail conveys the measured versus fitted comparison, and the spectral panels label wavelength and the transmittance transform. The fitted parameter table and CSV omit units even though the code defines them. The table does not mark the fixed parameters.",
+        "change": "Show verified parameter units and identify fixed quantities in the displayed table and CSV documentation. Define the RMSE normalization alongside the results.",
+        "acceptance": "The rendered results and export documentation identify the unit or dimensionless status of each parameter, distinguish fixed from fitted values, and explain what the reported RMSE measures."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          11,
+          12,
+          14,
+          16,
+          17
+        ],
+        "evidence": "This is deterministic per-leaf fitting, so a training split and random seed are not needed. The saved results report terminal normalized RMSE but no initial baseline, iteration counts, or convergence status. No paper passage was supplied to verify the Method 3 stage claim or the equivalence of the optical inputs and fitting setup.",
+        "change": "Supply the relevant Methods and Method 3 passages and map them to the pinned implementation, or narrow the claim to an execution check. Report initial and final fit error, actual iterations, and solver stopping status per leaf.",
+        "acceptance": "Candidate outputs document the baseline, fit settings, metric, iteration counts, and termination for each leaf. Any retained partial reproduction claim is supported by the cited paper passages, without implying held-out validation or Vcmax performance."
+      }
+    ]
+  }
+}

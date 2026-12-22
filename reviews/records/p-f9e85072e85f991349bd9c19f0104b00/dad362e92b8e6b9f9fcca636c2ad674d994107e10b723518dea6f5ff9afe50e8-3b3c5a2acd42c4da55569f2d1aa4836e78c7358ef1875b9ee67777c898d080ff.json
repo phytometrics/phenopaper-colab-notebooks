@@ -1,0 +1,92 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f9e85072e85f991349bd9c19f0104b00",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "dad362e92b8e6b9f9fcca636c2ad674d994107e10b723518dea6f5ff9afe50e8",
+  "preview_sha256": "49fd66f2a5b00c01c197593a0257ba67db2288fd5a81d7422329028f1ee6dcf1",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a computed Xu run on one test plant, not a dataset benchmark. The edge rates conflict with the counts, the self-check is clipped, and the comparison shows a different reference graph from the one scored. No paper passages were supplied to verify paper-specific claims.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          19,
+          20,
+          22,
+          25
+        ],
+        "evidence": "Both edge rates are reported as zero despite thirty-nine true-positive edges, thirty-five false positives and thirty-six false negatives. The clipped self-check does not establish the claimed perfect node and edge scores.",
+        "change": "Check the author metric definitions, explain or correct the edge rates, and print and assert the expected self-check results.",
+        "acceptance": "A clean run shows the complete self-check and edge rates consistent with the displayed counts under documented definitions."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          8,
+          10,
+          11,
+          12,
+          14
+        ],
+        "evidence": "A server that ignores a range request can send the full archive into memory. Member failures after directory parsing bypass the fallback. Selection can silently fall back to a plant without manual measurements, and column names alone do not prove usable reference values.",
+        "change": "Validate range responses before reading their bodies, route member failures to the streamed fallback, and require a test plant with usable manual references.",
+        "acceptance": "The selective and fallback paths are tested, and the run confirms test membership and reports nonmissing reference counts for each trait."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          6,
+          17,
+          18,
+          19,
+          20,
+          25
+        ],
+        "evidence": "The pinned source download does not include the cited configuration. Neither the effective matching threshold nor the claimed paper worked example is independently verifiable from the supplied evidence.",
+        "change": "Verify the copied settings against the pinned configuration, report the effective threshold, and cite the relevant paper section or remove the worked-example claim.",
+        "acceptance": "The run identifies the settings actually used and distinguishes verified release behavior from paper claims."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          20,
+          23,
+          24
+        ],
+        "evidence": "The attached comparison uses the full reference with one hundred eighty-five nodes beside the processed prediction, while scoring uses a reference with seventy-six nodes. Both skeletons are difficult to see against the cloud.",
+        "change": "Plot the exact graphs used for scoring with shared limits and viewpoint, stronger contrast, and clear stage labels. Label the full reference separately if retained.",
+        "acceptance": "An attached render shows legible skeletons on matched axes and identifies graph stages and counts that agree with the evaluation."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          16,
+          20,
+          22
+        ],
+        "evidence": "The thumbnail colors the reference panel by semantic class rather than grey as described, and it lacks a class legend. The metric display omits Chamfer and trait MAE units and does not explain the missing leaf-angle error.",
+        "change": "Align the thumbnail with its caption, add a semantic legend, label verified metric units, and mark leaf-angle error as unavailable because no measurements matched.",
+        "acceptance": "The thumbnail and caption agree, colors and units are interpretable, and the table distinguishes unavailable error from zero error."
+      }
+    ]
+  }
+}

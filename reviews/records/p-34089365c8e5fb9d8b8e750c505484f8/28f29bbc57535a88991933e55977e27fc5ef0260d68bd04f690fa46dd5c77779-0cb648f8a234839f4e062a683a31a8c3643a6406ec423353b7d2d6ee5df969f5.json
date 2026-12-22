@@ -1,0 +1,63 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-34089365c8e5fb9d8b8e750c505484f8",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "28f29bbc57535a88991933e55977e27fc5ef0260d68bd04f690fa46dd5c77779",
+  "preview_sha256": "269a7c5a63852f3d39b423b0571d0c46c9542255fab6c405ba28646916ef3917",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support an end-to-end run of one fixed cross-validation iteration, not reproduction of the paper's ten-iteration performance. The time axes are inconsistent, validation alignment is not demonstrated, and the reported MSE advantage is unsupported.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          7,
+          8
+        ],
+        "evidence": "The attached preview shows author-sourced BLUP inputs, not annotations or predictions. The code selects the first three genotypes and two traits by column order and name, which does not establish representativeness.",
+        "change": "Label the curves as illustrative examples and disclose the selection rule, or use a documented sampling rule that supports the representativeness claim.",
+        "acceptance": "The saved preview and caption identify the inputs, explain how examples were selected, and make no unsupported claim about panel coverage."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          8,
+          15,
+          16,
+          18
+        ],
+        "evidence": "The attached results thumbnail shows dynamicGP ending near 25 while the baseline extends to 47 on an axis labeled as both days after sowing and an index. The shaded bands are unlabeled. The saved cell 18 PNG was present but not attached after image preflight and was not inspected.",
+        "change": "Map each method to verified observed days or a shared timepoint index. Label the bands as across-trait standard deviations and regenerate the saved figure and thumbnail.",
+        "acceptance": "Decodable figure and thumbnail show comparable timepoints on one clearly labeled axis, distinguish each method, and explain what the shading represents."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          10,
+          12,
+          14,
+          15,
+          16,
+          19
+        ],
+        "evidence": "The fixed author split and first-timepoint baseline are documented, but validation correlations use positional pairing without shown ID checks. The summary counts rows, not matched finite scores. Only baseline MSE is reported, yet cell 19 claims lower dynamicGP MSE. The cited paper passages were not supplied.",
+        "change": "Assert split disjointness and align validation inputs, targets, and predictions by genotype ID. Compare finite Pearson correlations on matched trait and timepoint keys, disclose measured-state inputs and initialization handling, and remove the unsupported MSE claim.",
+        "acceptance": "Fresh saved outputs show split and alignment checks, matched score counts, initialization handling, and the baseline comparison for the fixed iteration without claiming paper-level performance or an unmeasured MSE advantage."
+      }
+    ]
+  }
+}

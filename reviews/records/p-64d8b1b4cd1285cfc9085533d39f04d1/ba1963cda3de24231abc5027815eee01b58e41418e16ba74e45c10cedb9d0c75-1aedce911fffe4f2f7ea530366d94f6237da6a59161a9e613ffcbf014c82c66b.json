@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-64d8b1b4cd1285cfc9085533d39f04d1",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ba1963cda3de24231abc5027815eee01b58e41418e16ba74e45c10cedb9d0c75",
+  "preview_sha256": "1d7201e39e90b821ca6a29426d5d0555eba1370ad8ffd51f275b189af2bd9587",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook reports computed validation scores for one of fifteen sensor and leaf combinations. The scores match the declared targets at the stated precision, but the paper passages are unavailable. Preprocessing, figure labeling, and dataset verification need revision. This does not establish paper-wide performance.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          8,
+          12
+        ],
+        "evidence": "Saved outputs report a pinned checkout, data loading, and computed metrics. Cell 6 checks the committed blob identity and local file size, but does not hash the actual bytes it loads. Pickle deserialization can execute code.",
+        "change": "Verify the exact downloaded data bytes against a trusted digest and use a non-executable data format for the public notebook.",
+        "acceptance": "A fresh CPU run verifies the artifact it reads, loads the expected dataset without deserializing a pickle, and computes and exports the validation table."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          10,
+          13,
+          14
+        ],
+        "evidence": "The supplied thumbnail shows measured values versus predictions. The attached cell 14 PNG is identified as author-repository reference material, not notebook output. Cell 10 has a text figure representation in the supplied record, so the thumbnail cannot be verified against its inline render.",
+        "change": "Attach the rendered cell 10 plot and identify it as the thumbnail source. Cite the paper figure locator if claiming the repository PNG was published in the paper.",
+        "acceptance": "The inline render and thumbnail can be matched, measured targets and model predictions are distinguished, and the reference figure has verifiable provenance or is described only as repository material."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          9,
+          10,
+          12,
+          13,
+          14
+        ],
+        "evidence": "The thumbnail has a meaningful title and axis units, but no legend identifies the point colors or dashed line. The reference panels lack sensor labels and swap the measured and predicted axes relative to the thumbnail. Cell 10 prints aggregate scores beside a plot described as one split.",
+        "change": "Label point groups, the identity line, and reference panels. Explain the reversed axis orientation and state whether each displayed score describes the plotted split or repeated validation.",
+        "acceptance": "Readers can identify the plotted split, point groups, units, and matching reference panel, and can distinguish single-split results from repeated-validation summaries."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          8,
+          9,
+          10,
+          11,
+          12,
+          15
+        ],
+        "evidence": "Cell 8 fits the scaler before splitting. Cell 12 reports leaf-mean metrics but neither verifies the effective repeat count, seed, and group separation nor reports a baseline. No paper passage confirms protocol parity. Cell 15 says nine combinations were omitted, but fourteen were omitted.",
+        "change": "Fit preprocessing within each training split. Log effective split settings and group overlap checks. Report a same-split training-mean baseline or explain its exclusion. Separate author-code parity from paper verification and correct the scope count.",
+        "acceptance": "Outputs show two hundred seeded splits with no leaf overlap, fold-local preprocessing, and leaf-mean validation metrics with a baseline or explicit omission rationale. The comparison cites supplied paper evidence or remains explicitly unverified."
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-922683b82a1bc389b720ed916b63b03e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "6e2e9ba66664e6d9006aafc36637183191d582d46d81327a57f566ae588b1b04",
+  "preview_sha256": "3c57deda2aa670c040ff3a8d90889ff85fcb0e33901becdf2f2746cf68ebf2d1",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved run supports a single-example execution check with computed results, not paper performance. Exact agreement with the pinned author code is unverified. The SIF plot clips all five negative estimates near 760 nm, and the saved QE-Pro result PNG was not attached for review.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          6,
+          9,
+          10,
+          12,
+          16
+        ],
+        "evidence": "The saved log and CSV table support execution on the bundled sample. The notebook embeds R functions but neither fetches nor compares the pinned processing.R. The notebook cites Sections 2.2 and 2.3, but no paper passages were supplied to verify that mapping.",
+        "change": "Fetch the pinned author script and run its functions directly, or show a source diff and label all adaptations. Provide the cited paper passages if retaining the section mapping.",
+        "acceptance": "A clean run shows which upstream functions and fit backend were used, produces the result table from the pinned inputs, and verifies or narrows the paper mapping."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          8,
+          10,
+          13,
+          14
+        ],
+        "evidence": "The attachments show the raw QE-Pro input, a QE-style GitHub thumbnail, and the processed HR2000+ output. The saved QE-Pro PNG in cell 14 was not attached after image preflight. The thumbnail does not verify that output, and none of these figures is a ground-truth annotation.",
+        "change": "Re-export and attach the cell 14 QE-Pro PNG in a decodable form. Caption the figures as raw input or derived output, and state how the thumbnail was generated.",
+        "acceptance": "The QE-Pro result is inspectable as a saved output from the bundled sample, provenance and figure roles are clear, and the single pair is not presented as representative of field performance."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "evidence": "The thumbnail and plotting code use a SIF axis starting at zero, hiding all five negative estimates reported near 760 nm. The HR2000+ plot also clips edge excursions. The captions do not explain why the cosine-corrector channel labeled irradiance is reported per steradian.",
+        "change": "Use SIF limits that include the negative estimates, mark zero and the reporting wavelength, and regenerate the thumbnail. Disclose HR2000+ clipping or show the full range. Define the angular normalization and units. Do not attribute the QE-only SIF spread to the time offset between instruments.",
+        "acceptance": "The saved plot and thumbnail show the negative estimates at the reporting wavelength and agree with the table. HR2000+ clipping is visible or disclosed, channel units are defined, and the text distinguishes the time offset from variation among QE-Pro replicates."
+      }
+    ]
+  }
+}

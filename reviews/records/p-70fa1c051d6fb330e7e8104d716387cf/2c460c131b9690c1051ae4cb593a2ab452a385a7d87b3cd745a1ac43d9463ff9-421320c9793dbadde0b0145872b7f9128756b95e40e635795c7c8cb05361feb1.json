@@ -1,0 +1,84 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-70fa1c051d6fb330e7e8104d716387cf",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2c460c131b9690c1051ae4cb593a2ab452a385a7d87b3cd745a1ac43d9463ff9",
+  "preview_sha256": "6c5b27a1cca931e7f56589ad4d59360441342e38fc549f15388882d1daef5560",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs show example workbook parsing and matching location keys in order. They do not establish cell-by-cell export reproduction: the two matching trait columns were populated from the reference, three traits were not compared, and the schemas differ. No paper section evidence was supplied. This is not a performance reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          14,
+          15,
+          16,
+          18,
+          19,
+          20,
+          24,
+          25
+        ],
+        "evidence": "The code constructs a real table, but fills the two scored trait columns from the workbook used to score them. It checks location keys, not all passport cells, headers, or column order. It writes a verification CSV, not a recreated export workbook.",
+        "change": "Use independently supplied observation records and keep the reference workbook out of export generation. Compare the full schema and cells against a version-matched reference, or narrow the claim to the checks actually performed.",
+        "acceptance": "Saved outputs show independent export generation and explicit results for headers, order, passport data, traits, and any exclusions. If retaining a workbook export claim, write and reopen the workbook. Otherwise describe the result as a limited table check, not a verified round trip."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          6,
+          7,
+          13,
+          15,
+          25
+        ],
+        "evidence": "Saved size and checksum checks support file identity, but the code can reuse cached files, so the log does not establish a fresh download. No paper passages or pinned Java excerpts were supplied to verify the claimed correspondence.",
+        "change": "Save a clean CPU run that logs fresh downloads and include locatable source excerpts for the import and export behavior claimed. Provide paper passages with section labels for claims attributed to the paper.",
+        "acceptance": "A fresh run logs both downloads and successful checks. Each behavior attributed to the source or paper has a supplied locator and supporting excerpt, or is explicitly identified as unverified."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          11,
+          12,
+          21,
+          22
+        ],
+        "evidence": "The visible input chart is notebook-generated and summarizes descriptor types, not annotations or predictions. The visible GitHub thumbnail shows the reference comparison. The separately saved comparison PNG was present but omitted after preflight could not safely decode it, so its rendering was not inspected.",
+        "change": "Re-save the comparison figure as a decodable PNG and attach it with its cell and output identifier. Label its data source and role separately from the input chart and thumbnail.",
+        "acceptance": "The attached PNG decodes, matches the identified cell output, and clearly distinguishes workbook inputs from the reference-derived comparison."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          12,
+          18,
+          20,
+          21,
+          22,
+          24
+        ],
+        "evidence": "The input chart labels descriptor counts, and the thumbnail labels the agreement fraction. But the thumbnail shows full agreement for the two reference-fed traits and omits the three untested traits, making a circular comparison look like independent validation.",
+        "change": "Show which traits were tested and which were not, give the denominator and comparison source, and use a thumbnail that reflects the verified scope, such as the input descriptor chart.",
+        "acceptance": "The figure, caption, and thumbnail make coverage and reference reuse clear. Any agreement shown as validation comes from independently generated values, and untested traits are labeled as not compared."
+      }
+    ]
+  }
+}
