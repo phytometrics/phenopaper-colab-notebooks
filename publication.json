@@ -29149,6 +29149,39 @@
         "revision_notes": "archive/p-6c7167b20615d4d62851a77cea1d6a8b/README.md#revision-150f59a86867",
         "initial_notebook_path": "archive/p-6c7167b20615d4d62851a77cea1d6a8b/initial.ipynb"
       }
+    },
+    {
+      "public_id": "p-c61e788dd22e93d8d1ccae82897f3e45",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Modeling the consequences of heterogeneity in microbial population dynamics",
+      "journal": "bioRxiv",
+      "authors": [
+        "Herrmann, H.",
+        "Lawless, C."
+      ],
+      "doi": "10.1101/124412",
+      "compute": "CPU",
+      "validated_on": "2026-12-22",
+      "demonstration": "Single-strain (HIS3) population-simulation reproduction of the author's detstocgrowth R workflow at pinned commit be11f0ca on Colab CPU; Monte-Carlo iterations reduced (documented) and results are qualitative, not verification of the dissertation's dataset-level figures.",
+      "semantic_tags": [
+        "modality:microscopy",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "Simulated HIS3 population growth (log scale) over 100 Monte-Carlo runs at inoculum N=1000, colored by growth rate; break points from bcp change-point detection with segmented piecewise fits",
+        "caption": "Simulated HIS3 population growth (log scale) over 100 Monte-Carlo runs at inoculum N=1000, colored by growth rate; break points from bcp change-point detection with segmented piecewise fits"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
