@@ -29181,7 +29181,12 @@
         "caption": "Simulated HIS3 population growth (log scale) over 100 Monte-Carlo runs at inoculum N=1000, colored by growth rate; break points from bcp change-point detection with segmented piecewise fits"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-c61e788dd22e93d8d1ccae82897f3e45/29d12a35e8462fb86d0f8e27452d86199a99e92cba2b35ad872f0a357636793f-39064b0df55536799efabc6c204c14175381152d9511038de03474094e20295e.json",
+        "notebook_sha256": "29d12a35e8462fb86d0f8e27452d86199a99e92cba2b35ad872f0a357636793f",
+        "preview_sha256": "66894731b412cb2297210d9d1c105c7af9f73d5a88307781972ed8acf234f180"
+      }
     },
     {
       "public_id": "p-5c336db778ad42afdfe37a2b8e5d3990",
@@ -29215,7 +29220,12 @@
         "caption": "Test 1 (laboratory): relative root mean diameter by acquisition method (flatbed scanner = 1), computed by the deposited authors' R script; the time-lapse camera overestimates diameter."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-5c336db778ad42afdfe37a2b8e5d3990/ed47d80c977c6d0e5e59dca0ebcc3e2c3a6a6a37c7545e2ee95137f8e4bb5d79-cb78e95af6aa93b50f8f4f1e17091f7a5a95029b7ad360c00326dbd4b8f7300c.json",
+        "notebook_sha256": "ed47d80c977c6d0e5e59dca0ebcc3e2c3a6a6a37c7545e2ee95137f8e4bb5d79",
+        "preview_sha256": "f8a40fa37a55df99febf0974ccc7d7a6210767048ee25526f8a890ddeacc169a"
+      }
     },
     {
       "public_id": "p-7a94cfb889544659c1b0575c62fb2045",
@@ -29247,7 +29257,12 @@
         "caption": "Held-out assignment probability to the first ploidy class from the trained LDA (documented 100/100 known-ploidy split), grouped by true ploidy in the simulated gbs2ploidy example dataset"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-7a94cfb889544659c1b0575c62fb2045/8e4b8c77ad2ed83f1f09181478bc6dfc33926b5acd0fa2ad3e289a4402fc925a-0a978bdfbf13ae97e0f9ea198ba20eec119c098bdf84cc77c5f82a9735d749ae.json",
+        "notebook_sha256": "8e4b8c77ad2ed83f1f09181478bc6dfc33926b5acd0fa2ad3e289a4402fc925a",
+        "preview_sha256": "8d012db9e5415b1a82c752228eb3863c2c205ced8bdd0576a25c9dcd18291808"
+      }
     },
     {
       "public_id": "p-c0602b038a00f4c332cdbe4709c932e0",

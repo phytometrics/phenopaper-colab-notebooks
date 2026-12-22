@@ -1,0 +1,96 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c61e788dd22e93d8d1ccae82897f3e45",
+  "source_commit": "e0628100f3e01f21ecd2b41d17ccc2e63f7714a8",
+  "notebook_sha256": "29d12a35e8462fb86d0f8e27452d86199a99e92cba2b35ad872f0a357636793f",
+  "preview_sha256": "66894731b412cb2297210d9d1c105c7af9f73d5a88307781972ed8acf234f180",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a reduced HIS3 simulation run, but do not establish fidelity to the pinned author workflow. The dominance plot omits an inoculum, the lag endpoint is mislabeled, and the interpretation overstates what the simulations show. This is not a performance reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          6,
+          7,
+          8,
+          10,
+          22
+        ],
+        "evidence": "The notebook contains real R calls and computed outputs, but the clone log is absent and the install log is clipped. The driver is outside the sparse checkout. The supplied record does not show the pinned driver blocks or confirm that every scientific source replacement applied.",
+        "change": "Provide the commit and patch checks and the relevant pinned driver excerpts or an auditable diff. Distinguish functions called unchanged from patched functions and the notebook's own mean and variance loop.",
+        "acceptance": "The candidate shows the checked-out commit and successful source edits, and maps each in-scope simulation to the pinned driver with substantive deviations disclosed."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          17,
+          18
+        ],
+        "evidence": "The attached dominance plot lists six inocula in the legend, but the code draws and reports only five column pairs. The ten-thousand-cell inoculum is computed but not shown.",
+        "change": "Derive the plotted and reported series from the inoculum list and identify each series in both panels.",
+        "acceptance": "The saved figure and endpoint output show one correctly labeled series or value pair for every declared inoculum."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          16,
+          20,
+          22
+        ],
+        "evidence": "The thumbnail depicts simulated population growth but does not explain the orange traces or vertical markers, and its broad log scale compresses the curves. Cells sixteen, twenty, and twenty-two report saved PNGs, but their output PNGs were not attached for inspection.",
+        "change": "Caption the thumbnail with the strain, inoculum, log scale, and verified mark meanings. Use limits that make the simulated trajectories readable and supply safely decodable copies of the saved analysis figures.",
+        "acceptance": "The thumbnail explains what is simulated and what the marks encode. The analysis figures can be inspected for readable units, legends, and agreement with the reported outputs."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          15,
+          16,
+          18,
+          19,
+          20,
+          21,
+          22,
+          24,
+          25
+        ],
+        "evidence": "Only fifteen of one hundred runs produced segmented fits. The lag grid ends at nine thousand eight hundred fifty, not ten thousand, and its reported final lag is longer than its first. The final sampled mean rate is farther from the lineage reference than the first. Dominance has no explicit seed.",
+        "change": "Seed dominance, label endpoints from the actual grids, report fit counts, and separate segmented slopes from fallback slopes or label the pooled estimator explicitly. Describe the observed trends without asserting lag shortening or rate convergence.",
+        "acceptance": "Saved outputs and CSV agree on actual inocula, iteration counts, estimator definitions, and fit success. Conclusions describe the reduced HIS3 run and use the bundled lineage mean as a reference, not ground truth."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          13,
+          15,
+          17,
+          19,
+          21,
+          25
+        ],
+        "evidence": "No paper passages or section locators were supplied. The notebook's Figure 7, Figure 8, and Figure 9 labels do not establish correspondence, and the saved paired test concerns only successful simulated fits, not dissertation-level evidence.",
+        "change": "Remove unsupported paper comparisons and exact-method claims, or support retained comparisons with the relevant public paper passages and section labels. Frame the paired test as conditional on successful simulated fits.",
+        "acceptance": "All retained paper comparisons are traceable and supported. Otherwise, the notebook makes only qualitative claims supported by its own outputs, with no requirement for a training split or full replication."
+      }
+    ]
+  }
+}
