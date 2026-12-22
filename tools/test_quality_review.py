@@ -299,6 +299,22 @@ class IndependentQualityTest(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(model.RevisionOutputError):
                 model.revision_json(text)
 
+    def test_truncated_patch_focuses_current_feedback_and_preserves_indexes(self):
+        from unittest.mock import Mock
+        findings = [dict(result(True)["findings"][0], priority=p, label=i)
+                    for i,p in enumerate(["high","normal","high","normal","high"])]
+        generate = Mock(side_effect=[model.RevisionTruncated("limit"),
+            {"edits":[{"cell":1,"old":"print(1)","new":"print(2)"}],"unresolved":[1]}])
+        focus = Mock(return_value="smaller packet")
+        check = Mock()
+        _, meta = quality.propose_revision(nb(), findings, "full", generate,
+            current_from=1, focused_prompt=focus, check_candidate=check)
+        focus.assert_called_once_with([findings[2], findings[4]])
+        self.assertTrue(generate.call_args.args[0].startswith("smaller packet"))
+        self.assertEqual(meta["unresolved_findings"], [0,1,3,4])
+        check.assert_called_once()
+        self.assertEqual(generate.call_count, 2)
+
     def test_revision_retries_only_a_recoverable_patch_once(self):
         from unittest.mock import Mock
         outcome = {"edits": [{"cell": 1, "old": "print(1)", "new": "print(2)"}], "unresolved": []}

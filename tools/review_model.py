@@ -30,6 +30,10 @@ class RevisionOutputError(ValueError):
     """A completed or token-capped local request that warrants one correction."""
 
 
+class RevisionTruncated(RevisionOutputError):
+    """The model reported finish_reason=length."""
+
+
 class RevisionUnavailable(ValueError):
     """Transport/provider failure. Never immediately resend the same request."""
 
@@ -214,7 +218,7 @@ def complete_glm(model, prompt):
     print(f"GLM completion: finish={finish} completion_tokens={tokens if type(tokens) is int else 'unknown'}",
           file=sys.stderr, flush=True)
     if reason == "length":
-        raise RevisionOutputError("GLM reached the output token limit")
+        raise RevisionTruncated("GLM reached the output token limit")
     if reason != "stop":
         raise RevisionOutputError("GLM returned no usable patch (" + finish + ")")
     if not isinstance(content, str) or not content.strip():
