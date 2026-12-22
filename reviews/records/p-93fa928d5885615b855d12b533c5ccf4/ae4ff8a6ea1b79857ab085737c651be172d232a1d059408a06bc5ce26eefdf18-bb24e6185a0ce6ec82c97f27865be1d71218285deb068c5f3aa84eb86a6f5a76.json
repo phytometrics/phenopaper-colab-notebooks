@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-93fa928d5885615b855d12b533c5ccf4",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ae4ff8a6ea1b79857ab085737c651be172d232a1d059408a06bc5ce26eefdf18",
+  "preview_sha256": "7a1b28a75d90d8e3028fddcdc7b3bad381cc4f6ced79f592a8fc4ef84a792152",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support an adapted Colab run on deposited spectra, not a reproduction of Table 4 performance. The notebook computes its test accuracy from predictions, but the class labels and published split are unverified, and the SPA stage retains its entire candidate pool. The supplied thumbnail shows a confusion matrix; the standalone cell 28 PNG was not inspected.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          14,
+          16,
+          18,
+          22
+        ],
+        "evidence": "The raw spectra preview discloses that it uses the first twenty rows per assigned class, but it does not identify the class colors. The spectral plots label wavelength in nanometers without marking the plotted coordinates as estimates from a linear grid.",
+        "change": "Add a class legend that identifies the labels as provisional until verified. Use calibrated wavelengths if available; otherwise label the axis as estimated or use band indices.",
+        "acceptance": "Updated plots identify the raw preview groups, disclose how rows were selected, and distinguish calibrated wavelengths from estimated coordinates or band indices."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          14,
+          19,
+          20,
+          27,
+          28
+        ],
+        "evidence": "The workbook loader finds no label column and assigns classes by row blocks. Cell 20 generates a split from standardized derivative spectra; matching the reported test size does not establish identical test membership. No paper passage or split manifest was supplied to verify the Table 4 comparison.",
+        "change": "Verify class labels and sheet row alignment from the deposited materials. Supply the cited split evidence and row indices, or describe the split as independently generated and Table 4 as a contextual reference.",
+        "acceptance": "Candidate outputs establish label provenance and disjoint train and test membership. Any claim of using the paper's exact test set is backed by matching row identifiers."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          12,
+          21,
+          22,
+          23,
+          24,
+          26,
+          28
+        ],
+        "evidence": "The seeded five hundred iteration search updates weights without using model error at that step and changes folds between candidates. SPA minimizes residual norms despite claiming nonredundant selection and retains all two hundred candidates, versus the notebook's reported seventy for Table 4. The clipped author code does not establish parity.",
+        "change": "Check both selectors against the relevant author routines, use fixed folds for comparable candidate scores, and correct or explicitly rename divergent steps. Report a majority baseline and a tuned full-band SVM on the same split.",
+        "acceptance": "A rerun reports seeds, attempted and scored iterations, fold settings, candidate and selected band counts, and held-out metrics for the adapted pipeline and both baselines. It does not claim SPA reduced the pool if every candidate survives."
+      }
+    ]
+  }
+}

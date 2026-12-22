@@ -1,0 +1,78 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-afc9a52f508f9e671d1286f1768c4f20",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "309ca37dea81a6fdc29540d57bc34ce6c668e6fa6690a09cc7e7a37b70c986ca",
+  "preview_sha256": "0714ad60145335714cbe596c71ff4bd544902c9cd886097a3b814b478f219da0",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes canopy heights from a reduced soybean dataset and does not claim field-scale performance. The saved plant-height map is blank, the time plot distorts scan intervals, and the available evidence does not establish fidelity to the paper or original CAHST.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          4,
+          8
+        ],
+        "evidence": "The code computes heights from scan files rather than hardcoding results, but the saved log does not establish a fresh download. Cell 4 prints the digest and member list without checking them against expected values. Cell 8 labels mean sphere distance as RMSE.",
+        "change": "Check the archive against a pinned digest and expected members before extraction, or correct the verification claim. Compute true RMSE or relabel the registration metric.",
+        "acceptance": "A clean CPU Run All log shows a fresh download, the checks actually performed, correctly labeled registration residuals, and the complete generated ROI table."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          10,
+          14,
+          17,
+          18,
+          23
+        ],
+        "evidence": "The median window is forty-three pixels, not the documented forty-one. ROI percentiles use thresholded plant points, though cell 17 says every ROI point is used. No independent excerpt from Methods: Data processing and data analysis or matched CAHST output was supplied.",
+        "change": "Reconcile the filter size, eligible points, and percentile convention with the cited Methods and manual, or label them as adaptations. Check matched ROIs against CAHST if claiming equivalence.",
+        "acceptance": "The code, prose, and complete saved diagnostics agree. Method choices are supported by cited excerpts or disclosed as adaptations, and any equivalence claim has a matched reference comparison."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          12,
+          16,
+          22
+        ],
+        "evidence": "The thumbnail distinguishes the soil-scan input from the derived soil map. The red ROI boxes are analysis annotations, not ground truth or predictions. The attached final-scan map is blank: taking maxima into a grid initialized with NaN leaves the cells NaN.",
+        "change": "Aggregate maxima with an initializer that preserves finite heights, then mask empty pixels. Label the scan and derived output, and explain why the final scan is shown.",
+        "acceptance": "An attached, decodable final-scan PNG shows finite canopy heights, and a saved diagnostic confirms populated pixels agree with direct maxima over their contributing points."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          12,
+          16,
+          19,
+          20,
+          22
+        ],
+        "evidence": "The two ROI series have a legend and metre units, but categorical dates give the long June-to-July gap the same width as one-day gaps. The rate uses a fixed day count. The ROI map lacks a height color key, and the thumbnail shows soil processing but not the canopy result.",
+        "change": "Plot actual dates on a time axis and derive elapsed days from the plotted endpoints. Add height color keys in metres and use a representative canopy output or compact pipeline comparison as the thumbnail.",
+        "acceptance": "Regenerated plots show proportional date spacing, an endpoint-derived rate, and interpretable height scales. The thumbnail conveys the canopy-height result and distinguishes inputs from derived outputs."
+      }
+    ]
+  }
+}

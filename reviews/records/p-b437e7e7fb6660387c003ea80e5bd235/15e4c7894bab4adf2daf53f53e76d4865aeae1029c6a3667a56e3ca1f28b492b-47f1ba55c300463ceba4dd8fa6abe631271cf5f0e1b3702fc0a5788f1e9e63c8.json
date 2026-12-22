@@ -1,0 +1,40 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b437e7e7fb6660387c003ea80e5bd235",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "15e4c7894bab4adf2daf53f53e76d4865aeae1029c6a3667a56e3ca1f28b492b",
+  "preview_sha256": "4ab74e17ac73bde5bb11ca26f752a28a97d54b03ae40cb10b912b931d72780ee",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU sample run of the pinned fitter, not a reproduction of paper performance. A visible Rd25 difference exceeds the advertised relative agreement, and the clipped table cannot establish agreement for all 18 leaves. The attached thumbnail is interpretable. The saved plot PNG was omitted after preflight and was not inspected.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          11,
+          12,
+          14,
+          15,
+          18
+        ],
+        "evidence": "The notebook documents a fixed seed and up to 50 optimizer starts per leaf. The shipped workbook is a same-input reference, not a held-out test. In cell 15, the visible N22-1S-9 Rd25 values differ by roughly six ten-thousandths relative, above the advertised one ten-thousandth. The rest of the table is clipped, and equal row counts do not verify matching leaf IDs.",
+        "change": "Check for unique, matching leaf IDs and finite values. Report the maximum absolute relative error for each claimed metric and identify the worst leaf, with an explicit rule for zero references. Revise the published claim to match the measured errors or meet a stated tolerance.",
+        "acceptance": "Saved outputs confirm all 18 leaf IDs match one to one and show unclipped error summaries for Amax, theta, Rd25, and R-squared. Each summary supports the revised claim, which remains limited to agreement with the shipped sample reference."
+      }
+    ]
+  }
+}

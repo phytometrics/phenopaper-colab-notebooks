@@ -1,0 +1,67 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ac414e4ecdfa36a5ca662778c487df9d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "0c3ef93a5ac8f964d5be708df1b9d18a8195c82c6b2d929ee3fdb905e7f94421",
+  "preview_sha256": "21264b864e76550210ab403b5390b61127b7366ef745d70a0e9aa3bb54d8dbe5",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a computed one-plot demonstration, not paper-level reproduction. The join reports ten point five percent C3 cover and no exact C4 matches, but only eight of sixteen species matched. Supplementary File 1 was unavailable for comparison, and the saved notebook PNG was omitted from review.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          5,
+          7,
+          9,
+          10,
+          11,
+          12,
+          15
+        ],
+        "evidence": "The notebook contains download and analysis code, and saved outputs show a result computed from live plot data and a workbook. Supplementary File 1 was not supplied, and the clipped merge log does not establish exact column selection or join integrity. The workbook hash is printed, not checked against a trusted reference.",
+        "change": "Supply the cited Supplementary File 1 passages and workbook version evidence. Preserve the plot visit inputs or record their snapshot, and print the exact join columns, key multiplicity, and cover excluded by the join.",
+        "acceptance": "A clean run with identified inputs reproduces the reported value, documents all departures from Supplementary File 1, and accounts for unmatched records without double counting cover."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          13,
+          14
+        ],
+        "evidence": "The GitHub thumbnail shows a one-plot result chart, not an input image, annotation, or prediction. The generated PNG was present as a saved notebook output but omitted from the attachments after preflight could not safely decode it. Its rendered content was not inspected.",
+        "change": "Attach a safely decodable export of the generated chart and identify how the GitHub thumbnail was derived from it.",
+        "acceptance": "The attached chart is visibly traceable to the computed CSV and shows the same plot visit and result as the notebook output."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          11,
+          13,
+          14,
+          15
+        ],
+        "evidence": "The thumbnail shows only a C3 bar. The axis implies a denominator of roughly one thousand ten point intercepts, while the fetch reports one thousand seventy-one rows and the cover calculation defaults to PFC. The absent C4 bar does not establish plot-wide absence because half the species did not match.",
+        "change": "Label the measure as summed species percent cover and explain the PFC denominator. Distinguish no exact C4 matches from confirmed zero, report unmatched and excluded cover, and regenerate the thumbnail with all labels in frame.",
+        "acceptance": "The chart and thumbnail identify the plot visit, explain the cover units and matching limits, and present C3 and C4 status without implying that unmatched species were classified."
+      }
+    ]
+  }
+}

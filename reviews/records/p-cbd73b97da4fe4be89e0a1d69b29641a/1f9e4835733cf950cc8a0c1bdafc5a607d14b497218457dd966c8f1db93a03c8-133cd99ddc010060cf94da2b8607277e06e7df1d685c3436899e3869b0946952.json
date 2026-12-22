@@ -1,0 +1,78 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-cbd73b97da4fe4be89e0a1d69b29641a",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1f9e4835733cf950cc8a0c1bdafc5a607d14b497218457dd966c8f1db93a03c8",
+  "preview_sha256": "720ffd298819b17365a9cc81a731269a16410153d3ade0c23f20f0486b765eea",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a limited dataset and loader walkthrough, not an independent rerun or a paper performance claim. No training or ground-coverage comparison is in scope. Paper passages were not supplied. The orthomosaic PNG was saved in the notebook but omitted from review after local preflight could not safely decode it.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          11,
+          13
+        ],
+        "evidence": "Saved logs show ZIP enumeration and extraction, and the code reads real archive members. But the range requests are not streamed, so a server that ignores Range can send the full archive before the code checks the status. The stated fallback is only an incomplete comment.",
+        "change": "Stream responses, validate the returned byte range and length before accepting the body, and stop clearly if range support is unavailable unless the user opts into a separate full download.",
+        "acceptance": "A clean Colab run logs actual transferred bytes and completes the selected extraction. A test response that ignores Range is rejected without consuming the archive body."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          15,
+          16,
+          17,
+          27,
+          29,
+          34
+        ],
+        "evidence": "Saved yield and weather rows are consistent with actual CSV reads, but the loader is embedded rather than checked against the pinned source, and missing paths are resolved by taking the first basename match without checking for ambiguity.",
+        "change": "Fetch the loader from the pinned commit or verify the embedded copy against it. Reject ambiguous basename matches and report the archive member used for each displayed measurement.",
+        "acceptance": "Clean-run output confirms the loader matches the pinned source and identifies unique source files for the displayed yield and weather rows."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          11,
+          31,
+          32,
+          33,
+          34
+        ],
+        "evidence": "The thumbnail shows a field orthomosaic, and the selection log identifies the smallest RGB member for one field and date. The saved cell output was omitted after preflight, so its rendering and match to the thumbnail cannot be verified. The code displays source imagery, not annotations or predictions.",
+        "change": "Attach a safely decodable export from the rendered cell and caption it with the study, field, date, archive member, and its role as a single source image selected for size.",
+        "acceptance": "The attached render is readable and traceable to the logged member, and its caption makes clear that it does not represent other dates, sites, or sensor modalities."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          23,
+          29,
+          33
+        ],
+        "evidence": "The attached weather plot has overlapping date labels and gives a variable identifier instead of a temperature label with units. The thumbnail conveys the field imagery, but its raw file path and unlabeled bounds make the header hard to read.",
+        "change": "Plot parsed dates with spaced ticks and label daily mean air temperature in degrees Celsius after verifying the unit. Give the thumbnail a short field and date caption, and state the coordinate reference system and units if retaining bounds.",
+        "acceptance": "Saved visuals show legible dates, verified temperature units, and a readable thumbnail caption. Any displayed bounds identify their coordinate reference system and units. No comparison is required for this scope."
+      }
+    ]
+  }
+}
