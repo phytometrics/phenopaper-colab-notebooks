@@ -160,6 +160,11 @@ version for an older syntax rejection on a repair only when the prior executed
 draft and review still match and the repair contains only a screening checkpoint.
 All source, execution and independent review checks still apply.
 
+During authoring, a static check flags a renamed literal column in rows
+appended for a DataFrame when a summary dictionary still reads both names
+on the same variable. The diagnostic supplies cell and line numbers without
+copying data. It does not execute code or replace fresh Colab validation.
+
 For legacy drafts stopped before execution, the first repair targets only
 unresolved finding indexes if the preflight and saved draft metadata agree
 on the reviewed version and indexes. Corrections remain subject to the full

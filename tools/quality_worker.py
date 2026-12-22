@@ -996,6 +996,7 @@ def revise_one(db, root, row, args):
 def verify_revision_draft(original, candidate):
     try:
         validation.eligible(original,json.dumps(candidate,ensure_ascii=False).encode())
+        validation.check_column_renames(json.loads(original),candidate)
     except validation.ManualValidation as exc:
         raise quality.review_model.RevisionOutputError(str(exc)) from None
 

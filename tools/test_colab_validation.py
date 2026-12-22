@@ -30,6 +30,20 @@ class AllocationUncertain(RuntimeError): pass
 
 
 class ColabValidationTest(unittest.TestCase):
+    def test_partial_dataframe_rename_is_caught_before_execution(self):
+        producer = "rows.append({'area': width * height})\ntable = pd.DataFrame(rows)"
+        consumer = "stats = {'avg': df['area'].mean(), 'sum': df['area'].sum()}"
+        source = nb([producer,consumer])
+        renamed = producer.replace("'area'", "'area proxy'")
+        partial = consumer.replace("'area'", "'area proxy'", 1)
+        with self.assertRaisesRegex(worker.quality.review_model.RevisionOutputError,"Cell 1 line 1"):
+            worker.verify_revision_draft(source,json.loads(nb([renamed,partial])))
+        for write,read in [(renamed,consumer.replace("'area'","'area proxy'")),
+                           (renamed+"\ndf['area'] = df['area proxy']",partial),
+                           (renamed,partial.replace("df['area']","other['area']")),
+                           (producer,partial)]:
+            val.check_column_renames(json.loads(source),json.loads(nb([write,read])))
+
     def test_statically_allows_science_changes_but_not_new_shell_or_private_credentials(self):
         original = nb(["import numpy as np\nx = np.arange(3)","print(x)"])
         self.assertEqual(val.eligible(original,nb(["import numpy as np\nx = np.arange(4)","print(x)"])),[0])
