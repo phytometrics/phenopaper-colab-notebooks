@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2765a41262772161b0c7489c7293281a",
+  "source_commit": "443ff1b672c2890e768fba179df4a2fbb49c6350",
+  "notebook_sha256": "c1e892323504e675e7de14217e1fd9490d54a03876572d6348675a28bdc8be44",
+  "preview_sha256": "caa275f68d88e0e4a312b6d2adfdfc0d18c9360ee34ce0320a040645fd40adbe",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "87de66c3be07f2087985836e741d46f25fcc4e5ac0be26ebd52e8d2d24ca36de",
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The verified Colab run applies the deposited frozen foliar nitrogen model and computes agreement with measured values for all one hundred samples in the deposited test file. Both plots are inspectable, and the thumbnail is byte-identical to the saved prediction scatter. Calibration overlap and equivalence to the authors' validation metrics are explicitly unverified; this is not a reproduction of paper performance.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "pass"
+    },
+    "findings": []
+  }
+}

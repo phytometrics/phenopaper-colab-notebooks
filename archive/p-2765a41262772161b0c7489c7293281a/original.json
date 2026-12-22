@@ -1,0 +1,7 @@
+{
+  "source_commit": "443ff1b672c2890e768fba179df4a2fbb49c6350",
+  "notebook_sha256": "87de66c3be07f2087985836e741d46f25fcc4e5ac0be26ebd52e8d2d24ca36de",
+  "preview_sha256": "caa275f68d88e0e4a312b6d2adfdfc0d18c9360ee34ce0320a040645fd40adbe",
+  "validated_on": "2026-12-19",
+  "preview_caption": "Predicted vs measured foliar nitrogen (% DW) for the authors' deposited model applied to their deposited 100-sample test dataset (1:1 line shown; notebook-created plot)."
+}

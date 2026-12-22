@@ -27827,44 +27827,6 @@
       }
     },
     {
-      "public_id": "p-2765a41262772161b0c7489c7293281a",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.19.6",
-        "model": "spark-local/GLM-5.3-Flash",
-        "parameters": {
-          "variant": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "Towards a global arctic-alpine model for Near-infrared reflectance spectroscopy (NIRS) predictions of foliar nitrogen, phosphorus and carbon content.",
-      "journal": "Scientific reports",
-      "authors": [
-        "Murguzur FJA, Bison M, Smis A, Böhner H, Struyf E, Meire P, Bråthen KA."
-      ],
-      "doi": "10.1038/s41598-019-44558-9",
-      "compute": "CPU",
-      "validated_on": "2026-12-19",
-      "demonstration": "Runs the authors' deposited ready-to-apply foliar-N PLS prediction script (k=17 model) on their deposited 100-sample test spectra in Colab CPU and compares predictions with the measured reference N (R2 0.930, RMSEP 0.366 %DW); P/C models, refitting and cross-region transfer are out of scope.",
-      "semantic_tags": [
-        "modality:spectroscopy",
-        "task:preprocessing",
-        "trait:growth_development"
-      ],
-      "preview": {
-        "alt": "Predicted vs measured foliar nitrogen (% DW) for the authors' deposited model applied to their deposited 100-sample test dataset (1:1 line shown; notebook-created plot).",
-        "caption": "Predicted vs measured foliar nitrogen (% DW) for the authors' deposited model applied to their deposited 100-sample test dataset (1:1 line shown; notebook-created plot)."
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-2765a41262772161b0c7489c7293281a/87de66c3be07f2087985836e741d46f25fcc4e5ac0be26ebd52e8d2d24ca36de-bb9c70dc46dca39935e73d0821151aa1b98279a9d28d689ff8b8a91afe77f297.json",
-        "notebook_sha256": "87de66c3be07f2087985836e741d46f25fcc4e5ac0be26ebd52e8d2d24ca36de",
-        "preview_sha256": "caa275f68d88e0e4a312b6d2adfdfc0d18c9360ee34ce0320a040645fd40adbe"
-      }
-    },
-    {
       "public_id": "p-19c074b4341e797b2ec5c64a89c6d82e",
       "generation": {
         "harness": "OpenCode",
@@ -28995,6 +28957,46 @@
         "record_path": "reviews/records/p-d40a4617dca3c6cc0510f9aa2e54e63f/03f9ccea8cbdc8ba909cdc3d6707297c41e3dba2804282a9f3207ea198c2a31a-42e8f9481e3799bb19b35fcde57b099d5aa657245cf5f3db45b7765d69c61181.json",
         "notebook_sha256": "03f9ccea8cbdc8ba909cdc3d6707297c41e3dba2804282a9f3207ea198c2a31a",
         "preview_sha256": "45f45f969b4d729aa197c7c4ca04486fae0ab0ae2076b909b2a55fb198231d82"
+      }
+    },
+    {
+      "public_id": "p-2765a41262772161b0c7489c7293281a",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Towards a global arctic-alpine model for Near-infrared reflectance spectroscopy (NIRS) predictions of foliar nitrogen, phosphorus and carbon content.",
+      "journal": "Scientific reports",
+      "authors": [
+        "Murguzur FJA, Bison M, Smis A, Böhner H, Struyf E, Meire P, Bråthen KA."
+      ],
+      "doi": "10.1038/s41598-019-44558-9",
+      "compute": "CPU",
+      "validated_on": "2026-12-21",
+      "demonstration": "Applies the deposited foliar nitrogen model to 100 deposited spectra and compares predictions with measured nitrogen. Overlap with calibration samples remains unverified.",
+      "semantic_tags": [
+        "modality:spectroscopy",
+        "task:preprocessing",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "Measured and predicted foliar nitrogen for 100 deposited samples with a one-to-one reference line.",
+        "caption": "Measured and predicted foliar nitrogen for 100 deposited samples with a one-to-one reference line."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-2765a41262772161b0c7489c7293281a/c1e892323504e675e7de14217e1fd9490d54a03876572d6348675a28bdc8be44-d6f88273764064a9c9f37d649ab5ae052721dd05f6bafa2a84d757edb02ca48e.json",
+        "notebook_sha256": "c1e892323504e675e7de14217e1fd9490d54a03876572d6348675a28bdc8be44",
+        "preview_sha256": "caa275f68d88e0e4a312b6d2adfdfc0d18c9360ee34ce0320a040645fd40adbe",
+        "revision_notes": "archive/p-2765a41262772161b0c7489c7293281a/README.md#revision-c1e892323504",
+        "initial_notebook_path": "archive/p-2765a41262772161b0c7489c7293281a/initial.ipynb"
       }
     }
   ]
