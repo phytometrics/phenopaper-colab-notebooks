@@ -40,6 +40,9 @@ def audit(result, cells, findings):
             continue
         if type(cell) is not int or not -1 <= cell < len(cells):
             raise ValueError("Invalid source locator")
+        if findings[i].get("axis") == "local_narrative" and cell not in findings[i]["cells"]:
+            pending.append(i)
+            continue
         text = scope if cell == -1 else cells[cell]["source"]
         if (cell == -1 and not re.search(r"published scope|catalog|public description|manifest",
                                         json.dumps(findings[i]), re.I)):

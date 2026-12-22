@@ -415,3 +415,7 @@ This records an owner publication decision with exact hashes and source evidence
 It does not assert a license grant. Preserve any prior redistribution investigation.
 The existing handoff verifies execution, independent review, preview and archive
 before publication. Leave both the decision and dossier on DGX.
+
+### Cross-cell narrative check
+
+After feasibility screening, OpenCode GLM scans English and Japanese Markdown against the code and available paper evidence once per new draft input. Up to two additional exact quotations can trigger private checks for unsupported comparisons, method equivalence or coordinate claims. Each check requires a source locator in that same Markdown cell. The private checkpoint retains these checks across retries. Existing in-progress edits resume unchanged. Missing or malformed optional suggestions confer no approval. The original findings, fresh Colab run and independent re-review remain mandatory.
