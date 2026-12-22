@@ -1,0 +1,72 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c0fdebde1d5529f726acefa644e618fb",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "6dd529a01c380f5b5b849861bb3ad3c632711013b73d54d5f1654dcaa10380af",
+  "preview_sha256": "1ec16c67c865f90ea1682f53e70c5885b9bd2a8a3adb67bedf682a597b4a5c67",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook runs a real COLMAP workflow on a small center-camera segment, not a paper performance reproduction. Saved logs report registration of all twenty frames, but the matching claim is hardcoded, the point count misses the stated expectation, and the plots do not show the claimed ordered path or observed-versus-projected comparison. No paper passages were supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          1,
+          2,
+          5,
+          6,
+          8,
+          10,
+          12,
+          14,
+          15,
+          16
+        ],
+        "evidence": "Reconstruction metrics are computed, but cell 12 prints one hundred ninety geometrically verified pairs without querying the database. The saved run reports six thousand six hundred seventy points, below the stated expectation of more than fifty thousand. The logged Python version is outside the documented range, and explicit JPEG decoding covers only the preview subset.",
+        "change": "Separate candidate pairs from pairs with verified inliers, report measured database counts, and reconcile the runtime documentation and point-count criterion with the disclosed scope. Verify JPEG decoding for every frame.",
+        "acceptance": "A clean CPU run records dependency versions, download and decode checks for all twenty frames, measured pair counts, and reconstruction results evaluated against a justified partial-demo criterion."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          5,
+          6,
+          8,
+          20,
+          21
+        ],
+        "evidence": "The pinned manifest identifies the inputs, but the attached contact sheet shows only the first nine frames. The thumbnail shows model reprojections on an input frame, not annotations. No paper passage was supplied to corroborate the capture description or how the segment relates to the full furrow.",
+        "change": "Show samples spanning the full segment and explain how it was selected. Cite available dataset documentation for the camera and furrow assignment, and qualify any paper comparison that cannot be checked.",
+        "acceptance": "A labeled preview spans the beginning, middle, and end of the pinned segment, distinguishes raw inputs from model overlays, and documents what the subset does and does not represent."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "evidence": "Cell 18 scatters camera centers without an ordered path and labels arbitrary Z as height. Cell 21 claims a physical speed without metric scale. Cell 20 plots only projections, despite promising an overlay with observations. Its figure record is supplied, but its PNG is not attached for inspection. The thumbnail shows projections only.",
+        "change": "Connect camera centers in frame order, label axes and the color scale in arbitrary SfM units, and remove the unsupported speed claim. Plot matched observations and projections with distinct markers and a residual close-up, then use a readable comparison as the thumbnail.",
+        "acceptance": "Attached figures show the ordered path, labeled arbitrary coordinates, and a readable observed-versus-projected comparison with residuals in original-image pixels. The thumbnail identifies both layers, and the text describes the residual as an in-sample check."
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-027ec3986a9b1bed36d090ca31702f07",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "9ba262652a3cee08947acbc920c1a1896220ebf1611d08b0b9cb3cf7de010739",
+  "preview_sha256": "9ddfa50f3d45275760448f1c635ffeedd8dcfc6e2e0b35e2c5bccc8b7ba694ea",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs show a code-driven CPU run on three author examples, not a performance reproduction. The detector input, outlier rule, and overlay need correction. Fidelity to the notebook's cited Internode lengths via YOLOv5 image analysis phase remains unverified because no paper passage was supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          2,
+          7,
+          10,
+          11,
+          13
+        ],
+        "evidence": "Saved logs report downloads, crops, and detections, and the code computes results rather than hardcoding them. But inference sends OpenCV BGR pixels to the model instead of the RGB used by standard YOLOv5 detection, and the install and clone are unpinned despite the setup description.",
+        "change": "Convert the model input to RGB, pin the tested YOLOv5 commit and install versions, and update the setup description to match the code.",
+        "acceptance": "A fresh CPU run installs the declared versions, verifies the input downloads, confirms RGB preprocessing, and regenerates labels and the CSV for the three declared stalks."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          17,
+          20
+        ],
+        "evidence": "Cell 15 checks only positive z scores, while the text promises an absolute threshold. With at most three stalks per internode and sample standard deviation, no score can reach magnitude two, so the saved false flags do not test the flagging rule. The tables are clipped.",
+        "change": "Check the port against the pinned R helper and align code and prose. Explain the three-stalk limitation, add a separate fixture with expected flags and undefined scores, and show the complete output table.",
+        "acceptance": "Show agreement with the pinned helper on the fixture, including the treatment of negative deviations and undefined scores. The complete example table makes clear that no flag does not validate the predictions."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          4,
+          5,
+          9,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The input preview shows three cropped repository examples with existing mat markings. The cell 19 PNG was saved in the notebook but not attached after image preflight could not safely decode it, so it was not inspected. The three examples do not establish representativeness of the full set.",
+        "change": "Attach a decodable result panel for each stalk, distinguish original markings and model predictions from any human annotations, and explain how the examples were selected.",
+        "acceptance": "Each result panel can be matched to its pinned input. Captions identify what is predicted and whether human annotations exist, and limit conclusions to the selected examples."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          17,
+          18,
+          19
+        ],
+        "evidence": "Cell 15 drops the first node from the distance table, and cell 19 plots only that table, omitting the first node and segment. Each remaining segment is labeled with the preceding row's distance rather than the distance between its endpoints. The attached thumbnail is too small to audit the labels.",
+        "change": "Draw all nodes from the full detection table and label each segment with its endpoint distance in cm. Correct the ordering description and verify or remove the ear-relative indexing claim. Refresh the thumbnail with a legible example.",
+        "acceptance": "Readable overlays show every detected node and measured segment for each stalk. Labels in cm match the corresponding CSV values within display rounding, and the thumbnail clearly identifies the prediction overlay."
+      }
+    ]
+  }
+}

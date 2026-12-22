@@ -1,0 +1,53 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-eb22c152f82984e9e6f4f5878976feba",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "e931a324a9203d3886698447f04e85d17512f3fd215d116d860096a975d0b4d0",
+  "preview_sha256": "99bdffe4f5d6ccd260658cc557e16fa2e4720db0233fb8d2193f4fbd65a37be0",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook contains runnable code and saved results for one author example, not a performance reproduction. The port and reference outputs have different resolutions, so the claimed validation is unsupported and the thumbnail misleadingly implies a difference check. No paper passage was supplied to confirm the Fig. 1A correspondence.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          4,
+          12,
+          14,
+          16,
+          21
+        ],
+        "evidence": "The downloader records sizes and digests but does not check them against expected values. The saved stage comparison shows different resolutions, and the final shape mismatch skips the exact-match calculation. The conclusion nevertheless says the references verify the port and that an exact-match fraction was recorded.",
+        "change": "Check downloads against a pinned manifest and document how each reference was generated. Compare at a justified common resolution if the reference geometry can be established. Otherwise report the run as a single-example demonstration without claiming verified agreement with the author outputs.",
+        "acceptance": "A fresh CPU run records successful download checks and computed traits. Its saved outputs either report a comparison with an explained alignment and a stated criterion, or explicitly mark reference equivalence as unverified. The conclusion does not claim an uncomputed metric."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          16,
+          17,
+          18,
+          20
+        ],
+        "evidence": "The visible thumbnail labels a difference overlay, but the code leaves it empty when shapes differ. It also stretches the full input to the final dimensions rather than showing the final crop location. The stage grid distinguishes port and reference outputs, but hull area has no explicit unit.",
+        "change": "Show the input at its original aspect ratio and mark the final crop if its coordinates are available. Label the reference and port dimensions in pixels. Replace the overlay with a clear comparison-unavailable label unless the images are aligned. Label projected count in pixels and hull area in square pixels.",
+        "acceptance": "The refreshed thumbnail and saved figures distinguish input, author reference, and port output without implying that an uncomputed comparison found no differences. Any overlay uses aligned images, and the trait display and CSV state the units."
+      }
+    ]
+  }
+}

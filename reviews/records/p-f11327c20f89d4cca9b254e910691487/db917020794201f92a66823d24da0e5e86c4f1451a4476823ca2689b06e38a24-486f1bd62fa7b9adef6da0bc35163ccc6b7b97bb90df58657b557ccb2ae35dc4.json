@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f11327c20f89d4cca9b254e910691487",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "db917020794201f92a66823d24da0e5e86c4f1451a4476823ca2689b06e38a24",
+  "preview_sha256": "2960cc960afe9dfaff00701d6c7e068d2d2b52200b94102f4c526d4c57d52309",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a real full-table descriptor run, not a performance reproduction. The saved result PNG was present but omitted after preflight could not safely decode it, and no paper evidence was supplied to assess Fig. 5 agreement. The visible thumbnail lacks a color key, and the adapted clustering input needs verification.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          15,
+          17
+        ],
+        "evidence": "The attached preview shows input descriptor summaries grouped by recorded condition, not predictions. The GitHub thumbnail shows a Mapper graph, but the saved cell 17 PNG was present and omitted after preflight could not safely decode it. The thumbnail alone does not verify the saved result.",
+        "change": "Attach a safely decodable export from the same run and identify whether the thumbnail comes from that export.",
+        "acceptance": "The attached result can be inspected and is traceable to the graph generated in cell 15; input summaries and Mapper output are clearly distinguished."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          14,
+          15,
+          16,
+          20
+        ],
+        "evidence": "The thumbnail conveys graph structure but does not identify which color denotes which condition. Cell 15 suppresses every legend entry and leaves layout coordinates unlabeled. The preview calls Timestamp a day index without establishing its unit. No Fig. 5 evidence supports the expected structural agreement.",
+        "change": "Add a condition legend, hide or label layout coordinates, and document the preview units. Supply a scoped Fig. 5 comparison or remove the expected agreement claim.",
+        "acceptance": "The result and thumbnail identify both colors, layout coordinates cannot be mistaken for measured quantities, preview units are sourced, and any Fig. 5 agreement claim is backed by an inspectable comparison."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          13,
+          19,
+          20
+        ],
+        "evidence": "The run reports UMAP seed 48, 500 epochs, and full-table graph counts. No supervised split or benchmark is needed for this scope. Cells 10 and 13 treat clustering on the filter embedding as the giotto-tda default, but the default clustering preprocessing leaves inputs unchanged. The author pipeline's actual clusterer input is not established.",
+        "change": "Check the pinned author pipeline to identify the array passed to DBSCAN. Correct the default description and either match the author input or disclose the difference as a method change.",
+        "acceptance": "A source excerpt establishes the author clusterer input, and fresh outputs show the notebook using that input or explicitly limit the claim to an adapted pipeline."
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b6193d683a443e1448f2a9348ee333e3",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "27976c15efb30b873c190420ba4c35dc80722e2fdc2e6b855f81fde4d541fac1",
+  "preview_sha256": "8217e1532073211c86860d18d85391a54b9d63e4ed792dcb842c496ae7200b0c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows checkpoint loading and computed predictions for thirty-four images, not the declared thirty-five. It demonstrates sample inference, not paper performance. Exact agreement with the authors' inference code is unverified, and confidence is not legible in the supplied thumbnail.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          5,
+          7,
+          11,
+          14,
+          15,
+          17,
+          20
+        ],
+        "evidence": "The saved logs show thirty-four decoded images, a successful checkpoint load, and stage counts totaling thirty-four. The inference code computes predictions from model outputs rather than hardcoding them. The clipped table does not establish a complete per-file record.",
+        "change": "Reconcile the claimed count with the public folder. Recover the missing sample or revise the scope consistently. Check that the input manifest and prediction export contain the same filenames.",
+        "acceptance": "A fresh run reports matching download, decoded input, and prediction counts for the declared scope, with an unclipped manifest or CSV showing one prediction per input."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          2,
+          3,
+          8,
+          9,
+          14,
+          15,
+          20
+        ],
+        "evidence": "The notebook calls the dependencies pinned and the inference path exact, but the install command has no version pins and the supplied evidence does not include the upstream source needed to verify exact agreement.",
+        "change": "Pin the tested dependencies and provide versioned upstream evidence for model construction, preprocessing, and stage mapping, or qualify the exact-match claim.",
+        "acceptance": "The setup reproduces the tested environment, and each retained claim of upstream agreement is supported by inspectable source evidence."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          4,
+          5,
+          12,
+          13,
+          17
+        ],
+        "evidence": "The attached input grid shows six raw photos without stage annotations. It uses the first six sorted filenames, including all four images predicted as S5 and only two of the thirty predicted as S1. Folder provenance is stated, but filenames alone do not establish the field campaign.",
+        "change": "Label the grid as a first-six preview or select examples across the downloaded set and state the selection rule. Cite evidence for the field-campaign attribution or qualify it.",
+        "acceptance": "The preview states how it was selected, does not imply that it reflects the full prediction distribution, and distinguishes documented image provenance from inference based on filenames."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          17,
+          18,
+          19
+        ],
+        "evidence": "The attached thumbnail identifies model predictions and shows stage labels, but confidence overlays are not legible at thumbnail size. The standalone cell nineteen PNG was not available for inspection. No reference labels are supplied for an accuracy comparison.",
+        "change": "Put predicted stage and unitless softmax confidence in readable panel captions and attach a decodable prediction grid. Keep predictions distinct from ground truth.",
+        "acceptance": "The attached grid and thumbnail show legible predicted stages and softmax scores labeled on a zero-to-one scale, without implying an accuracy comparison."
+      }
+    ]
+  }
+}

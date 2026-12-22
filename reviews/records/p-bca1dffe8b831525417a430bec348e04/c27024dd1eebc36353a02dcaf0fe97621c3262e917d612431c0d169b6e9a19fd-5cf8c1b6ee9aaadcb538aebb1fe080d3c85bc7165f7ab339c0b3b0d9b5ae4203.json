@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-bca1dffe8b831525417a430bec348e04",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c27024dd1eebc36353a02dcaf0fe97621c3262e917d612431c0d169b6e9a19fd",
+  "preview_sha256": "1043da5845e62b7dbbaf60a0316ecb6f0b70da0d1d778a3c572794b8b9d786d6",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs support a single-image run of the released inference code, not a paper performance claim. The run selects the fifth of eleven ordered measurements, not the sixth, so the declared median is not reproduced. The final overlay is not verifiable from the supplied images.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          11,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "evidence": "Cell 15 identifies zero-based index four, and cells 14 and 16 show the fifth of eleven ordered pixel counts selected. The median is sixth. The paper Sections 2 and 3 cited by the notebook were not supplied.",
+        "change": "Describe the unchanged result as the release-selected estimate. If the notebook also reports the mathematical median, compute it from the returned measurements and label it separately.",
+        "acceptance": "A fresh run computes the estimate and centroid from the downloaded input and checkpoint. The scope, table, figures, and conclusion identify the release-selected result consistently and reserve median for the sixth ordered count."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          7,
+          9,
+          10,
+          14,
+          17
+        ],
+        "evidence": "The input preview names the pinned sample, and two intermediate-looking prediction crops are attached. Neither identifies the final selected result. The final overlay bytes are unavailable for inspection; this does not establish that the notebook failed to save it.",
+        "change": "Supply decodable images of the raw input, the release-selected prediction, and its overlay on the original. Identify their source and roles, and state that the single example is not evidence of dataset representativeness.",
+        "acceptance": "The attached panels let a reviewer trace the selected prediction to the pinned input and distinguish model output from any annotation, without treating one sample as an accuracy check."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          14,
+          16
+        ],
+        "evidence": "The text reports original-image pixel units and the centroid coordinate convention, but the two visible prediction panels have no scale or legend. The thumbnail shows a blue square without explaining what it denotes. The histogram cannot be assessed from figure placeholders.",
+        "change": "Label prediction colors and scale rates, show the selected result beside the input, label the histogram axes, and use a thumbnail that visibly communicates the segmentation or centroid result.",
+        "acceptance": "Decodable figures identify the selected scale, distinguish foreground and background, show original-image pixel units and coordinate conventions, and explain what the thumbnail marker or overlay represents."
+      }
+    ]
+  }
+}
