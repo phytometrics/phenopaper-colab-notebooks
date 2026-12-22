@@ -845,7 +845,8 @@ def revise(args, original):
 
         candidate, metadata = revision_loop.iterate(
             working, findings, args.published_scope, edit, inspect_draft,
-            first_agent=getattr(args, "agent_revision", False), progress=progress)
+            first_agent=getattr(args, "agent_revision", False), progress=progress,
+            initial_active=getattr(args, "initial_active", None))
     else:
         candidate, metadata = edit(working, findings, False)
     save_candidate(args.candidate, candidate)

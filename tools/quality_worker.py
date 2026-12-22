@@ -864,6 +864,23 @@ def rereview_one(db,root,row,args):
 val_digest = records.digest
 
 
+def legacy_focus(report, metadata, count):
+    """Use only matching preflight hints. All findings still go to the source audit."""
+    if report.get("preflight_only") is not True:
+        return None
+    ids = report.get("unresolved_findings")
+    if (not isinstance(ids,list) or not 0 < len(ids) < count
+            or any(type(i) is not int or not 0 <= i < count for i in ids)
+            or len(set(ids)) != len(ids)
+            or not isinstance(metadata.get("unresolved_findings"),list)
+            or any(type(i) is not int for i in metadata["unresolved_findings"])
+            or ids != metadata["unresolved_findings"]
+            or any(not report.get(k) or report[k]!=metadata.get(k) for k in
+                   ("public_id","draft_sha256","source_commit","review_record"))):
+        return None
+    return sorted(ids)
+
+
 def repair_one(db,root,row,args):
     target = candidate_path(root,row)
     if not repair_available(db,root,row,target.parent):
@@ -900,13 +917,19 @@ def repair_one(db,root,row,args):
             "change":"Fix the observed error at its cause. Preserve the requested outputs. A generated file must not be read before its producing cell succeeds.",
             "acceptance":"A new full run produces its required outputs with no exceptions or use of old runtime state."}]
     output = target.parent/"repair"/"draft.ipynb"
+    previous = release.load(target.parent/"revision.json")
+    focus = None
+    if not additional and target.parent.name != "repair":
+        focus = legacy_focus(report,previous,len(before["result"]["findings"]))
+        if focus:
+            print(f"Legacy repair targeting {len(focus)} findings before full audit",flush=True)
     # Each repair retains the preceding evidence and must pass the same
     # preflight, full Colab execution and independent re-review.
     if STOP.is_set():
         raise ValueError("Stopped before starting GLM authoring")
     result = quality.revise(SimpleNamespace(public_id=row["pid"],commit=before["source_commit"],before_review=before_path,
         candidate=output,opencode=args.opencode,stop=STOP,working=working,repair_findings=additional,
-        published_scope=release.load(target.parent/"revision.json").get("scope_proposal",entry["demonstration"]),
+        published_scope=previous.get("scope_proposal",entry["demonstration"]),initial_active=focus,
         paper_evidence=publication_evidence(root,row,entry,original),agent_revision=agent_selected(db,row),
         check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
     draft = validation.read(output,quality.MAX_NOTEBOOK)

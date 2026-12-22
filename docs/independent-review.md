@@ -160,6 +160,12 @@ version for an older syntax rejection on a repair only when the prior executed
 draft and review still match and the repair contains only a screening checkpoint.
 All source, execution and independent review checks still apply.
 
+For legacy drafts stopped before execution, the first repair targets only
+unresolved finding indexes if the preflight and saved draft metadata agree
+on the reviewed version and indexes. Corrections remain subject to the full
+source audit, including findings previously marked resolved. New execution
+errors and independent re-review findings take precedence over legacy hints.
+
 Before authoring, hold a mandatory request to supply absent primary passages
 or to replace an embedded adaptation with a newly downloaded, verified author
 script when the reviewed evidence explicitly establishes the gap. These checks

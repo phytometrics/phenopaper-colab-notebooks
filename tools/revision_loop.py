@@ -53,10 +53,10 @@ def audit(result, cells, findings):
     return scope, sorted(pending), locators
 
 
-def iterate(working, findings, scope, edit, inspect, *, first_agent=False, progress=None):
+def iterate(working, findings, scope, edit, inspect, *, first_agent=False, progress=None, initial_active=None):
     """Bound work before a clean run. Always recheck earlier findings for regressions."""
     state = progress.data if progress else {}
-    active = state.get("active", list(range(len(findings))))
+    active = state.get("active", initial_active or list(range(len(findings))))
     history = list(state.get("history", []))
     changed = set(state.get("changed", []))
     scope = state.get("prior_scope", scope)
