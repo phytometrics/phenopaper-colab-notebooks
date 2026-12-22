@@ -92,6 +92,27 @@ class WorkerQueueTest(unittest.TestCase):
         self.assertEqual(self.row(self.old)["revision"], "repair_queued")
         self.assertTrue(json.loads((target.parent/"validation.json").read_text())["preflight_only"])
 
+    def test_pilot_requires_unedited_screened_repair_and_prior_review(self):
+        row = dict(pid="pid", id="v", revision="repair_attention",record=str(self.root/"before.json"),
+            message="GLM patch rejected after 2 attempts: GLM patch introduces invalid Python syntax")
+        target=worker.candidate_path(self.root,row)
+        folder=target.parent/"repair"
+        folder.mkdir(parents=True)
+        target.write_bytes(b"{}")
+        (self.root/"before.json").write_text('{"source_commit":"abc"}')
+        (folder/"local-progress.json").write_text('{"data":{"screened":true}}')
+        (target.parent/"validation.json").write_text(json.dumps(dict(version="v",
+            status="validation_passed",draft_sha256=worker.val_digest(b"{}"))))
+        with (patch.object(worker.quality,"source",return_value=({},b"{}",b"")),
+              patch.object(worker.records,"load_record",return_value={"result":{"decision":"revise"}}),
+              patch.object(worker,"prior_candidate_findings",return_value=[{}]) as prior):
+            self.assertEqual(revision_pilot.eligible(self.root,row),"repair_queued")
+            prior.return_value=[]
+            self.assertIsNone(revision_pilot.eligible(self.root,row))
+            prior.return_value=[{}]
+            (folder/"draft.ipynb").write_bytes(b"{}")
+            self.assertIsNone(revision_pilot.eligible(self.root,row))
+
     def test_pilot_requeues_only_selected_version_and_bounds_repairs(self):
         worker.sync(self.db,self.baseline,"x"*40,self.now,self.baseline)
         row = self.row(self.old)

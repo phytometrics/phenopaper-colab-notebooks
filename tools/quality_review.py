@@ -578,8 +578,11 @@ def patch_candidate(notebook, proposal, findings):
             else:
                 try:
                     ast.parse(content)
-                except (SyntaxError, RecursionError):
-                    raise invalid("GLM patch introduces invalid Python syntax") from None
+                except SyntaxError as exc:
+                    raise invalid(f"GLM patch introduces invalid Python syntax in cell {index} "
+                                  f"at edited line {exc.lineno}. Check indentation and matching delimiters") from None
+                except RecursionError:
+                    raise invalid("GLM patch exceeds Python parser nesting limits") from None
         edits.append({"cell": index, "source": content})
     try:
         candidate = apply_edits(notebook, {"edits": edits})

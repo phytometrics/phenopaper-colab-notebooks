@@ -23,6 +23,17 @@ def eligible(root, row):
         if target.exists() or not (row["message"] or "").startswith("GLM patch rejected"):
             return None
         next_state = "queued"
+    elif state == "repair_attention":
+        # Explicit enrollment only. A screened repair has no saved edits yet.
+        folder = target.parent / "repair"
+        progress = folder / "local-progress.json"
+        if (row["message"] != "GLM patch rejected after 2 attempts: GLM patch introduces invalid Python syntax"
+                or not target.is_file() or folder.is_symlink() or not folder.is_dir()
+                or set(folder.iterdir()) != {progress} or progress.is_symlink()
+                or release.load(progress).get("data") != {"screened": True}
+                or len(target.parent.relative_to(root/"candidates"/row["pid"]/row["id"]).parts) >= 2):
+            return None
+        next_state = "repair_queued"
     elif state == "rereview_attention":
         if (not target.is_file() or (target.parent/"repair").exists()
                 or row["message"] != "Independent review did not pass; retain existing publication"):
@@ -40,7 +51,7 @@ def eligible(root, row):
     before = records.load_record(before_path, row["pid"], original)
     if before["result"]["decision"] != "revise":
         return None
-    if state == "rereview_attention":
+    if state in ("rereview_attention","repair_attention"):
         report = release.load(target.parent/"validation.json")
         draft = validation.read(target, quality.MAX_NOTEBOOK)
         if (report.get("version") != row["id"] or report.get("draft_sha256") != validation.sha(draft)
