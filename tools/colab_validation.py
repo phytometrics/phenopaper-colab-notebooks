@@ -175,6 +175,63 @@ def edit_guidance(source):
     return {"preserve_lines": sorted(spans)} if spans else {}
 
 
+def column_usage(sources):
+    """Index literal row keys and same-dictionary reads without executing notebook code."""
+    writes, reads, known = {}, {}, set()
+    for index,(kind,source) in enumerate(sources):
+        if kind != "code":
+            continue
+        try:
+            tree = ast.parse(source)
+        except (ValueError, SyntaxError, RecursionError):
+            continue
+        tables = {n.args[0].id for n in ast.walk(tree) if isinstance(n,ast.Call)
+                  and dotted(n.func).endswith(".DataFrame") and n.args and isinstance(n.args[0],ast.Name)}
+        for node in ast.walk(tree):
+            if isinstance(node,ast.Subscript) and isinstance(node.ctx,ast.Store):
+                if isinstance(node.slice,ast.Constant) and isinstance(node.slice.value,str):
+                    known.add(node.slice.value)
+            if (isinstance(node,ast.Call) and isinstance(node.func,ast.Attribute)
+                    and node.func.attr=="append" and isinstance(node.func.value,ast.Name)
+                    and node.func.value.id in tables and len(node.args)==1 and isinstance(node.args[0],ast.Dict)):
+                row=node.args[0]
+                for key,value in zip(row.keys,row.values):
+                    if isinstance(key,ast.Constant) and isinstance(key.value,str):
+                        known.add(key.value)
+                        writes.setdefault((index,node.func.value.id,ast.dump(value)),set()).add(key.value)
+            if isinstance(node,ast.Dict):
+                group={}
+                for expr in node.values:
+                    for sub in ast.walk(expr):
+                        if (isinstance(sub,ast.Subscript) and isinstance(sub.value,ast.Name)
+                                and isinstance(sub.slice,ast.Constant) and isinstance(sub.slice.value,str)):
+                            group.setdefault(sub.value.id,{})[sub.slice.value]=sub.lineno
+                for name,columns in group.items():
+                    reads.setdefault((index,name),[]).append(columns)
+    return writes,reads,known
+
+
+def check_column_renames(original, candidate):
+    """Catch partial renames in generated summaries during authoring only."""
+    before,old_reads,_=column_usage(cells(original))
+    after,reads,known=column_usage(cells(candidate))
+    for key,values in before.items():
+        updated=after.get(key,set())
+        if len(values)!=1 or len(updated)!=1:
+            continue
+        old,new=next(iter(values)),next(iter(updated))
+        if old==new or old in known:
+            continue
+        for (cell,name),groups in reads.items():
+            previous=old_reads.get((cell,name),[])
+            if not any(old in group and new not in group for group in previous):
+                continue
+            for group in groups:
+                if old in group and new in group:
+                    raise ManualValidation(f"Cell {cell} line {group[old]} still reads the old column "
+                                           f"after a rename in cell {key[0]}. Update all summary lookups.")
+
+
 def eligible(original, draft):
     old, new = notebook(original), notebook(draft)
     a, b = cells(old), cells(new)
