@@ -16889,55 +16889,6 @@
       }
     },
     {
-      "public_id": "p-c9cf8016d89b7b8785af1c446d491bb5",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.18.34",
-        "model": "spark-local/GLM-5.3-Flash-EXL3",
-        "parameters": {
-          "variant": "high",
-          "reasoning_effort": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "TechnodoseViti: Experimental modelling for the prediction of phytosanitary product deposits within the plant canopy in viticultureApplication to dose expression and precision viticultureAgronomic Innovations 88, 29-43.",
-      "journal": null,
-      "authors": [
-        "Sébastien Codis",
-        "Anice Cheraïet",
-        "Xavier Delpuech",
-        "Mathilde Carra",
-        "Xavier Ribeyrolles",
-        "Elodie Trinquier",
-        "Adrien Vergès",
-        "Olivier Naud"
-      ],
-      "doi": "10.17180/ciag-2024-vol88-art03-gb",
-      "compute": "CPU",
-      "validated_on": "2026-10-27",
-      "demonstration": "Re-runs the TechnoDoseViti simulator's own Node services on 8 embedded LiDAR canopy tracks to reproduce the sprayer-scenario applied-dose comparison and inter-plot canopy descriptors for one parcel (Terre Blanche) at one phenological stage; model calibration and dataset-level conclusions are out of scope.",
-      "semantic_tags": [
-        "crop:grapevine",
-        "environment:field",
-        "modality:point_cloud",
-        "organ:whole_plant",
-        "task:reconstruction",
-        "trait:architecture"
-      ],
-      "preview": {
-        "alt": "Terre Blanche LiDAR track (794 3-m segments, Lambert-93 coordinates), coloured by applied dose (% of homologated dose) from the authors' pinned embedded CSV (commit f9bb1302).",
-        "caption": "Terre Blanche LiDAR track (794 3-m segments, Lambert-93 coordinates), coloured by applied dose (% of homologated dose) from the authors' pinned embedded CSV (commit f9bb1302)."
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-c9cf8016d89b7b8785af1c446d491bb5/9152058d3a107bef19c923769344c6d1ca982cf3a1e88e87e2b9f2ddd3cf53b1-684972a59c816cd32163fbf3a3b105df67f36d5fe9df2c21e728a4b830cea02e.json",
-        "notebook_sha256": "9152058d3a107bef19c923769344c6d1ca982cf3a1e88e87e2b9f2ddd3cf53b1",
-        "preview_sha256": "cd6d18d3b4627efb0ef1c797e4981c006310dca3203810572d9e043824ec63d4"
-      }
-    },
-    {
       "public_id": "p-7a487d84381348cc82551ad54c2f009c",
       "generation": {
         "harness": "OpenCode",
@@ -28997,6 +28948,57 @@
         "preview_sha256": "caa275f68d88e0e4a312b6d2adfdfc0d18c9360ee34ce0320a040645fd40adbe",
         "revision_notes": "archive/p-2765a41262772161b0c7489c7293281a/README.md#revision-c1e892323504",
         "initial_notebook_path": "archive/p-2765a41262772161b0c7489c7293281a/initial.ipynb"
+      }
+    },
+    {
+      "public_id": "p-c9cf8016d89b7b8785af1c446d491bb5",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash-EXL3",
+        "parameters": {
+          "variant": "high",
+          "reasoning_effort": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "TechnodoseViti: Experimental modelling for the prediction of phytosanitary product deposits within the plant canopy in viticultureApplication to dose expression and precision viticultureAgronomic Innovations 88, 29-43.",
+      "journal": null,
+      "authors": [
+        "Sébastien Codis",
+        "Anice Cheraïet",
+        "Xavier Delpuech",
+        "Mathilde Carra",
+        "Xavier Ribeyrolles",
+        "Elodie Trinquier",
+        "Adrien Vergès",
+        "Olivier Naud"
+      ],
+      "doi": "10.17180/ciag-2024-vol88-art03-gb",
+      "compute": "CPU",
+      "validated_on": "2026-12-21",
+      "demonstration": "Runs the authors' pinned TechnoDoseViti Node services on 8 embedded LiDAR track CSVs (Terre Blanche, Debut; plus Aglae and Franquet) on Colab CPU, cross-checks statistics in Python, tabulates all six sprayer-by-hypothesis scenario rows, and verifies face-by-face vs recovery-panel segment counts, coordinate alignment and dose mismatches. One parcel/date only; calibration and dataset-level conclusions out of scope.",
+      "semantic_tags": [
+        "crop:grapevine",
+        "environment:field",
+        "modality:point_cloud",
+        "organ:whole_plant",
+        "task:reconstruction",
+        "trait:architecture"
+      ],
+      "preview": {
+        "alt": "Applied dose along 794 Terre Blanche track segments for the face-to-face sprayer.",
+        "caption": "Applied dose along 794 Terre Blanche track segments for the face-to-face sprayer."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-c9cf8016d89b7b8785af1c446d491bb5/ec21c19e4e7f7a473df66c11a2c79a8d003afd430469b7167d690f1cba7e3f47-3009d39a2c63dc5ebd7bb05b8ca93e3bc3c1396b5d43aba5b7773881dade68f3.json",
+        "notebook_sha256": "ec21c19e4e7f7a473df66c11a2c79a8d003afd430469b7167d690f1cba7e3f47",
+        "preview_sha256": "3dfe1e639908f9fae222c4a62559d735b23f485e182a56670393260f8fcc03da",
+        "revision_notes": "archive/p-c9cf8016d89b7b8785af1c446d491bb5/README.md#revision-ec21c19e4e7f",
+        "initial_notebook_path": "archive/p-c9cf8016d89b7b8785af1c446d491bb5/initial.ipynb"
       }
     }
   ]
