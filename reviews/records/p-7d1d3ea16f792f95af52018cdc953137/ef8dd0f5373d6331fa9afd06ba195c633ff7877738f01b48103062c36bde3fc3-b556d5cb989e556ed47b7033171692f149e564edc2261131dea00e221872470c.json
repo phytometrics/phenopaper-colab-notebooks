@@ -1,0 +1,90 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-7d1d3ea16f792f95af52018cdc953137",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ef8dd0f5373d6331fa9afd06ba195c633ff7877738f01b48103062c36bde3fc3",
+  "preview_sha256": "88e6fb82763d7d33f144b90e7a54b47ee1d39583632575636b9d515a6f9308db",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a real pretrained inference run on one author sample, not a performance reproduction. Both attached prediction maps transpose detection coordinates, and harvest aggregation and rendering need correction. Paper fidelity remains unverified because no paper passages were supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          13,
+          14,
+          15,
+          17,
+          19,
+          23,
+          34
+        ],
+        "evidence": "The saved logs show size checks, successful fallback weight loading, and computed predictions. The download cell can reuse cached files and prints hashes without checking them before loading a pickle. The detector passes the full region window array to predict rather than explicitly chunking it as documented.",
+        "change": "Verify artifacts against trusted expected digests before loading, use a non-executable format for the fitted centers, and align the batching description with the code. Rerun from a clean runtime.",
+        "acceptance": "An unclipped clean-run log shows downloads, digest verification, complete CNN weight loading, and computed end-to-end outputs. The documented batching matches the implementation."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          7,
+          11,
+          15,
+          19,
+          20,
+          21,
+          26,
+          27
+        ],
+        "evidence": "The original and preprocessed views show the author sample, not ground truth. Both attached prediction views, including the size-map thumbnail, stop abruptly at the same vertical boundary. The detector stores row then column, but both renderers feed column then row to disk.",
+        "change": "Render centers in row then column order, regenerate both overlays and the thumbnail, and label markers as predictions rather than annotations. Keep the claim limited to this one sample.",
+        "acceptance": "A test with an off-diagonal box confirms pixel alignment on a rectangular image. Fresh full-width overlays and a readable thumbnail show predictions in their computed locations. Any ground truth is labeled separately."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          23,
+          25,
+          27,
+          28,
+          29,
+          31,
+          32,
+          33
+        ],
+        "evidence": "The harvest table treats raw cluster IDs as size ranks, while the size map remaps them. The grid votes on painted pixels, the bars vote on detection counts, and overlapping tiles can count detections more than once. Grid resizing does not preserve the integer RGB range, and the chart labels swap row and column.",
+        "change": "Use mapped size labels and explicitly define tile membership and the representative-size rule. Preserve RGB values, correct chart axes, and label pixel geometry, detection counts, and colors. Supply inspectable saved outputs for the size chart, harvest grid, and three-dimensional chart.",
+        "acceptance": "Fresh plots and an unclipped table show the same mapped size counts, correct row and column orientation, readable units and legends, and a documented overlap rule. Grid and bar colors agree under a shared rule, or their differences are explained."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          8,
+          12,
+          16,
+          22,
+          28,
+          34
+        ],
+        "evidence": "No paper passages were supplied to verify the notebook's mappings to Step 2, Step 3, Improved CNN classifier, size categorisation algorithm, or Step 4. The saved inference logs do not establish fidelity to those passages.",
+        "change": "Provide the cited passages and map each stage and adaptation to them, or describe the notebook as a repository-based sample run without claiming verified paper equivalence.",
+        "acceptance": "Paper-fidelity claims are supported by supplied passages with section labels or expressly left unverified. No split, seed, training iterations, baseline, or paper accuracy is claimed from this inference run."
+      }
+    ]
+  }
+}

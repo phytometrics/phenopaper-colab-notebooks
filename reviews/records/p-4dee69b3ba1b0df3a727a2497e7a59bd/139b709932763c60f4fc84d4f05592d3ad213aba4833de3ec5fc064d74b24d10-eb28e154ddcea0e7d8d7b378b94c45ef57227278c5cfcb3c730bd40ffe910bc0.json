@@ -1,0 +1,81 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4dee69b3ba1b0df3a727a2497e7a59bd",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "139b709932763c60f4fc84d4f05592d3ad213aba4833de3ec5fc064d74b24d10",
+  "preview_sha256": "23b3be8441b9c8f977ac7f6d9c86dc9ad1d6989c051715146b24a197776328d2",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows pinned input checks, R execution, and close agreement with the released DynG series. It does not fully verify the worked example or establish fidelity to the paper. The thumbnail shows positive slopes despite the notebook describing them as negative. This is not a performance reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          12,
+          13,
+          23,
+          24
+        ],
+        "evidence": "The R output prints two Eqn 7 values but no Eqn 5 total conductance. The Python check uses a hardcoded rounded R value, while the summary reports R and Python agreement for Eqn 5.",
+        "change": "Read both conductances from the live R run without changing the pinned script, or label any quantity not checked against R as Python only.",
+        "acceptance": "Fresh outputs show which values came from R and which came from Python. Every claimed match is asserted against live output at a stated tolerance."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          18,
+          19,
+          23,
+          24
+        ],
+        "evidence": "The saved output reports 9653 matched rows and a maximum difference of about one times ten to the minus fifteen. The code only requires a nonempty inner join and a difference below one millionth, and the work directory can retain a prior result.",
+        "change": "Run in a fresh directory, require unique and complete matching time grids and finite slopes, and use a tolerance consistent with the precision claimed.",
+        "acceptance": "A clean run produces a new result file, verifies every row in both series, and reports the observed maximum difference and the tolerance without claiming exact equality."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          10,
+          14,
+          15,
+          16,
+          17,
+          24
+        ],
+        "evidence": "No paper passages are supplied for Eqn 5, Eqn 7, Eqn 8, or Table 1. The Eqn 8 comparison uses hardcoded fit inputs and does not establish that they are the Table 1 measurements or verify the reported correction choice against the paper.",
+        "change": "Supply the relevant paper excerpts and distinguish live R outputs, Python calculations, fit inputs, and published measurements. Narrow claims that cannot be sourced.",
+        "acceptance": "Each retained paper claim is supported by the cited equation or table, and the conductance comparison clearly identifies the source of each value."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          17,
+          19,
+          20,
+          21
+        ],
+        "evidence": "The supplied thumbnail shows positive slopes, but cell 20 says DynG is negative. The plot lacks slope units and overlays nearly identical series without a difference view. The Eqn 8 table omits conductance units. The notebook PNG was not independently inspected.",
+        "change": "Reconcile the sign explanation with the fitted regression, label conductance and slope units, and add a residual view or a maximum difference annotation. Refresh the thumbnail.",
+        "acceptance": "The updated figure and thumbnail agree with the reported slope sign, have legible units and series labels, and make the released versus recomputed difference explicit. The table labels both conductance columns with units."
+      }
+    ]
+  }
+}

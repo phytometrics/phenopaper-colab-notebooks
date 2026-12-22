@@ -1,0 +1,78 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-282084b764b7ac5d56e78cd1a5bf9278",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "b36eab15f79365577c52f0ccc2a77fdf8932ed360e37b1c369643652c1e4f552",
+  "preview_sha256": "2f9b602dd352cb17f2abcb52223076f82cf52c009f9fcd56b130bb4a1a5e0846",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a ten-frame pretrained inference run through clustering and track export, not a paper performance reproduction. The ground-truth check measures spot proximity, not lineage accuracy. The visible overlays are not comparable as labeled. The saved comparison PNG was present but omitted after preflight and was not reviewed.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          20,
+          26,
+          28
+        ],
+        "evidence": "The saved run reports model loading and track export, but tracking warns that its pandas assignments may stop updating. Validation selects the first XML after a second XML is written, so the intended input is not explicit.",
+        "change": "Pin the tested pandas version, isolate run artifacts, and pass explicit detection, tracking, and ground-truth paths.",
+        "acceptance": "A clean run and a rerun both complete all ten frames and identify the intended XML at every stage."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          22,
+          26,
+          27,
+          28,
+          31
+        ],
+        "evidence": "Workbooks and a track count support execution, not cluster or lineage accuracy. The clipped validation table shows counts and one-way nearest distances that can reuse detections. No lineage comparison or TrackMate import check is shown.",
+        "change": "Publish the full sample table and check the exported links and TrackMate import. State which stages are only executed. If claiming lineage validation, compare links with reference links where available.",
+        "acceptance": "All ten frame rows are visible, export checks are recorded, and any claimed lineage validation has a reference comparison. Otherwise the scope explicitly limits ground-truth validation to spot plausibility."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          11,
+          14,
+          17,
+          18,
+          30
+        ],
+        "evidence": "The TIFF and XML are identified as author samples, and the attached preview labels annotations as ground truth. It overlays all frame-zero annotations on one optical slice, including points from other depths. The preview represents one view of one sample, not the full dataset.",
+        "change": "Filter annotations to a disclosed depth band or use a labeled projection. Explain why the frame and view were selected and what they represent.",
+        "acceptance": "The attached preview identifies its input and annotation sources, labels the frame and depth treatment, and plots only annotations appropriate to the displayed view."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          18,
+          29,
+          30
+        ],
+        "evidence": "The visible thumbnail pairs all-depth annotations with predictions selected by exact depth on a different slice. No prediction markers are apparent at thumbnail size, and there is no physical scale. The saved comparison PNG was omitted after preflight and was not inspected.",
+        "change": "Use the same frame and depth band or projection for both panels, with matched contrast, a scale bar in micrometers, and legible legends. Report plotted counts and attach a decodable comparison PNG.",
+        "acceptance": "The saved figure and thumbnail visibly distinguish input, annotations, and predictions on matched views. Markers are legible, or a zero-count panel is explicitly labeled."
+      }
+    ]
+  }
+}

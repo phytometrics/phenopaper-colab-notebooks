@@ -1,0 +1,67 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-9baad9c5eb312453f79ed213979e5e7e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2bdc77991f8050d7603a94ec495cbbf1cb2c406841b67bf299c4670b39182f80",
+  "preview_sha256": "5aae3d5abd1992a698bedf985af739924f90523c1c703dec488388cb027eedf7",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a one-clip run with released models, not a training or paper performance reproduction. Both DIs were recomputed only on a subsample; full-scene maps use released DIs. Spectral agreement is overstated, and the paper KS comparison cannot be verified from the supplied evidence.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          14,
+          15,
+          16,
+          17,
+          24
+        ],
+        "evidence": "The notebook runs real DI computations, but the spectral fit slope is about zero point nine two and some high-DI points visibly miss the identity line. Even the near-unity embedding fit has outliers. The Sect. 2.1.2 passage was not supplied, and CSV row alignment is assumed.",
+        "change": "Verify pixel alignment and the reference neighbor and normalization conventions. Report paired errors and explicit tolerances for both spaces, and qualify the validation claim if either space misses tolerance.",
+        "acceptance": "Saved outputs document the pixel alignment, paired errors and tolerance outcomes for both spaces. The scope distinguishes subsample agreement from full-scene reliance on the released CSV."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          6,
+          7,
+          13,
+          20,
+          21,
+          22,
+          23
+        ],
+        "evidence": "The thumbnail distinguishes the false-color input from predicted uncertainty, not trait ground truth. The clip and masks come from a named release, but mask codes are inferred and registration is not verified. The cited Sect. 3.2 and Fig. 6 were not supplied, so group comparability with the paper is unverified.",
+        "change": "Record the dataset revision and mask legend. Show registered annotation overlays and report class counts, overlap and exclusions. Supply the Sect. 3.2 and Fig. 6 evidence for the KS comparison, or label it as a notebook-only scene contrast.",
+        "acceptance": "Evidence verifies the origins and alignment of the input, annotations and predicted maps. The KS claim either uses documented matching groups and trait aggregation or drops the paper comparison, and the clip is described as one example."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          20,
+          21,
+          23
+        ],
+        "evidence": "The thumbnail is meaningful but its uncertainty colorbars lack units. Cell 21 has a saved figure record but no separately attached PNG to inspect. Cell 23 overlays LMA and LAI on one unlabeled-unit scale, compressing LAI, and uses different histogram bins for the two groups.",
+        "change": "Label each map colorbar with trait units. Plot vegetation and non-vegetation in separate panels by trait with unit-labeled axes, using empirical cumulative distributions or shared bins within each trait.",
+        "acceptance": "Inspectable map and distribution outputs identify the input and model predictions, display trait units, and allow both groups to be compared clearly within each trait."
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4c14194846cde3222f61f636951580e7",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "87fa439d3cf9ed71d18707d6be3e31eee8235de53eb362b8f7da0830a55ac0b6",
+  "preview_sha256": "24982a250be28ef5cab8ba2c948c04ee688fe8fff0065939bcbdeae265e2f3f0",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs show pretrained inference and computed densities for three package examples, not paper-level performance. The notebook bypasses the claimed loader, the vignette comparison is not independently verified, and the saved result PNG was not attached.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          6,
+          12,
+          17,
+          18,
+          22,
+          23
+        ],
+        "evidence": "The archive checksum matched and saved logs show inference. Cell 18 calls the Keras loader directly, not loadModel. Cell 22 computes densities in a separate prediction run, while the workflow summary is clipped. The package install floats, and the cited Model predictions on images (v2) passage was not supplied.",
+        "change": "Pin the package version or commit, describe the loader actually used, and save an unclipped comparison keyed by filename using the workflow summary. Supply the cited vignette excerpt and remove or substantiate the claimed cause of the differences.",
+        "acceptance": "A clean run records the installed version, matched archive checksum, actual loader path, and computed density for each named image. The cited excerpt verifies the reference values and their image mapping."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          14,
+          16,
+          18,
+          20
+        ],
+        "evidence": "The attached input strip shows the three package examples, which are suitable for the demo but not a representative benchmark. Code assembles predictions rather than annotations. The saved result PNG was not attached and could not be inspected; it was not a missing notebook output.",
+        "change": "Re-export and attach a decodable copy of the saved result panel. Identify rows by input filename and distinguish model outputs from any ground-truth annotations.",
+        "acceptance": "The attached panel can be opened and each row can be matched to the corresponding package input, probability map, and predicted binary mask, with no prediction presented as ground truth."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "evidence": "The thumbnail conveys the workflow but has no labels or scale. Panel code assembles three unlabeled columns and relies on nearby prose. The comparison table gives named rows and absolute differences, but the result panel cannot be visually checked from the supplied bytes.",
+        "change": "Label the panel and thumbnail columns, add a sky-probability scale and binary-mask legend, and label canopy density and absolute differences as fractions.",
+        "acceptance": "The attached panel and thumbnail are understandable without nearby prose. The panel identifies each image, explains probability and mask encoding, and the comparison names the fraction units."
+      }
+    ]
+  }
+}

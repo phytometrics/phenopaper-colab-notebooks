@@ -1,0 +1,59 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-501281b0f6e37c9cabbd8b3e5e638563",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "3f59a1187bf6094b4fadce76ffd558f067bb6b312c4c6cff8079404aae28114d",
+  "preview_sha256": "35f0cfd30ba4868be755a7b94c83648ad1cd5ae443f02a475cb9632e21181913",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support execution of the pinned workflow on the bundled chromosome ten sample. This is a partial demonstration, not a reproduction of paper performance or biological findings. Paper passages were not supplied, and the clipped output does not fully verify the adaptive resampling result.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          13,
+          14
+        ],
+        "evidence": "The attached GitHub thumbnail shows a representative association output, not an input image, annotation, or segmentation prediction. The notebook records a saved PNG, but its bytes were omitted after image preflight and were not inspected.",
+        "change": "Attach a decodable export of the saved notebook figure and document whether the thumbnail was derived from it.",
+        "acceptance": "The saved figure is inspectable, and its provenance and relationship to the thumbnail are documented."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          14
+        ],
+        "evidence": "The thumbnail uses a common vertical scale, but neither panel names its P value type, the chromosome position axis omits base pair units, and the lower panel does not explain why it contains only one point.",
+        "change": "Label the panels as model based and adaptively resampled, state position units, and explain that only resampled windows appear in the lower panel. Update the thumbnail.",
+        "acceptance": "The saved figure and thumbnail identify both P value types, show position units and a shared vertical scale, and explain the lower panel without relying on notebook prose."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          12,
+          13
+        ],
+        "evidence": "This is an association test, so a training split and predictive baseline do not apply. The model based P value is the relevant comparator. The clipped log shows resampling began, but the realized permutation count and paired result are not visible, and the code sets no seed.",
+        "change": "Document the resampling seed and its handling across workers, and save a compact run summary with the window count, resampled positions, realized permutation counts, and paired P values.",
+        "acceptance": "A fresh run displays the complete resampling summary without clipping and documents how to repeat the stochastic run or what variation to expect. Claims remain limited to the bundled sample."
+      }
+    ]
+  }
+}

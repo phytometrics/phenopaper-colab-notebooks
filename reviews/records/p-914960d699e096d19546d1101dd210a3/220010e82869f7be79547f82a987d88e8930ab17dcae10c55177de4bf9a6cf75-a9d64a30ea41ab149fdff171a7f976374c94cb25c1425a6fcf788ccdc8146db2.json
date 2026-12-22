@@ -1,0 +1,93 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-914960d699e096d19546d1101dd210a3",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "220010e82869f7be79547f82a987d88e8930ab17dcae10c55177de4bf9a6cf75",
+  "preview_sha256": "fc15e9a27ec67d58548164c3c652a5f72974c721e19568ce53c1c2816898d9b1",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support execution of a data-driven reimplementation, not paper performance reproduction. The harmonic settings contradict the method description, raw NMF weights are reported as fractions, and the fit metric is mislabeled. The thumbnail and attached plots are informative, but key result panels and the cited paper passages cannot be verified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          8,
+          12,
+          16,
+          22,
+          24,
+          26,
+          28
+        ],
+        "evidence": "The thumbnail shows the measured wild-type input set. Attached plots show computed PCA and phasor views and fitted wild-type components, not ground-truth annotations. The contribution, fit comparison, and npq1 panels have only text representations in the supplied evidence. No skipped PNG was inspected.",
+        "change": "Attach decodable exports of the contribution, fit comparison, and npq1 panels. Identify saved PNGs omitted from review separately from outputs that were not saved.",
+        "acceptance": "Inspectable exports cover the declared results for both genotypes and distinguish measured input, fitted components, and reconstructed values."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          20,
+          21,
+          22,
+          24,
+          28,
+          30
+        ],
+        "evidence": "Cell sixteen has no color scale and joins scores in workbook order. Contribution plots and exports call scale-dependent NMF weights fractions even though the reported maximum exceeds one. Low-light weight rank alone does not establish biological identity or validate shared labels across genotypes.",
+        "change": "Add the phasor color scale and use sorted lines or scatter. Relabel raw coefficients or define and compute scale-invariant fractions. Use neutral component names unless independent evidence supports the assignments.",
+        "acceptance": "Rendered plots and CSV headers match the computed quantities. Any reported fractions have a stated definition and pass range and sum checks where defined. Biological identities are not inferred from rank alone."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          6,
+          9,
+          10,
+          13,
+          14,
+          17,
+          18,
+          19,
+          20,
+          28,
+          30,
+          31
+        ],
+        "evidence": "Notes S1.1 is cited for ten harmonics, but the run uses eight. The PCA variance shares differ from the notebook's Fig. 2d references. Fig. S8 is cited without an inspectable passage, and area-normalized phasors do not justify raw-curve extrapolation by linearity alone. The npq1 time grid is discarded.",
+        "change": "Reconcile the time grids, harmonic rule, and PCA preprocessing. Supply cited excerpts for Notes S1.1 and Fig. S8 or label the choices as unverified. Test whether the initial curves map back to the proposed vertices.",
+        "acceptance": "Both time grids are checked, the actual harmonic settings are documented, and vertex consistency is quantified. The PCA discrepancy is explained or retained as an explicit mismatch, not evidence of agreement."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          19,
+          20,
+          25,
+          26,
+          28,
+          30,
+          31
+        ],
+        "evidence": "Both ALS runs reach the two hundred iteration cap, and the wild-type log calls this convergence without checking the stop reason. Initial weights are overwritten before use. The Fig. 2e comparison centers on the dataset mean curve and uses the same adjustment for both fits without justification.",
+        "change": "Report stopping status and residual history, and document which initialization affects ALS. Verify the Fig. 2e metric or report clearly labeled in-sample reconstruction errors for both genotypes against a PCA baseline with comparable complexity.",
+        "acceptance": "Saved outputs distinguish tolerance stops from capped runs and state metric and baseline definitions. Disclose deterministic fitting with no random seed or held-out split; do not present descriptive in-sample fits as predictive performance."
+      }
+    ]
+  }
+}

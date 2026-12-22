@@ -1,0 +1,69 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-83b2a51c60a5a23fa6f5a266fc840633",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f3186423568bb9e06dc5bac2f38414e1b8076fa42866b1b4142d5b587705b13b",
+  "preview_sha256": "a93b01a2d99e532d36daa25f69b6cb3cef3bebe566486fa0796022ce981e3b15",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CUDA outputs support real inference on fifteen test patches, not paper-level performance. CPU and T4 execution are not both verified. Correct the sample description and score interpretation, and distinguish the observed errors from unverified paper claims. Training is out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          1,
+          3,
+          5,
+          7,
+          13,
+          15,
+          17,
+          19,
+          20
+        ],
+        "evidence": "Saved logs show downloads, checkpoint loading, computed CUDA predictions and a CSV export. They do not identify the GPU as a T4 or show a CPU run. The clipped load log also shows requests for backbone assets outside the stated download inventory.",
+        "change": "Attach clean CPU and T4 run records, or narrow the runtime claim. Document the backbone assets requested during checkpoint loading and pin their revision.",
+        "acceptance": "Each claimed runtime has an end-to-end log identifying the device and showing completed downloads, all per-patch predictions, metrics and export. Any claim of identical ranks is backed by a comparison across runtimes."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          9,
+          10,
+          11
+        ],
+        "evidence": "The thumbnail shows stored patches with expert labels, not predictions. The CSV output shows five hundred eighteen rows, while the text says five hundred seventeen. Filename-first sampling balances classes but does not establish representativeness. The preview reverses the resistance scale. The skipped PNG was not inspected.",
+        "change": "Reconcile the row count, correct and cite the score direction, and call the selection a deterministic class-balanced illustration. Distinguish stored patches from the resized and normalized tensors used for inference.",
+        "acceptance": "The text matches the logged row count and a cited scale definition. The preview is clearly labeled as stored inputs with expert annotations, and the sample is not presented as representative of the test split."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          15,
+          16,
+          17,
+          20
+        ],
+        "evidence": "The attached scatter labels expert and predicted OIV scores, and the printed metrics use ranks. The sample includes a two-rank error, but the prose invokes a paper-wide one-rank bound without a supplied passage. Shared jitter still leaves some repeated pairs hard to count.",
+        "change": "Report the observed maximum rank error and make repeated pairs countable with counts or point sizes. Remove the paper-wide bound and benchmark figures unless supported by cited passages that identify the evaluation split and metric units.",
+        "acceptance": "The figure or a companion count table accounts for all fifteen pairs. The caption distinguishes OIV levels from rank steps and reports the observed two-rank error. Any retained paper comparison is sourced and clearly separated from the demo."
+      }
+    ]
+  }
+}

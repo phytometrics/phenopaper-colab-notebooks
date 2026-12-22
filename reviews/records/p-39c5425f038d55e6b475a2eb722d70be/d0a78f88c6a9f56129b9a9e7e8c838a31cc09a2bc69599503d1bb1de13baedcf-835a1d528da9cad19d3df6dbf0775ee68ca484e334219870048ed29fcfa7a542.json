@@ -1,0 +1,52 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-39c5425f038d55e6b475a2eb722d70be",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "d0a78f88c6a9f56129b9a9e7e8c838a31cc09a2bc69599503d1bb1de13baedcf",
+  "preview_sha256": "235196f255bcf706bab834a7ffa80cb97da2cc29f94cdb26649eaa187cd55d40",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs show a downstream analysis of stored predictions, not a fresh Colab run or a detector performance reproduction. The supplied thumbnail and temporal plot are meaningful prediction summaries, not input photos or annotations. The skipped PNG was not inspected. Paper passages for Fig. 4A, Fig. 5 and Table 3 were not supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "evidence": "Saved outputs report pinned downloads and computed tables. The Mask R-CNN join uses the YOLO filename rather than the EXIF filename. Neither join checks key uniqueness or reports unmatched records. The YOLO parser requires labels ending in s and does not report rejected count entries.",
+        "change": "Join each detector independently to normalized EXIF filenames. Validate key uniqueness and audit YOLO count tokens against the source class labels. Distinguish confirmed zero detections from missing records.",
+        "acceptance": "A clean CPU Colab run downloads the pinned inputs and regenerates the outputs. Saved diagnostics reconcile source rows, rejected tokens, duplicates and unmatched keys, and verify one joined row per EXIF photo."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "evidence": "The thumbnail labels elevation in metres and richness per photo, but bin means omit missing detector values without showing sample sizes. The temporal plot divides detector totals by all photos and calls the result density without an area denominator. Fidelity to Fig. 4A and Fig. 5 cannot be verified.",
+        "change": "Show per-detector sample sizes by elevation bin and date. Use a common verified photo set or clearly disclose different coverage. Call the temporal metric detections per photo. Supply the cited figure methods or describe the plots as exploratory reanalyses.",
+        "acceptance": "Regenerated plots and tables identify their denominators and missing-data rules. Any claimed match to Fig. 4A or Fig. 5 is supported by the relevant paper passages and an explicit comparison."
+      }
+    ]
+  }
+}

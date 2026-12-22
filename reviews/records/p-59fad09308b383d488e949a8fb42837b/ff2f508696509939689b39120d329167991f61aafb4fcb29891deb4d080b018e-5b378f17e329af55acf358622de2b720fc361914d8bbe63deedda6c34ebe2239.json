@@ -1,0 +1,71 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-59fad09308b383d488e949a8fb42837b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ff2f508696509939689b39120d329167991f61aafb4fcb29891deb4d080b018e",
+  "preview_sha256": "8f19220f3ac45e445883224c149edad489cabd39ba9f556496eeb15d1c436f99",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real one-image PlantCV run with computed traits, not a performance reproduction. The thumbnail suggests missed leaf tissue, and the marker contour is not available for review. Fidelity to Appendix 2 and Methods and Results cannot be confirmed from the supplied paper evidence. No training or benchmark is in scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          3,
+          5,
+          10,
+          11,
+          21,
+          25,
+          26
+        ],
+        "evidence": "Saved outputs report the pinned PlantCV version, a verified input checksum, and computed traits. The validation record says the run printed threshold values, but neither threshold cell prints the selected value. The value in cell 10 is attributed to the author notebook, and the saved trait table is clipped.",
+        "change": "Correct the validation record or log the thresholds selected by the port. Attach the complete trait table or CSV from a clean run.",
+        "acceptance": "Clean-run outputs show input verification and the complete generated trait export. The validation record describes only checks that the outputs actually show."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          5,
+          7,
+          17,
+          18,
+          19,
+          21,
+          26
+        ],
+        "evidence": "The input has a pinned repository path and checksum. The thumbnail shows an apparent upper-left leaf outside the red contour; one connected component does not establish complete segmentation. The marker cell has saved diagnostic text and a figure record, but its PNG is not attached for visual confirmation.",
+        "change": "Attach the selected-pot overlay, raw crop, final mask, and marker contour. Label computed overlays as predictions rather than annotations. Resolve or disclose missed tissue and its effect on traits. Support exact Appendix 2 equivalence with source evidence or call the marker method an adaptation.",
+        "acceptance": "Reviewable images identify the measured plant and Tough-Spot, distinguish input from computed output, and show whether the apparent leaf is included. Any remaining mask error and its effect on the reported traits are disclosed."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          17,
+          19,
+          21,
+          23,
+          25
+        ],
+        "evidence": "The thumbnail conveys the shape-analysis result but does not explain the red contour. The hue axis uses an ambiguous H divided by two label, while the table reports hue in degrees without showing how the units relate. The printed comparison juxtaposes connected blobs and author clusters without establishing equivalence.",
+        "change": "Add a contour and measurement legend, verify the hue bin and median units, and distinguish connected blobs from per-pot clusters. Show raw and processed views together where they support interpretation.",
+        "acceptance": "Figures and table use verified units, legends distinguish segmentation from measurements, and the cluster comparison is labeled as descriptive rather than a match or accuracy check."
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-91751d0a207149359810682ae9e8d398",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2c30c0d7fb5cdc1f6b3cd88a4293df88d0124f5ff6030122985836002f7b4540",
+  "preview_sha256": "6084c02917df84de8899e96611a6ada4f6997b189b3c985cc664fbfe82eb527b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a reduced NeRFacto run with computed TLS metrics, not reproduction of paper performance. At five millimeters, recall is about sixty-five percent and precision about four percent. The evaluation crop is omitted, and alignment and training details need verification. Only the attached thumbnail was inspected.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          6,
+          10,
+          17,
+          18
+        ],
+        "evidence": "The thumbnail identifies the photo as a downsampled Polycam input, and the code selects the first sorted frame from the pinned dataset. That single view does not show whether it represents the capture. The separate comparison PNG was not inspected.",
+        "change": "Label the input with its source frame name and show a small, deterministically selected set of views from across the capture.",
+        "acceptance": "Inspectable outputs identify the displayed source frames and selection rule and clearly distinguish camera inputs, TLS reference data, and model predictions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          18
+        ],
+        "evidence": "The attached thumbnail labels the two clouds, but prediction outliers dominate the extent and the TLS plant is hard to distinguish. The coordinate axes have no names or units, and the full-extent view does not show local agreement.",
+        "change": "Retain the full-extent diagnostic and add a TLS-centered comparison with shared limits, equal spatial scale, and verified axis units. Label the zoom as display-only and use it in the thumbnail.",
+        "acceptance": "The thumbnail makes both clouds distinguishable at preview size. The full view shows the outliers, labeled axes state verified units, and the display zoom is not presented as the evaluation crop."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          11,
+          12,
+          14,
+          20
+        ],
+        "evidence": "The command requests two thousand iterations and returns successfully, but the saved evidence does not show the resolved seed, actual train and evaluation frame membership, or the checkpoint step used for export. Preprocessing scales top-level intrinsics only despite describing per-frame intrinsics.",
+        "change": "Set or record the seed and resolved split, report the exported checkpoint step from the run, and verify effective intrinsics against decoded image dimensions, including any per-frame overrides.",
+        "acceptance": "Saved outputs identify the seed, split membership, and exported checkpoint step, and demonstrate that effective intrinsics match the images used by the parser."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          16,
+          19,
+          20
+        ],
+        "evidence": "Low ICP fitness and large prediction distances do not establish that the omitted crop is the sole cause of low precision. No matrix-only baseline or export-to-TLS frame and scale check is shown. The cited Sec. 2.3 and Sec. 2.4 passages were not supplied.",
+        "change": "Verify the export frame, matrix direction, and TLS units. Report matrix-only and post-ICP metrics on the same uncropped clouds. Keep paper protocol claims qualified and do not attribute the precision gap to cropping alone.",
+        "acceptance": "Saved outputs verify frame and unit assumptions and show paired precision, recall, and F1 before and after ICP at five millimeters. Uncropped results are clearly labeled and not claimed to match paper performance."
+      }
+    ]
+  }
+}

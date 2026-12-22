@@ -1,0 +1,58 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-8469de70c76a84d7d0e0cef7a5e78faf",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "af16233b2a4ba595a6c7ac55790c121e533602a1d6e0e527681bf5893ecdd405",
+  "preview_sha256": "ed89707226c6ca7d59977160ea62f089c60dd94b9d61b49d7de9b39d1537de0f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a one-sample inference execution check, not exact parity with the deployed tool or reproduction of paper performance. The input preview and thumbnail are visible. The saved segmentation PNG was omitted after preflight and was not inspected.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          7,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          24
+        ],
+        "evidence": "Saved outputs show artifact checks, a detector box, feature shapes and predictions computed by model calls rather than hardcoded. The clipped dependency log and successful outputs do not establish clean-runtime repeatability or exact parity with the pinned Django path. Clustering seeds are not recorded.",
+        "change": "Save a clean CPU run with complete dependency and stage logs. Compare the notebook with the pinned Django path on the same input and document how clustering variability is handled.",
+        "acceptance": "A fresh run completes without manual fixes and records the selected colours, box, mask agreement, feature shapes and raw scores for both implementations, with any differences explained and tolerances disclosed."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          9,
+          11,
+          12,
+          13,
+          17,
+          22,
+          23
+        ],
+        "evidence": "The thumbnail distinguishes the predicted box, heuristic mask and processed input. It does not substitute for the omitted saved PNG from cell seventeen. The table labels the nominal panel scale and the note flags the negative result, but the table does not flag it in place. Paper sections 2.2 and 3 were cited for the scale but not supplied.",
+        "change": "Attach a safely decodable export of the saved segmentation figure. Label the table as raw predictions, flag the out-of-range value beside the score, and provide the cited scale passage or mark the scale as unverified.",
+        "acceptance": "The attached output is readable and distinguishes the input, predicted box, heuristic mask and processed image from ground truth. The score table identifies the nominal scale and its verification status, flags the out-of-range result, and makes no accuracy comparison."
+      }
+    ]
+  }
+}

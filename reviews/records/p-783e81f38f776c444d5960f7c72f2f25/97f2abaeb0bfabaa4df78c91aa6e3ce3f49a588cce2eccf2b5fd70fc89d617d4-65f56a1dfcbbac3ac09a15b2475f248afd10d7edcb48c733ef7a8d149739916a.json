@@ -1,0 +1,83 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-783e81f38f776c444d5960f7c72f2f25",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "97f2abaeb0bfabaa4df78c91aa6e3ce3f49a588cce2eccf2b5fd70fc89d617d4",
+  "preview_sha256": "771dad7a4a2ca4783b1ba433b831fc019139934421abf26b70ad8bc4a98913c4",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support real execution and five-model training on one Yield_class example, not paper performance reproduction. The SHAP split and background contradict the stated protocol, the ROC score direction is reversed, and the saved log does not establish which forest produced the SHAP plots.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          7,
+          13,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The saved download checks and R exit logs support execution, and results are computed in code. But cell 19 sets the seed after partitioning and requests one hundred background rows from a holdout of thirty-three, creating missing rows. Its fallback also passes a display label as a filename. The clipped log does not identify the model used.",
+        "change": "Reuse the persisted training split, select only existing complete background rows, and separate the fallback filename from its display label. Report the model actually loaded and preserve that line outside verbose output. Treat fallback SHAP as a separate demonstration.",
+        "acceptance": "A fresh Run All records successful training and SHAP, matching split identifiers, actual complete background and explanation counts, and verified use of the pinned committed forest. A fallback run is not counted as satisfying the committed-model scope."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          11,
+          17,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The input histogram shows raw instrument rows, not merged model inputs or High and Low labels. The ROC and SHAP bar are model-derived outputs. The notebook beeswarm PNG was saved but skipped after the local decode check; the visible GitHub thumbnail does not verify it. Paper Figure 5 was not supplied.",
+        "change": "Attach a safely decodable copy of the saved notebook beeswarm. State how raw rows, complete LineID inputs, median-derived labels, and explained rows relate. Provide Paper Figure 5 and its caption for comparison, or call the plots an example-data analogue.",
+        "acceptance": "The review can inspect both notebook SHAP plots and trace them to the logged model and explained rows. Captions distinguish raw inputs, derived labels, and model outputs, and explain what the previews represent. Any Figure 5 match is supported by supplied evidence."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          11,
+          13,
+          17,
+          19,
+          20
+        ],
+        "evidence": "The histogram describes a log Area axis, but the code and attached plot use a linear axis and a generic value label. The ROC clearly labels both rates and compares five models with a chance line, but uses reversed High-score direction. The beeswarm thumbnail is relevant but does not state the probability scale or model source.",
+        "change": "Align the Area caption with the plotted scale and label predictor units where known. Regenerate ROC with the correct High-score direction and ordered points. Label SHAP values as changes in predicted High probability and identify the committed model in the plots and thumbnail.",
+        "acceptance": "The rendered histogram states the actual scale and units or marks them unspecified. The ROC legend agrees with the corrected table and retains the chance diagonal. Both SHAP plots and the readable thumbnail identify the explained outcome, scale, and model source."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          14,
+          15,
+          20
+        ],
+        "evidence": "Code uses a seeded eighty-twenty LineID split, five-fold CV, and five tuning grids, not a few-iteration smoke test. Holdout ROC treats higher High scores as Low, confusion metrics default to Low, and unclipped log loss can produce NaN. The table is clipped, no majority baseline is shown, and RF accuracy is about fourteen percentage points below the stated README reference.",
+        "change": "Use High consistently as the event and define how exact probability endpoints are handled in log loss. Report the split and class counts, tuning selections, fit settings such as the RF tree count, and complete metrics alongside a training-majority baseline. Discuss the README gap without assuming an environment effect.",
+        "acceptance": "All five model rows and fit settings are visible, with checked High-event metrics and explicit handling of undefined values. The same-holdout baseline and README comparison are clearly distinguished. The notebook claims only single-example partial reproduction, not matched paper performance."
+      }
+    ]
+  }
+}

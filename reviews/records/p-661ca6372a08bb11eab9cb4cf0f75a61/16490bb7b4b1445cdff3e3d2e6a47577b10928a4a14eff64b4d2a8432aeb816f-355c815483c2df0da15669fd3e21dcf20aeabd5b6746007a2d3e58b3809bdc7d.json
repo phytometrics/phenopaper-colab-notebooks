@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-661ca6372a08bb11eab9cb4cf0f75a61",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "16490bb7b4b1445cdff3e3d2e6a47577b10928a4a14eff64b4d2a8432aeb816f",
+  "preview_sha256": "e48b9fc7df52fad55aa14732cf60636b7e30f30755d7fb51af3df1b2300e1d5d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a real CPU run of the pinned generator with reconstructed inputs. They do not establish a validated Gazebo farm or fidelity to Sec. V. The attached thumbnail was reviewed; the separately saved PNG was not inspected. No LiDAR training or performance reproduction is claimed.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          11,
+          13,
+          14,
+          15,
+          20
+        ],
+        "evidence": "The saved run exits successfully and parses all three artifacts. Cell 15 compares the maximum of the entire index array with the vertex count without isolating position indices, so it does not establish the reported defect. Cell 11 checks total plant count and elevation signs, not per-plot counts, the ground reference, or whether poses sit on the terrain.",
+        "change": "Check position and normal indices against their own source arrays, and validate plot membership, the ground reference, and pose elevations. Keep the pinned run unchanged and describe it as an artifact-generation demo if the outputs cannot load in Gazebo.",
+        "acceptance": "A clean run shows fresh artifacts and reports index bounds by source, plot counts, ground reference resolution, and terrain coverage and elevation checks. Any confirmed defect or unresolved mesh is reported as a limitation, not a validation pass."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          6,
+          8,
+          14,
+          16,
+          20
+        ],
+        "evidence": "The notebook attributes design details and parameters to Sec. V-A, Sec. V-B, Sec. VI-B, and the Fig. 10 caption, but no paper passages were supplied to verify those attributions.",
+        "change": "Provide the relevant excerpts with their section or figure labels, or qualify the paper-match claims as unverified and limit the conclusion to what the pinned code demonstrably generated.",
+        "acceptance": "Each retained paper-match claim is supported by a supplied passage, and operator choices and placeholder assets remain clearly identified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          17
+        ],
+        "evidence": "The thumbnail is a meaningful plot of generated outputs with metre labels, but the panels use different spatial extents and elevation scales. Plants extend past the displayed terrain vertices along x, and the pose colorbar asserts equality with terrain height without a coverage or interpolation check.",
+        "change": "Overlay plant locations on the terrain in shared coordinates, distinguish outside-mesh positions, and use a shared elevation scale for comparison. Label the plant colors as pose elevation unless agreement with the terrain is verified.",
+        "acceptance": "An inspectable figure and thumbnail make terrain coverage and the elevation comparison clear, and no label implies verified agreement unless the notebook demonstrates it."
+      }
+    ]
+  }
+}

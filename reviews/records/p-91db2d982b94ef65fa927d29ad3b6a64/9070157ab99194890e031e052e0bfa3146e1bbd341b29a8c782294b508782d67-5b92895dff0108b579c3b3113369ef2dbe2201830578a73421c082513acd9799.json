@@ -1,0 +1,82 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-91db2d982b94ef65fa927d29ad3b6a64",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "9070157ab99194890e031e052e0bfa3146e1bbd341b29a8c782294b508782d67",
+  "preview_sha256": "545f86cb529cf39cfac5bc00641b63f05a7c7518029eccfd507abd5c697fa8d1",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved table reports eight predictions, five ripe and three unripe, with estimated diameters from 53.1 to 95.2 mm. The code computes these values rather than hardcoding them. This is a one-image inference demonstration, not a performance reproduction. Fresh-runtime execution and the notebook's prediction PNG still need verification.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          2,
+          4,
+          8,
+          12,
+          14,
+          16,
+          18
+        ],
+        "evidence": "The setup does not install kagglehub, and preview and reporting cells use packages in the Colab kernel rather than the isolated environment. The saved log is clipped, but its visible tail and the CSV display support a prior run, not a fresh-runtime test.",
+        "change": "Install or explicitly check the kernel dependencies, or run the preview and reporting in the isolated environment. Save a concise run record that retains download checks, model initialization, detection and mask counts, and artifact paths.",
+        "acceptance": "A fresh T4 runtime runs all cells without manual setup or preloaded files. Saved outputs show successful model initialization, eight detections and masks, and a generated CSV and prediction PNG."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          6,
+          13,
+          14,
+          19
+        ],
+        "evidence": "The notebook verifies hashes for downloaded author files but executes a locally written wrapper, not the downloaded inference entry point. The supplied review evidence does not include paper Sections 3.2 and 3.3, so the sizing and comparison claims cannot be checked against those passages.",
+        "change": "Describe the run as an adapted inference wrapper and show a source diff. Supply excerpts for retained claims attributed to Sections 3.2 and 3.3, or remove those claims.",
+        "acceptance": "A reviewer can trace the executed wrapper to the pinned source and distinguish verified code reuse from any claim about the paper's reported results."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          7,
+          8,
+          11,
+          12,
+          17,
+          18,
+          19
+        ],
+        "evidence": "The attached input preview identifies the UdL sample and separates RGB from depth. The notebook discloses that this is a single default example and labels the overlay as predictions. The saved prediction PNG was present but omitted after preflight could not safely decode it, so it was not inspected.",
+        "change": "Attach a safely decodable export of the saved prediction output from the notebook run, with the input identifier and a prediction-only caption.",
+        "acceptance": "The saved output can be opened and visually matched to the RGB input, with predicted boxes and masks clearly distinguished from any ground-truth annotations."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          12,
+          17,
+          18
+        ],
+        "evidence": "The input depth panel and results table state their units. The supplied thumbnail conveys the task and identifies predictions, but overlapping boxes and small blue diameter labels make individual results difficult to match to table rows. No ground-truth comparison is claimed.",
+        "change": "Use readable per-apple IDs on the overlay, match them to the table, and add an in-figure class legend. Crop or enlarge the detection region for the thumbnail.",
+        "acceptance": "At thumbnail size the prediction task and class legend are clear. In the full figure each detection can be matched to its table row and diameter in millimetres without relying on overlapping text."
+      }
+    ]
+  }
+}
