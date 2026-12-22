@@ -1,0 +1,69 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-8d647b901d53aaa7f73f18ff5e0eafc4",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "5dbc50489cec6437feeefd4944095f503003aa33e1b4e18db03ca5a902c959ea",
+  "preview_sha256": "85901dbcdeb2cd389201133c6f52f432318393d6bfbb8e3382dd24f3ebca4d80",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a reduced rerun across six settings and eleven methods. They show rising mean ARI and an early GMM lead on the tested grid, but not recovery at verified differentiation levels. Table 1 was not supplied, so agreement with the paper is unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          10,
+          11,
+          12,
+          13,
+          15,
+          17
+        ],
+        "evidence": "The thumbnail shows one separately seeded synthetic high setting preview colored by true labels. Cell 15 generates benchmark replicates separately. Cell 17 shows aggregate scores, not predicted assignments.",
+        "change": "Describe the preview as an illustration rather than the exact benchmark input. Use the benchmark curve as the thumbnail, or pair low and high setting examples with clearly distinguished reference labels and predicted assignments.",
+        "acceptance": "The thumbnail represents the benchmark scope, and every example identifies its source, setting, and whether its colors show true labels or predicted clusters."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          13,
+          15,
+          17,
+          20
+        ],
+        "evidence": "The plots label the generator setting as Pst even though the saved calibration diagnostic reports a mismatch. Cell 17 drops missing ARI scores before plotting but labels the means as ten replicates without showing valid counts or spread.",
+        "change": "Label the horizontal axis and preview title with nominal generator Pst. Show valid replicate counts and replicate spread alongside the means, and distinguish the ARI reference lines from paper results.",
+        "acceptance": "The figures distinguish nominal from achieved differentiation, and each plotted mean has a visible or tabulated valid count and variability estimate."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          14,
+          15,
+          17,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The seeded unsupervised rerun does not require a train test split. Clipped logs do not establish completeness across replicates. The high setting means vary substantially by method, and the higher GMM crossing fails the notebook tolerance check. Table 1 is unavailable.",
+        "change": "Report per method and setting coverage, failures, and ARI spread. Compare low setting results with the ARI chance reference, qualify high setting recovery by method, and limit crossing claims to the tested grid. Supply Table 1 with its threshold definition or remove claims of paper agreement.",
+        "acceptance": "Unclipped outputs account for every planned replicate and support the qualitative claims at nominal settings. Any retained Table 1 comparison is sourced, uses comparable threshold definitions or explains their differences, and reports the failed tolerance check."
+      }
+    ]
+  }
+}

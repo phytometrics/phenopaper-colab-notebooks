@@ -1,0 +1,35 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2a57fe0d874b7f4710197a8f4ebaa5d4",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a1fd0717fcc8195fd752db897cba54b8baad658d65ff04e77ff599f6a32c721e",
+  "preview_sha256": "073539b4f84a8049c0b378eef314f77a2b5254c25f063cbe8d48236e282126a4",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "Saved outputs support a one-image LEViT inference and Grad-CAM smoke test, not a paper performance reproduction. The input and predicted class are identifiable, but the overlay is described as causal evidence. No paper passages were supplied, so fidelity to the paper was not verified.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          15,
+          16
+        ],
+        "evidence": "Cell 15 claims the red regions drove the decision. The thumbnail shows the input and predicted-class overlay side by side but does not explain the colors. Cell 16 records a figure, but its PNG is not attached for direct inspection.",
+        "change": "Describe Grad-CAM as a relative relevance map for the predicted class, not proof of causation or a disease annotation. Explain the overlay colors and provide a decodable saved figure from cell 16.",
+        "acceptance": "The saved figure and thumbnail clearly distinguish the input from the predicted-class overlay, explain what warmer colors mean, and make no causal or annotation claim."
+      }
+    ]
+  }
+}

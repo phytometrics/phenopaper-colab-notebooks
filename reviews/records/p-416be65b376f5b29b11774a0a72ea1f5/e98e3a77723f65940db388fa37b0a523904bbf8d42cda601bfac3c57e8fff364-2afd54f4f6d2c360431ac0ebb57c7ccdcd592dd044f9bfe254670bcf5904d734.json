@@ -1,0 +1,71 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-416be65b376f5b29b11774a0a72ea1f5",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "e98e3a77723f65940db388fa37b0a523904bbf8d42cda601bfac3c57e8fff364",
+  "preview_sha256": "701fa91a30a3b24eafa99cb56ad7ae67c0f17456cee169dbe2178084e5275761",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook provides saved evidence of a CPU run on the pinned feature table, not a reproduction of the paper's SAS Viya performance. Both reported holdout scores use last-fold models, and scaling uses held-out rows. The supplied plots distinguish input labels from predictions. The skipped PNG was not inspected.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24
+        ],
+        "evidence": "The scaler is fit before the split, so it sees both validation and holdout rows. Cross-validation leaves each estimator fitted on the last fold's training subset. Holdout metrics and RF importance use those estimators rather than models refit on the full training split.",
+        "change": "Keep the original procedure as a labeled legacy comparison if verified against the author code. Separately fit preprocessing within each fold, refit on the full training split, and score the untouched holdout alongside a majority-class baseline.",
+        "acceptance": "Saved outputs distinguish legacy and leakage-free results, show identical holdout rows for both models and the baseline, and identify which fitted model produced each confusion matrix and the importance plot."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          0,
+          1,
+          6,
+          7,
+          11,
+          17,
+          21,
+          23,
+          25
+        ],
+        "evidence": "The stated variable count conflicts with the saved table shape, and the clipped column listing does not verify the positional feature slice. S4 Text and Variable Importance passages are unavailable. The comparison does not isolate tuning as the cause of the SAS performance gap.",
+        "change": "Reconcile the raw column and predictor counts, print the selected feature names, and substantiate author settings and reference results with source excerpts. Supply the cited paper passages or qualify their claims as unverified. Remove the causal explanation for the SAS gap.",
+        "acceptance": "Saved outputs identify the target, ID, and all selected predictors. Author comparisons identify the reference protocol, and paper claims are either supported by the cited passages or explicitly qualified as unverified context."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          9,
+          16,
+          20
+        ],
+        "evidence": "The thumbnail is a meaningful feature-table preview, but each class histogram gets its own bin edges and the curvature axis lacks a definition or unit. The confusion matrices label true and predicted classes and show counts, but their color scales differ.",
+        "change": "Use common bin edges within each feature panel, define curvature and its unit or normalization, and use a shared count scale for the confusion matrices.",
+        "acceptance": "A viewable thumbnail and regenerated plots show directly comparable class distributions, interpretable feature axes, and a common confusion-matrix color scale labeled in roots."
+      }
+    ]
+  }
+}
