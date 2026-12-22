@@ -29279,6 +29279,42 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-34e54448ac4030a521ed8b0fb1e56dd1",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Linking seasonal foliar traits to VSWIR-TIR spectroscopy across California ecosystems",
+      "journal": "Remote Sensing of Environment",
+      "authors": [
+        "Meerdink SK, Roberts DA, King JY, Roth KL, Dennison PE, Amaral CH, Hook SJ."
+      ],
+      "doi": "10.1016/j.rse.2016.08.003",
+      "compute": "CPU",
+      "validated_on": "2026-12-23",
+      "demonstration": "Executed the author MATLAB example pipeline (stratified split, LOO factor selection, 1000-iteration PLSR averaging) translated to Python for water content on 284 fresh-leaf ASD spectra; single-example replicate (validation R2 0.91), not a dataset-level verification, and the paywalled paper tables were not compared.",
+      "semantic_tags": [
+        "modality:spectral",
+        "modality:spectroscopy",
+        "modality:thermal",
+        "organ:leaf",
+        "organ:root",
+        "trait:water_status"
+      ],
+      "preview": {
+        "alt": "Validation scatter: observed vs predicted water content (20% validation split, 56 samples) with averaged robust regression line, 95% CI lines and 1:1 reference, from the 1000-iteration PLSR (20 factors).",
+        "caption": "Validation scatter: observed vs predicted water content (20% validation split, 56 samples) with averaged robust regression line, 95% CI lines and 1:1 reference, from the 1000-iteration PLSR (20 factors)."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
