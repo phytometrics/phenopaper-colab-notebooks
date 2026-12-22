@@ -1,0 +1,52 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4d29b51e938eae2b1accf1c5affaf930",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "26065b898d0bec6b6f33665823d6743f9c59307620f9b77fd911a3d02727d853",
+  "preview_sha256": "c8cd6844704e8f3e7a8dd842bd70f18c805d3ebf955e17450ce3ae186ba3a0c0",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support execution of both scoped statistical models on pinned shared data. The figures distinguish model inputs from fitted results, but the MRD plot is mislabeled and its interval bounds are reversed. Clipped model output and unavailable paper Results prevent verification of the claimed numerical agreement. CNN segmentation is outside scope.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          8,
+          11,
+          12,
+          14
+        ],
+        "evidence": "The Figure 5 analog is titled as an LMM result, but it plots observed treatment means with bootstrap intervals, not fitted predictions. Converting to positive depth reverses the exported lower and upper bounds. The plot uses the smaller endpoints to set its upper limit, so it can clip the ribbons.",
+        "change": "Label the plot as observed treatment means with bootstrap intervals, swap the endpoints when converting to positive depth, and set the limits from the corrected bounds. Distinguish the plotted sowing-day marker from the time origin.",
+        "acceptance": "The regenerated Figure 5 analog and CSV have ordered interval bounds, the ribbons are fully visible, and the title and axes identify the displayed data, units, and time origin."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          8,
+          10,
+          13,
+          14
+        ],
+        "evidence": "The launcher prints native centimeter-based coefficients under a millimeters-per-day heading. The saved output is clipped at the coefficients needed to verify the claimed slope contrast, and the hurdle fit emits a warning about fitted probabilities at the numerical limits. No paper Results passage or pinned-code comparison was supplied to verify agreement.",
+        "change": "Report native coefficient units and compute converted treatment slopes and contrasts from the fit. Save complete coefficients, fit sample counts, the reference treatment, and convergence diagnostics. Explain the hurdle warning, document adaptations against the pinned code, and substantiate or qualify the claimed paper agreement.",
+        "acceptance": "Unclipped outputs allow the treatment contrasts to be recomputed and the hurdle fit to be assessed. Units and conversions agree throughout. Any claimed match to the paper Results is supported by a located reference and an explicit comparison, or is removed. No predictive split or baseline is required for these inferential fits."
+      }
+    ]
+  }
+}

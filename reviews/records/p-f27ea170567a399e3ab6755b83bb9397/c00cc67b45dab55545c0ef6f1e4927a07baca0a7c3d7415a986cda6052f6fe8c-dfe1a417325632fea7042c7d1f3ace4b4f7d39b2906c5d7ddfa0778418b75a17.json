@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f27ea170567a399e3ab6755b83bb9397",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c00cc67b45dab55545c0ef6f1e4927a07baca0a7c3d7415a986cda6052f6fe8c",
+  "preview_sha256": "f333ee650af943250e7641758c3970a245b411a53d84e57a9a4b9d596f9cd1a5",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support execution of the single-sample pipeline, not an independent rerun or a paper performance claim. The model-selection evidence is clipped, and the spatial map is not demonstrably tied to the summarized fit.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          9,
+          11,
+          29,
+          31
+        ],
+        "evidence": "The input preview distinguishes the Hoechst projection from the ilastik annotations and manual exclusions. Cell 31 records a rendered figure and its filename, but its inline PNG is not attached. The separate GitHub thumbnail does not verify the inline map, its registration, or its coverage of the analyzed nuclei.",
+        "change": "Attach a decodable copy of the exact cell 31 output and show it beside the same-sample projection and exclusion overlay. Report how prediction object IDs join to segmentation labels.",
+        "acceptance": "The attached map matches the logged artifact, aligns with the input, and is traceable to the analyzed object IDs. Excluded objects and any unmatched IDs are accounted for. The sample is presented as one example, not as representative of all uninjured samples."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          17,
+          19,
+          28,
+          30,
+          31
+        ],
+        "evidence": "The scatter labels the normalization and area measurement. The thumbnail shows colored objects on black with no ploidy legend or coordinate units, despite calling itself an input overlay. The Fig. 3F comparison cannot be checked against supplied paper evidence.",
+        "change": "Label a class-only map as such or render a true Hoechst overlay. Add a class and background legend, label displayed coordinates in pixels, and use the same keyed map for the thumbnail. Describe projected area as pixel count and qualify the Fig. 3F comparison.",
+        "acceptance": "The map and thumbnail identify the sample and prediction model, explain every displayed class color and the background, and distinguish predictions from microscopy and annotations. Axis units are explicit wherever ticks are shown."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          31,
+          32
+        ],
+        "evidence": "Cells 22 and 32 disagree on covariance search. Cell 25 prints an excerpt, and the supplied fit evidence is clipped. Cell 27 takes the first five-component prediction, while cell 31 prefers diagonal. Component IDs are renamed without a shown ploidy anchor. STAR Methods, Fig. S5 and Table S1 are not supplied independently.",
+        "change": "Print untruncated AIC and BIC results and winners for both one-dimensional features and the two-dimensional search. Record actual covariance options, restarts, iteration limits, convergence and seed behavior. Use one explicit model ID for the table and map, justify its class mapping, and source or remove paper reference values.",
+        "acceptance": "Outputs show the fitted candidates, winners and chosen model, with the same model ID on class counts, intensity means and map. Any Table S1 comparison is sourced and labeled pooled versus single sample. State that all retained nuclei were fit without a holdout and that no predictive performance is claimed."
+      }
+    ]
+  }
+}

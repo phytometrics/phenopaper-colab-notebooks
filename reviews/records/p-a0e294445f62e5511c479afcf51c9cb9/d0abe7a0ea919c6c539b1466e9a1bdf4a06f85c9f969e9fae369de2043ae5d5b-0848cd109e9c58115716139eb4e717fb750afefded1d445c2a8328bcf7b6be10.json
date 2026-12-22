@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a0e294445f62e5511c479afcf51c9cb9",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "d0abe7a0ea919c6c539b1466e9a1bdf4a06f85c9f969e9fae369de2043ae5d5b",
+  "preview_sha256": "204dc4d3c982de88e6ba49057aa3d9843c0e11e02949847861854d6c8693f248",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real Lasso refit and show thirty-eight of forty correct on the GBIF training set. They do not establish held-out performance. The Portland calculations disagree with the deposited predictions, and the Results and Appendix S5 passages were not supplied for independent verification.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          4,
+          6,
+          12,
+          14
+        ],
+        "evidence": "Saved checksum and fit outputs support real execution. The install cell ignores the subprocess exit status, and its saved output shows elapsed time but no package version. The supplied record does not establish a fresh-runtime replay.",
+        "change": "Check the install exit status, capture the loaded hdm and glmnet versions, and save a clean CPU run from setup through fitting.",
+        "acceptance": "A fresh CPU run records package versions, passes all download checks, and generates coefficient and prediction files without relying on existing files."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          23,
+          24
+        ],
+        "evidence": "The thumbnail is a meaningful plot of measured inputs. The attached prediction histogram uses separate automatic bins for each group, and its Portland panel labels tree counts as leaves. It also compares GBIF refit probabilities with Portland printed-equation probabilities.",
+        "change": "Use shared bin edges across all groups, label counts by sampling unit, and either use the same coefficient source in both panels or identify the two sources explicitly.",
+        "acceptance": "The saved figure shows comparable probability bins, accurate sampling units, readable species and threshold labels, and an explicit coefficient source for each panel."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          8,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "evidence": "The saved refits closely match the notebook's Results transcription, but the Results passage is unavailable. GBIF is explicitly in sample. Both fits misclassify RO leaves despite the stated expectation that errors are all GA. There is no computed baseline or record of seed and solver settings.",
+        "change": "Supply the Results passage, check coefficient agreement at the printed precision, correct the error description, and report a majority-class baseline on the same GBIF rows. Document the seed or explain why none is needed, and record solver defaults and available convergence diagnostics.",
+        "acceptance": "Unclipped outputs show the retained terms, coefficient checks against the cited Results, per-species errors, and a same-sample baseline. The report documents the fitting protocol and makes no held-out accuracy claim."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          19,
+          20,
+          21,
+          22,
+          25
+        ],
+        "evidence": "Both printed equations put fifteen GA-labeled Portland trees below the threshold, versus fourteen and thirteen in the deposited columns. The larger probability gap is nearly seventy-nine percentage points. Appendix S5 is unavailable and the second fit's class summary is clipped, so a rounding explanation is unsupported.",
+        "change": "Supply the relevant Results and Appendix S5 passages. Export an ID-keyed comparison of recomputed and deposited probabilities and calls, with full counts for both species and both fits. Investigate the discrepancy or explicitly limit the claim to applying the equations.",
+        "acceptance": "Unclipped outputs show both complete Portland comparisons and their sources. Any remaining discrepancy is quantified and labeled as not reproduced, without an unsupported explanation."
+      }
+    ]
+  }
+}

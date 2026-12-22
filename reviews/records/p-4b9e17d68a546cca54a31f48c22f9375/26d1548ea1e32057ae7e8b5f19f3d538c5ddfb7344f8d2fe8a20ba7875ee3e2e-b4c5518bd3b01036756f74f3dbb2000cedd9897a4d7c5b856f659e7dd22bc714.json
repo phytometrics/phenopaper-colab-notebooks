@@ -1,0 +1,78 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4b9e17d68a546cca54a31f48c22f9375",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "26d1548ea1e32057ae7e8b5f19f3d538c5ddfb7344f8d2fe8a20ba7875ee3e2e",
+  "preview_sha256": "36046dbbf9e463640d8ed97cb8b9473b8e2152e0ca41e6c2bb49145577d1b651",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a full run on one tomato series with GMM, not SGD or paper-level performance. Reconcile the seed counts, correct the threshold overlay, and fix the thumbnail time axis before accepting the partial reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          13,
+          14,
+          15,
+          16,
+          18,
+          21
+        ],
+        "evidence": "The saved run trains GMM and lists the expected artifacts, but the introduction and run description say SGD. The classifier logs a seed error. The cumulative table accounts for three hundred eighty-three seeds, the per-seed export has three hundred eighty-seven rows, and the configured total is three hundred eighty-four.",
+        "change": "Name GMM consistently. Run with an empty experiment directory and audit seed identifiers, missing or extra records, and the denominator used for each panel fraction across the exports.",
+        "acceptance": "Fresh-run outputs show GMM and regenerate the declared CSVs and figure. A per-panel audit explains the classifier error and all count discrepancies, and the reported fractions recompute from the stated denominators."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          12,
+          16
+        ],
+        "evidence": "The attached first-frame comparison shows excluded pixels tinted outside the panels. The title calls the overlay seed markings, but the code plots all excluded pixels, not the panel-restricted blobs used to select the threshold. Matching the expected blob count does not verify individual seeds or the GUI criterion in README.txt section 2a.",
+        "change": "Label the full exclusion mask accurately, show the panel-restricted blobs separately, and add early, middle, and late release frames with representative masks or seed predictions. Clearly distinguish raw frames, algorithm outputs, and any human annotations.",
+        "acceptance": "Attached examples identify release frame indices and image roles, show whether the threshold meets the stated GUI criterion, and include a prediction example beyond the threshold-fit frame."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          18,
+          19,
+          20
+        ],
+        "evidence": "The attached thumbnail compares six labeled panel fractions, but the horizontal labels overlap. Dropping the totals row leaves string frame indices in the plotting code, so Matplotlib treats them as categories. The results figure is listed and displayed in code, but its image bytes are not supplied for review.",
+        "change": "Convert frame indices to numeric values and plot elapsed hours with sparse ticks. State the time origin and fraction denominator, then regenerate the thumbnail and supply a viewable copy of the author results figure.",
+        "acceptance": "At thumbnail size, the time units, tick labels, panel legend, and fraction scale are readable. The curves use the stated denominators and agree with the regenerated cumulative CSV."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          13,
+          14,
+          16,
+          21
+        ],
+        "evidence": "The log confirms GMM training but is clipped. The claimed one-class SVM fit on the first fifth of frames is not backed by a saved fit record. Seed settings and iteration or convergence details are not shown. Panel fractions are predictions, not accuracy metrics, and paper Table 1 is explicitly out of scope.",
+        "change": "Record the actual GMM and SVM fit inputs, frame ranges, seed settings, and available iteration or convergence details. Explain where fit and scoring overlap and state that no held-out accuracy or baseline comparison is claimed.",
+        "acceptance": "Saved diagnostics identify what was fitted, on which frames, and with what randomness and fit settings. Any unavailable diagnostics and the absence of held-out evaluation or a baseline are explicit."
+      }
+    ]
+  }
+}

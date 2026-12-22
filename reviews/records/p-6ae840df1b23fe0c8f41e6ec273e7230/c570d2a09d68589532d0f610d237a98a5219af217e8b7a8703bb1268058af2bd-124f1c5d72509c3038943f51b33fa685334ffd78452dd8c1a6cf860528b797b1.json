@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6ae840df1b23fe0c8f41e6ec273e7230",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c570d2a09d68589532d0f610d237a98a5219af217e8b7a8703bb1268058af2bd",
+  "preview_sha256": "e6b808aae2c4a2a27105f2f9734f12d7f8b132164b9ba51a7561908020f39081",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved Colab outputs support a real recomputation of healthy fraction and drought severity from forty-four released masks. The paper comparison cannot be independently verified without the cited passage. Spectral model training and performance are outside the declared scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          4,
+          6,
+          12,
+          14,
+          19
+        ],
+        "evidence": "The notebook downloads files, calls the pinned script, and reads its generated CSVs rather than hardcoding recomputed values. The download log reports eighty-nine files, but the validation record says ninety. The script reports forty-four successes, but clipped outputs prevent checking every CSV filename against the manifest.",
+        "change": "Correct the file count and add a compact manifest-to-CSV coverage check after running the script in a clean output directory.",
+        "acceptance": "Saved output confirms eighty-nine verified files and exactly one result row for each of the forty-four manifest masks, with no missing, extra, or duplicate filenames."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "evidence": "The visible thumbnail clearly separates the RGB input, the released ilastik annotation, and its overlay. None is a new prediction. It shows one relatively low-stress example, not the range in the collection. Cell seven says every original was opened, but cell eight decodes only one original.",
+        "change": "Correct the stated decode coverage and label the thumbnail as illustrative, or add examples selected by computed drought severity to show the range.",
+        "acceptance": "The notebook states exactly which originals were decoded, and the preview neither implies dataset-wide representativeness nor presents released annotations as predictions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          15,
+          16,
+          17,
+          18
+        ],
+        "evidence": "The attached plots label canopy composition in percent and show image counts against a unitless drought severity index. The comparison omits the quartiles stated in cell thirteen, and the cited Results and Discussion subsection, RGB-Based Visible Drought-Severity Results, was not supplied.",
+        "change": "Supply the cited passage, add the reported and recomputed quartiles, and distinguish agreement at reported precision from discrepancies.",
+        "acceptance": "The cited passage substantiates the reference values, and the saved comparison includes both quartiles and states which values agree at the paper's reported precision."
+      }
+    ]
+  }
+}

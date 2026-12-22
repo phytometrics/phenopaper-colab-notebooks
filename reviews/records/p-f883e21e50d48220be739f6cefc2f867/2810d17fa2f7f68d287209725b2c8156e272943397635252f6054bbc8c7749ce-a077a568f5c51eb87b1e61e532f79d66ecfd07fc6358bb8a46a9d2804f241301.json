@@ -1,0 +1,84 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f883e21e50d48220be739f6cefc2f867",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2810d17fa2f7f68d287209725b2c8156e272943397635252f6054bbc8c7749ce",
+  "preview_sha256": "e0c120b8f469631c12e834f94959185f7cc36ad353ae9a9dcab8ccb282b254a1",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a real run of the pinned R pipeline, and the attached comparisons show visually similar curves. The notebook does not yet verify fresh output creation or establish correspondence to paper Figure 1B and Figure 2. This is an in-sample fit, not a performance reproduction; Table S1 is out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          6,
+          8,
+          12,
+          18
+        ],
+        "evidence": "The saved logs show verified downloads and R execution. Cell 6 accepts a subscript error if dat.RData exists, and cell 12 checks PDF existence and size. Neither check establishes that the current invocation wrote those files.",
+        "change": "Run in an empty work directory or clear generated artifacts before each invocation. Verify that debug.R writes a fresh, valid workspace before accepting the documented trailing plot error.",
+        "acceptance": "A clean run validates both input matrices and records fresh creation of the workspace, both generated PDFs, and the fit export. A rerun cannot pass by reusing stale artifacts."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          10,
+          13,
+          14,
+          15,
+          16,
+          19
+        ],
+        "evidence": "The attached input preview shows the stated full cohort, and the thumbnail and ODE comparison distinguish repository references from generated fits. The saved cell 14 PNG was not available for inspection; the thumbnail is separate evidence. Paper Figure 1B and Figure 2 evidence was not supplied.",
+        "change": "Provide a decodable cell 14 render and cite the relevant paper passages or panels. If those remain unavailable, describe the result as agreement with repository references only.",
+        "acceptance": "The cell 14 render can be inspected, and any claimed paper correspondence is supported by supplied paper evidence or explicitly limited to repository references."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          13,
+          14,
+          15,
+          16
+        ],
+        "evidence": "The input preview gives units, and the thumbnail meaningfully shows the loess comparison. The reference panels omit physical units on the response axes, and the ODE comparison does not identify the solid, dashed, and dotted curves within the image.",
+        "change": "Keep the original reference panels and add visible units and a line-style key in the comparison figures or adjacent captions. State the transpiration unit before the log transform.",
+        "acceptance": "A reader can identify time units, response scales, observations, smoothed curves, and both ODE contributions without reading the code."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          17,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The clipped logs show optimizer activity but not complete diagnostics for both equations. Cell 18 constructs a time grid and uses fractional R indices for the smoothed values without showing that those samples align with the solver times. The export count does not establish alignment or fit agreement.",
+        "change": "Export solver times and matching smoothed values from the same fit used for plotting. Report optimizer settings, iterations, convergence and defined fit metrics for both equations, and state whether a seed is relevant. Label the fit in-sample.",
+        "acceptance": "Unclipped diagnostics and a verified time-aligned export support a documented comparison to the committed reference. No held-out split or predictive baseline is required unless predictive performance is claimed."
+      }
+    ]
+  }
+}

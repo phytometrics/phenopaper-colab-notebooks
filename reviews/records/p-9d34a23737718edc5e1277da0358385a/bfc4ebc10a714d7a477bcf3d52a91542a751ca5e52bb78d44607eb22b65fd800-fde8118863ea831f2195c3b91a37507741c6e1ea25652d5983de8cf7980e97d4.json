@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-9d34a23737718edc5e1277da0358385a",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "bfc4ebc10a714d7a477bcf3d52a91542a751ca5e52bb78d44607eb22b65fd800",
+  "preview_sha256": "92eb1dd61f5bec21a2999fca90192fdf72c09908ed2dfaec7343b581aa842df0",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support execution of both Octave runs. They do not establish the claimed qualitative reproduction: the model-specific parameter plots need validation, and no paper passages were supplied for comparison. The reduced population and looser tolerance make this a partial reproduction, not a paper performance test.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          16,
+          20
+        ],
+        "evidence": "The thumbnail shows Run B histograms, but the unavailable notebook PNG was not inspected. Cell 20 labels observed inputs and accepted simulations separately. The observed points come from a manual transcription, and the plant one panel does not establish representativeness.",
+        "change": "Attach a decodable Run B output and verify the observed values against the pinned source. Keep plant one labeled as an illustrative example.",
+        "acceptance": "A decodable Run B output agrees with its numeric summary, and an executed source check confirms the observed values, time points, and plant indexing."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          18,
+          19,
+          20,
+          21
+        ],
+        "evidence": "In cell 18 the model three bars cluster around zero for both g and gl, and each model is binned separately. Cell 16 omits parameter units. Cell 20 calls the plot posterior predictive but uses simulations already accepted against the observations, not fresh draws.",
+        "change": "Validate model-specific parameter extraction before plotting. Use shared bin edges and normalized distributions for shape comparisons, show model mass separately, add verified units or dimensionless labels, and call cell 20 an accepted-simulation fit check unless fresh draws are generated.",
+        "acceptance": "Plots trace every model-specific value to a verified field, distinguish shape from model mass, show units, and describe whether simulations were reused or freshly generated."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          11,
+          12,
+          14,
+          17,
+          18,
+          21
+        ],
+        "evidence": "The driver uses five populations of one hundred accepted particles and sets no seed. Cell 0 lists final tolerance one for the calls actually run at three. Final counts alone do not establish model weights or support shifts. Methods and Results 2.4 and 2.5 passages were not supplied. No train and test split is needed for the stated fit.",
+        "change": "Align the declared and executed settings, record seeds and repeat runs, and report per-population model support and posterior summaries against the priors. Verify how weights enter the reported results. Supply the cited paper passages and an explicit comparison, or narrow the claim to execution.",
+        "acceptance": "Seeded outputs document all five populations and justify the support calculation. Posterior summaries are compared with the priors and supplied Methods and Results passages under the disclosed adaptations, or the notebook makes only an execution claim."
+      }
+    ]
+  }
+}

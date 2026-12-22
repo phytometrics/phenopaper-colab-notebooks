@@ -1,0 +1,81 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-57dbb7f466cda2e3dae16b3ae6a2857e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "67a61ad6f6ddc6f3dfae18a019f40fddb71063016a8da10c9aff911cd95582e3",
+  "preview_sha256": "fe59db8bb3caa4c1661c3f0fd823b19d7ca6677a072ecfd17f305fc3aea5aef4",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a partial reproduction: it fits PLSR on the bundled cassava spectra and reports results on an alternate validation split. The saved results do not establish paper-level performance or parity with commercial software. The clean install and one saved plot remain unverified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          14
+        ],
+        "evidence": "The install log says the cached commit was reused. The code fits models and writes CSVs that cell 10 reads; the candidate scores are not hardcoded. The comparison scores are literals. The clipped analysis log and package version do not verify a clean Colab install and run.",
+        "change": "Run all cells in a fresh CPU Colab runtime and retain the install and analysis logs, installed commit metadata, session information, and generated artifacts.",
+        "acceptance": "A fresh run installs and verifies the pinned commit, loads the bundled dataset, and regenerates both metric tables and all three plots without cached notebook artifacts."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          5,
+          6,
+          12
+        ],
+        "evidence": "The RDMC thumbnail, TCC scatter, and raw spectra are attached. The saved RDMC PNG in cell 12 was present but omitted after preflight could not safely decode it, so it was not inspected. The spectra are model inputs after complete-case filtering, not annotations. Scatter references are measured targets; the other coordinates are predictions.",
+        "change": "Re-export and attach a decodable RDMC output from the rerun. Caption the spectra with their source, subset, and exclusions, and identify measured targets and model predictions in both scatter captions.",
+        "acceptance": "All three saved plots are inspectable and traceable to the run. Captions state which samples and splits each plot covers and distinguish input spectra, measured targets, and predictions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          5,
+          6,
+          10,
+          11,
+          12
+        ],
+        "evidence": "The RDMC thumbnail is relevant and the visible scatter plots have identity lines, but both omit trait units. The raw spectra omit wavelength units and use a generic vertical label. Proximity to the identity line shows agreement with measured targets, not agreement with the paper.",
+        "change": "Label trait and wavelength units, verify and name the spectral scale, and explain what each scatter point represents across iterations. Label the paper and commercial figures as contextual comparisons.",
+        "acceptance": "Plots identify RDMC in percent, TCC in micrograms per gram, wavelength in nanometers, and the verified spectral scale. Captions explain point aggregation and identity lines, and the comparison distinguishes protocols."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          6,
+          7,
+          9,
+          10,
+          11,
+          13
+        ],
+        "evidence": "The fixed alternate split uses a disclosed seed, three iterations, and a raw-input baseline. RDMC SNV and TCC SGD1 beat their raw baselines but fall below the quoted paper scores. Winners are selected by test scores. Example dataset and performance tests and Supplemental Table 2 were not supplied, so the paper protocol and commercial comparison cannot be verified.",
+        "change": "Frame the result as a bounded alternate-split evaluation and remove the parity claim. Select pretreatments within calibration data before final testing, or label all test-ranked results exploratory. Report split counts, sample overlap checks, joint missing-value exclusions, metric definitions, and iteration-level results.",
+        "acceptance": "Unclipped outputs document split integrity, exclusions, seed, iteration metrics, and raw baselines for both traits. Any selected-model claim uses training-only selection. Paper and commercial values remain attributed, non-equivalent context unless source passages and a matched evaluation substantiate the comparison."
+      }
+    ]
+  }
+}

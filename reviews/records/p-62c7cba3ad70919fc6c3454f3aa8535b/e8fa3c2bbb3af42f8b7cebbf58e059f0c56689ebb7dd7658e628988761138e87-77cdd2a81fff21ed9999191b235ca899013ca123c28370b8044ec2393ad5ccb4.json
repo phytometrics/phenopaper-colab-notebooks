@@ -1,0 +1,62 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-62c7cba3ad70919fc6c3454f3aa8535b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "e8fa3c2bbb3af42f8b7cebbf58e059f0c56689ebb7dd7658e628988761138e87",
+  "preview_sha256": "8dfe1e2e941dc0105654451bbace6d597a34b2ac19c01c0080e7749e80f18312",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "Saved outputs support execution of a real segment-scale fit and seeded cross-validation on three thousand four hundred sixty-two segments. They do not establish the claimed Table 2 performance reproduction: the fold metric uses the predicted range, the displayed model comparison is in-sample, and no paper excerpts were supplied.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          20
+        ],
+        "evidence": "The attached GitHub thumbnail shows a measured-versus-predicted plot consistent with the plotting code. The PNG skipped by preflight was not inspected; its omission does not show that the notebook failed to produce it. The thumbnail alone does not verify that it came from this run.",
+        "change": "Attach a decodable figure from the reviewed run and state whether the thumbnail was derived from it. Identify measured CSA as the reference and the two model outputs as predictions.",
+        "acceptance": "The attached figure is traceable to the exported predictions from the same run, and its caption identifies what was plotted and any rows omitted."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          19,
+          20
+        ],
+        "evidence": "The thumbnail has units, model labels, and an equality line. The caption incorrectly says both axes are measured. The plot uses logarithmic axes without reporting whether nonpositive or missing values affect coverage, and does not label the structural predictions as in-sample.",
+        "change": "Correct the caption, label the structural predictions as in-sample, and report any rows that cannot be displayed on the log axes.",
+        "acceptance": "The caption identifies measured and predicted axes with units and fit status. The output reports plotted and excluded row counts for each panel."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          23
+        ],
+        "evidence": "Cross-validation passes predictions as the reference to nRMSE, so it normalizes by predicted range; the full-data table uses observed range. Only the structural model is scored on held-out folds. Negative pipe-model bias means underprediction here, contrary to the interpretation. No paper excerpt or upstream code comparison verifies Table 2 or the verbatim claim.",
+        "change": "Verify the copied code, fold protocol, and metric against the pinned source and Table 2. If the reversed arguments are faithful, disclose them and report observed-range scores separately. Compare both models on the same held-out rows and correct the bias interpretation.",
+        "acceptance": "Unclipped outputs show fold counts and scores, metric denominators, and a matched held-out baseline separate from the full-data table. Source excerpts support the claimed fidelity and paper comparison, or those claims are narrowed to the demonstrated results."
+      }
+    ]
+  }
+}
