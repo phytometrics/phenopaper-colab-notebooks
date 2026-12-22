@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-e6c97314f8fd238c832e9295bff1dccb",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f07aee66b031421e856a00a26be9cbff044b3e32d1b4e84cd9aaf549f8100f08",
+  "preview_sha256": "afe8127b5947e6ba34cadfc26d57efddac270dd8fee7d418c662ec5ebd6ad971",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs support a real pretrained run on one archived Dark field, not a performance reproduction. Three proposals do not establish three matched nucleus segmentations. The field metrics need a mask containment check and verifiable Section 3.7 support. Training is out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          15,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "evidence": "The cascade loads archived weights and computes results from predictions. Cell 19 counts all predicted chromocenter pixels without checking that they lie inside predicted nuclei. Whether this affects the saved values is unknown. Section 3.7 was not supplied, and the clipped macro output does not verify the formula port.",
+        "change": "Report chromocenter pixels outside predicted nuclei and state how they are handled in quantification. Supply the relevant Section 3.7 passage or unclipped macro statements, and distinguish the paper's per-nucleus method from the field pooling adaptation.",
+        "acceptance": "Saved output reports the outside-nucleus pixel count and recomputes HF, RHI and RHF using documented masks. The cited material supports the base formulas, and the notebook labels field pooling as an adaptation."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          7,
+          9,
+          15,
+          17,
+          22
+        ],
+        "evidence": "Archive paths, hashes and the input preview document a deterministic example, not a representative sample. The thumbnail distinguishes input, reference and prediction and shows reference foreground at the upper border. Three proposals and pooled Dice do not identify which reference nuclei were segmented.",
+        "change": "Define how border-touching reference objects are treated and match the claimed three nuclei individually to archive reference objects. Limit the conclusion to this selected field.",
+        "acceptance": "Saved output identifies the matched nucleus pairs, reports per-object overlap and lists any excluded or unmatched objects. The conclusion agrees with those results."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          9,
+          16,
+          17,
+          19
+        ],
+        "evidence": "The attached input preview and thumbnail are informative. Cell 17 records a figure, but its full-size render was not available for inspection. The plotting code and thumbnail show a nucleus comparison but no chromocenter reference panel, despite the reported chromocenter Dice.",
+        "change": "Provide a decodable saved comparison with aligned chromocenter reference and prediction panels. Keep input, reference and prediction labels legible, and label pixel counts, seconds and unitless ratios in the metrics table.",
+        "acceptance": "The attached render lets readers compare both mask types against their archive references on the same field. Labels and table units are readable, and the thumbnail still communicates the result."
+      }
+    ]
+  }
+}

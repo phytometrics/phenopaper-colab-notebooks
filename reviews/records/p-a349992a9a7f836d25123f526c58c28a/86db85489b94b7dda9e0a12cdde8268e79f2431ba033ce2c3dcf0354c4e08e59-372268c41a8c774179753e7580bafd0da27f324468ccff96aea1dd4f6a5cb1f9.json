@@ -1,0 +1,52 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a349992a9a7f836d25123f526c58c28a",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "86db85489b94b7dda9e0a12cdde8268e79f2431ba033ce2c3dcf0354c4e08e59",
+  "preview_sha256": "099fe90202a5899053d89f402290ca9db4b6bd4136158827e5c18c100adb4672",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The pinned checkout, loaded checkpoint, and prediction files support an example-set inference check. The input pair is clearly labeled, but the result displays need clearer evaluation units and a readable date axis. Training and paper benchmark reproduction are out of scope.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          17,
+          19,
+          20,
+          21,
+          24
+        ],
+        "evidence": "Cell 13 counts source TIFFs, not the promised inference windows or frames, and prints date coverage rather than deriving it. The results do not explain whether the metrics and matrix use all window positions, window centers, or unique plot dates. Cell 17 gives inconsistent plot counts across languages. Paper Sections 2.3, 3.4, and 3.5 were cited but not supplied.",
+        "change": "Separate source image inventory from inference sample counts. Identify the prediction rows and averaging rules behind each metric, the matrix normalization, and the plot count. Correct the bilingual scope and keep paper comparisons separate from the example results.",
+        "acceptance": "Saved outputs distinguish source images from evaluated samples, state the metric denominators and averaging rules, identify the matrix normalization, and reconcile with the prediction CSVs. Both languages report ten example plots and avoid implying paper benchmark validation."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          19,
+          22,
+          23
+        ],
+        "evidence": "The trajectory plots every window position on categorical date ticks. The CSV shows dates repeated across overlapping windows, but the plot does not explain that multiple predictions can share one date. The date labels are crowded in the supplied image.",
+        "change": "Use a datetime axis with fewer ticks. Either show one prediction per plot date using a disclosed selection or aggregation rule, or explicitly distinguish multiple predictions from overlapping windows.",
+        "acceptance": "The rendered trajectory has readable dates and clearly distinguishes ground truth from predictions. Its caption states what each point represents and how repeated dates are handled."
+      }
+    ]
+  }
+}

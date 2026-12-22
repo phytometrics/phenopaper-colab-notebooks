@@ -1,0 +1,81 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2e8c3a2843f22434ab184e04160afc16",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "b499a21ee4b5426a257f1a25b0372256034a56daeed6146976b8c10a9392c4b1",
+  "preview_sha256": "efd6e799e13197d2394819c428f1b0129fb53542d1ade9f085ec14bf5b40e158",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a reduced single-layer training run and held-out linear probe, not reproduction of paper performance. The random-init comparison does not isolate CMCRL, and the embedding plot predates the final update. Paper passages were unavailable, so protocol and benchmark claims remain unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          14,
+          17,
+          18
+        ],
+        "evidence": "The thumbnail shows original training-split photos from all five classes. Cell 18 reads archive files, not converted arrays as cell 17 implies. Titles use dataset labels, not predictions. The separately saved preview PNG was present but omitted after preflight could not safely decode it, so it was not inspected.",
+        "change": "Describe the panel as a class-balanced sample of original archive inputs with dataset labels, or render the converted inputs if that is what the prose intends. Attach a decodable copy of the omitted preview.",
+        "acceptance": "The attached preview matches the stated input stage and split, identifies dataset labels, and does not imply that equal sampling reflects class frequencies."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          22,
+          25,
+          26
+        ],
+        "evidence": "The t-SNE panels distinguish true classes from DBSCAN pseudo-labels, but both use embeddings and labels computed before the last epoch's optimizer updates, not the final encoder as claimed. The coordinate axes are unlabeled.",
+        "change": "Recompute embeddings and pseudo-labels after the last update, or relabel the figure as a snapshot at the start of the final epoch. Label the t-SNE coordinates as unitless.",
+        "acceptance": "The saved figure identifies the encoder state, shows the same embedding in both panels, and clearly distinguishes dataset labels, pseudo-labels, and noise."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          12,
+          20,
+          22,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "evidence": "The split seed and probe schedule are disclosed, but model construction precedes training seeding. The CMCRL arm starts from downloaded IBN-Net weights, while the baseline starts randomly. The measured gap therefore combines initialization and CMCRL, rather than isolating the gain claimed in cell 31.",
+        "change": "Seed before model construction and use matched probe seeds. Add a frozen probe on the same IBN-Net checkpoint before CMCRL, and report class support and the zero-division convention for macro precision.",
+        "acceptance": "Saved results compare the starting checkpoint, CMCRL encoder, and random encoder on the same held-out split with matched probe settings. Interpretation separates the observed CMCRL increment from the random-init gap."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          20,
+          23,
+          27,
+          29,
+          32,
+          33
+        ],
+        "evidence": "Cell 33 discloses a single-layer implementation and an adapted split and probe. The supplied record contains no passages from §III-A, §III-B, §IV, Algorithm 1, or Tables II, IV, and V. It does not verify protocol equivalence or establish that the shorter schedule caused the reported benchmark gap.",
+        "change": "Describe the run as a single-layer adaptation and remove the causal explanation for the benchmark gap. Supply paper passages with section labels for any protocol or benchmark comparisons retained.",
+        "acceptance": "The published scope and notebook consistently distinguish measured results from verified paper context and do not claim full multi-layer or paper performance reproduction."
+      }
+    ]
+  }
+}

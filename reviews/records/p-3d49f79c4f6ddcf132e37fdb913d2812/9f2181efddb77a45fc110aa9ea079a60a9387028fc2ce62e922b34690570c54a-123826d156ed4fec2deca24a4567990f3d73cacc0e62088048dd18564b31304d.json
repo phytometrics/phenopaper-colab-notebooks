@@ -1,0 +1,76 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-3d49f79c4f6ddcf132e37fdb913d2812",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "9f2181efddb77a45fc110aa9ea079a60a9387028fc2ce62e922b34690570c54a",
+  "preview_sha256": "403e0b0b3285c7021c806149130b3c50f00b16a355a7a8d574d56238ab566a81",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support execution of the supplement-based workflow, but not the claimed agreement. The Phase28 regression uses inconsistent weights, and the 30-minute heat estimate is 25.48 hours rather than the authors' 10.44 hours. Paper method passages, complete comparison tables, and the separate cell 19 PNG are unavailable for review.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          9,
+          11,
+          17,
+          19
+        ],
+        "evidence": "The attached plots show Table S1 gene counts, Data S1 Fig. 4A inputs, and Fig. 4C author estimates alongside notebook predictions. The thumbnail shows the heat comparison, but the separate saved cell 19 PNG was omitted after preflight and was not inspected. It is not a missing notebook output.",
+        "change": "Re-export and attach a decodable copy of the cell 19 PNG, and identify how the thumbnail was derived from it.",
+        "acceptance": "The attached cell 19 image is traceable to the candidate run and visibly distinguishes the two author reference curves from the two notebook-derived curves."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          17,
+          19
+        ],
+        "evidence": "The thumbnail is relevant and labels hours and Pearson r, but both Fig. 5D author curves use the same gray solid style, so their conditions cannot be reliably distinguished. The Fig. 4C plot does not visibly communicate the author SEM specified in the code.",
+        "change": "Give the two heat durations distinct styles, distinguish author references from notebook results, and render and label the author SEM in Fig. 4C.",
+        "acceptance": "Each heat curve can be identified at thumbnail size, and the full-size Phase28 figure clearly identifies hours, notebook estimates, author references, and author SEM."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          14,
+          15,
+          17
+        ],
+        "evidence": "Cell 13 fits with inverse fourth-power SEM weights but selects fits by inverse variance. Cell 15 also fits with inverse fourth-power weights but scores with inverse variance. The reported R2 of 0.9596 does not validate the stated method or agreement with 0.9574. The comparison is clipped, and Application of the molecular timetable method is unavailable for verification.",
+        "change": "Make the optimizer, fit selection, regression, and R2 consistent with their declared objectives. Provide the relevant passage from Materials and Methods, Application of the molecular timetable method, and rerun the six-sample comparison.",
+        "acceptance": "Unclipped output shows all six estimates, author references, errors, and the recomputed R2. The weighting and metric match the supplied method passage or are explicitly documented as adaptations. R2 is described as descriptive agreement, not held-out performance."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          19,
+          20,
+          21,
+          23,
+          24
+        ],
+        "evidence": "For Fig. 5D, maximum Pearson r errors are 0.360 and 0.309. For Fig. 5E, the 30-minute fit gives 25.48 hours rather than 10.44 hours, with a discrete peak at 14 hours. The cosine permits a negative amplitude, making peak phase ambiguous by half a period. The output also reports a covariance warning.",
+        "change": "Use a peak-phase convention that resolves amplitude sign, match author series by condition and shift coordinates, and report exact Fig. 5E references, errors, and fit diagnostics. Remove the unsupported equivalence claim.",
+        "acceptance": "Unclipped outputs show matched curves and shifts for both durations, with the warning addressed or explained. Any reproduction claim meets stated, justified tolerances; otherwise the scope and conclusion explicitly report the discrepancy."
+      }
+    ]
+  }
+}

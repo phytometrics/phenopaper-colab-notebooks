@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-921e3c64e6cd8f598d5f56edbe436f1f",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "db2e791d1e01856ae7230f899b03e787b98d707c22c7d6414a6d244d9a1dbf40",
+  "preview_sha256": "a1c78b76dfdfa121e0441bf609356fad0c68c965eea30359905465b13009cfc9",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a seeded M7 run with a computed mean Pearson correlation of about zero point four nine seven. They do not establish agreement with the paper. The result thumbnail and input preview were inspectable; the saved cell 11 PNG was omitted after preflight and was not inspected.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          5,
+          6,
+          7,
+          10,
+          11
+        ],
+        "evidence": "The input preview traces to the bundled data and shows one illustrative spectrum and the full observed yield distribution. The thumbnail distinguishes predictions from observations, but the saved cell 11 PNG was omitted after preflight and could not be inspected.",
+        "change": "Attach a decodable export from the saved result cell. Keep the single spectrum labeled as illustrative, or add a cohort spectral summary if it is meant to represent the dataset.",
+        "acceptance": "The result export is inspectable and traceable to the saved run. Captions clearly distinguish spectral inputs, observed yields, and held-out predictions, and state what each panel represents."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          7,
+          11
+        ],
+        "evidence": "The thumbnail is a meaningful result overview, but its yield axes omit units and its red reference line is unlabeled. The input preview labels wavelength in nm but gives no yield unit or explanation for the negative values labeled reflectance.",
+        "change": "State the verified yield unit and spectral scale or transformation, or mark them undocumented. Label the equality line and use common limits and equal scaling for the observed and predicted yield axes.",
+        "acceptance": "The rendered plots and thumbnail identify the yield units or their undocumented status, explain the spectral scale or its undocumented status, and make departures from the equality line easy to interpret."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          8,
+          9,
+          12,
+          13,
+          14
+        ],
+        "evidence": "The code declares the fold count, seed, iterations and burn-in, and computes Pearson correlation and prediction error. The saved fold report is clipped and has no line-level assignments to audit. Eq. 10, Table 2 and Results Fig. 4 were cited but not supplied, so the claimed paper comparison is unverified.",
+        "change": "Provide the cited paper excerpts, the full fold summary and held-out line IDs with observed and predicted yields. Use a matched Table 2 reference for the comparison or remove the paper range claim. Keep the short-chain prior and basis probe exploratory.",
+        "acceptance": "Every line has exactly one held-out prediction and no train and test overlap within a fold. The exported predictions reproduce the fold metrics and their reported average. Any retained paper comparison is supported by the cited evidence and does not imply a performance reproduction."
+      }
+    ]
+  }
+}

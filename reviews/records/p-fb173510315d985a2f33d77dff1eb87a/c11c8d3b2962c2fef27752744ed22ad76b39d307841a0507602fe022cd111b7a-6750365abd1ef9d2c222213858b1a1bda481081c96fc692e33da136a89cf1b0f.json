@@ -1,0 +1,95 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-fb173510315d985a2f33d77dff1eb87a",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c11c8d3b2962c2fef27752744ed22ad76b39d307841a0507602fe022cd111b7a",
+  "preview_sha256": "49ee98c80f802c790f8413c59ea55d4121791d00c2cb508765d52eb7253c50f9",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support an executed one-fold adaptation, not a performance reproduction. Both test mAP50 values fall below the quoted Table 6 means, and ripe fruit leads on recall and AP but not precision. The paper passages and the completed epoch count are not independently verifiable from the supplied evidence.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          12,
+          17,
+          18,
+          28
+        ],
+        "evidence": "The dataset source and label pairing are documented. The thumbnail shows reference overlays, not raw inputs. Both preview cells select the first four test filenames, which does not establish representativeness. Cell 18 supplies a figure message and save path, but no attached cell output image bytes.",
+        "change": "Show raw inputs, reference annotations, and predictions for the same named test images. Disclose the selection rule and include varied scenes and at least one clear failure.",
+        "acceptance": "Decodable panels identify matching test files and distinguish raw inputs, references, and predictions. A brief comparison with the full test split explains what the examples cover. Any saved PNG explicitly omitted from the attachments is identified as present but uninspected."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          17,
+          18,
+          26,
+          27,
+          28
+        ],
+        "evidence": "The thumbnail is relevant but the ripe reference boxes render blue despite the orange description. The prediction code relies on the library palette rather than enforcing the stated colors. The Table 6 comparison does not explicitly identify its values and deltas as proportions, and its displayed output is clipped.",
+        "change": "Use a consistent class palette and a readable legend that distinguishes references from predictions. Pair panels by filename, label confidence as a score, and display the complete comparison with an explicit scale and signed delta definition.",
+        "acceptance": "The thumbnail and paired panels remain readable at their intended sizes, colors match the legend, and the complete table labels reproduced test values, quoted five-fold statistics, and deltas on a consistent scale."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          11,
+          12,
+          15,
+          16,
+          25,
+          29
+        ],
+        "evidence": "Matching the original counts quoted from Table 3 does not prove split membership. Validation and test were assigned locally. The adapted balancing yields fewer images and more ripe annotations than the quoted Tables 2 and 3 targets and removes labels while leaving fruit visible.",
+        "change": "Call this an adapted split and balancing run. Export split manifests and disclose the actual counts and potential effect of unlabeled fruit. Supply the cited Section 2.1.1 and Section 2.2.2 passages and Tables 2 and 3 if retaining fidelity claims.",
+        "acceptance": "Saved manifests demonstrate disjoint splits and train-only augmentation. Actual counts and deviations agree across code, outputs, and prose. Any claim of identical membership is backed by an authoritative manifest, not just class counts."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          21,
+          22,
+          24
+        ],
+        "evidence": "Cell 22 requests three hundred epochs, and cell 24 evaluates a saved checkpoint. The clipped log does not establish how many epochs completed or whether early stopping occurred. The effective training seed and exact Table 1 agreement are not independently verified.",
+        "change": "Attach a compact run record with effective settings, seed, completed epoch count, stopping reason, and the checkpoint used for test evaluation. Supply the cited Table 1 evidence or qualify the match.",
+        "acceptance": "Saved run artifacts substantiate the completed budget, effective seed and settings, and evaluated checkpoint. If fewer epochs completed, the declared scope reports the actual budget rather than claiming the full run."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          22,
+          24,
+          25,
+          26,
+          29
+        ],
+        "evidence": "Both test mAP50 scores are more than one quoted Table 6 standard deviation below their means. Ripe precision is lower than green precision. Cell 29 misquotes the aggregate validation mAP50 from cell 22 and uses validation results to support broader wording. Table 5 and Table 6 excerpts and alternate-run evidence are absent.",
+        "change": "Separate validation and test conclusions, correct the aggregate validation value, and limit the ordering claim to recall and AP. Treat the quoted paper means as a descriptive reference and substantiate or remove claims about alternate runs.",
+        "acceptance": "The declared scope and conclusion match the saved per-class results and do not claim test mAP50 parity. The complete comparison identifies split, metric, and aggregation. Retained reference and alternate-run claims have inspectable supporting artifacts."
+      }
+    ]
+  }
+}
