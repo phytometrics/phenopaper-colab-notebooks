@@ -55,7 +55,12 @@
         "Cervantes E, Martín-Gómez JJ, Espinosa Roldán FE, Muñoz Organero G, Tocino Á, Cabello Sáenz de Santamaría F."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-02f6f83e31a71dc69ce32db56b013ca3/f9ec718f9317b5883cf8592f6cde5a04f8149d53a2a24f26f265fe40622a9b56-d1b1953bfd1954a2ed18318d166d211d38e2c9d0b4e8de59ad97c98140370bd9.json",
+        "notebook_sha256": "f9ec718f9317b5883cf8592f6cde5a04f8149d53a2a24f26f265fe40622a9b56",
+        "preview_sha256": "2620e9249c34dc98426087e18fb37f4805d51d3bbe85d5c42c4e3f41171ee82f"
+      }
     },
     {
       "public_id": "p-076a5cd5ebdeed1a9ffaf2ec05b49074",
@@ -90,7 +95,12 @@
         "John E. Mullet"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-076a5cd5ebdeed1a9ffaf2ec05b49074/93bc823845b031d51062df538ac2a5aa5ebab6c08301acf870198ab200301b12-4b025ca4c72b09bb285333434c41f09e36849da84c7fd89d4f8fa6f86d458c22.json",
+        "notebook_sha256": "93bc823845b031d51062df538ac2a5aa5ebab6c08301acf870198ab200301b12",
+        "preview_sha256": "e7de841f037dd3b274cb55ae2716db10c84f3a5a73a1fb7b4816a764def6d741"
+      }
     },
     {
       "public_id": "p-0e108836e8a4514b8486db589101c1d8",
@@ -126,7 +136,12 @@
         "Javier Ruiz‐Hidalgo"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-0e108836e8a4514b8486db589101c1d8/cec6b303d1f9c8ac889be28df0bd345b0787bd7e05d32c3be1fdc851792c8d20-d97c76d56dd2c18c58ea00e4c0ed402e675c56f8e60a71762680a68ade296c40.json",
+        "notebook_sha256": "cec6b303d1f9c8ac889be28df0bd345b0787bd7e05d32c3be1fdc851792c8d20",
+        "preview_sha256": "91f1a904159c5db18f03b08909e6fcaf96f48f33367b53769659c5130ece2786"
+      }
     },
     {
       "public_id": "p-0f6c6d73a489f456dd530c51fce2b6f8",
@@ -161,7 +176,12 @@
         "Romain Fernandez"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-0f6c6d73a489f456dd530c51fce2b6f8/2e7212370bcac165bf73c5f5384ba01cfa3394428925b5d064c1f1d186ea78f6-f355aa770fee2e75241a7c034d8da1f468427be6eb9ad22f5a320d44a183c381.json",
+        "notebook_sha256": "2e7212370bcac165bf73c5f5384ba01cfa3394428925b5d064c1f1d186ea78f6",
+        "preview_sha256": "408e59961fcf43d9f30560a9becaa6de6902e4366728e710aaf3bf843ea56d05"
+      }
     },
     {
       "public_id": "p-4471692ed96241966f8a065745f5ce8b",
@@ -252,7 +272,12 @@
         "Li J, Ma Z, Lin J, Wang Q, Lin X, Xia J, Xin B."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-3f9aa46c732dc37158c82721d4b77927/99138b847b2cc981ad509881c38dc38eefe997724e39f46d8fa1097a76362725-da45a6fd8accb27d3c8789ba5b8cad9e2716014bb76856d928efa03f771e70e7.json",
+        "notebook_sha256": "99138b847b2cc981ad509881c38dc38eefe997724e39f46d8fa1097a76362725",
+        "preview_sha256": "7e1bf77cf98408b48570afa1f1613062bc22494e16fb5ee705c7b4f5b32eafb7"
+      }
     },
     {
       "public_id": "p-53f95a3aee70cb34c44b841dc78ab66c",

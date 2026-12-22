@@ -1,0 +1,78 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-0f6c6d73a489f456dd530c51fce2b6f8",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "2e7212370bcac165bf73c5f5384ba01cfa3394428925b5d064c1f1d186ea78f6",
+  "preview_sha256": "408e59961fcf43d9f30560a9becaa6de6902e4366728e710aaf3bf843ea56d05",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support real checkpoint inference on three public demo images, not paper performance. The supplied thumbnail shows input and prediction pairs, but cell 17 supplies only a text figure representation. The sample coverage and trait labels also need correction.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          12,
+          13,
+          14,
+          15,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The cortex-only ratio counts lacuna pixels in the combined cortex and endoderm region, and the reported stele area is actually the retained endoderm-class count. Exact upstream parity and equivalence to Methods, SegFormer architecture and training procedure, and Results, Performance of the full pipeline, are not established by the supplied evidence.",
+        "change": "Correct the cortex-only numerator or rename the ratio to match the calculation. Relabel the stele fields as endoderm or omit them. Remove unsupported exact-parity and paper-equivalence claims unless excerpts substantiate them.",
+        "acceptance": "Fresh saved logs and table outputs agree with the documented mask definitions, denominators, and pixel grids. Any retained equivalence claim is supported by supplied excerpts."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          8,
+          9
+        ],
+        "evidence": "The archive size is logged, but the per-member size checks advertised in cell 8 are not implemented in cell 9.",
+        "change": "Enforce explicit extraction size limits or remove the claim that per-member size checks are performed.",
+        "acceptance": "The extraction description matches the executable checks."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          0,
+          8,
+          10,
+          11,
+          20
+        ],
+        "evidence": "The archive digest and selected paths document public demo provenance. The selection covers UC1, UC2a, and UC2b, with no UC3 examples. Folder names do not establish coverage of the paper's multi-environment claim or membership in its test set.",
+        "change": "Describe the rule consistently as the first image from each of the first three sorted folders. Call the images illustrative public demo inputs and remove unsupported test-set and environment coverage claims.",
+        "acceptance": "The three paths remain traceable to the logged archive, and the notebook does not imply representative coverage or verified test-set membership."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          20
+        ],
+        "evidence": "The attached GitHub thumbnail meaningfully shows all three input and overlay pairs. Cell 17 supplies only a text figure representation, not inspectable render bytes. Its code maps green to the cortex class only, despite cell 20 implying that the endoderm ring is shown.",
+        "change": "Supply a safely decodable saved render from cell 17. Label the left panels as grayscale inputs at mask resolution and the right panels as predictions, not annotations. Make the legend match the channels actually drawn.",
+        "acceptance": "The saved cell render shows all three named inputs aligned with their corresponding predicted overlays, with readable labels identifying the displayed channels and no implication of manual annotation."
+      }
+    ]
+  }
+}
