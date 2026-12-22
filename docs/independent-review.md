@@ -160,6 +160,13 @@ version for an older syntax rejection on a repair only when the prior executed
 draft and review still match and the repair contains only a screening checkpoint.
 All source, execution and independent review checks still apply.
 
+Before authoring, hold a mandatory request to supply absent primary passages
+or to replace an embedded adaptation with a newly downloaded, verified author
+script when the reviewed evidence explicitly establishes the gap. These checks
+apply when no primary packet is attached and no alternative is offered. Record
+the finding index and reason as needs_evidence. This does not confer a pass.
+For new reviews, allow narrower claims when the core objective is preserved.
+
 For earlier response-format failures, preview with
 `python3 tools/retry_local_stage.py` on DGX. With the revision worker drained,
 use `--enqueue VERSION ...` for up to five selected version hashes. This is

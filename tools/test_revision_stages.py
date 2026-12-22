@@ -18,6 +18,27 @@ CELLS = [{"cell":0,"type":"code","source":"print('units')"}]
 
 
 class StageTest(unittest.TestCase):
+    def test_required_external_material_and_actionable_alternatives(self):
+        script = dict(change="Download and verify the pinned author script.",
+                      acceptance="Record verification of the unchanged script.",
+                      evidence="The saved run used an embedded copy with a changed filename.")
+        passage = dict(change="Supply the relevant Methods and Table 2 excerpts.",
+                       acceptance="Match source and computed values.",
+                       evidence="Paper evidence for Methods and Table 2 is unavailable.")
+        for f in (script, passage):
+            generate = Mock(return_value={"blocked":None})
+            with self.assertRaisesRegex(stages.NeedsEvidence,"finding 0"):
+                stages.screen([f],SCOPE,None,generate)
+            generate.assert_not_called()
+            stages.screen([f],SCOPE,{"items":["available"]},generate)
+            generate.assert_called_once()
+            for field in ("change","acceptance"):
+                alternate = dict(f)
+                alternate[field] += " Or remove the unsupported comparison."
+                stages.mandatory_input([alternate],None)
+            stages.mandatory_input([dict(f,evidence="Existing script and source are verified.")],None)
+        stages.mandatory_input([dict(script,change="Describe the downloaded author script.")],None)
+
     def test_evidence_blocker_requires_specific_source_and_no_alternative(self):
         change = "Obtain private author labels for scoring."
         result = {"blocked":{"finding":0,"reason":"restricted_data","quote":change}}

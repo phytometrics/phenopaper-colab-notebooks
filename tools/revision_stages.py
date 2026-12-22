@@ -46,7 +46,34 @@ def ask(stage, prompt, generate, parse):
                 prompt += ' Return only {"demonstration":"One sentence under 35 words, plain text."}'
 
 
+ALTERNATIVE = re.compile(
+    r"\bor\b|alternatively|otherwise|if unavailable|if not available|if possible|"
+    r"if available|where available|instead of|failing that|as an alternative", re.I)
+
+
+def mandatory_input(findings, paper):
+    """Only hold explicit, unsupported requirements in the reviewed version."""
+    if paper:
+        return
+    for i, finding in enumerate(findings):
+        change = finding.get("change", "").strip()
+        acceptance = finding.get("acceptance", "")
+        evidence = finding.get("evidence", "")
+        if ALTERNATIVE.search(change + " " + acceptance):
+            continue
+        if (re.match(r"(?:download|fetch|retrieve)\b[^.]{0,60}\b(?:author|upstream) script\b", change, re.I)
+                and re.search(r"\b(?:embedded|adapted|modified) (?:copy|script|version)\b", evidence, re.I)
+                and re.search(r"\b(?:unchanged|unmodified|verbatim)\b", acceptance, re.I)):
+            raise NeedsEvidence(f"Needs external work: finding {i}, verified upstream script")
+        if (re.match(r"(?:provide|supply|attach|include)\b[^.]{0,72}\b(?:passages?|excerpts?)\b", change, re.I)
+                and re.search(r"\b(?:paper evidence|passage|paper text|primary source|paper excerpt)s?\b"
+                              r"[^.]{0,65}\b(?:unavailable|missing|not supplied|not provided|absent)\b",
+                              evidence, re.I)):
+            raise NeedsEvidence(f"Needs external work: finding {i}, missing primary passage")
+
+
 def screen(findings, scope, paper, generate):
+    mandatory_input(findings, paper)
     if not any(EXTERNAL.search(str(f)) for f in findings):
         return
     data = {"scope":scope, "available_primary_evidence":paper,
@@ -56,7 +83,9 @@ Prefer a valid in-scope correction: label assumptions, remove unsupported compar
 demo from paper results, clarify limits or rerun existing code. When any valid alternative exists,
 do not block. Missing paper context alone is not a blocker. Only block if an explicit acceptance
 condition requires inaccessible source material, restricted data, a new external experiment or unsafe
-operation and cannot be satisfied by such an edit. Do not mark any finding as passed.
+operation and cannot be satisfied by such an edit. The editor cannot add downloads,
+install dependencies, obtain new primary sources or run newly discovered external code.
+Check whether the existing inputs already suffice before blocking. Do not mark any finding as passed.
 """ + json.dumps(data,ensure_ascii=False) + """
 Return {"blocked":null} for feasible or uncertain cases. Otherwise return exactly
 {"blocked":{"finding":0,"reason":"restricted_data","quote":"exact mandatory phrase from acceptance or change"}}
@@ -76,8 +105,7 @@ using the actual zero-based index and reason missing_source, restricted_data, ne
         f = findings[i]
         if not any(quote in f.get(k,"") for k in ("acceptance","change")):
             raise ValueError("Unlocated blocker")
-        if re.search(r"\bor\b|alternatively|otherwise|if unavailable|if not available",
-                     f.get("change","")+" "+f.get("acceptance",""),re.I):
+        if ALTERNATIVE.search(f.get("change","")+" "+f.get("acceptance","")):
             return
         raise NeedsEvidence(f"Needs external work: finding {i}, {reason}")
     try:
