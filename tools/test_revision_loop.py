@@ -24,6 +24,25 @@ class RevisionLoopTest(unittest.TestCase):
             loop.iterate(b"{}",FINDINGS,SCOPE,edit,inspect)
         self.assertEqual(edit.call_count,1)
 
+    def test_legacy_focus_requires_consistent_identity_and_ids(self):
+        common = dict(public_id="p",draft_sha256="d",source_commit="c",review_record="r",
+                      unresolved_findings=[1])
+        report = dict(common,preflight_only=True)
+        self.assertEqual(worker.legacy_focus(report,common,2),[1])
+        for key in common:
+            self.assertIsNone(worker.legacy_focus(report,{**common,key:None},2))
+        for ids in ([True],[2],[-1],[1,1],[],[0,1],None):
+            self.assertIsNone(worker.legacy_focus(dict(report,unresolved_findings=ids),
+                dict(common,unresolved_findings=ids),2))
+        self.assertIsNone(worker.legacy_focus(common,common,2))
+
+    def test_focused_edit_remaps_indexes_and_rechecks_earlier_work(self):
+        edit=Mock(return_value=({"cells":CELLS},META))
+        inspect=Mock(side_effect=[(SCOPE,[0],[]),(SCOPE,[],[])])
+        loop.iterate(b"{}",FINDINGS,SCOPE,edit,inspect,initial_active=[1])
+        self.assertEqual([c.args[1] for c in edit.call_args_list],[[FINDINGS[1]],[FINDINGS[0]]])
+        self.assertEqual([c.args[2] for c in inspect.call_args_list],[[1],[0]])
+
     def test_scope_and_cited_code(self):
         checks = [{"finding":0,"cell":0,"quote":"Time in s"},
                   {"finding":1,"cell":-1,"quote":"small repository sample"}]
