@@ -29216,6 +29216,38 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-7a94cfb889544659c1b0575c62fb2045",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Detection of individual ploidy levels with genotyping-by-sequencing (GBS) analysis.",
+      "journal": "Molecular ecology resources",
+      "authors": [
+        "Gompert Z, Mock KE."
+      ],
+      "doi": "10.1111/1755-0998.12657",
+      "compute": "CPU",
+      "validated_on": "2026-12-23",
+      "demonstration": "Runs the author's gbs2ploidy R package example workflow (estprops JAGS MCMC plus estploidy with and without a known-ploidy training split) on the package's embedded simulated 200-individual GBS dataset on CPU; MCMC chains are shortened to the documentation-recommended minimum and the paper's empirical aspen data are not publicly available, so published accuracy figures are not reproduced.",
+      "semantic_tags": [
+        "crop:poplar",
+        "task:object_detection"
+      ],
+      "preview": {
+        "alt": "Held-out assignment probability to the first ploidy class from the trained LDA (documented 100/100 known-ploidy split), grouped by true ploidy in the simulated gbs2ploidy example dataset",
+        "caption": "Held-out assignment probability to the first ploidy class from the trained LDA (documented 100/100 known-ploidy split), grouped by true ploidy in the simulated gbs2ploidy example dataset"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
