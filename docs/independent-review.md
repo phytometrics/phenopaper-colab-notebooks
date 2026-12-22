@@ -146,7 +146,7 @@ draft with unresolved items returns to local repair first.
 
 If GLM reports an output token limit during a staged patch with multiple
 findings, the one retry uses only the highest-priority half of the current
-findings (rounded up). Earlier and deferred items remain open for the full
+findings (rounded up), taking critical before high and high before normal. Earlier and deferred items remain open for the full
 source audit. The round limit, execution and independent review still apply.
 
 For earlier response-format failures, preview with

@@ -669,7 +669,8 @@ def propose_revision(notebook, findings, prompt, generate, *, notice=lambda _: N
             if isinstance(exc, review_model.RevisionTruncated) and focused_prompt and len(findings) > 1:
                 # Address current feedback first. The caller audits the complete original list.
                 current = indexes[current_from:]
-                current.sort(key=lambda i: findings[i].get("priority") != "high")
+                priority = {"critical": 0, "high": 1, "normal": 2}
+                current.sort(key=lambda i: priority.get(findings[i].get("priority"), 2))
                 indexes = sorted(current[:(len(current)+1)//2])
                 findings = [findings[i] for i in indexes]
                 prompt = focused_prompt(findings)

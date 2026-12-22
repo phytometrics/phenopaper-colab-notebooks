@@ -302,7 +302,7 @@ class IndependentQualityTest(unittest.TestCase):
     def test_truncated_patch_focuses_current_feedback_and_preserves_indexes(self):
         from unittest.mock import Mock
         findings = [dict(result(True)["findings"][0], priority=p, label=i)
-                    for i,p in enumerate(["high","normal","high","normal","high"])]
+                    for i,p in enumerate(["critical","normal","high","high","critical"])]
         generate = Mock(side_effect=[model.RevisionTruncated("limit"),
             {"edits":[{"cell":1,"old":"print(1)","new":"print(2)"}],"unresolved":[1]}])
         focus = Mock(return_value="smaller packet")
