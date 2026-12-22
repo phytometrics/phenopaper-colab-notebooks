@@ -29248,6 +29248,37 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-c0602b038a00f4c332cdbe4709c932e0",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Quantitative morphological analysis of 2D images of complex-shaped branching biological growth forms: the example of branching thalli of liverworts.",
+      "journal": "BMC research notes",
+      "authors": [
+        "Konglerd P, Reeb C, Jansson F, Kaandorp JA."
+      ],
+      "doi": "10.1186/s13104-017-2424-0",
+      "compute": "CPU",
+      "validated_on": "2026-12-22",
+      "demonstration": "Headless verbatim-code run of the Branchometer measurement pipeline on the repository sample image; all 10 .res sections match the author-checked-in example output (counts, coordinates, pixel lengths), with documented angle deviations under 1 degree and euclidean-length deviations under 0.5 px versus the slightly earlier 2014 reference revision; statistical species-discrimination subsection is out of scope (data on request).",
+      "semantic_tags": [
+        "organ:stem"
+      ],
+      "preview": {
+        "alt": "simplepict99-1.pbm (author sample input) with da/db/dc maximal-disc centers measured by the headless Branchometer run; notebook-created overlay.",
+        "caption": "simplepict99-1.pbm (author sample input) with da/db/dc maximal-disc centers measured by the headless Branchometer run; notebook-created overlay."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }

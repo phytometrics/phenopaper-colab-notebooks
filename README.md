@@ -1,7 +1,7 @@
 # PhenoPaper Colab notebooks
 
 <!-- publication-summary:start -->
-<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 672 AI-verified notebooks" /></a></p>
+<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 673 AI-verified notebooks" /></a></p>
 <!-- publication-summary:end -->
 
 AI-verified Google Colab demonstrations for selected plant phenotyping papers. Each notebook runs a small, documented part of a paper’s workflow; it does not establish paper-wide performance or reproduce every experiment.
@@ -35,11 +35,11 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 
 ### Review status
 
-**レビュー結果公開済み / Published reviews**　664 / 672 (98.8%)　·　**合格合計 / Passed**　12
+**レビュー結果公開済み / Published reviews**　664 / 673 (98.7%)　·　**合格合計 / Passed**　12
 
 | Current notebook status / 公開版のレビュー状態 | Count / 件数 |
 | --- | ---: |
-| レビュー記録未公開 / No published review | 8 |
+| レビュー記録未公開 / No published review | 9 |
 | 初回合格 / Passed on first review | 0 |
 | 改訂後に再レビュー合格 / Passed after revision | 12 |
 | 要改訂 / Revision requested | 652 |
@@ -51,7 +51,7 @@ Each notebook counts once. Pending reviews and unpublished results appear under 
 
 ### Notebook index
 
-Browse all 672 AI-verified notebooks in the alphabetical catalog pages below.
+Browse all 673 AI-verified notebooks in the alphabetical catalog pages below.
 
 #### Detailed catalog with previews
 
@@ -68,7 +68,7 @@ Browse all 672 AI-verified notebooks in the alphabetical catalog pages below.
 - [Page 11: notebooks 501–550](catalog/page-011.md)
 - [Page 12: notebooks 551–600](catalog/page-012.md)
 - [Page 13: notebooks 601–650](catalog/page-013.md)
-- [Page 14: notebooks 651–672](catalog/page-014.md)
+- [Page 14: notebooks 651–673](catalog/page-014.md)
 
 <!-- notebook-index:end -->
 
@@ -84,12 +84,12 @@ Browse all 672 AI-verified notebooks in the alphabetical catalog pages below.
 
 <!-- publication-table:start -->
 
-Showing the 2 most recently published notebooks of 672.
+Showing the 2 most recently published notebooks of 673.
 
 | Paper and run details | Preview |
 | --- | --- |
+| **Quantitative morphological analysis of 2D images of complex-shaped branching biological growth forms: the example of branching thalli of liverworts.**<br><sub><b>Journal:</b> BMC research notes<br><b>Authors:</b> Konglerd P, Reeb C, Jansson F, Kaandorp JA.</sub><br><sub>public_id: <code>p-c0602b038a00f4c332cdbe4709c932e0</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-c0602b038a00f4c332cdbe4709c932e0) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1186/s13104-017-2424-0) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-c0602b038a00f4c332cdbe4709c932e0.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-c0602b038a00f4c332cdbe4709c932e0.ipynb) ![Validated 2026-12-22](https://img.shields.io/badge/validated-2026--12--22-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Headless verbatim-code run of the Branchometer measurement pipeline on the repository sample image; all 10 .res sections match the author-checked-in example output (counts, coordinates, pixel lengths), with documented angle deviations under 1 degree and euclidean-length deviations under 0.5 px versus the slightly earlier 2014 reference revision; statistical species-discrimination subsection is out of scope (data on request).</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> organ:stem</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-c0602b038a00f4c332cdbe4709c932e0.ipynb"><img src="assets/previews/p-c0602b038a00f4c332cdbe4709c932e0.png" width="400" alt="simplepict99-1.pbm (author sample input) with da/db/dc maximal-disc centers measured by the headless Branchometer run; notebook-created overlay." /></a><br><sub>simplepict99-1.pbm (author sample input) with da/db/dc maximal-disc centers measured by the headless Branchometer run; notebook-created overlay.</sub> |
 | **Detection of individual ploidy levels with genotyping-by-sequencing (GBS) analysis.**<br><sub><b>Journal:</b> Molecular ecology resources<br><b>Authors:</b> Gompert Z, Mock KE.</sub><br><sub>public_id: <code>p-7a94cfb889544659c1b0575c62fb2045</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-7a94cfb889544659c1b0575c62fb2045) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1111/1755-0998.12657) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-7a94cfb889544659c1b0575c62fb2045.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-7a94cfb889544659c1b0575c62fb2045.ipynb) ![Validated 2026-12-23](https://img.shields.io/badge/validated-2026--12--23-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Runs the author&#x27;s gbs2ploidy R package example workflow (estprops JAGS MCMC plus estploidy with and without a known-ploidy training split) on the package&#x27;s embedded simulated 200-individual GBS dataset on CPU; MCMC chains are shortened to the documentation-recommended minimum and the paper&#x27;s empirical aspen data are not publicly available, so published accuracy figures are not reproduced.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> crop:poplar, task:object_detection</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-7a94cfb889544659c1b0575c62fb2045.ipynb"><img src="assets/previews/p-7a94cfb889544659c1b0575c62fb2045.png" width="400" alt="Held-out assignment probability to the first ploidy class from the trained LDA (documented 100/100 known-ploidy split), grouped by true ploidy in the simulated gbs2ploidy example dataset" /></a><br><sub>Held-out assignment probability to the first ploidy class from the trained LDA (documented 100/100 known-ploidy split), grouped by true ploidy in the simulated gbs2ploidy example dataset</sub> |
-| **An evaluation of inexpensive methods for root image acquisition when using rhizotrons.**<br><sub><b>Journal:</b> Plant methods<br><b>Authors:</b> Mohamed A, Monnier Y, Mao Z, Lobet G, Maeght JL, Ramel M, Stokes A.</sub><br><sub>public_id: <code>p-5c336db778ad42afdfe37a2b8e5d3990</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-5c336db778ad42afdfe37a2b8e5d3990) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1186/s13007-017-0160-z) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-5c336db778ad42afdfe37a2b8e5d3990.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-5c336db778ad42afdfe37a2b8e5d3990.ipynb) ![Validated 2026-12-22](https://img.shields.io/badge/validated-2026--12--22-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Reruns the authors&#x27; deposited R scripts (Zenodo 266959, CC BY 4.0) on the deposited SmartRoot CSVs to reproduce the Test 1/Test 2 relative mean-diameter and relative-RER comparisons (ANOVA/TukeyHSD/Shapiro-Wilk plus supplemental Kruskal-Wallis); SmartRoot tracing itself and relative cumulative length are out of scope.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> environment:field, organ:root, organ:whole_plant, trait:root_architecture</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-5c336db778ad42afdfe37a2b8e5d3990.ipynb"><img src="assets/previews/p-5c336db778ad42afdfe37a2b8e5d3990.png" width="400" alt="Test 1 (laboratory): relative root mean diameter by acquisition method (flatbed scanner = 1), computed by the deposited authors&#x27; R script; the time-lapse camera overestimates diameter." /></a><br><sub>Test 1 (laboratory): relative root mean diameter by acquisition method (flatbed scanner = 1), computed by the deposited authors&#x27; R script; the time-lapse camera overestimates diameter.</sub> |
 
 <!-- publication-table:end -->
 
