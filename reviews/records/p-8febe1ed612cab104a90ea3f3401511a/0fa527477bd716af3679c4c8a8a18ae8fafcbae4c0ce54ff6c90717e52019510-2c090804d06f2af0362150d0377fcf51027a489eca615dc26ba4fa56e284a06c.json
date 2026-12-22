@@ -1,0 +1,69 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-8febe1ed612cab104a90ea3f3401511a",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "0fa527477bd716af3679c4c8a8a18ae8fafcbae4c0ce54ff6c90717e52019510",
+  "preview_sha256": "88902264f4f7a2b92ca4459b452af6362b16da8b00d9c188316482a7da3fa0e3",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs support actual pretrained inference on three of twelve front-view dates, not paper-level performance. Training is out of scope. The thumbnail shows the two predicted quantities, but the growth plot distorts elapsed time, the uncertainty scale clips reported values, and the supplied evidence does not establish agreement with the paper.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          17,
+          18,
+          23,
+          24,
+          25,
+          26,
+          30,
+          31,
+          32,
+          34,
+          37
+        ],
+        "evidence": "The attached first-date images distinguish RGB, the reference contour, and predictions. The later dates have saved area fractions but no attached maps. Cell 32 implies that roughly three quarters of thresholded positive pixels lie outside the contour. Paper Section 3.4 and Figure 4 were not supplied, and the plant class index is not independently substantiated.",
+        "change": "Show dated RGB and prediction pairs for all three dates. Document the checkpoint class mapping and the reference mask's purpose, and report the share of predicted positives inside and outside it. Support the paper comparison with the cited evidence or describe the result as a qualitative inference demonstration.",
+        "acceptance": "All three dated pairs are inspectable, and input, alignment reference, and model predictions are clearly distinguished. The plant class index is traceable to author evidence. The mask comparison is not presented as accuracy, and any claim of agreement with Paper Section 3.4 or Figure 4 is supported or removed."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          26,
+          28,
+          30
+        ],
+        "evidence": "The thumbnail and attached standalone maps distinguish mean probability from uncertainty, but neither shows a probability colorbar. The uncertainty scale ends at one half, below the reported maximum of about zero point five four. The code stitches patchwise standard deviations rather than computing the deviation across finished member maps.",
+        "change": "Add labeled probability and uncertainty colorbars, show the full uncertainty range or mark saturation explicitly, and label the uncertainty statistic according to its actual order of operations.",
+        "acceptance": "Saved figures and the thumbnail distinguish the two quantities. The figures show readable dimensionless scales, disclose any clipping, and identify the uncertainty map as stitched patchwise ensemble standard deviation if that computation is retained."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          33,
+          34,
+          35,
+          36
+        ],
+        "evidence": "Cell 36 plots dates as YYYYMMDD integers, so crossing from May into June appears much longer than the following interval even though it is one day shorter. The review includes a figure printout but no attached PNG for this plot.",
+        "change": "Use calendar dates or elapsed days for the horizontal axis and label the vertical axis as the fraction of frame pixels with plant probability above one half. Attach the regenerated plot.",
+        "acceptance": "The attached plot shows three markers at calendar-correct spacing, with values matching the saved table and a vertical label that states the threshold and denominator."
+      }
+    ]
+  }
+}

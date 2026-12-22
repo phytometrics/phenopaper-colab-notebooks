@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-bbb6f18ec693f941aa83ad24494c855d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1747f53b4036ae41d05a4aa1763d71de9354495844446a62461bcfc869e3f72d",
+  "preview_sha256": "d487cbfcc5a71e6539c6a6ce8c09ad97fee987d121aa6ee8681194dee5ba970a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support real CPU inference with both pretrained models on three samples, not reproduction of the full test performance attributed to the Abstract. The clean-run record conflicts, RFCP test membership is not independently established, and the saved three-panel output was not attached for inspection.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          5,
+          9,
+          11,
+          17,
+          19,
+          24
+        ],
+        "evidence": "The notebook fetches pinned code, strictly loads both checkpoints, runs forward passes, and computes matching MAEs from the displayed counts. Cell 0 says the runtime was reused, but cell 24 calls it fresh. The Drive download calls do not check their return values, so later reads could use stale files.",
+        "change": "Reconcile the validation record, check each download before using it, and rerun from an empty workspace on a fresh CPU runtime.",
+        "acceptance": "One fresh CPU run records successful downloads, strict checkpoint loads, predictions from both models, and a regenerated table and figure files without relying on preexisting artifacts."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          10,
+          11,
+          13,
+          15,
+          17
+        ],
+        "evidence": "The attached preview distinguishes the UAV image from manual centroids. Fixed identifiers, image dimensions, and label counts document the selected pairs, but no author split manifest or folder listing verifies that they are the first three RFCP test samples. The subset is disclosed as a demo, not a representative evaluation.",
+        "change": "Show the author test listing and verify the image and label identifiers against it. Keep the claim limited to the selected samples.",
+        "acceptance": "The output verifies test membership, image and label pairing, and the stated selection order, or the notebook narrows its provenance and selection claims to what the evidence supports."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          20,
+          21,
+          23
+        ],
+        "evidence": "The thumbnail conveys the three-panel comparison, and the attached bar chart labels flower-cluster counts and both models. Cell 21 reports saving the panel, but that PNG was not attached for inspection. The code normalizes the overlays separately without labeling the color scale, so equal colors need not mean equal density.",
+        "change": "Attach a decodable copy of the saved panel. Label both color scales as unitless relative intensity and state that colors are not comparable across panels, or use a shared scale with meaningful density units.",
+        "acceptance": "The saved panel opens and clearly distinguishes manual points, ground-truth density, and RapeNet prediction. The counts are legible, and the scale labels explain whether colors can be compared."
+      }
+    ]
+  }
+}

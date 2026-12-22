@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-91a6aeece03df866cc6aef5ec1083b2d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1953195f1b86d027700bdf8f56b3d12da06a7f45a66daa8fe692fb8f1aada0ec",
+  "preview_sha256": "381e48ed5f2f9c7e1b80590843b21c7038060e6023855d7ac6f3c92a5dd827dc",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs show live inference on both repository examples, but only the first has exported YOLO polygons and detection boxes. Both runs skipped a SAM2 postprocessing step, and the reference comparison pairs rows rather than objects. This is not a performance reproduction; no paper passages were supplied to verify method fidelity.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          21,
+          23,
+          25,
+          27,
+          28
+        ],
+        "evidence": "The notebook writes and converts labels for 12.png. It computes polygons for 58.png in memory, but does not write or convert them, despite claiming both output formats for the two examples.",
+        "change": "Write both polygon files before running the detection converter, and validate both sets of exports.",
+        "acceptance": "A clean run shows polygon and detection files for both inputs, with valid normalized coordinates and matching instance counts for each image."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          12,
+          13,
+          17,
+          25,
+          28
+        ],
+        "evidence": "Both saved runs report a connected-components assertion and skipped SAM2 postprocessing. Clipped logs do not establish which mask cleanup settings took effect, and no paper passages were supplied to substantiate the claimed defaults.",
+        "change": "Pin the working dependencies, retain complete diagnostics, and document the effective mask settings against the corresponding author code and available paper passages. If the fallback remains, label the run as a fallback demonstration.",
+        "acceptance": "Fresh outputs show the intended postprocessing completing, or the notebook explicitly narrows its claim and identifies the skipped behavior. Claims about paper fidelity are backed by labeled passages or qualified as unverified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          19,
+          24,
+          25
+        ],
+        "evidence": "The attached input preview gives dimensions in pixels, and the thumbnail distinguishes input from predictions. The cell 19 PNG was not independently viewable. For 58.png, the reference comparison pairs rows by file order, with equal point counts for only one pair; that does not establish object correspondence.",
+        "change": "Show labeled input, prediction, and shipped reference panels for 58.png. Match instances by class and spatial overlap, report the overlap rule and unmatched counts, and identify the reference as author output rather than ground truth.",
+        "acceptance": "A viewable figure distinguishes input, predictions, and reference. The comparison reports order-independent agreement with a defined overlap measure and units, plus matched and unmatched counts for each side."
+      }
+    ]
+  }
+}

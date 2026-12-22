@@ -1,0 +1,77 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a7b73ba81c4ea1bf5e2ef744a678bbd7",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "322ee9db294eb94f28e1491c4c18c51df2c16762f4b627bd9778487114e9fa37",
+  "preview_sha256": "5e5c450d9380cb45b0b290212edab51fcdc54d535476461722ce6b5efd1a2bb8",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a single-scene run with computed predictions and metrics, not paper performance reproduction. Precision and recall are reversed under standard definitions, numerical warnings are unresolved, and the paper settings and full error-map rendering are not independently verified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          8,
+          10,
+          16,
+          23
+        ],
+        "evidence": "The saved run produces a Boolean map but reports invalid divisions and casts and a singular matrix warning. The mutual-information loop patch changes which candidates are evaluated, so it is not merely a runtime compatibility fix.",
+        "change": "Diagnose the numerical warnings and distinguish the algorithmic patch from the compatibility fixes. Compare the patched and unpatched candidate selections on this scene.",
+        "acceptance": "A fresh run reports how invalid values and the singular matrix are handled, shows whether the patch changes the prediction or metrics, and identifies the implementation variant used for the reported result."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          0,
+          6,
+          12,
+          14
+        ],
+        "evidence": "The logged file verification and visible preview support repository provenance and separate the before and after inputs from the reference mask. The cited Table 1 passage is unavailable, so the claimed paper scene metadata cannot be verified.",
+        "change": "Supply the relevant Table 1 excerpt and identify this scene as an illustration rather than evidence of benchmark representativeness.",
+        "acceptance": "The supplied evidence connects the pinned data file to the Table 1 scene and supports the sensor and dates shown in the preview, or those claims are qualified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          14,
+          19,
+          20
+        ],
+        "evidence": "The thumbnail conveys the error pattern, but its legend overlaps the title and omits the white class. Cell 20 records a saved figure, but its PNG was not available for inspection. The thumbnail does not verify that separate rendering.",
+        "change": "Reposition the legend, label all classes, and show reference, prediction, and error maps side by side. Give the input panels a shared grayscale range and label the intensity scale without implying physical units.",
+        "acceptance": "Attached, readable renders show distinct inputs, reference, prediction, and error classes. The thumbnail has a legible title and complete legend, and the cell 20 render can be inspected separately."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          15,
+          16,
+          17,
+          18,
+          22,
+          23
+        ],
+        "evidence": "The displayed precision uses actual positives as its denominator and recall uses predicted positives, reversing standard names. Only one kappa calculation is shown. The cited Sec. 2.5.1 and Table 4 passages are unavailable to verify the setting and tuning claims.",
+        "change": "Correct the metric names in the table and CSV. If preserving author conventions, show the pinned metric source and label those values separately. Verify kappa from the confusion matrix and document scene-level tuning and any randomness.",
+        "acceptance": "The table and CSV agree with the confusion matrix, an independent kappa calculation agrees, and the cited setting and tuning claims are supported or qualified. No training split, iteration count, or benchmark baseline is required for the disclosed one-scene demonstration."
+      }
+    ]
+  }
+}

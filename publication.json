@@ -7014,7 +7014,12 @@
         "Li J, Wang E, Qiao J, Li Y, Li L, Yao J, Liao G."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-bbb6f18ec693f941aa83ad24494c855d/1747f53b4036ae41d05a4aa1763d71de9354495844446a62461bcfc869e3f72d-0db8b274aea4108dbd1f27c80f97abc50a5e516be8bb345bc8c3800a47022874.json",
+        "notebook_sha256": "1747f53b4036ae41d05a4aa1763d71de9354495844446a62461bcfc869e3f72d",
+        "preview_sha256": "d487cbfcc5a71e6539c6a6ce8c09ad97fee987d121aa6ee8681194dee5ba970a"
+      }
     },
     {
       "public_id": "p-9509ca4adeb1b05d75ea813b28d6a667",
@@ -7052,7 +7057,12 @@
         "Guo X, Qiu Y, Nettleton D, Schnable PS."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-9509ca4adeb1b05d75ea813b28d6a667/38286952cb330b76f1dae36c0502c036bc862e805ef7945071856e5e95811619-1c4d1a98df20474fbf3f0a6a49e6527fe303975db765c1c77701b9cd419c387f.json",
+        "notebook_sha256": "38286952cb330b76f1dae36c0502c036bc862e805ef7945071856e5e95811619",
+        "preview_sha256": "3cdc5f723dc5d85b5588cbdd15df89d4decfc59da71a5f74b0658834e554f77b"
+      }
     },
     {
       "public_id": "p-a3f1468a9d39e532abd9a169fb967994",
@@ -7147,7 +7157,12 @@
         "Hyoung Seok Kim"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-c900721bb15ebda5e76a1dc19ac75f74/9c2cab9f03897c9edf67886e7d8b390065f3978e71af27bedb559ed1b77d3be4-a1e32a92af5eaeec1e915a7b906d8a0f66e2b74085ee6a24485ae7875db002d5.json",
+        "notebook_sha256": "9c2cab9f03897c9edf67886e7d8b390065f3978e71af27bedb559ed1b77d3be4",
+        "preview_sha256": "3d2ad259b7ac65ea1d8cb884fe37b6dfd6341305271ba0ff9d4cf836f5be5f88"
+      }
     },
     {
       "public_id": "p-43ba90c5388dc75860441a1289f95762",
@@ -7243,7 +7258,12 @@
         "Trent R. Northen"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-c23da1f44cefa8b2f9a86687e8c02a83/35bad37029b3ae24b799fa851d8dd3ca1884d1acbcd8c5cb61fa21b076e5fd1f-a8b5f1820f28daf9790ef7536e87b614367836d1ca2e06cdc14989939506e7aa.json",
+        "notebook_sha256": "35bad37029b3ae24b799fa851d8dd3ca1884d1acbcd8c5cb61fa21b076e5fd1f",
+        "preview_sha256": "4b15c13a3b5730bad3764542f35d6ba7f236eb5103a74202ad4cea1cbe9d6568"
+      }
     },
     {
       "public_id": "p-8febe1ed612cab104a90ea3f3401511a",
@@ -7280,7 +7300,12 @@
         "Trent R. Northen"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-8febe1ed612cab104a90ea3f3401511a/0fa527477bd716af3679c4c8a8a18ae8fafcbae4c0ce54ff6c90717e52019510-2c090804d06f2af0362150d0377fcf51027a489eca615dc26ba4fa56e284a06c.json",
+        "notebook_sha256": "0fa527477bd716af3679c4c8a8a18ae8fafcbae4c0ce54ff6c90717e52019510",
+        "preview_sha256": "88902264f4f7a2b92ca4459b452af6362b16da8b00d9c188316482a7da3fa0e3"
+      }
     },
     {
       "public_id": "p-a7b73ba81c4ea1bf5e2ef744a678bbd7",
@@ -7320,7 +7345,12 @@
         "Jocelyn Chanussot"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-a7b73ba81c4ea1bf5e2ef744a678bbd7/322ee9db294eb94f28e1491c4c18c51df2c16762f4b627bd9778487114e9fa37-609355178184cffad7549ea5a80a7cdfe357c5a16ee0baf345863d524644cffb.json",
+        "notebook_sha256": "322ee9db294eb94f28e1491c4c18c51df2c16762f4b627bd9778487114e9fa37",
+        "preview_sha256": "5e5c450d9380cb45b0b290212edab51fcdc54d535476461722ce6b5efd1a2bb8"
+      }
     },
     {
       "public_id": "p-924191f1c63d31c8015fd5aea7c983a3",
@@ -7365,7 +7395,12 @@
         "Zhaojian Li"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-924191f1c63d31c8015fd5aea7c983a3/df31309f9043fe9a1379116a3f9a6eef7c67cea9c742d726cbe306eab8494b6c-e6c0791e87973b2a189eecf7ddc7cbbb3c2e74b7e35e74fb02ffe7fbc7645bc6.json",
+        "notebook_sha256": "df31309f9043fe9a1379116a3f9a6eef7c67cea9c742d726cbe306eab8494b6c",
+        "preview_sha256": "310cd7fcc7fa86007b7d2fae4ef12a75ed1b571e07e0e9b5cbf7c4f14ecda6f4"
+      }
     },
     {
       "public_id": "p-dc32b44045d5a76d29a5d4826a91da83",
@@ -8159,7 +8194,12 @@
         "Stephen Patrick Ficklin"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-976ab37dbd74e4ac6793ec6fce37e741/3ad97ce990aca9335fc397d7e335a9cf9fab25be11c474db917f7d04b3a64ac3-6a8575b8dd29d9fdb37cca357e594ea032d3b08bc1a5b93400946d624da80fb7.json",
+        "notebook_sha256": "3ad97ce990aca9335fc397d7e335a9cf9fab25be11c474db917f7d04b3a64ac3",
+        "preview_sha256": "203382b098c6670aa7df90240fb3ac577b068bd51cdf26324a0f776052699c3d"
+      }
     },
     {
       "public_id": "p-40af28901ccb9acf8437d9f57bdd55c4",
@@ -8373,7 +8413,12 @@
         "Mitch Bryson"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-8d7350b7e41d907b60ba9345196c8b94/6788322b2d4b2248fb3dbd04aa436ae2c3c3bf725f86e741ead516583f4716c1-693c5feccccb7d2f9fc77fca1e92613691aac61780a139d9d5ea3f938c70cc21.json",
+        "notebook_sha256": "6788322b2d4b2248fb3dbd04aa436ae2c3c3bf725f86e741ead516583f4716c1",
+        "preview_sha256": "df2eff104a363919291264880eb7c7977d41dfda41c3745b72c7a20e24a509d7"
+      }
     },
     {
       "public_id": "p-0ae0dbcc01aa432ef3cec43245e2765a",
@@ -8548,7 +8593,12 @@
         "Yibin Ying"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-91a6aeece03df866cc6aef5ec1083b2d/1953195f1b86d027700bdf8f56b3d12da06a7f45a66daa8fe692fb8f1aada0ec-cabcd3f8c6aa3d9946eaa2a0b2f40a90520c42a410207f4a9e7f7db9c4ae5d4a.json",
+        "notebook_sha256": "1953195f1b86d027700bdf8f56b3d12da06a7f45a66daa8fe692fb8f1aada0ec",
+        "preview_sha256": "381e48ed5f2f9c7e1b80590843b21c7038060e6023855d7ac6f3c92a5dd827dc"
+      }
     },
     {
       "public_id": "p-71c91bb57f5b99c01292a68c6235d7a8",
