@@ -1,0 +1,88 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-324daa00b292d7c0cf2927ddbb2643c6",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "9e1b0a956c4c876fdc5ebd0882229a127aa49fddc5f9c737f3bcd9862d882161",
+  "preview_sha256": "972e4e245fb6ddd58f42e657dd229d5d3dbd05b330a71074e6396a0160948a61",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs show a data-driven Python adaptation on the exemplar barley trial, not a performance reproduction. The collection demo does not enforce validation before writing, the timeline dates are unreadable, and the statistics outputs cover less than claimed. Exact upstream equivalence is not established.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          14,
+          23
+        ],
+        "evidence": "Cell fourteen prints validation results but writes the demo value and date unconditionally. The rejected value never goes through a write operation, and the plots and export use the untouched author data, not the demo copy.",
+        "change": "Route both attempts through one validation-gated write function. Keep author observations separate and state which data feed the plots and export.",
+        "acceptance": "Saved checks show that rejection leaves both value and date unchanged and acceptance stores both at a visited plot. The notebook distinguishes the simulated entry from the author-data analyses."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          9,
+          10,
+          11,
+          12,
+          21,
+          22,
+          23
+        ],
+        "evidence": "The walk check establishes coverage for one order, the validator examples exercise selected cases, and the export preview shows Python output only. They do not establish verbatim validation or byte-faithful export. The cited paper Implementation and Results passages were not supplied.",
+        "change": "Describe the walk, validation, and export as adapted behavior checked on the cases shown. Remove exact-equivalence claims unless supported by already available reference evidence.",
+        "acceptance": "The notebook states what each saved check establishes and does not present source locators, downloads, or Python-only checks as evidence of exact upstream agreement."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          15,
+          16
+        ],
+        "evidence": "The supplied timeline thumbnail has overlapping date labels. Cell sixteen passes date strings to Matplotlib, so horizontal spacing represents categories rather than elapsed time. The supplied cell output is a figure description, not a separately inspectable inline plot.",
+        "change": "Plot parsed dates on a calendar axis, reduce tick density, and save the corrected inline figure and thumbnail.",
+        "acceptance": "The saved timeline and thumbnail have readable date ticks, calendar spacing, a percent-scored axis label, and a legend that identifies the traits."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          17,
+          18
+        ],
+        "evidence": "The attached heatmap shows the positive-range Plant height example. The advertised zero-spanning branch passes a list where Matplotlib expects a color lookup table size, and the displayed colorbar does not specify a unit.",
+        "change": "Fix and check the zero-spanning branch with a small synthetic grid or remove that claim. Label the height unit if documented, otherwise state that the exemplar does not specify it.",
+        "acceptance": "The saved heatmap identifies the trait and its unit status. Any retained zero-spanning claim is supported by a saved check showing that the branch runs and places the neutral color at zero."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          19,
+          20,
+          23
+        ],
+        "evidence": "The attached statistics plots show Plant height and Row type. The code omits date traits, draws only the first categorical trait despite reporting Growth class as plotted, and shows boxplot outliers rather than all observations. The height axis refers to definitions that do not show a unit.",
+        "change": "Keep the box and bar examples, but name only the traits and marks actually plotted unless adding the omitted panels or points. Label the category axis and state the documented height unit or that it is unspecified.",
+        "acceptance": "Saved figures, the printed plot inventory, and the narrative agree on which traits and observations are shown. Axis labels identify categories, counts, and height unit status."
+      }
+    ]
+  }
+}
