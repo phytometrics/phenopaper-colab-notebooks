@@ -385,6 +385,25 @@ def recover(db, root, role):
             db.execute(f"UPDATE versions SET {role}=?,message='Interrupted; inspect existing artifacts' WHERE id=?",(state,row["id"]))
 
 
+def stage_failure(db, row, exc, now):
+    """One delayed, local-only retry for a known format error, never a paid retry."""
+    repair = row["revision"] == "repair_queued"
+    state = "needs_evidence"
+    until = 0
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        if isinstance(exc, quality.stages.StageFailure):
+            key = f"local-stage-retry:{row['id']}:{int(repair)}"
+            inserted = db.execute("INSERT OR IGNORE INTO meta VALUES(?,?)", (key,str(now)))
+            if inserted.rowcount:
+                state, until = ("repair_queued" if repair else "queued"), now+300
+            else:
+                state = "repair_attention" if repair else "attention"
+        db.execute("UPDATE versions SET revision=?,defer_until=?,message=? WHERE id=?",
+                   (state,until,str(exc)[:240],row["id"]))
+    return state
+
+
 def validation_terminal(db, row_id, status, reason):
     with db:
         db.execute("UPDATE versions SET revision=?,defer_until=0,message=? WHERE id=?",
@@ -968,7 +987,7 @@ def status(db):
         FROM reservations WHERE at>=?""",(day,day,month)).fetchone()
     summary["budget_reserved_usd"] = {"utc_day":daily/1e6,"utc_month":monthly/1e6,"utc_backfill_day":backfill_used/1e6}
     summary["attention"] = [dict(row) for row in db.execute("""SELECT pid,review,revision,message FROM versions
-                            WHERE active=1 AND (review='attention' OR revision='attention') ORDER BY seen DESC LIMIT 10""")]
+                            WHERE active=1 AND (review='attention' OR revision IN ('attention','needs_evidence')) ORDER BY seen DESC LIMIT 10""")]
     summary["workers"] = dict(db.execute("SELECT key,value FROM meta WHERE key LIKE 'worker-%' OR key='commit'"))
     for role in ("review", "revision", "validation"):
         hold = db.execute("SELECT value FROM meta WHERE key=?", (role+"-hold-until",)).fetchone()
@@ -1075,6 +1094,11 @@ def main():
                 else:
                     (review_one if args.role=="review" else revise_one)(db,root,row,args)
                     print(args.role,row["pid"],"finished",flush=True)
+            except (quality.stages.NeedsEvidence, quality.stages.StageFailure) as exc:
+                if args.role != "revision":
+                    raise
+                result = stage_failure(db,row,exc,int(time.time()))
+                print(args.role,row["pid"],result,str(exc),flush=True)
             except quality.review_model.RevisionConnectionRefused as exc:
                 defer_disconnected_revision(db,row,str(exc),int(time.time()))
                 print(args.role,row["pid"],str(exc),flush=True)

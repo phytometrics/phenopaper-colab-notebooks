@@ -82,9 +82,9 @@ class RevisionLoopTest(unittest.TestCase):
             slots = SimpleNamespace(model_slot=lambda role:contextlib.nullcontext())
             with (patch.dict(sys.modules, {"model_slots":slots}),
                   patch.object(quality.records,"load_record",return_value=before),
-                  patch.object(quality.review_model,"opencode",side_effect=[edit,audit]) as oc):
+                  patch.object(quality.review_model,"opencode",side_effect=[edit,{"demonstration":SCOPE},{"checks":audit["checks"]}]) as oc):
                 info = quality.revise(args, raw)
-            self.assertEqual(oc.call_count,2)
+            self.assertEqual(oc.call_count,3)
             self.assertEqual(info["scope_proposal"],SCOPE)
             self.assertEqual(info["unresolved_findings"],[])
             self.assertTrue(target.is_file())
