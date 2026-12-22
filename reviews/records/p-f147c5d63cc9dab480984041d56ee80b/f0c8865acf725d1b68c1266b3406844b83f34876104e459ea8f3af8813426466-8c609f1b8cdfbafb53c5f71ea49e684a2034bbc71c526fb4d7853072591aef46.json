@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f147c5d63cc9dab480984041d56ee80b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f0c8865acf725d1b68c1266b3406844b83f34876104e459ea8f3af8813426466",
+  "preview_sha256": "fcc64bb7bd8b137cf38f6fc10c8c9a0205018ec77fcdc44beed2ad0594a5c944",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support execution of the reduced four-fold comparison, not exact vignette reproduction or a performance claim. The PC-SI coefficient path is transposed, and held-out path maxima with invalid accuracy estimates do not establish superiority over canonical SI.",
+    "axes": {
+      "execution": "pass",
+      "images": "not_applicable",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "training",
+        "priority": "critical",
+        "cells": [
+          9,
+          10,
+          12,
+          17
+        ],
+        "evidence": "In cell ten, the PC-SI cumulative sum returns components as rows and bands as columns. The square shape lets prediction proceed with the axes reversed, so the plotted PC counts do not identify the intended models.",
+        "change": "Orient coefficients with bands as rows and cumulative component counts as columns, then regenerate the results.",
+        "acceptance": "Show in every fold that the first path column matches the first component contribution and the full path endpoint matches canonical SI coefficients and predictions within a stated tolerance."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "evidence": "The passages cited as vignette Box 5a and Box 5b are unavailable. The saved fold IDs do not verify trial isolation or covariance provenance, and the clipped install log does not identify which package source was used. Exact protocol fidelity is unverified.",
+        "change": "Supply the relevant existing vignette excerpts and package source record. Reconcile test-set scaling and the relationship matrix formula with the documented protocol and show how each packaged covariance column maps to its training fold.",
+        "acceptance": "Evidence verifies the installed source, trial isolation, training-fold covariance provenance, relationship matrix, preprocessing and accuracy calculation against the cited vignette boxes."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          10,
+          11,
+          12,
+          17
+        ],
+        "evidence": "Regularized settings are picked and scored on the same held-out folds, while canonical SI has no path search. The visible L1-PSI maximum exceeds one, and the clipped table does not establish a valid paired comparison. No paper passage supports the stated gain.",
+        "change": "Remove the superiority and paper gain claims. Keep the paths as exploratory results, flag out-of-range estimates without clipping, and report each baseline and path maximum side by side by fold.",
+        "acceptance": "An unclipped fold table distinguishes fixed baselines from exploratory test-selected maxima, flags invalid estimates and keeps plain correlation separate from genetic accuracy. No performance claim relies on these maxima."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          17
+        ],
+        "evidence": "The attached thumbnail shows canonical SI beside test-selected maxima with error bars labeled as confidence intervals, although the training folds overlap and the intervals ignore path selection. The legend omits PC-SI and SI encodings. The saved PNG was not independently viewable.",
+        "change": "Replace the interval bars with paired fold points. Label the unitless metric, all methods and complexity counts, and visibly distinguish exploratory maxima and out-of-range estimates.",
+        "acceptance": "A viewable figure and readable thumbnail show all method encodings, the paired baseline, and any invalid estimates without implying a confidence interval or a validated performance gain."
+      }
+    ]
+  }
+}

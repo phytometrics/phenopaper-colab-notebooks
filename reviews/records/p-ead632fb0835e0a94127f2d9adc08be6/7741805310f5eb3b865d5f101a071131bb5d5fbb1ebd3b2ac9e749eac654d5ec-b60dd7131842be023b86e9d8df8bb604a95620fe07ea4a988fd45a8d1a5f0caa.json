@@ -1,0 +1,105 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ead632fb0835e0a94127f2d9adc08be6",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "7741805310f5eb3b865d5f101a071131bb5d5fbb1ebd3b2ac9e749eac654d5ec",
+  "preview_sha256": "cd08fa77a4819bfcd2ae6ce0124280f0cf717776d57c7590d0b9c4196aecd6d3",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "The notebook fits nine classifiers and computes held-out AUCs, but it does not establish reproduction of the paper's performance or ranking. The paper protocol is unavailable for verification, and the attached preprocessing panels are black after denoising.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          16,
+          18
+        ],
+        "evidence": "The image download reports a passing checksum, but OpenCV availability and a rendered figure do not validate the transform. Cell 18 passes the grayscale array directly where TV-L1 expects a sequence of observations. Both processed panels render black.",
+        "change": "Pass a one-element sequence containing the grayscale image, set the TV-L1 parameters explicitly, and print the shape and intensity range at each stage.",
+        "acceptance": "A saved rerun shows the corrected call and a nonconstant denoised image feeding the contrast stretch."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          1,
+          10,
+          14
+        ],
+        "evidence": "The advertised runtime is under five minutes, but the reported classifier timings alone total over twenty minutes before the ROC cell fits the models again.",
+        "change": "Reuse the held-out probabilities from the metric loop for the ROC plot and update the runtime guidance.",
+        "acceptance": "The metric table and ROC use the same fold fits, and the stated CPU runtime agrees with a saved end-to-end timing."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          15,
+          16,
+          18,
+          19
+        ],
+        "evidence": "The download identifies a separate public deposit, but the camera metadata does not establish the specimen, treatment, or membership in the classifier dataset. The triptych shows an input and two transforms, not annotations or predictions.",
+        "change": "Identify the deposited file and describe it as a single illustrative input. Explicitly mark specimen, treatment, and classifier dataset membership as unverified unless supported.",
+        "acceptance": "The caption distinguishes the input from its transforms and makes no unsupported claim of representativeness or linkage to classifier training."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          12,
+          13,
+          14,
+          18
+        ],
+        "evidence": "The ROC thumbnail has labeled rates and a chance line, but its legend does not identify AUC as pooled, unlike the fold-mean table. The image triptych uses separate automatic intensity scales, so shades are not directly comparable across stages.",
+        "change": "Label the ROC AUC as pooled and the tabular AUC as a fold mean. Render the corrected image panels on a common grayscale scale and label it as pixel intensity.",
+        "acceptance": "The ROC thumbnail and table distinguish the two summaries, and an inspectable triptych shows all three stages on a shared labeled intensity scale."
+      },
+      {
+        "axis": "training",
+        "priority": "critical",
+        "cells": [
+          0,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "evidence": "No paper passages are supplied to verify Table 2, Table 3, or the evaluation protocol. Against the notebook's own transcription, RF is higher by roughly six AUC percentage points, and GBC moves from a tie below DT to second place. RF leading does not establish that the ranking reproduced.",
+        "change": "For a performance claim, supply the relevant paper passages and justify parameter mappings and the comparison criterion. Otherwise remove the unsupported performance and ranking claims and present the nine-model run as a partial reproduction.",
+        "acceptance": "Either the documented comparison supports each retained claim or all unsupported comparisons are removed, including from the scope and conclusion."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          6,
+          8,
+          9,
+          10,
+          14,
+          19
+        ],
+        "evidence": "Shuffled row-level folds do not show whether augmented relatives share training and test folds. The folds are seeded, but SVM probability fitting and gradient boosting lack explicit seeds. The saved means do not show fold variability.",
+        "change": "Seed stochastic fits and report fold-level AUCs with spread. Verify separation by source for claims of generalization to independent samples; if source groups cannot be verified, limit the claim to row-level CV and disclose possible leakage.",
+        "acceptance": "Saved results include seeded fold scores and variability, and any claim about independent samples is supported by verified group separation."
+      }
+    ]
+  }
+}
