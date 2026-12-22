@@ -1,0 +1,73 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-138a6dea3b64aadf4843d6d64fcbf37b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "0bec6a36e196ff0bc4c44e863f5db676062386b6cc8a5ada64f5f306d775848f",
+  "preview_sha256": "68d5d01fc711e6b6091363a5b92db2311a01bbba334393aa3b811c4b6fb6b18d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and computed traits support a limited pear LiDAR run, not paper-level performance. The notebook overstates download verification and code fidelity, and the supplied images do not verify the skeleton overlays.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          5,
+          8,
+          9,
+          11,
+          23,
+          28
+        ],
+        "evidence": "The code downloads and processes real data, but it prints hashes without checking them and only checks that the pear archive exceeds a size threshold. Verbatim claims conflict with documented edits and a polygon winding retry. Clipped logs do not establish every per-tree result, and no paper passages were supplied to verify method fidelity.",
+        "change": "Check both archives against documented expected digests or describe hashing as reporting only. Itemize changes from the pinned author code, disclose the two-tree limit up front, and save a concise per-tree completion record from a fresh CPU run.",
+        "acceptance": "Download claims match the code, upstream comparisons support any retained fidelity claims, and fresh-run outputs identify both selected trees and show nonempty skeleton and topology artifacts plus computed trait rows for each."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          19,
+          20,
+          21,
+          23,
+          26,
+          27
+        ],
+        "evidence": "The thumbnail depicts automated detections, not reference annotations. The two attached tree images are inputs from the first two files in sorted order, not a representative sample. Cell 27 lists two figures but no inspectable overlays were supplied. A PNG skipped at preflight was not reviewed and is not evidence that an output was missing.",
+        "change": "Attach decodable detection and skeleton PNGs from the same run. Identify the selected trees in the patch view and label detector boxes and skeletons as computed outputs, separate from inputs and any reference annotations.",
+        "acceptance": "The attached images trace both selected trees from patch detections to LiDAR inputs and skeleton outputs, and the captions state the selection rule without implying orchard-wide representativeness."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          15,
+          17,
+          21,
+          26,
+          27
+        ],
+        "evidence": "The CHM repeats one raster in two palettes without a height scale or axis units. The thumbnail conveys the detection task but does not explain the boxes. Cell 27 calls the gray layer the input cloud even though the code plots the contracted cloud when available.",
+        "change": "Show canopy height with a colorbar in meters, label raster axes or add a scale bar, and explain the thumbnail boxes. Compare the original cloud and skeleton in matched coordinates, labeling any contracted cloud separately.",
+        "acceptance": "The CHM has a readable height scale and spatial reference, the thumbnail identifies automated detections, and saved skeleton panels distinguish original LiDAR, any contracted cloud, and SLBC output using consistent axes in meters."
+      }
+    ]
+  }
+}

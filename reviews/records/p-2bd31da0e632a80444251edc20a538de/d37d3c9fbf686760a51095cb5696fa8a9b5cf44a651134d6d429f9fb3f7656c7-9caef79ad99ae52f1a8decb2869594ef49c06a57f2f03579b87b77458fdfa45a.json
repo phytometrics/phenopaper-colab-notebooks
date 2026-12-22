@@ -1,0 +1,90 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2bd31da0e632a80444251edc20a538de",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "d37d3c9fbf686760a51095cb5696fa8a9b5cf44a651134d6d429f9fb3f7656c7",
+  "preview_sha256": "1547808a81fa2a27a7cfd9ab35cb490e26f2826f75eb5f62de5976edb55cdcfa",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a run of the bundled trait 1 demo, not reproduction of paper performance. The run and author reference both report 0.9459 after rounding. Correct the patch record and results export, clarify the metric, and supply the omitted weight plot for review.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          10,
+          11,
+          15,
+          17,
+          22
+        ],
+        "evidence": "The launcher downloads pinned R source and records a successful exit, but the patch adds ggsci as well as changing paths. The linewise diff is clipped and misaligns after the insertion. The run can also read artifacts left in the existing output directory.",
+        "change": "Describe all edits, show an insertion-aware diff, and use an empty run directory separate from the downloaded reference files.",
+        "acceptance": "A fresh Run all saves an unclipped diff and produces new result tables and plots after the R process exits successfully."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          5,
+          21
+        ],
+        "evidence": "The setup subprocess does not capture stderr, so its failure handler can mask the original error. The export appends four-field prediction rows below a three-column weights header, as shown in the saved preview.",
+        "change": "Capture package setup diagnostics and export weights and predictions as separate CSVs or under one consistent schema.",
+        "acceptance": "Setup reports package versions and preserves errors. The exported data round-trip through a CSV reader with the expected columns and row counts."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          13,
+          17
+        ],
+        "evidence": "The phenotype scatter shows observed demo inputs, not annotations or predictions. The attached training plot and weight thumbnail depict model outputs. The notebook's saved weight PNG was present but omitted after preflight could not safely decode it, so its contents were not reviewed.",
+        "change": "Regenerate and attach a decodable copy of the saved weight plot. Caption each figure with its source and distinguish observed inputs from model outputs.",
+        "acceptance": "The attached weight plot can be checked against the run's eight view weights and iteration count, separately from the thumbnail and input scatter."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          14,
+          16,
+          17,
+          19
+        ],
+        "evidence": "The input scatter labels demo units and the weight thumbnail shows learning across iterations. The attached curve says Training accuracy without defining the traces or distinguishing cross-validation fitness from held-out Pearson correlation.",
+        "change": "Label the curve with the actual fitness statistic, explain what the lines and final marker represent, and report held-out correlation separately from the learning curves.",
+        "acceptance": "Readers can identify every plotted quantity, its scale, and whether it uses training folds or held-out individuals. The thumbnail remains legible and representative of the demo."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          16,
+          17,
+          19,
+          22
+        ],
+        "evidence": "The notebook reports eighty training and twenty test individuals, seed 121, five-fold fitness, and forty-six iterations. The reference is appropriate for this demo, but the displayed correlations only establish rounded agreement. The weight comparison is clipped, and no paper passages were supplied.",
+        "change": "Check the split and fold setup from the pinned code, recompute held-out Pearson correlation by joining predictions to observations by ID, and compare the result and all weights with the shipped reference at a stated tolerance.",
+        "acceptance": "Saved outputs verify disjoint splits, training-only folds, the seed and stopping count, and an unclipped tolerance check. The conclusion claims demo agreement only and does not infer paper performance."
+      }
+    ]
+  }
+}

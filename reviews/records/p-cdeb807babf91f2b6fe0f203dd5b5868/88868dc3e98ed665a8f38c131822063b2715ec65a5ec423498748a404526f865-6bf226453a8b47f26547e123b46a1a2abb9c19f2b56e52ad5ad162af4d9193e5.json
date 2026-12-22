@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-cdeb807babf91f2b6fe0f203dd5b5868",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "88868dc3e98ed665a8f38c131822063b2715ec65a5ec423498748a404526f865",
+  "preview_sha256": "617902d336691cb01a4673c85d6ca02b070d0678611c6087a463cd1cab9b029e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs show a pinned data download, two GLMM fits, and computed method rates that match the notebook's reference values to rounding. These go beyond an execution check, but do not independently establish agreement with the published model or figures. The Figure 3 caption also reverses the panel layout.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          3,
+          5
+        ],
+        "evidence": "Cell 3 passes only the first expression to the Rscript evaluation flag. Its saved output shows the R version but not the promised package inventory. Cell 5 does not check whether its package version probes succeed.",
+        "change": "Run the full inventory as one R expression and fail setup if a required package cannot be loaded after installation.",
+        "acceptance": "A fresh CPU run shows the R version, the initial package inventory, successful loading of every required package, and completion of the analysis."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "evidence": "The thumbnail and plotting code put methods in columns and habitat closure in rows, opposite the Figure 3 caption. The saved cell 21 PNG was present but omitted after preflight could not safely decode it. The thumbnail is not that output. Published figure evidence was not supplied.",
+        "change": "Correct the caption, attach a decodable rendering of the saved Figure 3 output, and provide published references for Figures 2 and 3.",
+        "acceptance": "The caption matches the rendered layout. Labels, units, and uncertainty marks are legible, and both generated figures can be compared with the cited published figures."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          15,
+          19,
+          23,
+          25,
+          26
+        ],
+        "evidence": "Cell 13 logs fit times and exit status but hides standard error on success, so convergence warnings are not assessable. Saved outputs do not show the fixed effect or prediction tables. Cell 23 compares computed rates with embedded references; no paper passage was supplied to verify them.",
+        "change": "Expose convergence diagnostics and show coefficient and prediction comparisons against cited author results. Cite the passage reporting the raw rates and describe them as averages of species means rather than session means.",
+        "acceptance": "Saved outputs report analysis sample sizes, convergence and singularity for both fits, and agreement or explained differences against cited reference coefficients, predictions, and rates. A holdout split and predictive baseline are not required for this full-data model refit."
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f5cc2b2abde4aecd698ddbc66195da9a",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "bef2395924cffcd23de85f90e8c2ce4dfae04c544f774d907d1b2a2d2d5896b0",
+  "preview_sha256": "a84bef201e4a919c809a3363971f2e9d3cf51b3b8f05688c5e637329667b9d6b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "Saved logs support a CPU inference smoke test on two evaluation JPGs, not training or paper performance. Tie the displayed results to the current run, describe the inputs consistently, and flag unreliable measurement columns.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          12,
+          16,
+          18
+        ],
+        "evidence": "The notebook invokes the script and records exit code zero. It reuses existing files, runs on a shared input folder, and reads the last output folder in alphabetical order, which need not belong to the current run. YOLOv5 is fetched from a moving branch.",
+        "change": "Run the unchanged script in a fresh workspace with exactly the two selected JPGs. Read outputs only from that run and record the resolved YOLOv5 revision and dependency versions.",
+        "acceptance": "A clean CPU run records the selected inputs and resolved versions, exits successfully, and displays the newly generated CSV and prediction files linked to those inputs."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          0,
+          9,
+          10,
+          11,
+          12,
+          13,
+          19
+        ],
+        "evidence": "The folder listing and decode logs support two JPGs selected from the pycnidia evaluation image folder. The introduction instead promises scanned TIFFs, and the preview text overstates what can be verified about symptoms. The first two listed JPGs do not establish representativeness.",
+        "change": "Describe the examples consistently as evaluation-set JPGs, record their file IDs and selection rule, and distinguish raw inputs, expert labels, and model predictions. Do not imply that expert labels were inspected.",
+        "acceptance": "The notebook identifies both source JPGs, explains that they are convenience examples rather than representative raw scans, and clearly states which images are inputs, which are predictions, and whether expert labels are shown."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          17,
+          18,
+          19
+        ],
+        "evidence": "The thumbnail shows prediction overlays, but the review packet provides only a figure summary for the cell 18 plot. The table reports 487 detections over 1.3680 square centimeters, yet lists a density near 0.95 rather than about 356 per square centimeter. The JPG scale is unverified.",
+        "change": "Pair each input with its prediction using matching short labels and a legend. Preserve the raw CSV, flag the inconsistent density column, and label physical units as nominal unless the JPG scale is verified.",
+        "acceptance": "Inspectable paired panels and a readable thumbnail identify model predictions. The displayed table defines units, flags or separately corrects the density mismatch, and does not present unverified physical areas as calibrated measurements."
+      }
+    ]
+  }
+}

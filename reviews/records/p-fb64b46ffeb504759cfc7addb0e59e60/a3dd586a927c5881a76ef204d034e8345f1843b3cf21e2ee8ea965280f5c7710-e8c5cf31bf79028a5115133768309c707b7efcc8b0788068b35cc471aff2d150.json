@@ -1,0 +1,72 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-fb64b46ffeb504759cfc7addb0e59e60",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a3dd586a927c5881a76ef204d034e8345f1843b3cf21e2ee8ea965280f5c7710",
+  "preview_sha256": "3ca0a476803ae337fe5dae949d136b322ab94afe991f217c0c7b401b57251666",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Recorded outputs show a code-driven pretrained versus scratch comparison, not a paper performance reproduction. Neither reported top-one score fits the declared test count, and the input thumbnail repeats a healthy wheat image.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "pass",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          17,
+          18
+        ],
+        "evidence": "The thumbnail shows the same healthy wheat image twice. Cell 18 samples with replacement and does not print source filenames. The panels are class-labeled training inputs, not spatial annotations or model predictions.",
+        "change": "Sample distinct training images per class, check for duplicate image content, and provide a source filename for each panel. Regenerate the thumbnail from that preview.",
+        "acceptance": "The attached preview shows three distinct training inputs per class, with panel labels and filenames that map to the declared split. The thumbnail matches the regenerated preview."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          16,
+          23,
+          24,
+          27,
+          28,
+          30,
+          31
+        ],
+        "evidence": "The split count is one hundred seventy-four files, but neither top-one percentage is possible at the printed precision for that many images under standard per-image scoring. Both runs also report nontrivial top-five scores despite the declared three classes.",
+        "change": "Audit the test loader, class mapping, dropped files, and metric aggregation. Export per-image predictions and recompute top-one from the actual evaluated set. Remove top-five unless its meaning is verified and explained.",
+        "acceptance": "Both checkpoints are evaluated on the same verified held-out manifest. Evaluated image counts and integer correct counts reconcile with the table and chart, and every reported metric is valid for three classes."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          12,
+          13,
+          14,
+          16,
+          19,
+          20,
+          22,
+          25,
+          26,
+          31
+        ],
+        "evidence": "The commands request fifty epochs and both return success, but the supplied outputs do not establish completed epochs, optimizer steps, or effective training seeds for both runs. Split counts alone do not verify membership. Paper Table 1 and Tables 4 and 5 are referenced but unavailable.",
+        "change": "Pin the dataset version and provide split manifests, resolved run settings and seeds, and completion and checkpoint selection logs for both runs. Support exact protocol claims with inspectable sources or limit them to the verified configuration.",
+        "acceptance": "Artifacts verify the seed-fifteen split, disjoint membership, completed epochs and optimizer steps, validation-based checkpoint selection, and matched settings apart from initialization. The conclusion stays limited to this single-dataset comparison."
+      }
+    ]
+  }
+}

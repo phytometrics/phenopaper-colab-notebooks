@@ -1,0 +1,53 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-dd752d0cd5144d35a2a1df29379ddbae",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "6d859e705c7f108cb1187041944ba7f4445a8a226559d632751cd59432aac73c",
+  "preview_sha256": "9e35b0bef49684c2c33cb9095ea1decd7e6edc2f9361895f6ce8ad696b2abeea",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook runs inference from the released model and reports all fifteen subset images correct. This is a limited artifact reproduction, not a reproduction of paper performance. The paper passage labeled Section 4.1 was not supplied, so the stated architecture discrepancy remains unverified.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          4,
+          10,
+          12,
+          16,
+          20
+        ],
+        "evidence": "The code downloads and loads weights, calls model prediction, and computes accuracy rather than hardcoding it. But cell 4 prints a digest and checks only file size, contrary to cell 3. Both saved result listings are clipped, so not every prediction can be audited.",
+        "change": "Check the download against a trusted expected digest, pin compatible TensorFlow and tf-keras versions, and attach the complete results CSV from a clean Colab run.",
+        "acceptance": "A clean run verifies the pinned artifact before loading it and exports all fifteen filenames, labels, predictions, confidence scores, and times in milliseconds. The rows recompute to the printed accuracy."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          8,
+          13,
+          14,
+          16,
+          18
+        ],
+        "evidence": "The attached thumbnail is meaningful and distinguishes the prediction, but calls the ground-truth label INPUT and shows the original photo rather than the model crop. In the attached confidence plot, points overlap within each class and the axis extends above one.",
+        "change": "Label ground truth explicitly, distinguish the source photo from the model crop, and show confidence on a bounded scale with per-class counts and visible multiplicity for tied scores.",
+        "acceptance": "The rendered preview identifies the displayed image, ground truth, and prediction. The confidence panel accounts for all fifteen samples, including ties, without implying scores above one."
+      }
+    ]
+  }
+}

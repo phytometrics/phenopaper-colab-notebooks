@@ -1,0 +1,81 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-fd7a0342f94d7b79c11a77e475eba4c7",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "e5c932b372bd54e2cb0a963b7ed5f00817e5f9009730e6ddb5390625a91bcd5f",
+  "preview_sha256": "5c27057bf19c59aff1e9931c09b7439c2d8681382947e576c537346035513250",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook contains real download, training, and evaluation code for a disclosed six-epoch demo, not a paper performance reproduction. The saved confusion matrix conflicts with the reported test size, and the supplied evidence does not establish exact fidelity to the paper or author code.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          4,
+          8,
+          12,
+          16,
+          20,
+          22
+        ],
+        "evidence": "Saved logs show a checksum-verified download, and the code computes rather than hardcodes demo metrics. But the saved matrix contains two hundred forty-one predictions while the split reports two hundred forty test inputs. Those outputs cannot come from the same execution as written.",
+        "change": "Run all cells in a fresh Colab runtime and save the outputs together. Assert that the prediction count and matrix total equal the test size and that matrix-derived accuracy equals the reported disease accuracy.",
+        "acceptance": "One fresh run shows a verified download, completed training, and test counts and metrics that agree across the split, predictions, results table, and matrix."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          6,
+          8,
+          9,
+          10
+        ],
+        "evidence": "The thumbnail shows one leaf per selected class with folder-derived labels, not predictions. Cell ten reloads the first sorted file at its original size rather than displaying the resized model input. Cell eight prints species totals under joint class names. The cell ten PNG was not available for inspection.",
+        "change": "Render the preview from the loaded model inputs, retain the archive member names, print actual joint class counts, and describe the selected leaves as illustrative rather than representative of the full dataset.",
+        "acceptance": "A viewable cell ten output links each displayed model input to its archive member and folder annotation, and the class table reports two hundred loaded inputs per selected joint class."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          18,
+          21,
+          22
+        ],
+        "evidence": "The thumbnail is meaningful and both attached plots have readable labels. The curves label zero-based history indices as epochs and do not identify the series as training-only or accuracy as a fraction. The matrix shows five disease labels, while the caption promises three, and its values are not identified as image counts.",
+        "change": "Use epoch numbers starting at one, label accuracy as a fraction, and distinguish training from validation if both are shown. Label matrix values as test image counts and correct the caption to five disease labels.",
+        "acceptance": "Updated plots identify the data split, epoch numbering, and metric units. The matrix caption matches its five labels and the plotted counts reconcile with the test results."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          19,
+          20,
+          23
+        ],
+        "evidence": "One run of six epochs fits the demo scope. The split is seeded but training is not, and there is no same-split baseline. Cell nineteen promises joint F1, but cell twenty reports only joint accuracy. The notebook cites paper Section 4.3, but no passage or author code excerpt is supplied to verify the fidelity claims.",
+        "change": "Seed training, report class support by split, and add a train-derived majority baseline evaluated on the same test split. Correct the joint F1 promise and cite supporting excerpts for exact fidelity claims or qualify those claims.",
+        "acceptance": "The saved run documents seeds and split support, reports baseline and model metrics on the same holdout, states which joint metrics are computed, and supports or qualifies its claims about Section 4.3 and the author implementation."
+      }
+    ]
+  }
+}
