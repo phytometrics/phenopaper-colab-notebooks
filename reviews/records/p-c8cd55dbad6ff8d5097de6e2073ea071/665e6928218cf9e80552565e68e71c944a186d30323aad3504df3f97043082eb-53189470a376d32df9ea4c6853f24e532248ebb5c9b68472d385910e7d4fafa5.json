@@ -1,0 +1,113 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c8cd55dbad6ff8d5097de6e2073ea071",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "665e6928218cf9e80552565e68e71c944a186d30323aad3504df3f97043082eb",
+  "preview_sha256": "7fb1003d97b382135545e7cf08b14f332f863b5b7ac0299a5f0b840fa456e348",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook records a pinned download and computed outputs for one photograph, not paper performance. The thumbnail swaps fruit colors and puts landmarks off the visible boundary. Color measurements, object lineage, and repeatability need correction. The cited paper passages and the PNG skipped by preflight could not be verified.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          12,
+          27,
+          28,
+          29
+        ],
+        "evidence": "The descriptor path stores RGB crops but treats them as BGR when computing grayscale and Lab. It reports encoded OpenCV channel means as standard CIELAB. This affects both the descriptor mask and the claimed external color.",
+        "change": "Preserve the verbatim author output as a labeled legacy result. Add a channel-correct calculation with standard CIELAB units and disclose the change from the author path.",
+        "acceptance": "A fresh run shows the legacy and corrected results, verifies the corrected conversion on known RGB swatches, and identifies the mask used for each reported color measurement."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          5,
+          20,
+          23,
+          27,
+          30,
+          34,
+          35,
+          38
+        ],
+        "evidence": "The saved download check supports input identity and the code computes results. It does not verify the byte-for-byte source claim or method agreement with the notebook citations to paper Sections 2.2 through 2.6. No paper passages were supplied, and Fourier order is explicitly set rather than inherited.",
+        "change": "Verify the embedded modules against the pinned source, provide the relevant paper passages with section labels, and distinguish verified defaults from explicit settings and adaptations.",
+        "acceptance": "Source comparisons and labeled paper passages support each retained fidelity claim. Unsupported claims are narrowed to what the notebook code and saved outputs show."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          20,
+          22,
+          24,
+          25,
+          26,
+          28,
+          31,
+          33,
+          35
+        ],
+        "evidence": "The pinned raw preview shows four fruit faces and nonfruit items. The computed mask overlay still shows the label. Only the first crop is attached, and the two descriptor rows and first shape outputs lack source IDs. The documented ratio range is not the final filter used. No annotation is supplied.",
+        "change": "Trace each retained crop to the raw photo and each descriptor row to its crop. Show what was rejected, explain which object supplies the shape outputs, and label computed masks and landmarks separately from any annotations.",
+        "acceptance": "A saved montage and matching IDs let a reviewer trace all reported outputs to the input, assess retained and rejected objects, and identify any unverified fruit classification without mistaking it for ground truth."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          24,
+          30,
+          31,
+          32,
+          33
+        ],
+        "evidence": "The attached thumbnail shows blue fruit and points well outside the visible boundary. Landmarks use a resized, padded frame, but the overlay draws them on the earlier crop and swaps its color channels. The saved PNG skipped by preflight was not inspected; it was not a missing notebook output.",
+        "change": "Plot the points in their computation frame or map them back explicitly. Preserve RGB, distinguish the computed contour and points visually, and replace the thumbnail with the corrected preview.",
+        "acceptance": "A decodable saved overlay and thumbnail show natural fruit colors and all fifty points aligned with the computed contour in the same frame, with clear labels for the input and computed layers."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          12,
+          28,
+          29,
+          35
+        ],
+        "evidence": "The dimensional conversion uses centimeters per pixel under an assumed resolution, not inches as stated. The quarter and three-quarter width values can be swapped by the code. The unnormalized Fourier table does not state its coordinate scale.",
+        "change": "Label raw pixel and assumed physical units, disclose the width swap and color encoding, and state the coordinate scale and normalization for the Fourier coefficients.",
+        "acceptance": "The rendered tables and captions identify units, scaling assumptions, and width ordering correctly without implying that physical dimensions were calibrated."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          12,
+          28,
+          38
+        ],
+        "evidence": "The single-image K-means fit is unseeded. It requests ten initializations, not ten iterations. SLIC settings depend on the numeric cluster label, so even a label swap can change downstream processing. No train-test split, performance metric, or baseline is required for this scope.",
+        "change": "Record the seed, initialization count, iteration limit, observed iterations, and cluster assignments. Verify repeatability and describe this as per-image clustering rather than model performance.",
+        "acceptance": "Fresh CPU runs reproduce the object assignments and downstream descriptors within stated tolerances. The notebook makes no held-out or paper-performance claim."
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-7eee532480e40ef516c03c17bdc802e7",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f1ae7bcc82ad7a6542343fbf60f94bf408c7013de51f2c2445cfa232140a045d",
+  "preview_sha256": "592766dd52637f1ac7e160d7a933ca23bd0981394d1c0e69e4a1bd8c1ac27643",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "Saved outputs support a full run of the archived realistic-scenario pipeline, not just a smoke test. The computed maximum mean ARI is 0.0439. The paper comparison remains unverified, one saved plot was unavailable for inspection, and the thumbnail and Fst histogram need revision.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          13,
+          14
+        ],
+        "evidence": "The thumbnail and inspected PNGs are aggregate benchmark plots, not raw fonio inputs, annotations, or individual predictions. Saved PNG output 1 was present in the notebook but omitted from the attachments after preflight could not safely decode it. The thumbnail does not verify that output.",
+        "change": "Attach a safely decodable export of the first saved plot and identify each figure as a simulation diagnostic or an aggregate of clustering scores.",
+        "acceptance": "All four saved run plots are inspectable and traceable to their named outputs, with captions distinguishing simulation diagnostics from clustering results."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          10,
+          13,
+          14
+        ],
+        "evidence": "The thumbnail clips method labels and puts four metrics on one scale, obscuring small ARI differences. The error bars are unexplained. A single Fst histogram bin counts more than the hundred repetitions, but the count label does not identify what was counted.",
+        "change": "Use readable metric-specific panels, define error bars and score direction, and plot one Fst value per repetition with the target marked.",
+        "acceptance": "Method labels are readable at thumbnail size, metric scales and uncertainty are clear, and histogram counts reconcile with the number of unique repetitions."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          15
+        ],
+        "evidence": "The seeded loop and saved outputs support a hundred repetitions and eleven ARI means. The table and warnings are clipped, leaving metric coverage and failure handling unverified. No paper passage or section label was supplied to verify the scenario or ARI cutoff. The cutoff is not itself a chance baseline.",
+        "change": "Supply the paper passages with section labels, show valid and failed counts for every method and metric, and report achieved Fst and warning impacts. Compare ARI with a label-permutation baseline or narrow the conclusion to the observed scores.",
+        "acceptance": "Unclipped outputs reconcile all planned evaluations, explain failures and achieved calibration, and support the paper comparison with cited passages. Any near-random claim has an explicit chance comparison."
+      }
+    ]
+  }
+}

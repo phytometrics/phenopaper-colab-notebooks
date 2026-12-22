@@ -1,0 +1,82 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b4752a1bb797dbe22bd57e5046de879a",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "4db8477faa3da3f8a6807b491fe999f571503efd343397faea9055e77fac90fb",
+  "preview_sha256": "4156e03a976187baa217af2f6f4da5bcb3d30f3d72830ccd33d3f026a68b344d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU run of an adapted geometric pipeline on one annotated walkthrough scan, not a CloudGraph or performance reproduction. The code computes real outputs, but the phyllotactic ordering and graph export need correction. TableS1 checks annotation counts, not trait accuracy. Paper §4 and Table 3 were not supplied for independent verification.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          22,
+          23,
+          25
+        ],
+        "evidence": "Cell 23 sorts organs by azimuth before differencing, so the exported steps are gaps around the circle, not divergence between consecutive organs along the stem as cell 22 describes under paper §4.",
+        "change": "Compute divergence in stem attachment order and document the azimuth convention, handling of ties, and whether divergence is directed or unsigned. Keep circular gaps separate if useful.",
+        "acceptance": "A rerun displays and exports each consecutive stem-order pair and its divergence in degrees. A small known-angle example verifies ordering and wraparound."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          23
+        ],
+        "evidence": "Cell 17 searches a node set that grows to include prior organ tips, not just junctions. Cell 19 checks undirected connectivity before a directed search and can silently substitute an endpoint. Cell 21 exports centerline point counts but not the promised coordinates. Several reported path lengths are shorter than the corresponding node chords because the endpoints differ.",
+        "change": "Restrict attachments to eligible junctions. Use consistent connectivity and path direction, export centerline coordinates, and report endpoint offsets and truncation. Label lengths by the endpoints they actually measure.",
+        "acceptance": "The regenerated JSON includes every sampled path and its endpoint status. Checks verify junction-only attachments, lengths recomputed from exported coordinates, and the chord bound for paths and chords measured between the same endpoints."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          6,
+          8,
+          9,
+          14,
+          22,
+          26
+        ],
+        "evidence": "The TableS1 assertion covers only mapped classes present in this scan, so it does not verify zero counts for absent classes or show the claimed four-scan mapping check. No same-scan author trait reference is shown. The cited Table 3 comparison is to a different scan and cannot validate these traits.",
+        "change": "Check every mapped class against TableS1, show the mapping evidence or narrow the claim, and separate annotation validation from trait validation. Replace exact paper-method claims with explicit adaptation choices where paper §4 is unavailable.",
+        "acceptance": "A rerun shows the full count comparison, including absent classes. The review record includes locatable paper passages for retained fidelity claims or explicitly leaves those claims unverified and shows independent checkable examples for the adapted traits."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          11,
+          23,
+          24,
+          25
+        ],
+        "evidence": "The supplied thumbnail meaningfully shows the annotated input from three viewpoints, but lacks axis units and a class key. The attached cell 25 PNG labels length in centimetres but shows only path lengths by index. The polar panel has stray Cartesian axes and shows azimuth positions, not successive divergence.",
+        "change": "Add coordinate units and an annotation key to the input preview. Label length bars by node pair and show a clearly qualified chord comparison. Remove the stray axes and show stem order or explicitly identify the polar plot as azimuth only.",
+        "acceptance": "Regenerated image bytes show readable units and an annotation key, identifiable length pairs and endpoint conventions, and a clean polar panel that distinguishes azimuth from stem-order divergence."
+      }
+    ]
+  }
+}

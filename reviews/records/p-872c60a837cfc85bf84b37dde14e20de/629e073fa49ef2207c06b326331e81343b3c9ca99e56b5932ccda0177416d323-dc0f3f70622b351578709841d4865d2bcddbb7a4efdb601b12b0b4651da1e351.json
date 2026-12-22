@@ -1,0 +1,82 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-872c60a837cfc85bf84b37dde14e20de",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "629e073fa49ef2207c06b326331e81343b3c9ca99e56b5932ccda0177416d323",
+  "preview_sha256": "9ad913b9adf40f538db1897ab582dc0f8b6ac0d5e247ea95f64ee2c43177e781",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a computed Python tracking run on one author example, using recorded manual inputs and comparing against saved author outputs. It does not reproduce paper-level performance. Conflicting spatial calibration, a time-window export error, and a raw-versus-filled track comparison need correction. Fig. 2 and File S4 fidelity cannot be verified from the supplied paper evidence.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          7,
+          8,
+          14,
+          20,
+          26,
+          27
+        ],
+        "evidence": "The code downloads pinned inputs and computes results rather than hardcoding them. Cell 7 states about eleven pixels per micrometer, but cell 8 prints about zero point nine two micrometers per pixel and ignores the resolution denominator. The supplied output does not establish which scale is correct.",
+        "change": "Show the complete spatial resolution tags and units, derive the scale from the full rational value, verify the frame interval against the example source, and rerun the dependent outputs.",
+        "acceptance": "A fresh run shows consistent, source-backed calibration and timing. All five rate comparisons appear unclipped, and the reported agreement matches the regenerated values."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          16,
+          17,
+          18,
+          27
+        ],
+        "evidence": "Cell 18 compares the port's endpoint-filled detections with the author's raw automatic track. The output shows horizontal errors as large as thirty pixels but does not locate them by growth phase or establish their cause. The strip comparison is clipped, and no supplied passage verifies the Fig. 2 and File S4 mapping.",
+        "change": "Preserve raw detections separately, compare matching stages frame by frame, and report errors inside and outside the growth window. Show complete strip metrics and provide source excerpts for the claimed mapping, or narrow it to a pinned-macro demonstration.",
+        "acceptance": "All five hairs have unclipped, stage-matched comparisons. Claims about error causes and fidelity are supported by the outputs and cited excerpts or explicitly qualified."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          6,
+          10,
+          23,
+          24
+        ],
+        "evidence": "The attached thumbnail meaningfully shows the example input and five author selection lines. Cell 10's preview PNG was not available for inspection. The attached overlay shows one hair and uses its final frame as the backdrop for detections from all frames, omitting the hair with the largest reported horizontal error.",
+        "change": "Provide a decodable copy of the input preview and add frame-matched views of the largest-error hair. Distinguish the raw image, author selection annotations, author automatic reference, and port detections.",
+        "acceptance": "Inspectable outputs identify each image and overlay by source, hair, and frame, and show both the existing example and a representative failure case."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          20,
+          22,
+          24,
+          26,
+          27
+        ],
+        "evidence": "The attached curves label units and distinguish the port from the author example. The export lists an end time of three hundred forty minutes, although the final fitted sample and plotted final frame are at three hundred thirty minutes. The overlay axes have no coordinate labels or units.",
+        "change": "Derive exported window endpoints from the exact fitted time samples, update the prose, and label the overlay axes as straightened-strip coordinates in pixels.",
+        "acceptance": "The table, CSV, prose, and plot agree on the fitted time bounds, and the regenerated overlay labels both coordinate axes."
+      }
+    ]
+  }
+}

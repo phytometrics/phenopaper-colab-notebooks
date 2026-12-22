@@ -1,0 +1,98 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b5b3ac3433945ba4a283ae8f5ad3f177",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f3c868e3bf6a15797022eabe759f2d48f49bd87371f62f58f8b2219cadd58766",
+  "preview_sha256": "280034fb2987e1a21842f55f5948d5108e3e8e8caf693cd7a3fa0309b4f9b970",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook reports verified downloads and computes results from pinned inputs, but coordinate conversion and visibility plotting defects block acceptance. The supplied record does not establish exact Scenario 1 or author-loader parity. The Sec. V-D illustration is adapted, Table I is out of scope, and no training is claimed.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          6,
+          7,
+          9,
+          13,
+          17
+        ],
+        "evidence": "The parser stores coarse leaf keys as prefixes, but leaf_center_size treats those prefixes as full-depth keys. The input preview reports fruit coordinates near minus 164 m, while the expanded reconstruction is plant-sized. The GT total also cites unexpanded leaves rather than expanded keys.",
+        "change": "Convert each leaf prefix to its full-depth base key before computing its center. Validate the reader against OctoMap and report leaf counts, expanded counts, and world union counts separately.",
+        "acceptance": "Mixed-depth fixtures and pinned inputs match OctoMap for keys, flags, centers, and sizes. Reported fruit counts reconcile across expansion, placement, and union."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          12,
+          13,
+          16,
+          17,
+          25
+        ],
+        "evidence": "The model-to-octree mapping and frame alignment are assumptions. Header counts and four model names do not establish author-pipeline parity. The per-fruit table is clipped, and fruit six shows zero centers inside its paired box, so the claimed consistency with all seven boxes is not established.",
+        "change": "Provide the relevant paper passage and an author-code reference run for world placement and per-fruit statistics. Publish the full table and check pose handling, fruit-to-box pairing, and leaf versus expanded-cell counts. Qualify any equivalence claim that cannot be verified.",
+        "acceptance": "The Scenario 1 mapping has cited support, and world keys and per-fruit statistics agree with the reference or have documented differences. Every fruit row is visible and unexpected containment results are explained."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          24
+        ],
+        "evidence": "The grid marks 11321 occupied bins for 13234 distinct plant keys without explaining the loss. Scoring implements the maximum range but not the stated minimum. The plot applies a mask built only for in-range samples to the full sample array, which fails whenever a sample is out of range.",
+        "change": "Index grid occupancy from integer voxel keys and use one visibility routine for scoring and plotting. Make the documented range match the implementation and keep out-of-range samples distinct from occluded samples.",
+        "acceptance": "A clean run produces the plot without a mask mismatch. Grid occupancy preserves the distinct input keys, a mixed-range test verifies sample classification, and plotted counts reconcile with the score."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          5,
+          8,
+          9,
+          15,
+          24
+        ],
+        "evidence": "The attached thumbnail identifies the pinned scan and distinguishes input from reference annotation, but coordinate outliers collapse the plant into a corner, making it unrepresentative. Cell 15 shows reconstructed reference data, and cell 24 is an adapted visibility illustration, not a model prediction.",
+        "change": "Regenerate the input preview and thumbnail after fixing the coordinate conversion. Keep the pinned provenance and distinguish the plant input, reference annotations, and computed visibility.",
+        "acceptance": "The replacement thumbnail visibly resolves the plant and fruit annotations at a plausible scale. Attached figures are traceable to regenerated notebook outputs and clearly identify what each layer represents."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          9,
+          15,
+          21,
+          22,
+          23,
+          24
+        ],
+        "evidence": "The attached plots label spatial axes in meters, but the thumbnail scale hides plant structure. The visibility plot shows only the selected view and does not distinguish out-of-range samples from occluded ones. The printed ranking gives scores but no visual comparison.",
+        "change": "Use a plant-scale preview and compare the selected view with a named alternative under the same sampling and plot limits. Show the visibility denominator, range exclusions, and dimensionless score components.",
+        "acceptance": "The preview is legible at thumbnail size. Both views use comparable axes and categories, and displayed counts and scores reconcile with the printed results."
+      }
+    ]
+  }
+}
