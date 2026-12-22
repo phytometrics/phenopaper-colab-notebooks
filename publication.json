@@ -29182,6 +29182,40 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-5c336db778ad42afdfe37a2b8e5d3990",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "An evaluation of inexpensive methods for root image acquisition when using rhizotrons.",
+      "journal": "Plant methods",
+      "authors": [
+        "Mohamed A, Monnier Y, Mao Z, Lobet G, Maeght JL, Ramel M, Stokes A."
+      ],
+      "doi": "10.1186/s13007-017-0160-z",
+      "compute": "CPU",
+      "validated_on": "2026-12-22",
+      "demonstration": "Reruns the authors' deposited R scripts (Zenodo 266959, CC BY 4.0) on the deposited SmartRoot CSVs to reproduce the Test 1/Test 2 relative mean-diameter and relative-RER comparisons (ANOVA/TukeyHSD/Shapiro-Wilk plus supplemental Kruskal-Wallis); SmartRoot tracing itself and relative cumulative length are out of scope.",
+      "semantic_tags": [
+        "environment:field",
+        "organ:root",
+        "organ:whole_plant",
+        "trait:root_architecture"
+      ],
+      "preview": {
+        "alt": "Test 1 (laboratory): relative root mean diameter by acquisition method (flatbed scanner = 1), computed by the deposited authors' R script; the time-lapse camera overestimates diameter.",
+        "caption": "Test 1 (laboratory): relative root mean diameter by acquisition method (flatbed scanner = 1), computed by the deposited authors' R script; the time-lapse camera overestimates diameter."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
