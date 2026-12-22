@@ -239,13 +239,21 @@ the checked-in tool, and the owner-only `--dgx-state` directory. Use a Python wi
 the publisher requirements on both hosts. `--prepare-only` verifies the staged
 branch without sending it to GitHub. Each run stages a bounded batch in a separate
 DGX worktree, fetches only its checked commit to the Mac, and opens at most one
-review-export PR awaiting approval. Verify and merge that PR against the current
-public branch. If GitHub main moves during export, the next run stages from the
+publication PR. By default a person verifies and merges the PR. The scheduled
+Mac job uses `--merge-verified` for first reviews and cleared revisions. It writes
+a local Git ref under `refs/phenopaper/verified/` after verification on both
+hosts. A later run can resume only that same head. It requires a non-draft
+same-repository PR on main, clean GitHub merge status, no outstanding review
+requirement and the exact original parent. The merge is pinned to the verified
+head. A changed main retires the stale verified export for rebuilding on the
+next cycle. Missing receipts, changed heads and multiple pending exports need
+inspection. Never mint a receipt from a PR name. Code changes stay manual.
+To revert to manual publication, remove the flag from the LaunchAgent and reload it. If GitHub main moves during export, the next run stages from the
 new tip. If an open PR conflicts with a newer publication, inspect and close the
 conflicting export so the next run can rebuild it. Use the release dossier steps
 below for publishing revised notebooks and previews.
 
-The handoff also recognizes a sole conflicting generated first-review PR. It
+In manual mode the handoff also recognizes a sole conflicting generated first-review PR. It
 verifies that earlier export, stages and verifies a new export on the current
 publication tip, and closes the superseded PR only after the replacement exists
 and the old head still matches. Release PRs and nonconflicting exports continue
