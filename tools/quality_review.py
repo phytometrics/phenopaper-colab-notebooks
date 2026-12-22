@@ -25,6 +25,7 @@ import review_model
 import review_records as records
 import revision_agent
 import revision_loop
+import revision_stages as stages
 
 REPO = Path(__file__).resolve().parents[1]
 ORIGIN = "https://github.com/phytometrics/phenopaper-colab-notebooks.git"
@@ -369,6 +370,10 @@ cell numbers and cite provided paper section labels. Return only JSON with exact
 insufficient_evidence), scope (execution_check|partial_reproduction|performance_reproduction|unknown),
 summary, axes (execution, images, visualization, training each pass|revise|insufficient_evidence|not_applicable),
 and findings [{axis, priority (critical|high|normal), cells (list of indexes), evidence, change, acceptance}].
+Evaluate the declared scientific objective. Do not demand training for an inference demo,
+new data collection, private materials or a full paper replication beyond that objective.
+If claims exceed the evidence, give an actionable in-scope correction where possible.
+Do not pass unsupported claims. Missing indispensable evidence is insufficient_evidence.
 Only failing axes get findings. If re-reviewing, passing requires all earlier acceptance conditions to be
 resolved by this candidate's outputs. An unavailable PNG was skipped because the local
 image preflight could not decode it safely. Do not claim to have seen it.
@@ -604,6 +609,8 @@ their fixes and do not redo completed work. Never edit read_only cells or preser
 Preserve existing dependency installation, shell commands, download and authentication calls, and dynamic
 code execution. Leave findings that require changes to those operations unresolved.
 Return one JSON object with exactly the fields in the supplied output example. Keep source indentation.
+Prefer valid in-scope alternatives offered by the review. Explicitly label unknowns and
+remove unsupported comparisons. Do not hide a failed result or weaken the objective.
 Change only the necessary source. For an insertion, include the selected source plus adjacent added
 text in 'new'. For deletion use an empty 'new'.
 Keep edits disjoint and avoid returning whole cells.
@@ -795,23 +802,25 @@ def revise(args, original):
             notice=lambda reason: print(f"GLM patch retry: {reason}", file=sys.stderr, flush=True),
             check_candidate=check)
 
-    def inspect_draft(doc, scope, outstanding):
-        source = evidence(json.dumps(doc, ensure_ascii=False).encode())[0]
-        prompt = revision_loop.audit_prompt(source, findings, scope, outstanding, paper)
-        for attempt in (1, 2):
-            try:
-                return revision_loop.audit(generate(prompt), source, findings)
-            except review_model.RevisionUnavailable:
-                raise
-            except ValueError:
-                if attempt == 2:
-                    raise
-                prompt += "\nReturn both fields and exactly one indexed check per finding."
-
     if hasattr(args, "published_scope"):
+        progress = stages.Progress(args.candidate, original, working, args.published_scope, findings, paper)
+        if not progress.data.get("screened"):
+            stages.screen(latest or findings, args.published_scope, paper, generate)
+            progress.save(screened=True)
+        if "doc" in progress.data:
+            check(progress.data["doc"])
+
+        def inspect_draft(doc, scope, outstanding):
+            source = evidence(json.dumps(doc, ensure_ascii=False).encode())[0]
+            description = progress.data.get("description")
+            if description is None:
+                description = stages.describe(source, scope, findings, generate)
+                progress.save(description=description)
+            return stages.inspect(source, description, findings, outstanding, paper, generate)
+
         candidate, metadata = revision_loop.iterate(
             working, findings, args.published_scope, edit, inspect_draft,
-            first_agent=getattr(args, "agent_revision", False))
+            first_agent=getattr(args, "agent_revision", False), progress=progress)
     else:
         candidate, metadata = edit(working, findings, False)
     save_candidate(args.candidate, candidate)

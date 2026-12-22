@@ -122,17 +122,33 @@ retry per patch round and releases admission between requests.
 
 ### Revision and scope checks
 
-The worker makes at most three local editing rounds per draft. It starts with
-a bounded patch (an enrolled pilot uses direct OpenCode editing first). After
-a successful edit the local model receives the edited source, all acceptance
-criteria, the previous description and any open findings. It proposes the
-catalog description and cites exact source text for each implemented change.
-A description-only citation is limited to catalog findings. The host verifies
-the finding indexes and the cited text, which does not establish scientific
-correctness. The next round focuses on outstanding items. The last round
-uses the isolated OpenCode file editor. Failure to resolve the items stops
-the draft before runtime allocation or a paid review. A legacy pending draft
-with open findings and no runtime attempt returns to local repair first.
+Assess the declared scientific objective. An inference demonstration does not
+need a new training study. Prefer an explicit limitation or a supportable claim
+when the finding permits one. Preserve unsupported material claims as failures.
+If the local feasibility check identifies a mandatory unavailable source,
+restricted data, new external experiment or unsafe operation, it must cite the
+actual change or acceptance text. The version waits in `needs_evidence` with
+its finding index and reason. It keeps its existing public review. A keyword
+alone cannot block an edit. Ambiguous decisions proceed to normal validation.
+
+The worker makes up to three local edit rounds. A repeated identical set of
+unresolved findings stops further attempts. The isolated OpenCode editor handles
+the final round if reached. Description generation and source inspection are
+separate local requests. Python checks the length, text safety, finding indexes
+and exact source quotations. Each successful stage is saved privately under
+`local-progress.json` next to the pending draft. Do not publish that file.
+The checkpoint binds the original, working draft, description, findings and
+paper evidence. A changed input requires reconciliation. A malformed response
+gets one local correction and at most one deferred retry per version and job
+type after five minutes. No retries are added for ambiguous provider failures.
+Only a complete source check produces a draft for Colab. An unexecuted legacy
+draft with unresolved items returns to local repair first.
+
+For earlier response-format failures, preview with
+`python3 tools/retry_local_stage.py` on DGX. With the revision worker drained,
+use `--enqueue VERSION ...` for up to five selected version hashes. This is
+a one-time transactional recovery for the two previous format errors only.
+It preserves existing artifacts and never selects a paid review for retry.
 
 The scope proposal goes to independent review with the fresh execution.
 A scope change selects a separate cache. The release manifest binds the
