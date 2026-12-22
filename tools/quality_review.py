@@ -836,6 +836,15 @@ def revise(args, original):
         if not progress.data.get("screened"):
             stages.screen(latest or findings, args.published_scope, paper, generate)
             progress.save(screened=True)
+        focus = getattr(args, "initial_active", None)
+        if "narrative" not in progress.data and "doc" not in progress.data:
+            extra = stages.narrative_checks(evidence(working)[0], findings, paper, generate)
+            progress.save(narrative=extra)
+            print(f"Local narrative checks: {len(extra)}", flush=True)
+        extra = progress.data.get("narrative", [])
+        if focus and extra:
+            focus = [*focus, *range(len(findings), len(findings) + len(extra))]
+        findings = findings + extra
         if "doc" in progress.data:
             check(progress.data["doc"])
 
@@ -850,7 +859,7 @@ def revise(args, original):
         candidate, metadata = revision_loop.iterate(
             working, findings, args.published_scope, edit, inspect_draft,
             first_agent=getattr(args, "agent_revision", False), progress=progress,
-            initial_active=getattr(args, "initial_active", None))
+            initial_active=focus)
     else:
         candidate, metadata = edit(working, findings, False)
     save_candidate(args.candidate, candidate)

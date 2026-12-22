@@ -132,3 +132,27 @@ class StageTest(unittest.TestCase):
                         retry.enqueue(db,root,[version])
             finally:
                 db.close()
+
+
+class NarrativeTest(unittest.TestCase):
+    def test_grounding(self):
+        text = "論文と同等の精度を達成した。"
+        cells = CELLS + [{"cell":1, "type":"markdown", "source":text}]
+        item = dict(cell=1, kind="comparison", quote=text)
+        def scan(*rows):
+            return stages.narrative_checks(cells, [], None, lambda _: {"claims":rows and list(rows)})
+        checks = scan(item, item)
+        self.assertEqual([f["cells"] for f in checks], [[1]])
+        for change in (dict(cell=True), dict(cell=0, quote="print('units')"), dict(quote="fabricated"),
+                       dict(kind=[]), dict(cell=-1)):
+            self.assertEqual(scan({**item, **change}), [])
+        for i, expected in [(0, [0]), (1, [])]:
+            result = dict(demonstration=SCOPE, checks=[dict(finding=0, cell=i, quote=cells[i]["source"])])
+            self.assertEqual(stages.loop.audit(result, cells, checks)[1], expected)
+
+    def test_optional_scan(self):
+        cells = [{"cell":0,"type":"markdown","source":"No parity claimed."}]
+        for response in (Mock(side_effect=ValueError()), Mock(return_value={"claims":[]})):
+            self.assertEqual(stages.narrative_checks(cells, [], None, response), [])
+        with self.assertRaises(RevisionUnavailable):
+            stages.narrative_checks(cells, [], None, Mock(side_effect=RevisionUnavailable()))
