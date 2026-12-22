@@ -105,7 +105,7 @@ class IndependentQualityTest(unittest.TestCase):
 
     def test_rereview_preserves_late_stream_fragments_and_marks_clipping(self):
         pair_logs = ["pair "+str(i)+" "+("x"*280) for i in range(5)]
-        transfer = ["start download"] + ["progress "+str(i)+" "+("x"*45) for i in range(200)]
+        transfer = ["start download"] + ["progress "+str(i)+" "+("x"*45) for i in range(400)]
         transfer += ["transfer complete; SHA256 verified", "checkpoint format confirmed"]
         def cell(texts):
             return {"cell_type":"code","source":"","outputs":[{"text":text} for text in texts]}
@@ -117,6 +117,15 @@ class IndependentQualityTest(unittest.TestCase):
         self.assertIn("saved output clipped",rows[1]["outputs"][0])
         baseline,_,_ = quality.evidence(notebook)
         self.assertTrue(all(len(row["outputs"][0])<=1350 for row in baseline))
+
+    def test_redistribute_unused_excerpt_budget_without_exceeding_it(self):
+        chunks=[["a"*600],["b"*7200],["c"*6000]]
+        parts=quality.output_excerpts(chunks,{0,1},11000)
+        self.assertEqual(parts[:2],chunks[:2])
+        self.assertIn("saved output clipped",parts[2][0])
+        self.assertLessEqual(sum(len(p[0]) for p in parts),11000+3*450)
+        self.assertEqual(quality.output_excerpts(chunks,{0},0),
+                         quality.output_excerpts(chunks,set(),0))
 
     def test_repair_can_prioritize_a_png_omitted_from_a_prior_review(self):
         import base64

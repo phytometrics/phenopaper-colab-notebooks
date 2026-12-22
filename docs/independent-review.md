@@ -165,6 +165,11 @@ appended for a DataFrame when a summary dictionary still reads both names
 on the same variable. The diagnostic supplies cell and line numbers without
 copying data. It does not execute code or replace fresh Colab validation.
 
+For verified re-reviews, distribute the existing 11,000 extra output
+characters among cited cells first. Short logs release space to longer ones.
+Only remaining space goes to other outputs. Keep the prompt byte cap and
+mark clipped text. Output evidence version 3 uses a separate cache.
+
 For legacy drafts stopped before execution, the first repair targets only
 unresolved finding indexes if the preflight and saved draft metadata agree
 on the reviewed version and indexes. Corrections remain subject to the full

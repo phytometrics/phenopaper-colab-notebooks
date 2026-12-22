@@ -802,7 +802,7 @@ def publication_evidence(root, row, entry, original):
 def rereview_cache(folder, paper, scope=None):
     # A new output-evidence packet needs a distinct cache even when the
     # executed candidate and paper evidence remain the same.
-    inputs = {"paper":paper,"output_evidence":2}
+    inputs = {"paper":paper,"output_evidence":3}
     if scope is not None:
         inputs["scope_proposal"] = scope
     identity = json.dumps(inputs,sort_keys=True)

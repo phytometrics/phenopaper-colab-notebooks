@@ -121,13 +121,17 @@ def output_excerpts(chunks, priority, extra_text):
     """Preserve late runtime evidence even when a cell emits many stream fragments."""
     full = ["\n".join(parts) for parts in chunks]
     limits = [450 * min(3, len(parts)) for parts in chunks]
-    needs = sorted((min(2750,max(0,len(full[i])-limits[i])),i)
-                   for i in priority if 0 <= i < len(full))
-    # Allocate scarce extra context fairly among the review-cited cells.
-    for position, (need,index) in enumerate(needs):
-        additional = min(need, extra_text // (len(needs)-position))
-        limits[index] += additional
-        extra_text -= additional
+    # Satisfy short cited cells first, then distribute the remaining allowance
+    # among longer cited outputs. Only unused capacity reaches other cells.
+    priority = {i for i in priority if 0 <= i < len(full)}
+    for group in (priority, set(range(len(full))) - priority):
+        if not extra_text:
+            break
+        needs = sorted((len(full[i])-limits[i],i) for i in group if len(full[i])>limits[i])
+        for position, (need,index) in enumerate(needs):
+            additional = min(need, extra_text // (len(needs)-position))
+            limits[index] += additional
+            extra_text -= additional
     excerpts = []
     for text,limit in zip(full,limits):
         if not text:
