@@ -150,7 +150,10 @@ findings (rounded up), taking critical before high and high before normal. Earli
 source audit. The round limit, execution and independent review still apply.
 
 When a patch and its corrective retry are rejected, the next local round
-uses the isolated OpenCode cell editor. A result explicitly reporting no safe
+uses the isolated OpenCode cell editor. For local GLM tool calls the editor
+requests low reasoning effort and declares 6,144 output tokens per step. The
+20-step and 20-minute bounds remain in place. These settings do not change
+the independent reviewer. A result explicitly reporting no safe
 automatic edit stops immediately. Syntax feedback includes only the affected
 cell and edited line number. The existing 20-version pilot accepts an explicit
 version for an older syntax rejection on a repair only when the prior executed
