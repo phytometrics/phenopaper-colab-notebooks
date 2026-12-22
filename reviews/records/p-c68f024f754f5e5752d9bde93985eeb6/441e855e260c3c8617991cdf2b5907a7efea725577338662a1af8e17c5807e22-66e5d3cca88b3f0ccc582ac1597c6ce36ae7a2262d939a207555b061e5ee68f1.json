@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c68f024f754f5e5752d9bde93985eeb6",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "441e855e260c3c8617991cdf2b5907a7efea725577338662a1af8e17c5807e22",
+  "preview_sha256": "81b74f36fad92574b8c412428fd5d38f124b6a073cf9817d4c414f6f9c152096",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU run of the one-day analysis, not a reproduction of paper performance. Cloud means show substantial disagreement with the workbook, and the index calculations use workbook temperatures instead. No paper passages were supplied, so fidelity to the paper's equations and benchmarks remains unverified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          14,
+          23
+        ],
+        "evidence": "The thumbnail shows annotated inputs, not predictions. Its three examples are selected by archive position without a representativeness rationale. Cell 12 shows only a text figure representation in the supplied outputs. Cell 14 reports that only thirty-six of eighty-four cloud means are within one degree Celsius of the workbook values.",
+        "change": "Attach a notebook input preview, explain or stratify the example selection, and describe the cloud comparison as an agreement check rather than successful reproduction. State that the indices use workbook temperatures.",
+        "acceptance": "An inspectable preview identifies the archive inputs, selection rationale and fill-point treatment. The conclusion reports both tolerance counts and clearly distinguishes annotated inputs, manual reference measurements and calibrated estimates."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          12,
+          14,
+          19,
+          20,
+          22
+        ],
+        "evidence": "Each 3D panel scales colors separately, but the thumbnail shows one Celsius colorbar for the last panel and no z-axis label. Cell 14 has labeled axes and an identity line. In cell 22 the titles overlap and the histograms use independent bin ranges. The DAFB132 comparison is printed, but the paper evidence for it was not supplied.",
+        "change": "Use a shared Celsius scale and label all spatial axes with verified units. Fix the title spacing and use common bins and limits for the index comparison. Label delta T in Celsius and explain the reported Irmak values above one. Attach the paper passage supporting the benchmark.",
+        "acceptance": "The thumbnail and saved plots are legible, with shared temperature colors and directly comparable index axes. The DAFB132 comparison identifies its paper locator and distinguishes the notebook estimate from the reported paper result."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          15,
+          16,
+          20,
+          23
+        ],
+        "evidence": "The pooled least-squares fit includes DAFB132; leave-one-date-out evaluation is deterministic, so no random seed is needed. The reported held-out r squared uses residual variance, which ignores mean bias. There is no uncalibrated baseline, some fold output is clipped, and the paper split and relative RMSE definition cannot be verified.",
+        "change": "Use standard held-out r squared, report bias and RMSE in Celsius, and compare with uncalibrated TRaw on the same folds. Label pooled index results as in-sample and provide a DAFB132 held-out sensitivity result. Supply the paper passage before comparing relative RMSE.",
+        "acceptance": "Unclipped outputs show fold membership, sample counts, standard metrics and the baseline for each held-out date. Pooled and held-out DAFB132 results are labeled separately. Any paper comparison documents its split and metric definition or is explicitly marked unverified."
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c207aaffecf97ff42fd465ffaed5302e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a9fff3a4d42a185ee04ac25238222744c4710ce7e8d1e953246d351622b7bc58",
+  "preview_sha256": "4e1b5b43616b05fd19a56abdfb4fedd8010b1803d5f54b8112903903ccc47aef",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and code support an Octave execution check on the Espoo maple QSM, with no hardcoded results apparent. The split-half distances and tree metrics are not clone performance results. Missing reference evidence limits verification of the partial reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          11,
+          16,
+          17,
+          18,
+          19
+        ],
+        "evidence": "Saved logs report extraction, distance and metric outputs, but the extraction log is clipped and no source excerpts or reference outputs verify Table 1, Distance measure or Clone evaluation. The crown code bins angles about the coordinate origin but measures radii from the trunk base.",
+        "change": "Provide an unclipped fresh-run log and check the extracted features, distance outputs and metrics against pinned author code or reference outputs. Verify and document the crown coordinate convention.",
+        "acceptance": "A clean run produces the reported artifacts, and reference checks establish feature order and units, distance return meanings and metric agreement within stated tolerances. The crown check explains whether the origin convention is inherited or introduced."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "evidence": "The thumbnail shows the input QSM in side and top views, and both attached histograms show measured-input features, not annotations or predictions. The separate inline tree render is recorded in cell 13, but its PNG bytes are unavailable for inspection.",
+        "change": "Attach a decodable copy of the saved inline tree render and record how the thumbnail was derived from the notebook output.",
+        "acceptance": "The inline render is inspectable and traceable to the exported Espoo cylinders. The thumbnail and plots clearly identify the measured input and do not imply clone generation."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          12,
+          13,
+          15,
+          16,
+          17
+        ],
+        "evidence": "The thumbnail is meaningful, the spatial axes show meters, and the histograms label feature units and counts. The tree view has no key for its radius colors. The text treats one seeded split-half distance as a noise floor that future clone comparisons must beat.",
+        "change": "Add a radius color scale in meters and describe each split-half distance as a descriptive check for that split, not a threshold for clone comparisons.",
+        "acceptance": "The rendered figure makes the radius encoding readable, and the distance presentation distinguishes within-tree comparisons from model-versus-data results without asserting a performance threshold."
+      }
+    ]
+  }
+}

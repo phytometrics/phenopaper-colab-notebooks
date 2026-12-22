@@ -1,0 +1,53 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-004ce732f6d0d7eb85c1fa4c08db5865",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "dc6f74057d75b611e8974d8c88e20e34357b02f8b1859a1b3e1332dc87e49a20",
+  "preview_sha256": "e8a9368ce074d960ec50bab32b7f0c7bb4c5664d3adf84cf88e643a010afea2a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real CPU run of the bounded Col-0 scan, not reproduction of published performance. The fit improves on the notebook's initial guess, but the preprocessing differs from the author driver and the objective plot connects flow rates out of order. The cited paper passages were not supplied.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          19,
+          21,
+          23
+        ],
+        "evidence": "The thumbnail meaningfully shows the scan and the measured versus simulated best fit, with units and a legend. Its objective line doubles back because the reused initial guess is inserted before the lowest flow rates. The thumbnail is attached, but a separate saved PNG for the best-fit cell is not verified.",
+        "change": "Sort flow rates before connecting objective points, or use unconnected markers. Label the normalized time axis as time since the trace peak. Regenerate the inline figure and thumbnail.",
+        "acceptance": "The regenerated inline figure and thumbnail show all seven scan points without a backtracking line, distinguish measured mean and standard deviation from the simulation, and identify the time reference and units."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          12,
+          13,
+          14,
+          15,
+          19,
+          23,
+          24
+        ],
+        "evidence": "The deterministic seven-point grid needs no seed or holdout for this calibration. Cell 24 documents a one-sample smoothing discrepancy despite the exact-port claim, and the initial-guess objective is lower than the quoted author log value. Methods inverse-modeling loop 2 and Supplementary Table 2 were not supplied for verification.",
+        "change": "Check the smoothing, time sampling, and standard deviation convention against the author driver on identical inputs. Correct confirmed differences, rerun the baseline and scan, and distinguish driver parity from agreement with the historical log.",
+        "acceptance": "Saved outputs show a matched-input trace and objective check against the author driver and an updated seven-point scan with its initial-guess baseline. Any remaining historical log discrepancy is disclosed, and the grid winner is not presented as the published optimum."
+      }
+    ]
+  }
+}

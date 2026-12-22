@@ -1,0 +1,53 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-0b16d2f84472b2dd6f481c1da6690fee",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "743496d4a02fe6ee34dfe134b348cbf86a208dac6e92113e700843442d8ad6a8",
+  "preview_sha256": "c4f6c5b21beea6e5aae9c0d3b08244c448b045bc0c766ed824039364eaeb628e",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a computed inference run on all 70 bundled images. The notebook runs its own loop, not the released test script, and parity is unverified. No paper passages were supplied to verify paper performance. The thumbnail is meaningful as a single low-count example, not a sample of the full count range.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          5,
+          8,
+          12,
+          13,
+          15,
+          18
+        ],
+        "evidence": "Cell 13 runs a notebook implementation, not the released test script. Cells 13 and 15 show computed results, but no comparison with the script establishes parity. Cell 4 describes 71 density maps, while cell 5 asserts and reports 70.",
+        "change": "Run the pinned test script or describe the notebook as a reimplementation and verify parity before claiming equivalence. Reconcile the density-map inventory with the checked-out files and document the evaluated pairs.",
+        "acceptance": "Saved output shows the pinned script run, or the scope clearly names the reimplementation and any parity claim is backed by per-image and aggregate comparisons. The inventory agrees with the logged file counts and all 70 image-label pairs are verified."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          16,
+          17
+        ],
+        "evidence": "The thumbnail clearly separates the input from its annotation, and the scatter labels both count axes and the ideal line. The side-by-side density maps use independent color scaling without legends or units, so matching colors do not imply matching densities.",
+        "change": "Label density units and explain the different map resolutions. For a magnitude comparison, put the maps on a common spatial grid without changing their total counts and use a shared color scale. Otherwise label the panels as independently scaled views of spatial patterns.",
+        "acceptance": "The saved figure identifies input, annotation, and prediction, labels counts in petals, and either provides a shared density scale on a count-preserving common grid or explicitly limits the comparison to spatial patterns."
+      }
+    ]
+  }
+}

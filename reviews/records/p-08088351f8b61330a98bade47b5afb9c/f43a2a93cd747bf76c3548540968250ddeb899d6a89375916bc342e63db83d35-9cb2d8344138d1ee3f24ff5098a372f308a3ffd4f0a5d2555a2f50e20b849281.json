@@ -1,0 +1,51 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-08088351f8b61330a98bade47b5afb9c",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f43a2a93cd747bf76c3548540968250ddeb899d6a89375916bc342e63db83d35",
+  "preview_sha256": "74d34fa9b409a5cfbac6c3dec562a227457222f2a3fc5423bfb9b39dd51ca0ea",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support frozen-model inference on two tiles, with counts one seed above and three seeds below the XML counts. This is not a performance reproduction. No paper passages were supplied to verify the claimed method match. The first saved overlay PNG was present but not attached; only the separate thumbnail was reviewed.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          0,
+          3,
+          5,
+          6,
+          11,
+          17
+        ],
+        "evidence": "The input preview shows two tiles with visibly different seed densities, and the download code pins their source. Cell 5 calls them test tiles, but no split evidence establishes held-out status. Cell 3 notes model-assisted annotation, so the XML comparison does not establish independent validation.",
+        "change": "Describe both images as demonstration tiles and the XML as reference annotations. Make the two-tile scope consistent, and cite evidence for any claims about test membership, scan settings, or annotation independence.",
+        "acceptance": "The notebook consistently states the two-tile scope, distinguishes inputs from references and predictions, and documents or qualifies claims about test membership, scan settings, and annotation provenance."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          10,
+          13,
+          14
+        ],
+        "evidence": "Cell 14 counts scores at or above zero point five but plots that many boxes from the front of the array. Unless qualifying detections form a prefix, the plotted boxes can differ from the counted detections. Neither the labeled thumbnail nor the attached dense overlay establishes that invariant.",
+        "change": "Select boxes with the same Boolean mask used for counting. Regenerate both saved overlays and the thumbnail, and attach decodable copies for review.",
+        "acceptance": "For each tile, the plotted box indices match exactly the detections scoring at or above zero point five, the plotted total matches the reported seed count, and the refreshed figures clearly distinguish predictions from XML references."
+      }
+    ]
+  }
+}

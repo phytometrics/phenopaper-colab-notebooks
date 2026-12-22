@@ -1,0 +1,63 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-fd6547e68e447695b47e63419be8b4a3",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "6e44887d40dd8f76da593a42138067b0ac43c3fc865e7f0a40c0df7fa9ce041d",
+  "preview_sha256": "728ffac2f544aeb134bb96c65d60ef04103690d785e73b57cdc62be2242ee812",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The saved outputs support a real single-image inference run, not agreement with a paper result or dataset-level performance. The attached input, crops, and predictions are distinguishable. Make the detection artifacts specific to each run and make the measurement outputs auditable.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          12,
+          14,
+          16,
+          28
+        ],
+        "evidence": "The install pipeline can hide a pip failure. Detection labels are selected by filename order across runs, while the overlay is selected by directory modification time. A rerun can therefore mix artifacts from different runs.",
+        "change": "Propagate install failures and give each inference run a fresh output directory. Read both the label file and the overlay for the sample from that directory.",
+        "acceptance": "Show a clean run and a rerun with older outputs present. In both, the label file, overlay, crops, and exported counts must trace to the current run."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          16,
+          24,
+          28
+        ],
+        "evidence": "The export reports twenty-eight detections and twenty-seven measurements. The clipped log does not establish why a crop was excluded, and the code can silently skip mask errors. Multiple non-stoma masks overwrite the aperture value in prediction order.",
+        "change": "Record an outcome for every crop. Distinguish no aperture prediction from a measured area, and document the rule for multiple aperture masks, including whether it preserves the released script behavior.",
+        "acceptance": "Provide an unclipped crop-level audit that reconciles detection and measurement totals and shows how absent or multiple aperture masks are handled."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          23,
+          24,
+          26,
+          28
+        ],
+        "evidence": "The thumbnail makes the input and detection comparison clear. The attached mask grid shows class IDs and confidence scores without a key for stoma versus aperture. The table labels mask area as pixel rather than square pixels.",
+        "change": "Use semantic mask labels or a legend, explain the confidence scores, and label areas as square pixels without implying physical calibration.",
+        "acceptance": "A reader can identify each predicted mask type, interpret the displayed percentages, and link each panel to its crop and area row without reading the code."
+      }
+    ]
+  }
+}

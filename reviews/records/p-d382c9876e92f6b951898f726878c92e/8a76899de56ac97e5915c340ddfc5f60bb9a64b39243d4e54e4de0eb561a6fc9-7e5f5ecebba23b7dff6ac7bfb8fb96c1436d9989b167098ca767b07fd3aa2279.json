@@ -1,0 +1,53 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-d382c9876e92f6b951898f726878c92e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "8a76899de56ac97e5915c340ddfc5f60bb9a64b39243d4e54e4de0eb561a6fc9",
+  "preview_sha256": "76c60d72bfc20ec9e69d8d55c7c5dba8a1e8217c431f6d262736ccf58d2af556",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "Saved outputs support a full inference run on the 140-image test split. Recall and mean true-positive IoU match the stated targets at reported precision, but detection precision is about 2.5 percentage points lower. This supports partial reproduction, not a verified paper performance match: paper passages are unavailable and the prediction overlays are misaligned.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          12,
+          24,
+          26
+        ],
+        "evidence": "Cell 24 draws contours from 1024-pixel masks on a 512-pixel image without rescaling them. The attached cell 24 overlay shows no visible contours near the bud; cell 26 shows contours at panel edges. The examples include a below-threshold case, but the selection rule is not stated.",
+        "change": "Map both contours to the display resolution, label each example with its test filename, and document how examples were selected. Include both a successful detection and a failure.",
+        "acceptance": "Attached outputs show correctly aligned annotation and prediction contours on identifiable test images, with a stated selection rule and at least one example on each side of the IoU threshold."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          12,
+          20,
+          21,
+          22,
+          24,
+          26,
+          27
+        ],
+        "evidence": "The thumbnail usefully distinguishes the input from the annotation, but its contour is blue while the title says red. The comparison uses unlabeled fractions and does not flag the precision gap. No paper passage or section label was supplied to verify the reference metrics or matching rules.",
+        "change": "Fix the contour colors and legends. Label the metric units, report percentage-point differences, and provide paper section or table locators for the reference values and matching rules. Show the full target-threshold counts and explain the precision gap, or narrow the claim.",
+        "acceptance": "The thumbnail and overlays agree with their legends. An unclipped comparison shows units, counts, and differences at the declared threshold. Paper evidence supports the protocol and targets, and the conclusion states which metrics match and which do not."
+      }
+    ]
+  }
+}
