@@ -1,0 +1,92 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ba72ff372a5624ef5f676f99fee55860",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "8951ebb41bf6830d6fcc472d1f3cbfb0beee64627518d6be8d756158be45218f",
+  "preview_sha256": "6bd97d0cf2c37f6d9044d9618cd73ce3e798963b45d967226a4d57f57bc02be5",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes diffusion summaries from deposited spreadsheets, and the saved output shows close peak-D agreement for checked cells. Complete fit coverage and fidelity to bioRxiv v1 Figure 5C are not established. The tests pool observations within cells but report significance as if those observations were independent.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          0,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "evidence": "No paper methods passage is supplied for bioRxiv v1 Figure 5C. Cell 16 previews workbook rows but does not match test inputs or results to a reference. The saved output establishes that SciPy ran, not that it reproduced the paper's tests.",
+        "change": "Provide the relevant public methods excerpt and a compact comparison of analysis units, groups, exclusions, and reference results. If those are unavailable, remove the claim of reproducing the paper's tests and present the statistics as an independent reanalysis of the deposited data.",
+        "acceptance": "Each retained paper comparison is supported by a labeled source and a computed check, or the notebook clearly limits its claim to reanalysis of deposited data without asserting agreement with the paper's tests."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          13,
+          14,
+          17
+        ],
+        "evidence": "Cell 14 pools many diffusion estimates from each imaged cell and treats them as independent. Saved Shapiro–Wilk output warns about large samples, and three Kruskal–Wallis p-values display as zero. The pooled significance flags do not establish cell-level differences.",
+        "change": "For inference, use one validated peak per independent biological replicate or a design-aware analysis that accounts for clustering. Keep pooled tests descriptive if independence cannot be justified. State the comparison policy and identify numerical underflow rather than reporting exact zero.",
+        "acceptance": "Saved results name the analysis unit, show group counts, and support the stated conclusions. Dependence, multiple comparisons, and numerical limits are disclosed where relevant; descriptive pooled tests are not used to claim biological significance."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          7,
+          8,
+          17
+        ],
+        "evidence": "Cell 8 silently skips unmatched or unusable cells. Its tolerance check can pass without checking every group or cell, and the clipped table does not establish full coverage. Agreement on peak D does not establish an exact port of the entire MATLAB routine.",
+        "change": "Check for unique cell IDs, report unmatched IDs and exclusions, and assert full coverage of eligible cells before evaluating agreement. Narrow the exact-port claim to the peak-D calculation verified on the deposited inputs.",
+        "acceptance": "An unclipped saved table shows eligible and checked counts for all six groups, accounts for every exclusion, and confirms that every eligible matched peak meets the stated tolerance."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          2,
+          3,
+          4,
+          6
+        ],
+        "evidence": "Cell 4 uses urllib.parse before its explicit import in cell 6. It can reuse cached files without verifying they came from the pinned revision, and the saved log shows digest prefixes rather than full SHA-256 values.",
+        "change": "Import the parser before first use, then fetch the pinned files on a clean run or verify cached copies against expected full digests. Record full SHA-256 values.",
+        "acceptance": "A fresh top-to-bottom CPU run shows successful acquisition and parsing of all seven workbooks and records their full digests."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          11,
+          12,
+          17
+        ],
+        "evidence": "The visible thumbnail labels pooled diffusion estimates and their Gaussian curves as per-cell distributions and fits. The attached boxplot shows stored per-cell peaks, but its per-cell axis also covers diamonds from pooled fits. These summaries use different units of observation.",
+        "change": "Label histogram counts as pooled diffusion estimates and distinguish the pooled fit from cell-level peaks in the thumbnail, captions, and summary table. Define the log transform relative to the diffusion unit and avoid implying verified Figure 5C equivalence.",
+        "acceptance": "The updated thumbnail and plot outputs distinguish pooled estimates, pooled peak markers, and one peak per cell. Labels state counts and units unambiguously, and any retained paper comparison is supported."
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f3519059a34a39dca007cc56c27c6112",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "7c02a6ce3f8e7c75163be3a2276e638b6c11f453af5c694a1bf74175e27e1710",
+  "preview_sha256": "f8f25265539d6216305007a835a42465f3ee196f6c343f0fb050c175daf3c757",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs show real inference and agreement with the shipped example, not paper-level performance. The rice code ignores the requested heat temperatures, so it does not test the declared four treatments. The comparison and figure also need clearer alignment, precision, and units.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          12,
+          13
+        ],
+        "evidence": "The rice row builder ignores its temperature argument and writes twenty-eight degrees Celsius for every row. Heat only is therefore identical to Control, and the combined row has no temperature increase. The timing code also marks every row except combined stress as sequential.",
+        "change": "Use the supplied temperature, set timing flags explicitly for each treatment, and check feature names and order against the example before inference. Document the encoding or describe it as an illustrative choice if README fidelity is not established.",
+        "acceptance": "Saved inputs show twenty-eight degrees Celsius for Control and Drought only and thirty-six for Heat only and combined stress, with the intended drought and timing codes. Fresh predictions are shown for all four rows; their scores need not differ."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          9,
+          10,
+          11
+        ],
+        "evidence": "All twenty-one class labels match in the saved comparison, but reference rows are paired by position without checking their input features. Both regression summaries print zero to six decimal places, which does not establish exact equality.",
+        "change": "Verify row counts, feature alignment, and finite regression values. Report the maximum deviation and mean absolute deviation at sufficient precision, with a stated tolerance if used. Claim exact equality only if explicitly checked.",
+        "acceptance": "Saved checks establish that all twenty-one input rows match their reference counterparts. The computed agreement and regression deviations support the stated precision without treating rounded zero as exact."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          3,
+          4,
+          5,
+          8,
+          9,
+          18
+        ],
+        "evidence": "The downloads use a mutable branch called pinned and print only hash prefixes. Cell eighteen says the run used Keras three point four point one, but cell three reports three point thirteen point two. The encoder also logs a version mismatch. Exact equivalence to the upstream script is not established by the supplied record.",
+        "change": "Identify the artifact revision and record full digests, or describe the downloads as unpinned and report the full digests of the files used. State the actual runtime and encoder warning. Describe the implemented inference steps without claiming exact upstream equivalence unless supported.",
+        "acceptance": "The notebook accurately identifies the artifacts and runtime used, and its provenance and script-equivalence claims do not exceed the evidence."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          0,
+          13,
+          14,
+          15,
+          18
+        ],
+        "evidence": "The attached thumbnail uses scaled units, but shows a heat contrast not encoded by the code. The prose calls the values percent reductions, and the plotted rows predict different traits, including biomass and yield. The skipped saved PNG was not inspected. No paper passage was supplied to support the comparison to Figure six.",
+        "change": "Regenerate the chart and thumbnail from the corrected predictions. Label the scores as model-scaled throughout, show each predicted trait, and avoid interpreting differences across traits as treatment effects. Remove the unsupported Figure six comparison.",
+        "acceptance": "The regenerated visual matches the saved inputs and predictions, identifies the trait for each score, and makes no unsupported percentage, cross-trait, or experimental comparison."
+      }
+    ]
+  }
+}

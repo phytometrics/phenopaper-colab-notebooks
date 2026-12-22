@@ -1,0 +1,65 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-fe5b7b0c511e3a6e2185295a6dd692ad",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "d833a7fc46eb30bdc4ae45dbffb8074dd699bdad9c2f3af14d4a051f1ce69de9",
+  "preview_sha256": "6b30d5f75f1545e50307f144b4ca97bf26ec90570cf8708f78823d758de2f681",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved T4 outputs support a one-video inference and trait-calculation demo, not a paper accuracy claim. The matching CPU run is not evidenced, and the saved notebook kernel overlay was omitted from the review attachments. The visible input previews, ear predictions, and thumbnail are informative.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          1,
+          2,
+          19,
+          25,
+          27
+        ],
+        "evidence": "The code downloads public assets and computes outputs from the video and model predictions. The saved runtime identifies a T4, but no CPU run output is supplied to verify the claimed fresh CPU completion or agreement.",
+        "change": "Attach the existing CPU run record or remove the claim of validated CPU completion and matching outputs. The CPU path can remain documented as an option.",
+        "acceptance": "If retained, the CPU claim is supported by a fresh-run record showing all fourteen code cells completed and reporting the trait table, detection totals, and both QC classes for comparison with T4."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          11,
+          17,
+          29
+        ],
+        "evidence": "The visible previews show the selected sample inputs, and the red contours are ear predictions, not annotations. The thumbnail shows a kernel overlay, but the first PNG from cell 29 was saved in the notebook and omitted after image preflight could not safely decode it. It was not inspected.",
+        "change": "Attach a safely decodable copy of the saved kernel overlay, identified as the first PNG from cell 29.",
+        "acceptance": "The notebook overlay is inspectable and clearly identified as kernel predictions on the same projection shown in cell 17, distinct from the thumbnail and from any ground truth."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          17,
+          22,
+          23,
+          28,
+          29
+        ],
+        "evidence": "Cell 28 says the ear outline is on the projection, but cell 29 draws it on separate ear frames. Cell 17 states an angular interval without deriving it. Cell 22 describes doubled row counts, but cell 23 rounds scan counts up to an even integer before taking the mode.",
+        "change": "Describe the kernel and ear panels separately, label each ear prediction with its source frame, replace the angular interval with frame indices unless supported, and correct the row-count explanation.",
+        "acceptance": "Captions identify the image and prediction in each panel, frame labels match the input preview, and the row-count explanation matches the calculation. Any retained angular interval has a stated basis."
+      }
+    ]
+  }
+}

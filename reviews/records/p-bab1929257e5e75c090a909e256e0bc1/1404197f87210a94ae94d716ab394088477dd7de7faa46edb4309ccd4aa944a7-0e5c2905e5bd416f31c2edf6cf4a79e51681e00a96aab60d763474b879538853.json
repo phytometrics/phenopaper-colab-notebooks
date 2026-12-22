@@ -1,0 +1,49 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-bab1929257e5e75c090a909e256e0bc1",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1404197f87210a94ae94d716ab394088477dd7de7faa46edb4309ccd4aa944a7",
+  "preview_sha256": "273fbee938a01ce4282ca58963f0d48b73bc09330254ca8c82f3690201ac116d",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs support a runnable FieldSpec 3 PLSR demonstration. The main score comes from the same folds used to choose model size, the folds are not stratified as claimed, and the supplied evidence does not verify exact agreement with the paper or author demo.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          15,
+          16,
+          23
+        ],
+        "evidence": "Shuffled KFold does not stratify by nitrogen treatment, even after rows are reordered by treatment. The same five folds select seventeen components and yield an R squared of about zero point eight six, so the score is not an independent estimate after tuning.",
+        "change": "Describe the split as seeded shuffled five-fold cross-validation or implement treatment stratification and report fold counts. Label the metrics as selection-fold results, or select model size inside each outer training fold if claiming independent evaluation.",
+        "acceptance": "Saved outputs match the stated split and clearly identify the role of each fold. Any score presented as independent comes from test samples excluded from component selection."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          17,
+          18
+        ],
+        "evidence": "The supplied scatter plot distinguishes laboratory measurements from predictions and labels treatment units, but its title shows the tuned cross-validation score without saying the same folds were used for selection.",
+        "change": "Label the score as selection-fold performance in the plot or its caption, or regenerate the scatter from independently evaluated outer-fold predictions.",
+        "acceptance": "The saved scatter and its caption identify the evaluation design without implying independent or paper-level validation. The measured and predicted nitrogen percentage axes and treatment units remain clear."
+      }
+    ]
+  }
+}

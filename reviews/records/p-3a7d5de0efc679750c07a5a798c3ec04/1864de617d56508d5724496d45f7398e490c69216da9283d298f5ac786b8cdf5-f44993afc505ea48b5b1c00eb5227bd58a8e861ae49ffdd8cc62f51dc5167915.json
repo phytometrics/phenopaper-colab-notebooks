@@ -1,0 +1,56 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-3a7d5de0efc679750c07a5a798c3ec04",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1864de617d56508d5724496d45f7398e490c69216da9283d298f5ac786b8cdf5",
+  "preview_sha256": "5ef36ea351e082d1f9da65c6a81b4dcd36d92f0faabe1d0746f900fb71081e26",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a runnable RDF data reuse workflow, not a verified match to the paper. The notebook computes genotype overlap, station matches, tuber weights, and PBTT without reproducing Fuseki or FDP. Paper comparisons lack source evidence, and the main plot has labeling defects. No model training is in scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          8,
+          11,
+          17,
+          19,
+          22,
+          24
+        ],
+        "evidence": "The overlap and PBTT values are computed from RDF, but the expected values are entered separately and the cited Results passages were not supplied. The saved run does not establish that the flattened queries and shared base produce results equivalent to Fuseki.",
+        "change": "Supply the Results excerpts and any existing evidence for the equivalence claims, or retain the computed results and describe the notebook as a local adaptation without those unverified comparisons.",
+        "acceptance": "Every retained paper match is traceable to a supplied passage, and any retained Fuseki equivalence claim has direct supporting evidence. Otherwise the notebook reports local results without claiming a verified match."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          15,
+          19,
+          21,
+          22,
+          23,
+          24
+        ],
+        "evidence": "The saved plot shows a literal expression instead of the genotype count and calls higher PBTT warmer, though PBTT also depends on photoperiod. Cross-study extrema mix per-plant totals and source genotype averages without establishing a common measurement basis. The Fig. 7b comparison is unverified.",
+        "change": "Render the actual count, label colors by higher or lower PBTT, and define the PBTT scale. Document the tuber-weight units and averaging basis by study, and qualify cross-study rankings if comparability is unverified. Substantiate or remove the Fig. 7b comparison.",
+        "acceptance": "The regenerated plot shows eighty-two genotypes if unchanged, and its legend describes PBTT rather than temperature. The weight label and interpretation reflect the documented units and averaging basis. Any retained Fig. 7b comparison explains eighty-two local genotypes versus eighty reported."
+      }
+    ]
+  }
+}

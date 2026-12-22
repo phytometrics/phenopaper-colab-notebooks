@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-15bcc9628ba4264fba5bb4e0db4759eb",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "6501219e5ee8e8747b45f067f4c605cfb98d6ebfc71ebfc29516e6f42c662d73",
+  "preview_sha256": "29217d122ee540bf578a7290cae27c33e19e741382bda8035160962dadfd13c0",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a one-fruit run from segmented gland centers, not a dataset-level result. The ellipsoid fit, projection, and mean neighbor distances have author-file checks. The five uniformity tests ran, but their claimed agreement with author outputs is unverified. No paper passages were supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          8,
+          10,
+          12,
+          14,
+          22,
+          23
+        ],
+        "evidence": "Author-file checks cover the ellipsoid coefficients, geocentric coordinates, and mean neighbor distances only. The mean-distance discrepancy is about four and a half times ten to the minus thirteen micrometers. No author values are supplied for the five tests or the simulated null.",
+        "change": "Limit the agreement claim to quantities actually compared and report their discrepancies separately. Present the tests and null as notebook results unless matching author outputs are available.",
+        "acceptance": "State each comparison, its units where applicable, and its observed discrepancy. Any retained claim of author agreement for the tests or null is backed by same-sample reference values and explicit comparisons."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          3,
+          4,
+          14,
+          22
+        ],
+        "evidence": "The download cell prints hashes but does not check them against expected values. The R output reports three asymptotic p-values as zero without explaining that returned zeros are not exact probabilities.",
+        "change": "Describe the hashes as recorded rather than verified, or compare them with trusted expected values. Explain how returned zero p-values should be read.",
+        "acceptance": "The download description matches the code, and the results distinguish software-reported zeros from exact probability values."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          15,
+          16,
+          17,
+          18
+        ],
+        "evidence": "The supplied thumbnail distinguishes segmented gland centers from the fitted surface for the selected fruit. The Lambert cell reports saving a JPEG, but no Lambert image bytes are supplied, so its rendering and hemisphere presentation cannot be checked.",
+        "change": "Attach a decodable Lambert rendering from this run, or describe it as a generated file not shown in the reviewed outputs.",
+        "acceptance": "If presented as a reviewed panel, the Lambert rendering visibly shows the projected gland centers and identifies the sample and hemisphere views. Otherwise, make no claim about what the unattached image visibly shows."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          15,
+          16,
+          19,
+          20,
+          23
+        ],
+        "evidence": "The neighbor plot compares observed and simulated mean Euclidean chord distances on the unit sphere. Its one-standard-deviation band is descriptive, not a calibrated rejection region. The fit thumbnail shows three planar views rather than a three-dimensional rendering.",
+        "change": "Label the distance as dimensionless chord distance and the fit views as planar projections. Describe the band as simulation variability and reserve formal inference for the five tests.",
+        "acceptance": "The labels identify the plotted quantities, and the interpretation does not infer uniformity, clustering, or inhibition solely from whether the observed curve falls inside or outside the band."
+      }
+    ]
+  }
+}

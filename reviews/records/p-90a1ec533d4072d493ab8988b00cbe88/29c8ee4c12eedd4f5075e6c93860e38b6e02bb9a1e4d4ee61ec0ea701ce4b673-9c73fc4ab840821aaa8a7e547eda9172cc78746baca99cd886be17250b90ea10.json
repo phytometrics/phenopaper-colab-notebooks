@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-90a1ec533d4072d493ab8988b00cbe88",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "29c8ee4c12eedd4f5075e6c93860e38b6e02bb9a1e4d4ee61ec0ea701ce4b673",
+  "preview_sha256": "335c1e50bbdd2746ed068f27cf51933366217fcd274c8d6c516bf8f9d0dc34cc",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and readback support end-to-end inference on one DAPI sample, not performance reproduction. The zonation fit is exploratory: fidelity to the paper's Supplemental Method is unverified, the fit does not establish biological zones, and the thumbnail misaligns predictions with the input.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          12,
+          14,
+          24,
+          30
+        ],
+        "evidence": "The attached DAPI preview is the single sample input. Cell 30 saved a separate layer-overlay PNG, but its first saved PNG was omitted after image preflight could not decode it safely. It was present in the notebook and was not inspected.",
+        "change": "Attach a safely decodable export of the corrected layer overlay and identify the markers as model predictions, not expert annotations.",
+        "acceptance": "The attached overlay visibly uses the same DAPI input as the preview, distinguishes predicted layers from background or unclassified nuclei, and is presented as one example rather than a representative atlas result."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          24,
+          30
+        ],
+        "evidence": "Cell 30 plots micrometer nucleus positions on voxel axes. The attached thumbnail shows the markers clustered in the upper left, away from the root. In the attached zonation plot, the two transition labels overlap.",
+        "change": "Use a common coordinate system for the markers and image, replace the thumbnail with the corrected overlay, and separate the transition labels or show one labeled interval.",
+        "acceptance": "The saved overlay and thumbnail show nuclei aligned with the root on correctly labeled axes. The zonation plot distinguishes observations, binned means, and fitted curves, with readable transition labels."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          5,
+          25,
+          27,
+          28,
+          33
+        ],
+        "evidence": "No passage from the Supplemental Method is supplied to verify the model, objective, or restart protocol. The exact toolbox revision used in the paper and the claimed agreement with a paper observation are also unsupported. The notebook discloses an estimated QC, a sector-based proxy, and a different optimizer.",
+        "change": "Supply the relevant Supplemental Method passage and evidence for any retained revision or paper comparison, or remove unsupported equivalence and comparison claims and describe an adapted single-sample demonstration.",
+        "acceptance": "The published scope and notebook distinguish verified paper methods from local adaptations. Any retained paper-reproduction claim is supported by a provided passage and a direct mapping to the implemented analysis."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          26,
+          27,
+          28,
+          30,
+          32,
+          33
+        ],
+        "evidence": "The seeded fit uses thirty restarts, but it does not enforce ordered breakpoints or require optimizer success. The sigmoid branches do not generally meet the linear segment continuously. In-sample cost without a baseline does not justify calling the narrow epidermis zone clean; cortex did not yield clear zonation.",
+        "change": "Verify the implemented branches against the stated model, enforce ordered breakpoints, and report convergence and fit stability. If retaining a zonation claim, compare with a simple no-zonation baseline; otherwise label the fit exploratory.",
+        "acceptance": "Both layers have transparent fit diagnostics and limitations. Any claim of resolved zones is supported by stable boundaries and a baseline comparison on the same observations. No SVM retraining or held-out accuracy is required for this inference demo."
+      }
+    ]
+  }
+}
