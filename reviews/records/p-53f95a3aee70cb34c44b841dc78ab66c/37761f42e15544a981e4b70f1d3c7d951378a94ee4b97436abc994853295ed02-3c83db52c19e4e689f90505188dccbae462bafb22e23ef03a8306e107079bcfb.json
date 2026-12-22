@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-53f95a3aee70cb34c44b841dc78ab66c",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "37761f42e15544a981e4b70f1d3c7d951378a94ee4b97436abc994853295ed02",
+  "preview_sha256": "a5108deb12f84dafd6e63f81cbc85badce0e50f2bc35ce93174289ead719c483",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a run of the pySPP demo, not reproduction of paper performance. The border rule disagrees with its stated units, and the final observed-versus-null comparison figure cannot be inspected. Training and population-level analysis are outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          7,
+          8,
+          10,
+          12,
+          20
+        ],
+        "evidence": "At zero point six four micrometers per pixel, the implemented thirty-two-pixel margin is about twenty micrometers, not fifty. The code also removes border rows before the neighbor search, not just as eligible origins. The per-genotype counts are unscaled, while the selected-sample count is scaled.",
+        "change": "Either document the implemented border rule or correct the conversion and regenerate downstream outputs. State whether border rows can serve as neighbors, and distinguish raw pruned counts from area-adjusted counts.",
+        "acceptance": "The stated margin matches the code in both units, the neighbor eligibility rule is explicit, and the count labels and saved results match the implemented calculation."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          12,
+          17,
+          18,
+          21
+        ],
+        "evidence": "The observed heatmap uses one plot and replicate, but null dimensions are derived from genotype-wide records. No seed or reference range is reported. One positive score does not establish a departure from random placement, and the claimed correspondence to Supp. Fig. 2 is unverified.",
+        "change": "Derive and report the null design from the selected sample, or show that the current settings match it. Record the seed if supported or disclose run-to-run variation. Describe the score as illustrative and remove the unsupported paper comparison and inference from score magnitude.",
+        "acceptance": "Saved output documents the observed and null sampling design and reports a computed score without treating its sign or magnitude as a significance test or a reproduced paper result."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          14,
+          16,
+          18
+        ],
+        "evidence": "The GitHub thumbnail illustrates the workflow, and the attached trait figures show an annotated observed heatmap and hotspot masks. The attached cell 18 PNG shows the null heatmap, not the final comparison. A second figure is recorded in cell 18, but no viewable PNG for it is supplied.",
+        "change": "Provide a decodable copy of the saved comparison panel or an equivalent plot from the arrays already computed in the notebook. Label observed, null, and difference panels, including offset units, color scales, and the direction of subtraction.",
+        "acceptance": "The supplied figures let the reviewer distinguish the notebook's observed and simulated surfaces, read their scales, and interpret the direction of the displayed difference without relying on the thumbnail."
+      }
+    ]
+  }
+}

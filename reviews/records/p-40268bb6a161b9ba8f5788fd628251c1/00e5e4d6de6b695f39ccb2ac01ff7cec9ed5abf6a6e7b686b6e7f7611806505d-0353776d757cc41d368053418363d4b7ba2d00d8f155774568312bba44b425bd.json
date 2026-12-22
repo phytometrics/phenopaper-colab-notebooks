@@ -1,0 +1,74 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-40268bb6a161b9ba8f5788fd628251c1",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "00e5e4d6de6b695f39ccb2ac01ff7cec9ed5abf6a6e7b686b6e7f7611806505d",
+  "preview_sha256": "5d9649061ea74bd2b3af336eac8e5f629f9adb0ece97fd624c2543cbae8991e8",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs support a one-pair run of matching, registration, and deformation, including a computed transform comparison. They do not establish correspondence equality, verified metric units, or paper-level accuracy. The three attached images are consistent with the demo scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          3,
+          4,
+          8,
+          13,
+          14,
+          17,
+          18,
+          21
+        ],
+        "evidence": "The dependency text disagrees with the installed version, and the fallback is unpinned. The matcher was patched, three outer iterations are logged against a cap of five, and deformation runs on the downsampled source rather than the full-resolution scan.",
+        "change": "Document the tested dependency and fallback, both patches, the configured iteration caps and observed iterations, and the downsampled deformation scope. Qualify or remove exact author-demo parity claims that are not supported by the supplied evidence.",
+        "acceptance": "The run description agrees with the code and saved logs and distinguishes the pinned source from the patched runtime."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          11,
+          12,
+          14,
+          15,
+          16,
+          21
+        ],
+        "evidence": "The initial matcher prints nine pairs, while the shipped file shows five, all present among those nine. Only the shape of the final matches is logged. Cell 16 computes rounded transform differences against the shipped file, not correspondence equality or physical accuracy.",
+        "change": "Describe the initial correspondence overlap and distinguish it from the final matches, or remove the unsupported correspondence validation claim. Report the transform result as an approximate maximum difference against the shipped reference, not as accuracy.",
+        "acceptance": "The notebook clearly identifies which outputs were compared and does not imply equality or physical accuracy from the rounded transform differences."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          14,
+          16,
+          19,
+          20,
+          21
+        ],
+        "evidence": "The attached skeleton plots show stray two-dimensional axes, and the cloud panels use separate autoscaling. Meter labels are not corroborated. The thumbnail shows the overlay, but the saved cell 20 panel was not available for inspection. No paper passage supports the quoted accuracy comparison.",
+        "change": "Use a single three-dimensional axis per skeleton plot and shared limits, aspect, and view for the cloud panels. Provide a decodable cell 20 panel. Document the units or use native coordinate units, and remove the unsupported paper accuracy comparison.",
+        "acceptance": "The supplied figures show readable axes and a like-for-like overlay, and the plots, tables, and captions consistently use supported units without an unsupported paper benchmark."
+      }
+    ]
+  }
+}

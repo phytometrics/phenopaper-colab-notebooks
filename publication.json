@@ -278,7 +278,12 @@
         "Andrew D.B. Leakey"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-53f95a3aee70cb34c44b841dc78ab66c/37761f42e15544a981e4b70f1d3c7d951378a94ee4b97436abc994853295ed02-3c83db52c19e4e689f90505188dccbae462bafb22e23ef03a8306e107079bcfb.json",
+        "notebook_sha256": "37761f42e15544a981e4b70f1d3c7d951378a94ee4b97436abc994853295ed02",
+        "preview_sha256": "a5108deb12f84dafd6e63f81cbc85badce0e50f2bc35ce93174289ead719c483"
+      }
     },
     {
       "public_id": "p-f3519059a34a39dca007cc56c27c6112",
@@ -302,7 +307,12 @@
         "Priya P, Pandey P, Jain R, Kandpal M, Jain S, Chaudhury R, Ramegowda V, Senthil-Kumar M."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-f3519059a34a39dca007cc56c27c6112/7c02a6ce3f8e7c75163be3a2276e638b6c11f453af5c694a1bf74175e27e1710-5832c27682ceaa9fbedd29c0fa9a7692e28224a72894031adb4f603aa004b1fa.json",
+        "notebook_sha256": "7c02a6ce3f8e7c75163be3a2276e638b6c11f453af5c694a1bf74175e27e1710",
+        "preview_sha256": "f8f25265539d6216305007a835a42465f3ee196f6c343f0fb050c175daf3c757"
+      }
     },
     {
       "public_id": "p-e7f7198f538d43be30658816c05dc291",
@@ -339,7 +349,12 @@
         "Kim‐Doang Nguyen"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-e7f7198f538d43be30658816c05dc291/f191885d2d95f2cb76c531f2dfa96a11ffaf60d64dfdd471978ebf66761ceb8c-37d2378a0b536a907bab812bacdde3dc7c6dde33b9d0b23682d13efd18665023.json",
+        "notebook_sha256": "f191885d2d95f2cb76c531f2dfa96a11ffaf60d64dfdd471978ebf66761ceb8c",
+        "preview_sha256": "a172e6bb8b5491ecd702adce1817786e49b85f720a91f645b6d773145ec9f34a"
+      }
     },
     {
       "public_id": "p-aab17249643718cb3456261950846f0c",
@@ -376,7 +391,12 @@
         "Tanmaya Mahapatra"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-aab17249643718cb3456261950846f0c/31ce461bd8b31c9476a55e16f9c86dd8a1fbcb54da9e2ef645246985f00a0439-9048bb7b0c40eb74bb589e38be5991bb0b6827db6375344681041c1da6502fac.json",
+        "notebook_sha256": "31ce461bd8b31c9476a55e16f9c86dd8a1fbcb54da9e2ef645246985f00a0439",
+        "preview_sha256": "bf75280b45cdc171e3bd1636da4116e7f5f323dba77e7c52e370eea7118d5ff4"
+      }
     },
     {
       "public_id": "p-fe5b7b0c511e3a6e2185295a6dd692ad",
@@ -415,7 +435,12 @@
         "Hai Wang"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-fe5b7b0c511e3a6e2185295a6dd692ad/d833a7fc46eb30bdc4ae45dbffb8074dd699bdad9c2f3af14d4a051f1ce69de9-86262c85b5cb90a40be739f704132472650d39ebf2d3327a8b552676c7d2f18d.json",
+        "notebook_sha256": "d833a7fc46eb30bdc4ae45dbffb8074dd699bdad9c2f3af14d4a051f1ce69de9",
+        "preview_sha256": "6b30d5f75f1545e50307f144b4ca97bf26ec90570cf8708f78823d758de2f681"
+      }
     },
     {
       "public_id": "p-90a1ec533d4072d493ab8988b00cbe88",
@@ -450,7 +475,12 @@
         "Palme, K."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-90a1ec533d4072d493ab8988b00cbe88/29c8ee4c12eedd4f5075e6c93860e38b6e02bb9a1e4d4ee61ec0ea701ce4b673-9c73fc4ab840821aaa8a7e547eda9172cc78746baca99cd886be17250b90ea10.json",
+        "notebook_sha256": "29c8ee4c12eedd4f5075e6c93860e38b6e02bb9a1e4d4ee61ec0ea701ce4b673",
+        "preview_sha256": "335c1e50bbdd2746ed068f27cf51933366217fcd274c8d6c516bf8f9d0dc34cc"
+      }
     },
     {
       "public_id": "p-15bcc9628ba4264fba5bb4e0db4759eb",
@@ -478,7 +508,12 @@
         "Amézquita E, Amézquita E, Quigley M, Ophelders T, Seymour D, Munch E, Chitwood D."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-15bcc9628ba4264fba5bb4e0db4759eb/6501219e5ee8e8747b45f067f4c605cfb98d6ebfc71ebfc29516e6f42c662d73-d1cceedac64abd50168023772bc9cb296c40e1ee80928c849238f9fbeafe1739.json",
+        "notebook_sha256": "6501219e5ee8e8747b45f067f4c605cfb98d6ebfc71ebfc29516e6f42c662d73",
+        "preview_sha256": "29217d122ee540bf578a7290cae27c33e19e741382bda8035160962dadfd13c0"
+      }
     },
     {
       "public_id": "p-07c9da3eccfa6f320360b76303c5390b",
@@ -622,7 +657,12 @@
         "Masteling R, Voorhoeve L, IJsselmuiden J, Dini-Andreote F, de Boer W, Raaijmakers JM."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-970513dc011c14d8207ae3d9cf35b642/5d8302fbc4d9f12070ab218b597decff34ac79e65a27f09e1450c08cfbfe36d0-41cd0633e90d41b99b304ad62f874524e6457331b6dcab9dd353f6b65896ac36.json",
+        "notebook_sha256": "5d8302fbc4d9f12070ab218b597decff34ac79e65a27f09e1450c08cfbfe36d0",
+        "preview_sha256": "7cdf9f21ebad354d9db32919f9ef8bea9def857fc8caaf3a0e92dc4bb93750d5"
+      }
     },
     {
       "public_id": "p-777b4fc5fbfd2aec864a56327234d76b",
@@ -655,7 +695,12 @@
         "Wendering P, Ferguson J, Xu R, Kromdijk J, Nikoloski Z."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-777b4fc5fbfd2aec864a56327234d76b/cdcaf615e585c42c49c1d71711487d13d38d88e8995602e70a59aa534d771e60-a18944f83ce41bf4012a425966adf0e259b7d3229bcfaa468992deae140caea1.json",
+        "notebook_sha256": "cdcaf615e585c42c49c1d71711487d13d38d88e8995602e70a59aa534d771e60",
+        "preview_sha256": "3afb3a45d853d930b639d5972294e9bac75c1c0c98f797dbda76899b29c58d89"
+      }
     },
     {
       "public_id": "p-40268bb6a161b9ba8f5788fd628251c1",
@@ -693,7 +738,12 @@
         "Cyrill Stachniss"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-40268bb6a161b9ba8f5788fd628251c1/00e5e4d6de6b695f39ccb2ac01ff7cec9ed5abf6a6e7b686b6e7f7611806505d-0353776d757cc41d368053418363d4b7ba2d00d8f155774568312bba44b425bd.json",
+        "notebook_sha256": "00e5e4d6de6b695f39ccb2ac01ff7cec9ed5abf6a6e7b686b6e7f7611806505d",
+        "preview_sha256": "5d9649061ea74bd2b3af336eac8e5f629f9adb0ece97fd624c2543cbae8991e8"
+      }
     },
     {
       "public_id": "p-bab1929257e5e75c090a909e256e0bc1",
@@ -730,7 +780,12 @@
         "Bettina Berger"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-bab1929257e5e75c090a909e256e0bc1/1404197f87210a94ae94d716ab394088477dd7de7faa46edb4309ccd4aa944a7-0e5c2905e5bd416f31c2edf6cf4a79e51681e00a96aab60d763474b879538853.json",
+        "notebook_sha256": "1404197f87210a94ae94d716ab394088477dd7de7faa46edb4309ccd4aa944a7",
+        "preview_sha256": "273fbee938a01ce4282ca58963f0d48b73bc09330254ca8c82f3690201ac116d"
+      }
     },
     {
       "public_id": "p-d258d4f4dcf8eb5d33bc8f892b665c15",
@@ -774,7 +829,12 @@
         "Ometto, J. P."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-d258d4f4dcf8eb5d33bc8f892b665c15/4fb21d9d6137e3213761b84f51f3edc07a8d61574f03a53c4d6c787d077eca8a-3d25b3f9bf6b0849549ededd7e06019fefb072fa1cf191c95325949ed16f49d1.json",
+        "notebook_sha256": "4fb21d9d6137e3213761b84f51f3edc07a8d61574f03a53c4d6c787d077eca8a",
+        "preview_sha256": "3273dd3b3427610e6feee4b37d8b609e8e5efd618f15145d4780d50adc945603"
+      }
     },
     {
       "public_id": "p-ba72ff372a5624ef5f676f99fee55860",
@@ -811,7 +871,12 @@
         "Rohr L, Rausch L, Ehinger A, Burmeister NG, Meixner AJ, Kemmerling B, Harter K, zur Oven-Krockhaus S."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-ba72ff372a5624ef5f676f99fee55860/8951ebb41bf6830d6fcc472d1f3cbfb0beee64627518d6be8d756158be45218f-3dba578f4ef1ff3112e9206def9eaec89c4aac8661da5c7d6bb6a31918e74cf4.json",
+        "notebook_sha256": "8951ebb41bf6830d6fcc472d1f3cbfb0beee64627518d6be8d756158be45218f",
+        "preview_sha256": "6bd97d0cf2c37f6d9044d9618cd73ce3e798963b45d967226a4d57f57bc02be5"
+      }
     },
     {
       "public_id": "p-3a7d5de0efc679750c07a5a798c3ec04",
@@ -843,7 +908,12 @@
         "Papoutsoglou EA, Athanasiadis IN, Visser RGF, Finkers R."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-3a7d5de0efc679750c07a5a798c3ec04/1864de617d56508d5724496d45f7398e490c69216da9283d298f5ac786b8cdf5-f44993afc505ea48b5b1c00eb5227bd58a8e861ae49ffdd8cc62f51dc5167915.json",
+        "notebook_sha256": "1864de617d56508d5724496d45f7398e490c69216da9283d298f5ac786b8cdf5",
+        "preview_sha256": "5ef36ea351e082d1f9da65c6a81b4dcd36d92f0faabe1d0746f900fb71081e26"
+      }
     },
     {
       "public_id": "p-aed3b833ea96ef7e087ce2bdfd29de23",

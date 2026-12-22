@@ -1,0 +1,58 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-e7f7198f538d43be30658816c05dc291",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f191885d2d95f2cb76c531f2dfa96a11ffaf60d64dfdd471978ebf66761ceb8c",
+  "preview_sha256": "a172e6bb8b5491ecd702adce1817786e49b85f720a91f645b6d773145ec9f34a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved CPU run shows released-model inference and image-plane angle computation on public subset examples. It does not reproduce paper performance. Remove the inapplicable perspective outputs and unsupported accuracy comparison, and make the prediction overlay readable.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          14,
+          16,
+          17
+        ],
+        "evidence": "Cell 11 says the fixed homography does not apply to the resized inputs, yet cell 12 prints and exports the transformed values as perspective angles. The raw angles are relative to the image y-axis, not calibrated physical vertical.",
+        "change": "Remove the inapplicable perspective columns and label the remaining outputs as image-plane angles from the image y-axis, in degrees.",
+        "acceptance": "The refreshed tables, CSV schemas, figure and interpretation agree on the reference axis and units. No perspective-corrected values or physical-angle claims remain."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          17
+        ],
+        "evidence": "Cell 17 compares predicted angle magnitudes with a mean absolute error range attributed to the Abstract. The Abstract passage was not supplied, and predicted angles are not measurement errors.",
+        "change": "Remove the comparison and retain the explicit statement that paper accuracy was not evaluated.",
+        "acceptance": "The interpretation describes the displayed predictions without claiming agreement with paper error metrics."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          14
+        ],
+        "evidence": "In the attached overlay, blue angle labels overlap heavily, making it hard to match values to plants and see the predicted points. The thumbnail shows the input scene but not the angle result.",
+        "change": "Use a clean overview and a readable prediction inset, or link unobtrusive instance IDs to the angle table. Use a legible result view as the thumbnail.",
+        "acceptance": "The attached figure identifies the predictions and lets readers match displayed angles to plants without overlapping labels. The thumbnail conveys the inference result at its displayed size."
+      }
+    ]
+  }
+}

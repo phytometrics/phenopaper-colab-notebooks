@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-d258d4f4dcf8eb5d33bc8f892b665c15",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "4fb21d9d6137e3213761b84f51f3edc07a8d61574f03a53c4d6c787d077eca8a",
+  "preview_sha256": "3273dd3b3427610e6feee4b37d8b609e8e5efd618f15145d4780d50adc945603",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a Ducke-only execution check of the adapted R analysis, but do not establish fidelity to the pinned author scripts. The supplied thumbnail shows a relevant aggregate chart; the saved notebook PNG was omitted from the attachments and was not inspected. No training or full-paper result match is in scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          19
+        ],
+        "evidence": "The notebook runs adapted R code from downloaded layer attributes, not the pinned scripts themselves. The mapping asserts equivalence, but no pinned excerpts or reference outputs are supplied. Clipped tables do not establish fidelity, especially for overlay area and new-gap marking.",
+        "change": "Describe what actually ran and support the adaptation with relevant pinned source excerpts or existing Ducke reference outputs. Include the complete computed frequency and transition tables in the review evidence.",
+        "acceptance": "Supplied evidence verifies area semantics, class boundaries, normalizers, test setup, and transition rules against the pinned logic, with any differences disclosed. No new upstream execution or published table match is required."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          7,
+          8,
+          12,
+          19
+        ],
+        "evidence": "The download code checks size and selected signatures but logs hash prefixes without comparing them to expected digests. The test wrapper prints standard error only on failure, hiding any successful-run warnings despite sparse large-gap counts.",
+        "change": "Describe hashes as recorded rather than validated unless trusted digests are compared. Surface test warnings and report expected-count diagnostics alongside the asymptotic result.",
+        "acceptance": "Provenance wording matches the checks performed, and the saved test output shows warnings and diagnostics needed to judge the p-value."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          17,
+          18
+        ],
+        "evidence": "The export calls the row-normalized overlay polygon counts a second-flight gap area share. The count transition table also labels overlay polygon rows as gaps, though those rows need not represent distinct gaps.",
+        "change": "Label both count-based summaries with their actual observation unit and name the first-flight row denominator for the normalized table. Remove the area-share claim.",
+        "acceptance": "Saved headings distinguish area rates from overlay polygon counts and row shares. No count-based quantity is described as an area share or a count of distinct gaps."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          16,
+          19
+        ],
+        "evidence": "The thumbnail compares both flights on a shared count scale, but class labels crowd together. The large-class label excludes exactly five hundred square metres despite the code including it. No paper passage supports the axis attribution, and the plot does not apply a height filter.",
+        "change": "Use readable, unambiguous area intervals and move any supported height criterion into an input provenance note. Remove unsupported paper attributions from the figure and interpretation.",
+        "acceptance": "An inspectable revised figure and thumbnail have readable labels, explicit square-metre units, and intervals matching the code. Any retained paper attribution is backed by a supplied passage with its section label."
+      }
+    ]
+  }
+}
