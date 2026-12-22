@@ -1,0 +1,7 @@
+{
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f8a403f9a295a2aaecff95153e53a711e9fa238dc9f470e71c7635fddc0b7cfc",
+  "preview_sha256": "a17e793c63511249e7243254690d285c669d2a6eced1a6a6f7c3a8d6780c280c",
+  "validated_on": "2026-10-26",
+  "preview_caption": "One author test image per class with the author ground-truth label and the GoogLeNet prediction overlaid"
+}

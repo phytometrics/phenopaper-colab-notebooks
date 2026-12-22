@@ -15598,49 +15598,6 @@
       }
     },
     {
-      "public_id": "p-6c7167b20615d4d62851a77cea1d6a8b",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.18.34",
-        "model": "spark-local/GLM-5.3-Flash-EXL3",
-        "parameters": {
-          "variant": "high",
-          "reasoning_effort": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "Apple Leaf Disease Detection Using Transfer Learning",
-      "journal": "Annals of Data Science",
-      "authors": [
-        "Ozair Ahmad Wani",
-        "Umer Zahoor",
-        "Syed Zubair Ahmad Shah",
-        "Rijwan Khan"
-      ],
-      "doi": "10.1007/s40745-024-00555-y",
-      "compute": "CPU",
-      "validated_on": "2026-10-26",
-      "demonstration": "Pretrained GoogLeNet checkpoint inference with the author's exact preprocessing over the author-bundled 634-image apple-leaf-disease test split (4 classes), measured 0.924 overall accuracy; paper-reported metrics could not be compared because the article full text was inaccessible through authorized routes.",
-      "semantic_tags": [
-        "crop:apple",
-        "organ:leaf",
-        "task:object_detection",
-        "task:stress_disease"
-      ],
-      "preview": {
-        "alt": "One author test image per class with the author ground-truth label and the GoogLeNet prediction overlaid",
-        "caption": "One author test image per class with the author ground-truth label and the GoogLeNet prediction overlaid"
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-6c7167b20615d4d62851a77cea1d6a8b/f8a403f9a295a2aaecff95153e53a711e9fa238dc9f470e71c7635fddc0b7cfc-066262fad6f229ee958deca75598b62bb0ec9d06451130856ae91f2d927ea6c9.json",
-        "notebook_sha256": "f8a403f9a295a2aaecff95153e53a711e9fa238dc9f470e71c7635fddc0b7cfc",
-        "preview_sha256": "a17e793c63511249e7243254690d285c669d2a6eced1a6a6f7c3a8d6780c280c"
-      }
-    },
-    {
       "public_id": "p-528250de5d2f69d9638404a6f1883026",
       "generation": {
         "harness": "OpenCode",
@@ -29006,6 +28963,51 @@
         "preview_sha256": "dc1b14dbc3955f668d1637aba16f899270262022493ae7a50181d2903333745d",
         "revision_notes": "archive/p-ebae12f1eb1e37fc5316ed57eba1723e/README.md#revision-03f86159feeb",
         "initial_notebook_path": "archive/p-ebae12f1eb1e37fc5316ed57eba1723e/initial.ipynb"
+      }
+    },
+    {
+      "public_id": "p-6c7167b20615d4d62851a77cea1d6a8b",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash-EXL3",
+        "parameters": {
+          "variant": "high",
+          "reasoning_effort": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Apple Leaf Disease Detection Using Transfer Learning",
+      "journal": "Annals of Data Science",
+      "authors": [
+        "Ozair Ahmad Wani",
+        "Umer Zahoor",
+        "Syed Zubair Ahmad Shah",
+        "Rijwan Khan"
+      ],
+      "doi": "10.1007/s40745-024-00555-y",
+      "compute": "CPU",
+      "validated_on": "2026-12-22",
+      "demonstration": "Runs the author's pretrained GoogLeNet checkpoint (pinned commit) with the webapp.py preprocessing on the author-bundled 634-image 4-class test split, exporting per-image predictions, a confusion matrix rebuilt duplicate-safely from that table, per-class accuracies, and overall accuracy. Limitations: inference only; paper-reported metrics remain incomparable because full text was inaccessible; modern torchvision replaces pinned torch 1.11.",
+      "semantic_tags": [
+        "crop:apple",
+        "organ:leaf",
+        "task:object_detection",
+        "task:stress_disease"
+      ],
+      "preview": {
+        "alt": "Apple leaf samples with author class labels and predictions from the pretrained GoogLeNet checkpoint.",
+        "caption": "Apple leaf samples with author class labels and predictions from the pretrained GoogLeNet checkpoint."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-6c7167b20615d4d62851a77cea1d6a8b/150f59a86867879e22365b98c75bd9beeea4b91e27df66aebe90f60f2d77917b-e4b9eb0c22e540cd513ab2fbc049a18c296194bdbb038dba91e3e6b9084c83e1.json",
+        "notebook_sha256": "150f59a86867879e22365b98c75bd9beeea4b91e27df66aebe90f60f2d77917b",
+        "preview_sha256": "a17e793c63511249e7243254690d285c669d2a6eced1a6a6f7c3a8d6780c280c",
+        "revision_notes": "archive/p-6c7167b20615d4d62851a77cea1d6a8b/README.md#revision-150f59a86867",
+        "initial_notebook_path": "archive/p-6c7167b20615d4d62851a77cea1d6a8b/initial.ipynb"
       }
     }
   ]

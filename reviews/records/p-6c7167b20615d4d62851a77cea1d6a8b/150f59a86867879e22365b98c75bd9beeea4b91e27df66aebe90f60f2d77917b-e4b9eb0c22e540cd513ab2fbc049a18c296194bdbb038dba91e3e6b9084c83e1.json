@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6c7167b20615d4d62851a77cea1d6a8b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "150f59a86867879e22365b98c75bd9beeea4b91e27df66aebe90f60f2d77917b",
+  "preview_sha256": "a17e793c63511249e7243254690d285c669d2a6eced1a6a6f7c3a8d6780c280c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "f8a403f9a295a2aaecff95153e53a711e9fa238dc9f470e71c7635fddc0b7cfc",
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The verified fresh CPU run passed checkpoint compatibility and evaluated all six hundred thirty-four bundled test images. The matrix is counted directly from the rows exported to CSV, and its totals and accuracy agree with the split inventory and saved results. The thumbnail distinguishes reference labels from predictions. This validates the inference demo, not the paper's reported performance.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": []
+  }
+}
