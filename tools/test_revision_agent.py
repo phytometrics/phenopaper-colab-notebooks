@@ -10,6 +10,16 @@ import review_model
 
 
 class AgentRevisionTest(unittest.TestCase):
+    def test_direct_editor_uses_bounded_local_reasoning(self):
+        config = agent.configuration()
+        provider, model = agent.MODEL.split("/")
+        options = config["provider"][provider]["models"][model]
+        self.assertEqual(options["limit"]["output"], 6144)
+        self.assertEqual(options["options"]["reasoningEffort"], "low")
+        self.assertEqual(options["variants"][agent.EDIT_EFFORT],options["options"])
+        self.assertTrue(options["tool_call"])
+        self.assertEqual(config["permission"]["*"],"deny")
+
     def notebook(self):
         return json.dumps({"nbformat": 4, "nbformat_minor": 5, "cells": [
             {"cell_type": "markdown", "source": ["Explain the sum."], "metadata": {}},

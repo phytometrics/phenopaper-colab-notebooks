@@ -17,6 +17,8 @@ IMAGE = "node:22-bookworm"
 MODEL = "spark-local/GLM-5.3-Flash"
 BASE_URL = "http://127.0.0.1:8020"
 TIMEOUT = 1200
+EDIT_EFFORT = "low"
+EDIT_OUTPUT = 6144
 MAX_SOURCE_BYTES = 500_000
 MAX_CELL_BYTES = 25_000
 
@@ -53,9 +55,9 @@ def configuration():
             "options": {"baseURL": BASE_URL + "/v1", "apiKey": "local"},
             "models": {MODEL.split("/")[1]: {
                 "name": "GLM-5.3 Flash", "tool_call": True, "reasoning": True,
-                "limit": {"context": 131072, "output": 16384},
-                "options": {"reasoningEffort": "high"},
-                "variants": {"high": {"reasoningEffort": "high"}},
+                "limit": {"context": 131072, "output": EDIT_OUTPUT},
+                "options": {"reasoningEffort": EDIT_EFFORT},
+                "variants": {EDIT_EFFORT: {"reasoningEffort": EDIT_EFFORT}},
             }},
         }},
         "agent": {"revision": {"mode": "primary", "steps": 20, "permission": permissions}},
@@ -86,7 +88,7 @@ def run_agent(root, opencode, prompt):
         command.extend(["--env", f"{key}={value}"])
     command.extend([IMAGE, "run", "--pure", "--dir", "/work", "--format", "json",
                     "--title", "PhenoPaper source revision", "--agent", "revision",
-                    "--model", MODEL, "--variant", "high", prompt])
+                    "--model", MODEL, "--variant", EDIT_EFFORT, prompt])
     try:
         result = subprocess.run(command, capture_output=True, timeout=TIMEOUT, check=False)
     except subprocess.TimeoutExpired:
@@ -185,7 +187,7 @@ def revise(notebook, findings, paper_evidence, opencode, *, apply, check, creden
             (root / "targets.txt").write_text("\n".join(
                 f"----- cells/cell-{i:04d}.txt -----\n{text}" for i, text in bundle), encoding="utf-8")
         prompt = """Read findings.json. Work on the highest-priority current issue first.
-Make a focused edit before surveying unrelated files. You have only 20 steps including reads.
+After reading the cited source, make a small exact replacement first. Avoid full-cell rewrites. You have only 20 steps including reads.
 Use OpenCode's file editing tools to revise
 the sources so the notebook meets every applicable acceptance condition.
 Start at zero-based finding current_from. Earlier findings refer to an older version. Preserve
