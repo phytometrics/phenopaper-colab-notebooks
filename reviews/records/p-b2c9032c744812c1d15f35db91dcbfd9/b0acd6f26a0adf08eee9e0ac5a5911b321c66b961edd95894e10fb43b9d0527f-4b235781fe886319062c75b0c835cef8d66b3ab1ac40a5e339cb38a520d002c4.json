@@ -1,0 +1,51 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b2c9032c744812c1d15f35db91dcbfd9",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "b0acd6f26a0adf08eee9e0ac5a5911b321c66b961edd95894e10fb43b9d0527f",
+  "preview_sha256": "e1a6c9f5878cdd4962d8cd25b4367843b0f4249914213e82d60aec8298f44a65",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved T4 logs support single-image checkpoint inference and a computed count of twenty-three predicted spikes, not counting accuracy. The installed MMCV version contradicts the final runtime description, and the thumbnail does not verify the saved comparison output. No paper passages were supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          1,
+          7,
+          8,
+          23
+        ],
+        "evidence": "Cell 8 logs MMCV 1.7.0, but cell 23 says the run used 1.6.1. Cell 7 both discloses the substitution and claims operator behavior is unchanged without a comparison.",
+        "change": "Describe the actual stack consistently and remove the operator equivalence claim unless it is verified.",
+        "acceptance": "Fresh T4 run outputs report the versions actually used and reproduce the computed count. All runtime descriptions match those outputs."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          18,
+          19,
+          20,
+          22
+        ],
+        "evidence": "The input preview and GitHub thumbnail are visible, but cell 20 is represented only by figure text. The thumbnail shows a labeled comparison but cannot verify cell 20. The count code does not apply the overlay threshold, although the saved minimum score is above it.",
+        "change": "Provide the decodable comparison from cell 20 and derive the overlay, count, and confidence summary from the same inference result using the same score filter.",
+        "acceptance": "The saved comparison visibly distinguishes the original input from predicted masks. The same run reports twenty-three displayed instances and records the score threshold and input dimensions in pixels."
+      }
+    ]
+  }
+}

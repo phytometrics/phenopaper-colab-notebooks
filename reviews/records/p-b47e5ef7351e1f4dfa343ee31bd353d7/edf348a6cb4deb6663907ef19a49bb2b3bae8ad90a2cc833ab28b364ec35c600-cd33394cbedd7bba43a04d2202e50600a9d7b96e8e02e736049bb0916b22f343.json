@@ -1,0 +1,79 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b47e5ef7351e1f4dfa343ee31bd353d7",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "edf348a6cb4deb6663907ef19a49bb2b3bae8ad90a2cc833ab28b364ec35c600",
+  "preview_sha256": "df082dfb443985cb911ae26b3f53da755d4c6bad23aa75cda4c4dcd22d496040",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a seeded inference run using published checkpoints on sixty held-out specimens. The sample metrics are computed, not hardcoded. They do not establish full-test performance or exact agreement with the authors' pipeline. Retraining is outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          1,
+          5,
+          7,
+          9,
+          11
+        ],
+        "evidence": "Saved outputs show CUDA, archive checksum checks, model loading and inference. Cell five skips extraction whenever the model directory is nonempty. Its saved log does not show the extraction message, so it does not establish that the loaded weights came from the verified download.",
+        "change": "Extract into a fresh directory or validate every reused checkpoint against the verified archive. Save an unclipped run from a clean GPU runtime.",
+        "acceptance": "The saved run shows verified downloads, extraction or validated reuse of all three checkpoints, model loading and generation of the per-specimen results."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          7,
+          11,
+          14,
+          15
+        ],
+        "evidence": "The visible thumbnail shows a held-out specimen with its expert label, model scores and ensemble prediction. It is the first row of a present-first sample and does not illustrate absent or equivocal cases. The promised per-model votes are not shown. The saved PNG from cell fifteen was present but omitted after preflight could not safely decode it, so it was not inspected.",
+        "change": "Show identified test specimens spanning both expert classes and include an equivocal or incorrect prediction when available. Label the input image, expert annotation, model scores, votes and ensemble verdict separately.",
+        "acceptance": "Decodable saved examples can be traced to sample rows and show both expert classes, with scores and votes consistent with the final verdict. Any selected equivocal case renders correctly."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13
+        ],
+        "evidence": "The visible chart labels its accuracy scale and distinguishes sample from full-test values. It does not say that accuracy excludes abstentions or show class denominators. The missing paper overall comparison is encoded as a zero-height bar.",
+        "change": "Label accuracy as a proportion among non-abstained specimens, show class denominators and coverage, and mark the unavailable paper overall entry as not shown rather than plotting zero.",
+        "acceptance": "The saved chart makes units, denominators, coverage and comparison scope explicit, and visually distinguishes an unavailable value from zero accuracy."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          16
+        ],
+        "evidence": "The notebook filters to expert-labeled test rows and samples with a fixed seed. Cell nine loads one ViT with a single output, contrary to cell eight. Cell thirteen omits promised recall and precision and gives no class coverage. The passage in RESULTS, Model fitting and validation, was not supplied, so its baseline and denominator could not be verified.",
+        "change": "Correct the ViT description and verify preprocessing, score conversion and voting against the pinned author code. Reconcile archive and eligible-set counts. Report class totals, votes, abstentions, correct counts and uncertainty. Supply the cited baseline evidence or label the paper values unverified.",
+        "acceptance": "Saved outputs document the eligible pool, seeded sample, author-pipeline parity and coverage-aware metrics, including recall and precision if claimed. Paper comparisons use verified matching denominators or are qualified as unverified. No full-test or retraining claim is made."
+      }
+    ]
+  }
+}

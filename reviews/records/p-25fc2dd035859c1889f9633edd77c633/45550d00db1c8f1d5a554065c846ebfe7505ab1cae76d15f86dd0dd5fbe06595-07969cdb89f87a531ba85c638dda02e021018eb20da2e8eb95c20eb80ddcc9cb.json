@@ -1,0 +1,77 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-25fc2dd035859c1889f9633edd77c633",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "45550d00db1c8f1d5a554065c846ebfe7505ab1cae76d15f86dd0dd5fbe06595",
+  "preview_sha256": "0a58bf04200dbbd6857d74ffbd6d0b3e858e35ccc3103e7f149117e92f6ddc10",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a runnable CPU pipeline for one annotated scan, not a performance reproduction. Only one stem contributes to the reported mean length error, one registration is unreliable, and the claimed agreement with Table 3 cannot be verified from the supplied paper evidence.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "training",
+        "priority": "critical",
+        "cells": [
+          0,
+          13,
+          14,
+          17
+        ],
+        "evidence": "Despite the five stem heading, the mean absolute percentage error of about eleven percent comes from one stem because the code only computes length error when a matched section exists. Zero match cases also drop out of the F1 mean. This does not support the stated length recovery against Table 3.",
+        "change": "Compute length error independently of node matching. Define how zero matches and invalid registrations affect each metric, and report the contributing count beside every aggregate.",
+        "acceptance": "Unclipped per stem rows and aggregates show every denominator and exclusion. The summary distinguishes length error from spatial matching and makes no length recovery claim based on the single matched stem."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          9,
+          10,
+          13,
+          14,
+          17
+        ],
+        "evidence": "Instance ten has about eight millimetres RMS point to scan residual and still enters the aggregate. Registration is unseeded. The identity test uses the same registered geometry twice and cannot validate alignment or attribute low scores solely to the estimator.",
+        "change": "Set and report the registration seed and quality criteria. Save transforms and residuals, flag unreliable alignments, and show how excluding them affects spatial scores.",
+        "acceptance": "Fresh run outputs document registration quality for all five stems, distinguish the identity check from alignment validation, and report spatial scores with and without flagged alignments."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          0,
+          7,
+          8,
+          13,
+          14,
+          17
+        ],
+        "evidence": "No model is trained, so train splits and training iterations do not apply. The Table 3 baseline and claimed exact protocol are unverified without the paper passage. The notebook says crown and petiole are used, but the code selects petiole only.",
+        "change": "Make the input description match the code. Supply the Table 3 row and supporting method passage, or label the baseline as unverified and remove claims of exact protocol agreement.",
+        "acceptance": "The notebook consistently describes petiole only inputs, separates implemented steps from unverified paper details, and presents any Table 3 comparison as context rather than a like for like benchmark."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          16
+        ],
+        "evidence": "The supplied thumbnail shows all five stems and identifies scan points, registered annotations, and predictions, but the legend and traces are difficult to read at thumbnail size. The plot code does not label axes or units. A saved PNG is reported, but its full resolution appearance was not inspected.",
+        "change": "Label coordinate axes in millimetres, make aspect and scale choices explicit, flag the unreliable registration, and provide a readable thumbnail plus a decodable full resolution figure.",
+        "acceptance": "Both renderings clearly distinguish the three layers, and the full figure shows units, instance identifiers, and the alignment warning without relying on the caption."
+      }
+    ]
+  }
+}

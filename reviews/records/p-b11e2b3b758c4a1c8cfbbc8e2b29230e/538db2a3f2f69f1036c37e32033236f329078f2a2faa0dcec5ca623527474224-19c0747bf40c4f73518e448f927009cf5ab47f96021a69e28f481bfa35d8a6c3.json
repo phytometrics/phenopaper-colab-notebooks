@@ -1,0 +1,71 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b11e2b3b758c4a1c8cfbbc8e2b29230e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "538db2a3f2f69f1036c37e32033236f329078f2a2faa0dcec5ca623527474224",
+  "preview_sha256": "5fe97b69dda88e1989a2214a42145a5117b8a32fb81fa4de88c7248e1e82c225",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support CPU execution of the pinned plugin, and the notebook computes RMSE from output TIFFs. The synthetic preview conflicts with the displayed generator, and the tested peel ranks worse than the max intensity baseline, reversing the reported Fig. 2 ordering. The real comparison PNG was saved in the notebook but omitted from the attachments after image preflight, so it was not inspected.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          17,
+          19,
+          25,
+          30
+        ],
+        "evidence": "The driver logs TIFF saves without checking the return value, and downstream code takes the first matching TIFF from a reused directory. A failed write can leave a stale result available for scoring. The final notes describe macro mode, but the code calls the plugin processing method through reflection under a virtual display.",
+        "change": "Use fresh output directories, check save results, load exact filenames, and describe the actual virtual display and reflection path.",
+        "acceptance": "An unclipped fresh Colab CPU run records successful downloads and checked writes for every declared run, and the metrics and figures read only those newly written files."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          12,
+          13,
+          15,
+          21,
+          22,
+          23,
+          25,
+          27
+        ],
+        "evidence": "Cell 13 varies surface depth with x, but the attached cell 15 central slice has horizontal bands and its x-z section shows flat stripes. Cell 21 is labeled as an input versus plugin output comparison, but its input lineage remains unresolved. The killifish download is logged, but the claimed source attribution in Availability was not supplied for verification.",
+        "change": "Resolve the axis or artifact mismatch, regenerate both synthetic figures from the same run, and document the embryo source and crop. Attach a decodable real comparison separately from the thumbnail.",
+        "acceptance": "The saved synthetic panels match the generated TIFF and its declared axes. The real panel traces to the downloaded stack and a disclosed crop and frame, with input, plugin output, and fitted overlay identified separately."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          15,
+          19,
+          21,
+          26,
+          27,
+          30
+        ],
+        "evidence": "Cell 27 pools both time points, uses independent contrast scaling, and draws a first-frame fit whose circumference lies outside the crop. The thumbnail names the fit but shows no visible outline or radius unit. Cell 19 shows every tested peel worse than max intensity, opposite the reported Fig. 2 ordering, but cell 30 calls the agreement approximate.",
+        "change": "Compare matching frames on a shared intensity scale, label spatial and RMSE units, and show the fit in a view where its outline is visible. State the RMSE ranking reversal and supply the Synthetic volume passage and Equation 2 to verify the scoring mask and reference values.",
+        "acceptance": "The real comparison and thumbnail show a readable, correctly labeled fit with matching frames and contrast. The synthetic comparison reports the measured ranking and deviations, distinguishes quoted values from measured ones, and supports the scoring protocol with the relevant paper passages."
+      }
+    ]
+  }
+}

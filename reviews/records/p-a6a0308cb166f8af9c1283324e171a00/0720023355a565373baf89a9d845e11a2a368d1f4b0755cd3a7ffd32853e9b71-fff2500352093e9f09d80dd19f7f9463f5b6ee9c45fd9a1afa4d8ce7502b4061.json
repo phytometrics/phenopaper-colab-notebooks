@@ -1,0 +1,50 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a6a0308cb166f8af9c1283324e171a00",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "0720023355a565373baf89a9d845e11a2a368d1f4b0755cd3a7ffd32853e9b71",
+  "preview_sha256": "3c7c1669c535c8b58a5d3639c66ed2709af89a0bdf8b8f8b8ce5786c8cf88b63",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a subset run through ELK taxonomy computation, with counts derived from generated files rather than hardcoded. They do not establish extraction accuracy or reproduce full-corpus results. The attached thumbnail is informative; the separate notebook PNG was not inspected. No training is in scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          2,
+          4,
+          12,
+          14,
+          18,
+          20
+        ],
+        "evidence": "Saved logs report successful stages and a parsed ontology, but several subprocess failures would not stop execution. Cell 18 prints the generator exit status without enforcing it, and later cells can read artifacts left by a previous run.",
+        "change": "Run in a fresh workspace, enforce success for every required setup and pipeline command, and validate fresh artifacts before counting rows or classes.",
+        "acceptance": "A clean CPU run records successful downloads, indexing, extraction and ELK taxonomy completion, then parses the newly generated OWL and reports the declared class count from the FLOPO class namespace."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          21,
+          22
+        ],
+        "evidence": "The row labeled Taxa linked to phenotypes compares annotation rows with distinct taxa. The class row does not establish that both columns count the same class set. The cited paper Results section was not supplied, so its totals and definitions cannot be checked.",
+        "change": "Count distinct taxa using the annotation identifiers, align class definitions before comparing counts, and supply the relevant paper Results passages. Keep unmatched quantities in separate rows or omit the comparison.",
+        "acceptance": "Each side-by-side comparison uses the same counting unit and definition, and each paper value is supported by a supplied Results passage. Subset counts are labeled as descriptive, not as performance metrics."
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-cf57edd8223a2135a5d5ac89d6ebc0e4",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "6244afd02f3592b0474c98742f2bf3e595587dd8e813a6f3cbc296ece7ca0a1e",
+  "preview_sha256": "13d417d86727643391545eb8c0df3343d26136c69d3c167f49c482610288c774",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes PLSR scores and reports both Supplemental File 11 marker hits from an adapted GWAS. The saved outputs support rounded agreement, not exact equality or paper-level performance. Stale results can satisfy the scan completion check, the coefficient plot is misleading, and the cited paper methods were not supplied for independent verification.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          5,
+          13,
+          15,
+          17,
+          19
+        ],
+        "evidence": "The archive checksum and extraction are logged, and the results are computed in code. But the poll accepts any existing result CSV and looks for any R process. It can reuse stale output or read a file before the writer finishes. The saved scan log is clipped.",
+        "change": "Track the launched process and its exit status, use a fresh run-specific output path, and publish the CSV only after a successful write. Record package versions and retain a compact completion summary.",
+        "acceptance": "A clean CPU Run all and a rerun both generate fresh results, report successful process exit and complete marker counts, and cannot pass if the new scan fails while an older CSV exists."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          6,
+          7,
+          10,
+          11
+        ],
+        "evidence": "The input figure identifies spectra from Supplemental File 5 and coefficients from File 1, but takes the first three retained spectra without a coverage rationale. The validation image correctly distinguishes regenerated predictions from the authors' File 6 predictions, not measured ground truth.",
+        "change": "Select spectra using a documented rule that covers available site and year variation, or label the first rows explicitly as a convenience preview and add a full-input reflectance distribution.",
+        "acceptance": "The rendered input figure identifies the source, plot IDs and selection rule, and readers can tell which data are inputs and which are modeled estimates."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          7,
+          11,
+          15,
+          19
+        ],
+        "evidence": "The coefficient panel shows a categorical ramp with unreadable ticks. The validation scatter lacks trait units. The supplied thumbnail conveys a genome-wide scan but lacks chromosome labels and hit annotations, and the code sorts only by chromosome despite claiming position order. The cell nineteen saved PNG was not separately inspected.",
+        "change": "Cast coefficients to numeric before plotting, add trait units and equal scales to the agreement plot, and sort or plot markers by parsed position. Label chromosomes, annotate the reported hits and distinguish the notebook cutoff from the reported thresholds.",
+        "acceptance": "Updated rendered figures and thumbnail show numeric coefficients, unit-labeled agreement, and a readable GWAS comparison with verified marker order and clearly identified threshold provenance."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          8,
+          10,
+          11,
+          14,
+          15,
+          18,
+          19,
+          20
+        ],
+        "evidence": "PLSR scoring needs no new split, seed or iterations. File 6 is an agreement reference, but rounded correlation and RMSE after grouping do not establish exact equality. File 11 supports marker overlap, not equivalent scan statistics. Leaf reflectance spectroscopy and Methods (Genomic information) were not supplied.",
+        "change": "Report join coverage, duplicate aggregation, maximum absolute error and a declared tolerance. Describe the half-specific polygenic fits and no-window scan as adaptations. Report total hits and overlap at each relevant cutoff, and supply the cited methods passages or qualify fidelity claims.",
+        "acceptance": "Outputs show the match audit and tolerance check, compare both reported markers and the full hit counts at stated cutoffs, and distinguish agreement with published outputs from predictive performance or exact reproduction of the paper method."
+      }
+    ]
+  }
+}

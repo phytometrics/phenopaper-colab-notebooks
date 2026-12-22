@@ -1,0 +1,55 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-2ef7965b4468bbda8e86cda4aec579ae",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a3c8b633851dea20dce60578e13f03ae39d0018ceb9f5f7de7ac737ec95077ec",
+  "preview_sha256": "42fada400e05672151a613ce0b4d6f64e3468f85ded9cb10c3de0a9442f7cd62",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved CPU run records a BMP download and computes the declared coverage and area from pixel counts. This is a one-scan Python adaptation, not a validation against CoverageTool or a reproduction of paper performance. The paper's Calculations passage was not supplied, and the input and overlay could not be visually verified.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          4,
+          5,
+          8,
+          9,
+          17,
+          19,
+          20
+        ],
+        "evidence": "The download log records a source and digest, but the input preview is only a text representation in the supplied record. The mask bounds span the frame, and the largest of 827 components contains only 31.7 percent of mask pixels. These checks do not establish the claimed coherent leaf segmentation.",
+        "change": "Attach a decodable preview of the downloaded scan and its computed mask. Label the mask as a classification, not an annotation. Inspect the mask at the frame edges and qualify the interpretation unless a reference supports it.",
+        "acceptance": "The attached scan is traceable to the logged download, the mask is visibly aligned with it, and the interpretation accounts for fragmentation and border hits without claiming segmentation accuracy from coverage alone."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          8,
+          9,
+          14,
+          15,
+          16,
+          17
+        ],
+        "evidence": "The table reports coverage percent and area in square centimeters for both metrics. Cell 17 selects a noninteractive backend and records only mask statistics, not a rendered comparison. The attached GitHub thumbnail shows four leaves on graph paper, not the described two-leaf scan or its mask.",
+        "change": "Save and explicitly display the labeled input and mask comparison. Use that comparison or a legible crop of it as the thumbnail, and identify the metric, tolerance, and meaning of the red overlay.",
+        "acceptance": "The saved outputs include a decodable side-by-side comparison whose labels separate input from computed foreground, and the thumbnail depicts the actual notebook example."
+      }
+    ]
+  }
+}

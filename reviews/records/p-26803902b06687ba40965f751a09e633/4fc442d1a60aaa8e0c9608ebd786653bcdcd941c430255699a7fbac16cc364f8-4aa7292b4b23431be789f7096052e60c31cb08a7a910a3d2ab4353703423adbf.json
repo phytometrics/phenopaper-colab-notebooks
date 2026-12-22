@@ -1,0 +1,63 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-26803902b06687ba40965f751a09e633",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "4fc442d1a60aaa8e0c9608ebd786653bcdcd941c430255699a7fbac16cc364f8",
+  "preview_sha256": "511b56b85d601014c8a3496926cb12789f8524a7846f0a2b706f8caf74376735",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "Saved logs support execution of the patched CPU workflow. The claimed Table 1 match remains unverified, and the output labeled observed versus predicted shows a GAM partial effect instead.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          16,
+          17
+        ],
+        "evidence": "Cell 17 saved PNG output 3 shows a GAM partial-effect surface, not the captioned observed-versus-predicted scatter. Output 2 shows the predicted contour. The observed-contour output was saved but omitted after preflight could not safely decode it. The thumbnail is an observed contour, not verification of that saved output.",
+        "change": "Attach a safely decodable copy of the saved Step 2 contour and align each caption with the plotted quantity. Label the partial-effect figure as a model diagnostic if retained.",
+        "acceptance": "Each saved figure can be inspected and traced to its generating code. Captions distinguish interpolated observations, model predictions, and diagnostic outputs."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          15,
+          16,
+          17
+        ],
+        "evidence": "The observed-contour thumbnail is relevant and the visible contour axes give temperature in degrees Celsius, but the plotting code does not fix a shared germination proportion scale or label the color bars. Neither the advertised scatter nor its full-data RMSE is visible in output 3.",
+        "change": "Show Step 2 and Step 3.4 contours with matched temperature limits and a shared, labeled germination proportion scale. Add an observed-versus-fitted scatter with an identity line and label its RMSE as full-data.",
+        "acceptance": "Attached figures make the contours directly comparable, and the scatter clearly labels both axes, the identity line, and the full-data RMSE."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          13,
+          15,
+          18
+        ],
+        "evidence": "The notebook declares one hundred holdouts with ninety percent training and ranks candidates by full-data RMSE, then correlation. The saved log clips the candidate metrics and selected formula, no resampling seed is documented, and the supplied evidence lacks the paper's Table 1 and selection-method passages. Cell 18's prose does not verify the match.",
+        "change": "Set and report the seed, expose the resampling unit and split sizes, and save the complete seven-candidate table and selected formula. Include the relevant Table 1 and Steps 3 through 3.4 excerpts, and compare the selected model and simpler candidates without treating full-data fit as held-out performance.",
+        "acceptance": "An unclipped seeded run reports held-out errors and intervals separately from full-data RMSE and correlation for all seven candidates. The paper excerpts and runnable outputs substantiate the selection rule and the claimed match at reported precision, or the notebook narrows its claim."
+      }
+    ]
+  }
+}

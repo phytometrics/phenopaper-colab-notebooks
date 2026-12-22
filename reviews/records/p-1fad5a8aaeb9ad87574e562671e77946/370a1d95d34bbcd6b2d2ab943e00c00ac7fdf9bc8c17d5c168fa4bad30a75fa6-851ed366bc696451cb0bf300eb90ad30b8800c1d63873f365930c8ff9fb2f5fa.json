@@ -1,0 +1,63 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-1fad5a8aaeb9ad87574e562671e77946",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "370a1d95d34bbcd6b2d2ab943e00c00ac7fdf9bc8c17d5c168fa4bad30a75fa6",
+  "preview_sha256": "286d47e704e226169846f1fd762d46f9d84144baec69d8f096397562ce81af12",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "The saved run shows a full tissue classifier fit, not a smoke test. The attached thumbnail agrees with the reported test metrics, but BioProject disjointness and the claimed match to the paper are not established.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "pass",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          13,
+          14
+        ],
+        "evidence": "The GitHub thumbnail shows held-out counts with true and predicted labels on separate axes. Its row totals match the test class counts. The saved PNG was not inspectable, and the authors' reference figure was not supplied.",
+        "change": "Attach a decodable copy of the saved PNG, identify how the thumbnail was derived, and supply the reference figure if retaining the same-format claim.",
+        "acceptance": "The saved PNG can be inspected and matches the computed matrix. The thumbnail's provenance is documented, and any claimed match to the reference format is supported."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          8,
+          11,
+          15
+        ],
+        "evidence": "The notebook reports separate BioProject counts, but those counts do not establish that the train and test sets share no projects.",
+        "change": "Check for missing BioProject identifiers, compute the train and test project intersection, and assert that it is empty.",
+        "acceptance": "Saved outputs show no missing BioProject identifiers and zero shared projects."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          10,
+          11,
+          12,
+          15
+        ],
+        "evidence": "The run fits three hundred trees and computes held-out accuracy and macro F1. The paper values are printed constants with no supplied paper passage or section label. The forest is unseeded, and the claimed variation is not measured.",
+        "change": "Supply the paper passage and section label for the reference metrics and the pinned author code for the settings. Disclose the seed policy and justify a comparison tolerance with repeated runs.",
+        "acceptance": "Source evidence confirms the reference metrics, their evaluation protocol, and the author settings. Saved reruns document variability and show whether the results meet the stated tolerance."
+      }
+    ]
+  }
+}
