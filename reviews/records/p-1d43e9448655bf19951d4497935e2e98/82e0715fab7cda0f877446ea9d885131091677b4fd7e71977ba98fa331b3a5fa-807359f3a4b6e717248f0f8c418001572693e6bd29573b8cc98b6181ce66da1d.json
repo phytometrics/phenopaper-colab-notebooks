@@ -1,0 +1,86 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-1d43e9448655bf19951d4497935e2e98",
+  "source_commit": "7d2dbd83f6ae3f215a120c2d1f341ec87650b026",
+  "notebook_sha256": "82e0715fab7cda0f877446ea9d885131091677b4fd7e71977ba98fa331b3a5fa",
+  "preview_sha256": "cef5adf146ea2eb91b33a1ddb093d6f60bef630eb315f3b7a1f836233b8d4127",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook contains real computation and saved run outputs for an adapted example pipeline, not a paper performance reproduction. Raw cleaning is explicitly skipped, the group forest is subsampled, and downstream biovolumes use shipped predictions rather than the newly fitted model. The reported agreement does not fully establish the published scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          11,
+          13,
+          19,
+          25,
+          32
+        ],
+        "evidence": "Saved checksums and logs support real downloads and computation. Cell zero says one hundred ninety-two cleaned files, but the runs use one hundred ninety-one. Cell nineteen assigns raw measurements by row order and rounds the maximum relative error. Cell twenty-five compares mean cell biovolume, not total cluster biovolume density, and uses shipped predictions.",
+        "change": "Reconcile the file inventory, join raw measurements by verified sample keys, and check row coverage, cluster label correspondence, and unrounded errors. Specify which biovolume quantity is compared and disclose the error denominator floor. Either apply the refitted model downstream or explicitly scope it as a separate fit.",
+        "acceptance": "A fresh CPU run documents unique keys, full reference coverage, the actual file count, and unrounded agreement statistics for every claimed quantity. The claim matches the observed errors and names the source of the biovolume predictions."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          17,
+          22,
+          23,
+          25,
+          27,
+          29
+        ],
+        "evidence": "The attached plots show model importance, cleaned input particles colored by inferred cluster, and recomputed community density. Cluster colors are not ground-truth annotations. The thumbnail shows cluster dynamics, but the saved PNG from cell twenty-seven was omitted from the attachments, not missing from the notebook. Its full render was not inspected.",
+        "change": "Attach a decodable full-size copy of the omitted plot. Caption the subset and its filters, distinguish inferred cluster labels from annotations, and explain that cluster dynamics combine new group assignments with shipped biovolume predictions.",
+        "acceptance": "The full-size plot is inspectable and captions identify each figure's source, coverage, and distinction between inputs, inferred labels, and predictions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          23,
+          26,
+          27,
+          28,
+          29
+        ],
+        "evidence": "The thumbnail depicts a relevant result, but its cluster legend is cut off. The cluster scatter color scale leaves some IDs unlabeled. The dynamics plots show recomputed series without reference overlays or residuals. The axis labels acknowledge unknown density units, but the biovolume axis does not distinguish the known numerator unit from the undocumented density basis.",
+        "change": "Fit the legend inside the thumbnail and figure, use discrete cluster labels, and show reference overlays or residuals for the claimed comparisons. State the biovolume unit and verify the density basis or mark it unknown. Remove or qualify the scatter-dominance claim because fluorescence leads the displayed importance ranking.",
+        "acceptance": "At thumbnail and full size, series identities and axes are readable. The figures identify transforms and known units, disclose unknown units, show the claimed comparisons, and describe the importance ranking as plotted."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          16,
+          20,
+          21,
+          25,
+          32
+        ],
+        "evidence": "Both forests use a fixed seed and one thousand one trees. The group forest uses twenty thousand rows and reports out-of-bag agreement with labels inferred from the full clustered subset, not independent group accuracy. Cell fifteen prints the R random F generator, not fitted model metrics. The claimed Methods 4.7.1 benchmark passage was not supplied.",
+        "change": "Print regression out-of-bag metrics and document the evaluation design for both forests. Compare against a simple baseline on the same evaluation rows, or explicitly limit the training claim to refitting without a performance comparison. Treat Methods 4.7.1 as an unverified citation until the passage is supplied.",
+        "acceptance": "Saved outputs report the actual regression metrics, training counts, seed, tree count, and evaluation design. Any baseline uses the same evaluation rows, and out-of-bag group agreement is clearly distinguished from independent validation and paper performance."
+      }
+    ]
+  }
+}

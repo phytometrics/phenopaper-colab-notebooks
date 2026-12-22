@@ -1,0 +1,70 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-a4a043880c43a15c12bdd8e9d93cacb0",
+  "source_commit": "761e900659898f43c733b898048e4c62fde9246e",
+  "notebook_sha256": "ae2b59e594803ad6299d844a4dbac26483696e6b6e34eebefe190cc35ef3d628",
+  "preview_sha256": "7ade97cfb369b3a9235384c528af2ae00f4fb66378451fa33142da321260c2a3",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a computed RAPTOR demonstration on one bundled sample, not the paper's performance claims. The export description conflicts with the code, and key plot bytes were not attached. No paper passages were supplied for checking fidelity to the paper.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          10,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "evidence": "The installer reports the claimed release but does not pin it. Cell 0 includes write.output in the executed sequence, but cell 10 uses write.csv. Notebook section 10 advertises the batch PDF in the results directory, while the saved listing shows it in the working directory.",
+        "change": "Pin and verify the RAPTOR release, reconcile the claimed export with the function actually called, and correct the batch artifact location.",
+        "acceptance": "A clean run verifies the installed release and reads back the sequential export and batch artifacts from their documented locations. The scope names the actual export function and discloses the batch table's omitted final year."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          8,
+          12,
+          14,
+          16,
+          18
+        ],
+        "evidence": "Attached QC plots show the same ring and are consistent with the bundled measured input and algorithm-derived views. The saved position overlay and tracheidogram PNGs were not attached, not missing notebook outputs. The thumbnail does not verify either full-size output.",
+        "change": "Attach safely decodable copies of both saved PNGs and identify their source run. Explain why the displayed ring was selected and limit representativeness claims to that example.",
+        "acceptance": "Both plots are inspectable and traceable to the saved run. Captions distinguish measured inputs from algorithm assignments and do not imply that either is a manual reference annotation."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          9,
+          15,
+          16,
+          18,
+          22,
+          23
+        ],
+        "evidence": "The attached QC axes give units, but the thumbnail is too dense to read position labels and has no key. Cell 15 says every cell is assigned, contrary to its own reported counts. Cell 23 describes symbolic flags, but the saved table reports numeric codes. The clipped profile table cannot verify the trend claimed for every year.",
+        "change": "Use a legible thumbnail crop and key, describe unassigned cells, verify or remove the flag interpretation, and show the seven-year profile with units, a year legend, and assignment coverage.",
+        "acceptance": "The thumbnail communicates the result at preview size, captions agree with saved counts and verified flag meanings, and an inspectable profile or per-year summary supports any retained trend claim."
+      }
+    ]
+  }
+}

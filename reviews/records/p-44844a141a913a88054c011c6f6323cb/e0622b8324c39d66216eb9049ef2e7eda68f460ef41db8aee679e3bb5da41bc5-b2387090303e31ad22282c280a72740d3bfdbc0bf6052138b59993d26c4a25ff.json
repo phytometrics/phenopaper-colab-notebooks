@@ -1,0 +1,57 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-44844a141a913a88054c011c6f6323cb",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "e0622b8324c39d66216eb9049ef2e7eda68f460ef41db8aee679e3bb5da41bc5",
+  "preview_sha256": "30470f50dda189eaadb72ab940d6cb87952cfae1744ec48b3397a54ccdf80bfe",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU logs and runnable code support a single-image inference run that computes per-berry ratios rather than hardcoding them. Exact agreement with the published pipeline is not independently established. The attached input is suitable for the demo, not a representative test set. Training and paper-level performance are out of scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          6,
+          8,
+          12,
+          14,
+          16,
+          18,
+          20,
+          26
+        ],
+        "evidence": "Saved logs show asset verification, three checkpoint loads and computed CPU results. The clipped table does not expose every row. Downloads target a mutable branch, and neither a fixed upstream app snapshot nor passages from Sections 2.4 and 2.5 are supplied to verify the claimed correspondence.",
+        "change": "Record the upstream revision, provide the relevant app source and paper passages, and document the background selection adaptation. Attach the complete CSV from the same run.",
+        "acceptance": "A source comparison or same-input parity check supports the claimed app behavior, the paper passages support the stated mapping, and the complete CSV agrees with the run log and pixel-area calculations."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          16,
+          20,
+          22,
+          23,
+          24,
+          25
+        ],
+        "evidence": "The thumbnail meaningfully compares input with predictions, but the separate cell 22 PNG was not attached. Cell 23 calls the blue rectangles detection boxes, while cell 16 derives them from fruit masks. The bar chart labels its ratio units, but its threshold attribution to Section 3.3 is unverified.",
+        "change": "Label the blue rectangles as fruit-mask bounds, add pixel-count units to the area columns, and remove the reference line or support it with the relevant Section 3.3 passage and explain that it applies to cultivar means.",
+        "acceptance": "The rendered comparison and thumbnail use accurate labels, the area columns state their units, and any retained threshold is sourced and clearly distinguished from a per-berry cutoff."
+      }
+    ]
+  }
+}
