@@ -651,7 +651,10 @@ If none can safely be addressed, use empty edits and list all findings. A draft 
     return prompt
 
 
-def propose_revision(notebook, findings, prompt, generate, *, notice=lambda _: None, check_candidate=None):
+def propose_revision(notebook, findings, prompt, generate, *, notice=lambda _: None, check_candidate=None,
+                     focused_prompt=None, current_from=0):
+    total = len(findings)
+    indexes = list(range(total))
     correction = ""
     for attempt in (1, 2):
         try:
@@ -663,12 +666,22 @@ def propose_revision(notebook, findings, prompt, generate, *, notice=lambda _: N
             if attempt == 2:
                 raise review_model.RevisionOutputError(f"GLM patch rejected after 2 attempts: {exc}") from None
             notice(str(exc))
+            if isinstance(exc, review_model.RevisionTruncated) and focused_prompt and len(findings) > 1:
+                # Address current feedback first. The caller audits the complete original list.
+                current = indexes[current_from:]
+                current.sort(key=lambda i: findings[i].get("priority") != "high")
+                indexes = sorted(current[:(len(current)+1)//2])
+                findings = [findings[i] for i in indexes]
+                prompt = focused_prompt(findings)
+                notice(f"Focused retry on {len(indexes)} current findings")
             correction = ("\nThe previous response was rejected: " + str(exc)
                           + ". Make fewer, shorter edits and prefer high-priority findings. Mark the others unresolved."
                           " Return one complete JSON object with only the requested fields.")
             continue
         if candidate is None:
             raise review_model.RevisionOutputError("GLM found no safe automatic edit; manual revision needed")
+        if len(indexes) != total:
+            unresolved = sorted((set(range(total)) - set(indexes)) | {indexes[i] for i in unresolved})
         return candidate, {"attempts": attempt, "edited_cells": cells, "unresolved_findings": unresolved,
                            "patch_protocol": 2 if any("start_line" in edit for edit in proposal["edits"]) else 1}
 
@@ -797,8 +810,11 @@ def revise(args, original):
                     source, selected, paper, args.opencode, apply=apply_edits, check=check,
                     current_from=start, credential_pattern=CREDENTIAL,
                     notice=lambda reason: print(f"Agent revision retry: {reason}", flush=True))
-        packet = revision_prompt(evidence(source)[0], selected, paper, current_from=start)
-        return propose_revision(source, selected, packet, generate,
+        cells = evidence(source)[0]
+        packet = revision_prompt(cells, selected, paper, current_from=start)
+        return propose_revision(source, selected, packet, generate, current_from=start,
+            focused_prompt=(lambda subset: revision_prompt(cells, subset, paper))
+                           if hasattr(args, "published_scope") else None,
             notice=lambda reason: print(f"GLM patch retry: {reason}", file=sys.stderr, flush=True),
             check_candidate=check)
 

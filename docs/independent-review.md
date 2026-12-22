@@ -144,6 +144,11 @@ type after five minutes. No retries are added for ambiguous provider failures.
 Only a complete source check produces a draft for Colab. An unexecuted legacy
 draft with unresolved items returns to local repair first.
 
+If GLM reports an output token limit during a staged patch with multiple
+findings, the one retry uses only the highest-priority half of the current
+findings (rounded up). Earlier and deferred items remain open for the full
+source audit. The round limit, execution and independent review still apply.
+
 For earlier response-format failures, preview with
 `python3 tools/retry_local_stage.py` on DGX. With the revision worker drained,
 use `--enqueue VERSION ...` for up to five selected version hashes. This is
