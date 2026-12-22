@@ -372,7 +372,10 @@ summary, axes (execution, images, visualization, training each pass|revise|insuf
 and findings [{axis, priority (critical|high|normal), cells (list of indexes), evidence, change, acceptance}].
 Evaluate the declared scientific objective. Do not demand training for an inference demo,
 new data collection, private materials or a full paper replication beyond that objective.
-If claims exceed the evidence, give an actionable in-scope correction where possible.
+If claims exceed evidence, allow removal of the unsupported comparison when the core
+objective remains intact. Never require downloading or executing additional upstream code
+as a routine edit. If such a step is indispensable, classify the missing proof as
+insufficient_evidence and identify exactly what is missing.
 Do not pass unsupported claims. Missing indispensable evidence is insufficient_evidence.
 Only failing axes get findings. If re-reviewing, passing requires all earlier acceptance conditions to be
 resolved by this candidate's outputs. An unavailable PNG was skipped because the local
@@ -824,6 +827,8 @@ def revise(args, original):
 
     if hasattr(args, "published_scope"):
         progress = stages.Progress(args.candidate, original, working, args.published_scope, findings, paper)
+        if progress.data.get("screened") and "doc" not in progress.data:
+            stages.mandatory_input(latest or findings, paper)
         if not progress.data.get("screened"):
             stages.screen(latest or findings, args.published_scope, paper, generate)
             progress.save(screened=True)
