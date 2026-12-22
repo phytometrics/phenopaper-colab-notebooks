@@ -1,0 +1,85 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-7a94cfb889544659c1b0575c62fb2045",
+  "source_commit": "c896b7dacbb9118aee4d461c24b3cefc3f6d80f7",
+  "notebook_sha256": "8e4b8c77ad2ed83f1f09181478bc6dfc33926b5acd0fa2ad3e289a4402fc925a",
+  "preview_sha256": "8d012db9e5415b1a82c752228eb3863c2c205ced8bdd0576a25c9dcd18291808",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a CPU run of both package workflows on the embedded simulation, not reproduction of paper performance. Revise the package verification claim, distinguish within-dataset scoring from independent validation, and correct the interpretation and labels of the plots. No paper passages were supplied, and empirical replication is outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          5,
+          6,
+          23
+        ],
+        "evidence": "Cell 6 downloads and installs the archive. It prints the archive size and digest without checking either against an expected value. The source checks compare manifest entries, not the archived R file bytes. The installed dataset digest is printed and matches the stated value.",
+        "change": "Describe the checks actually performed, or verify the relevant file bytes using the archive already downloaded. Do not describe the two manifest matches as verification of the full package against the mirror.",
+        "acceptance": "The notebook distinguishes reported fingerprints, manifest comparisons, and direct byte checks. Any retained verification claim is supported by a saved check at the same scope."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "evidence": "The attached posterior plot shows that the two displayed individuals annotated as tetraploid have their largest fitted weights at one to two and two to one. Cell 13 instead primes readers to expect weight at one to three, one to one, and three to one. The panels show the first nine individuals, not a representative sample.",
+        "change": "Describe the displayed pattern without equating fitted mixture weights with true allele dosage or treating the preview as representative. Identify true ploidy as a simulation annotation and the plotted weights as model estimates.",
+        "acceptance": "The caption matches the visible panels, distinguishes annotations from estimates, and does not present the ratio pattern as confirmation of tetraploid dosage."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          9,
+          10,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "evidence": "The input preview title is clipped, and the depth label omits that missing loci are excluded. The PCA legend overlaps points. Cell 18 labels an identifier column as probability. The trained thumbnail is relevant but calls the plotted target the first class. Cells 18 and 20 have saved plot outputs not attached as cell images.",
+        "change": "Shorten the preview title, specify the loci used for depth, move the PCA legend, and remove or relabel the identifier plot. Name diploid as the trained probability target in the plot and thumbnail. Attach decodable copies of the retained plots for review.",
+        "acceptance": "Rendered titles and labels are legible, the legend does not obscure points, and each panel identifies its quantity, units where relevant, and target class. The thumbnail communicates the simulated split result, and saved plot corrections can be inspected."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22,
+          23
+        ],
+        "evidence": "Both confusion tables are computed from predictions. Untrained scoring maps groups using the same truth it scores, and the untrained call has no local seed. Both calls pass true labels as identifiers. The trained split masks test labels in the training vector, but all rows enter feature preparation, so the split does not establish independent validation.",
+        "change": "Use neutral identifiers or document that identifiers are metadata only. Seed the untrained call and qualify JAGS repeatability unless its RNG is controlled. Label the untrained score as post hoc cluster agreement and the trained score as within-dataset label holdout, stating which preprocessing uses all rows.",
+        "acceptance": "Saved results retain both confusion tables and disclose the seeds, shortened MCMC settings, split, label mapping, and preprocessing scope. The two scores are not presented as a like-for-like benchmark, independent validation, or paper accuracy."
+      }
+    ]
+  }
+}

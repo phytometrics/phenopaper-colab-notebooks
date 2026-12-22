@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-5c336db778ad42afdfe37a2b8e5d3990",
+  "source_commit": "415c28c4261513f03e42f910186508d1ab3bfc8e",
+  "notebook_sha256": "ed47d80c977c6d0e5e59dca0ebcc3e2c3a6a6a37c7545e2ee95137f8e4bb5d79",
+  "preview_sha256": "f8a40fa37a55df99febf0974ccc7d7a6210767048ee25526f8a890ddeacc169a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows pinned downloads, computed ratios and supplemental tests. Clipped logs leave the primary statistical comparisons unverified, and the Methods and Results passages are unavailable to check claims of paper agreement. The Test 2 RER plot also assigns physical units to a dimensionless ratio.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          17,
+          19,
+          21,
+          31
+        ],
+        "evidence": "The saved logs are clipped around the claimed ANOVA, Test 1 Tukey HSD and Shapiro-Wilk results. Cell 19 reports a missing doBy package despite the documented removal. The runner catches every statement error, so a zero process exit does not establish that the required tests succeeded.",
+        "change": "Fix or accurately document the doBy patch. Make unexpected statement errors fatal, require fresh exports and save a compact, unclipped record of the primary tests and any tolerated diagnostic errors.",
+        "acceptance": "Saved outputs identify the model and sample count for each analysis and show the ANOVA, Test 1 Tukey HSD and Shapiro-Wilk results, with no unexplained statement errors and all required exports produced in the same run."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          20,
+          22,
+          23,
+          24,
+          26,
+          29,
+          30
+        ],
+        "evidence": "The paper's Methods and Results passages are unavailable. Cell 23 runs supplemental Kruskal-Wallis tests on all three outcomes, despite cell 30 saying it covers only the first test. These omnibus tests ignore the matching and do not establish which method differs or whether methods are equivalent.",
+        "change": "Correct the supplemental test coverage and describe those tests as exploratory, noting the matching limitation. Back any retained Methods or Results comparison with the relevant passage and notebook output, or remove it and report only what the deposited-script rerun shows.",
+        "acceptance": "The interpretation correctly describes all three supplemental tests and does not infer a method-specific difference from an omnibus test or equivalence from a nonsignificant result. Every retained paper comparison is supported by a Methods or Results passage and the corresponding notebook output."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          26,
+          27
+        ],
+        "evidence": "The Test 2 RER axis labels the plotted flatbed-normalized ratio in millimeters per day. Those units apply to the underlying rate, not to the ratio.",
+        "change": "Label both Test 2 axes as dimensionless ratios to the flatbed reference.",
+        "acceptance": "The saved Test 2 figure labels both outcomes as dimensionless and identifies the flatbed reference as one."
+      }
+    ]
+  }
+}
