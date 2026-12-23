@@ -29521,6 +29521,53 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-1c64e1b52aaf4d64c855e88dab376876",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Automatic color calibration and cross-illumination generalization method for color grade classification of flue-cured tobacco leaves",
+      "journal": "Frontiers in Plant Science",
+      "authors": [
+        "Lufan Yang",
+        "Jiawei Yang",
+        "Huiwen Shang",
+        "Xuan Chen",
+        "Taibo Liang",
+        "Zhaoyang Zang",
+        "Qingkai Nie",
+        "Dian Wang",
+        "Jianwei Wang",
+        "Xu Gao",
+        "Liang Zhang",
+        "Yanling Zhang"
+      ],
+      "doi": "10.3389/fpls.2026.2022361",
+      "compute": "CPU",
+      "validated_on": "2026-12-23",
+      "demonstration": "Executed the author-released MATLAB color-calibration and leaf-ROI pipeline (AI-translated to Python) on one representative sample: chart localization, C1/C2/C3 calibration, and leaf-mask extraction; the classification stage is not public.",
+      "semantic_tags": [
+        "crop:tobacco",
+        "organ:leaf",
+        "organ:root",
+        "task:classification",
+        "task:preprocessing",
+        "trait:pigment_color"
+      ],
+      "preview": {
+        "alt": "samples/3.JPG input, C2-calibrated image, and the extracted tobacco-leaf ROI mask (green) from the author pipeline",
+        "caption": "samples/3.JPG input, C2-calibrated image, and the extracted tobacco-leaf ROI mask (green) from the author pipeline"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
