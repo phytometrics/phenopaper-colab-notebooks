@@ -1,7 +1,7 @@
 # PhenoPaper Colab notebooks
 
 <!-- publication-summary:start -->
-<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 679 AI-verified notebooks" /></a></p>
+<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 680 AI-verified notebooks" /></a></p>
 <!-- publication-summary:end -->
 
 AI-verified Google Colab demonstrations for selected plant phenotyping papers. Each notebook runs a small, documented part of a paper’s workflow; it does not establish paper-wide performance or reproduce every experiment.
@@ -35,11 +35,11 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 
 ### Review status
 
-**レビュー結果公開済み / Published reviews**　674 / 679 (99.3%)　·　**合格合計 / Passed**　12
+**レビュー結果公開済み / Published reviews**　674 / 680 (99.1%)　·　**合格合計 / Passed**　12
 
 | Current notebook status / 公開版のレビュー状態 | Count / 件数 |
 | --- | ---: |
-| レビュー記録未公開 / No published review | 5 |
+| レビュー記録未公開 / No published review | 6 |
 | 初回合格 / Passed on first review | 0 |
 | 改訂後に再レビュー合格 / Passed after revision | 12 |
 | 要改訂 / Revision requested | 662 |
@@ -51,7 +51,7 @@ Each notebook counts once. Pending reviews and unpublished results appear under 
 
 ### Notebook index
 
-Browse all 679 AI-verified notebooks in the alphabetical catalog pages below.
+Browse all 680 AI-verified notebooks in the alphabetical catalog pages below.
 
 #### Detailed catalog with previews
 
@@ -68,7 +68,7 @@ Browse all 679 AI-verified notebooks in the alphabetical catalog pages below.
 - [Page 11: notebooks 501–550](catalog/page-011.md)
 - [Page 12: notebooks 551–600](catalog/page-012.md)
 - [Page 13: notebooks 601–650](catalog/page-013.md)
-- [Page 14: notebooks 651–679](catalog/page-014.md)
+- [Page 14: notebooks 651–680](catalog/page-014.md)
 
 <!-- notebook-index:end -->
 
@@ -84,12 +84,12 @@ Browse all 679 AI-verified notebooks in the alphabetical catalog pages below.
 
 <!-- publication-table:start -->
 
-Showing the 2 most recently published notebooks of 679.
+Showing the 2 most recently published notebooks of 680.
 
 | Paper and run details | Preview |
 | --- | --- |
+| **Functional clustering of U-Net filters as an explanatory method for segmentation models of maize leaves and vasculature**<br><sub><b>Journal:</b> bioRxiv<br><b>Authors:</b> Ruggiero, D. · Fowler, J. E. · Leiboff, S.</sub><br><sub>public_id: <code>p-9e3254deae97e0cca5b5760ca2e3907f</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-9e3254deae97e0cca5b5760ca2e3907f) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.64898/2026.12.12.773583) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-9e3254deae97e0cca5b5760ca2e3907f.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-9e3254deae97e0cca5b5760ca2e3907f.ipynb) ![Validated 2026-12-24](https://img.shields.io/badge/validated-2026--12--24-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Reproduces the Vein Model filter-clustering analysis: released checkpoint validated by 100% pixel-agreement inference on the author sample, activation maps captured via author forward hooks, and the author UMAP+HDBSCAN pipeline re-run on the released filter embeddings, recovering two clusters at 98.74% partition agreement; the authors&#x27; probe images are not in the repository so the autoencoder step uses their released embeddings.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> crop:maize, organ:leaf, task:segmentation</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-9e3254deae97e0cca5b5760ca2e3907f.ipynb"><img src="assets/previews/p-9e3254deae97e0cca5b5760ca2e3907f.png" width="400" alt="Vein Model inference on the authors&#x27; sample patch: input (left), this notebook&#x27;s 7-class prediction (center), author ground-truth annotation (right); 100% pixel agreement with the authors&#x27; released output." /></a><br><sub>Vein Model inference on the authors&#x27; sample patch: input (left), this notebook&#x27;s 7-class prediction (center), author ground-truth annotation (right); 100% pixel agreement with the authors&#x27; released output.</sub> |
 | **Automatic color calibration and cross-illumination generalization method for color grade classification of flue-cured tobacco leaves**<br><sub><b>Journal:</b> Frontiers in Plant Science<br><b>Authors:</b> Lufan Yang · Jiawei Yang · Huiwen Shang · Xuan Chen · Taibo Liang · Zhaoyang Zang · Qingkai Nie · Dian Wang · Jianwei Wang · Xu Gao · Liang Zhang · Yanling Zhang</sub><br><sub>public_id: <code>p-1c64e1b52aaf4d64c855e88dab376876</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-1c64e1b52aaf4d64c855e88dab376876) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.3389/fpls.2026.2022361) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-1c64e1b52aaf4d64c855e88dab376876.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-1c64e1b52aaf4d64c855e88dab376876.ipynb) ![Validated 2026-12-23](https://img.shields.io/badge/validated-2026--12--23-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Executed the author-released MATLAB color-calibration and leaf-ROI pipeline (AI-translated to Python) on one representative sample: chart localization, C1/C2/C3 calibration, and leaf-mask extraction; the classification stage is not public.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> crop:tobacco, organ:leaf, organ:root, task:classification, task:preprocessing, trait:pigment_color</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-1c64e1b52aaf4d64c855e88dab376876.ipynb"><img src="assets/previews/p-1c64e1b52aaf4d64c855e88dab376876.png" width="400" alt="samples/3.JPG input, C2-calibrated image, and the extracted tobacco-leaf ROI mask (green) from the author pipeline" /></a><br><sub>samples/3.JPG input, C2-calibrated image, and the extracted tobacco-leaf ROI mask (green) from the author pipeline</sub> |
-| **UAV-based Effective LAI inversion and cross-scale mapping in mature trellised kiwifruit orchards using canopy geometry and texture**<br><sub><b>Journal:</b> Computers and Electronics in Agriculture<br><b>Authors:</b> Wenjie Li · Jianping Qian · Linghuan Ouyang · Qian Chen · Zhen Wang · Zhenzhong Lei · Jiali Li · 邱哲明 · Hongen Liu · Yongqiang Zheng</sub><br><sub>public_id: <code>p-b084d5b36d783744576902739902fc3c</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-b084d5b36d783744576902739902fc3c) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1016/j.compag.2026.112826) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-b084d5b36d783744576902739902fc3c.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-b084d5b36d783744576902739902fc3c.ipynb) ![Validated 2026-12-23](https://img.shields.io/badge/validated-2026--12--23-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Runs the authors&#x27; unmodified scripts 01-03 from the pinned release zip (commit 9b36e03) on the released 82-tree table: LOOCV model comparison reproduces SVR R2=0.759/RMSE=0.272/RPD=2.051 and the published SVR equation to within 4e-5; orchard-scale mapping (scripts 04-09) is out of scope as its UAV raster inputs are not public.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> environment:aerial, organ:whole_plant, task:morphology</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-b084d5b36d783744576902739902fc3c.ipynb"><img src="assets/previews/p-b084d5b36d783744576902739902fc3c.png" width="400" alt="LOOCV observed-vs-predicted Effective LAI for PLSR, Linear SVR, Random Forest and BPNN on crown radius + Tex_Cor (author script 02; SVR R2=0.759 matches the released reference)." /></a><br><sub>LOOCV observed-vs-predicted Effective LAI for PLSR, Linear SVR, Random Forest and BPNN on crown radius + Tex_Cor (author script 02; SVR R2=0.759 matches the released reference).</sub> |
 
 <!-- publication-table:end -->
 

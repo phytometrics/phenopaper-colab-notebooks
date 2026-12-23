@@ -29568,6 +29568,41 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-9e3254deae97e0cca5b5760ca2e3907f",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Functional clustering of U-Net filters as an explanatory method for segmentation models of maize leaves and vasculature",
+      "journal": "bioRxiv",
+      "authors": [
+        "Ruggiero, D.",
+        "Fowler, J. E.",
+        "Leiboff, S."
+      ],
+      "doi": "10.64898/2026.12.12.773583",
+      "compute": "CPU",
+      "validated_on": "2026-12-24",
+      "demonstration": "Reproduces the Vein Model filter-clustering analysis: released checkpoint validated by 100% pixel-agreement inference on the author sample, activation maps captured via author forward hooks, and the author UMAP+HDBSCAN pipeline re-run on the released filter embeddings, recovering two clusters at 98.74% partition agreement; the authors' probe images are not in the repository so the autoencoder step uses their released embeddings.",
+      "semantic_tags": [
+        "crop:maize",
+        "organ:leaf",
+        "task:segmentation"
+      ],
+      "preview": {
+        "alt": "Vein Model inference on the authors' sample patch: input (left), this notebook's 7-class prediction (center), author ground-truth annotation (right); 100% pixel agreement with the authors' released output.",
+        "caption": "Vein Model inference on the authors' sample patch: input (left), this notebook's 7-class prediction (center), author ground-truth annotation (right); 100% pixel agreement with the authors' released output."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
