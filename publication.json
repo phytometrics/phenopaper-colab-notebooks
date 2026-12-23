@@ -29623,6 +29623,50 @@
         "notebook_sha256": "5088c620d2559892389519e6e8a5accc9cac1e074d5603265ba6e54177bbd1ea",
         "preview_sha256": "3e222338f973f09cc476d7ebb90c23a84645d1747f62084bd8fdb3948b9cb395"
       }
+    },
+    {
+      "public_id": "p-74c50974ea919b0f3be58e58f4785a9e",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "UAV-assisted GWAS identifies candidate loci associated with tuber yield and maximum canopy area in autotetraploid potato.",
+      "journal": "Frontiers in Plant Science",
+      "authors": [
+        "Jack L. Bosanquet",
+        "Filipe de Jesus Colwell",
+        "Michael Tweddle",
+        "Phatchareeya Waiphara",
+        "Hannah Smith",
+        "Glenn Bryan",
+        "Ankush Prashar",
+        "Lindsey Compton"
+      ],
+      "doi": "10.3389/fpls.2026.1988795",
+      "compute": "CPU",
+      "validated_on": "2026-12-24",
+      "demonstration": "Re-runs the authors' pinned GWASpoly v2.13 pipeline: BLUEs regenerated from the raw phenotype CSV match the published BLUEs at r=1.0, the re-implemented 5,034-SNP/279-cultivar filtering matches the authors' file marker-for-marker, and the K-method QTLs (m.eff and Bonferroni) are identical to the authors' bundled reference outputs; UAV imaging, DAPC/STRUCTURE regeneration and GxE variants are out of scope.",
+      "semantic_tags": [
+        "crop:potato",
+        "environment:aerial",
+        "organ:whole_plant",
+        "task:annotation_qc",
+        "trait:architecture",
+        "trait:stress_response",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Manhattan plot of the regenerated yield GWAS (2-dom dosage model, K correction, GWASpoly v2.13) with the m.eff significance threshold",
+        "caption": "Manhattan plot of the regenerated yield GWAS (2-dom dosage model, K correction, GWASpoly v2.13) with the m.eff significance threshold"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
