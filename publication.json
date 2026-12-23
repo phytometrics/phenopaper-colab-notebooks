@@ -29478,7 +29478,12 @@
         "caption": "Sampled Physalis peruviana leaf photographs labeled by author class (clase_1/clase_4) before clustering (Zenodo record 23983161, CC-BY-4.0)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-b9be29348b766ecd5ae80dafdeff0f21/b982fc1a1ab427956801f5afd7aa09cabd7ba2630093980577b7dc029f34ed43-e3f0c566d775d5530216a9406d5a27d1d11f4640064c7f4913d8b8f564f138c0.json",
+        "notebook_sha256": "b982fc1a1ab427956801f5afd7aa09cabd7ba2630093980577b7dc029f34ed43",
+        "preview_sha256": "81b17f11c3ff52a12d938b74d558a618eebfc72468642d42c330bb2de06b01e3"
+      }
     },
     {
       "public_id": "p-b084d5b36d783744576902739902fc3c",
@@ -29520,7 +29525,12 @@
         "caption": "LOOCV observed-vs-predicted Effective LAI for PLSR, Linear SVR, Random Forest and BPNN on crown radius + Tex_Cor (author script 02; SVR R2=0.759 matches the released reference)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-b084d5b36d783744576902739902fc3c/791b6ce9321bab88410f9674a46339d5dc5d8d1bfd6939413289210dc1f0a41b-586291a7c1760888b7b1c8dd7d4ca12531db31fbe03ed4ae2eb750f14bb21b87.json",
+        "notebook_sha256": "791b6ce9321bab88410f9674a46339d5dc5d8d1bfd6939413289210dc1f0a41b",
+        "preview_sha256": "1383d8a1ee4eea9a1cefc679c86937cbf47d207806334848545a7c7aabcacf77"
+      }
     },
     {
       "public_id": "p-1c64e1b52aaf4d64c855e88dab376876",
@@ -29567,7 +29577,12 @@
         "caption": "samples/3.JPG input, C2-calibrated image, and the extracted tobacco-leaf ROI mask (green) from the author pipeline"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-1c64e1b52aaf4d64c855e88dab376876/667399413988eba6be1c386cc2b5e5beae0c82159d221130d7c24a36e0aea7a0-72cea400d8ded5d5ad3c2999ad0672c08ea6a92d60d5c601caff74310d1e070c.json",
+        "notebook_sha256": "667399413988eba6be1c386cc2b5e5beae0c82159d221130d7c24a36e0aea7a0",
+        "preview_sha256": "eb97bb4177dbc2bc82deaca5f6f9773ad0f265031ec137d3398135f3a33816cc"
+      }
     },
     {
       "public_id": "p-9e3254deae97e0cca5b5760ca2e3907f",
@@ -29602,7 +29617,12 @@
         "caption": "Vein Model inference on the authors' sample patch: input (left), this notebook's 7-class prediction (center), author ground-truth annotation (right); 100% pixel agreement with the authors' released output."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-9e3254deae97e0cca5b5760ca2e3907f/5088c620d2559892389519e6e8a5accc9cac1e074d5603265ba6e54177bbd1ea-a9658a34959eaf1c236451fbbf3a3f19dd481c7d4acca431391e64f8833d5f5c.json",
+        "notebook_sha256": "5088c620d2559892389519e6e8a5accc9cac1e074d5603265ba6e54177bbd1ea",
+        "preview_sha256": "3e222338f973f09cc476d7ebb90c23a84645d1747f62084bd8fdb3948b9cb395"
+      }
     }
   ]
 }

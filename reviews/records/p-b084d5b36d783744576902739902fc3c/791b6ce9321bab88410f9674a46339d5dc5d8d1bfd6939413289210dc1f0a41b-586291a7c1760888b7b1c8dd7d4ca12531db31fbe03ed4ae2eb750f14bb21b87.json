@@ -1,0 +1,67 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b084d5b36d783744576902739902fc3c",
+  "source_commit": "7d7006a5b500ec729290b08d826116e4d467a5cb",
+  "notebook_sha256": "791b6ce9321bab88410f9674a46339d5dc5d8d1bfd6939413289210dc1f0a41b",
+  "preview_sha256": "1383d8a1ee4eea9a1cefc679c86937cbf47d207806334848545a7c7aabcacf77",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support execution of scripts 01 through 03 and show SVR metrics and coefficients consistent with the notebook's stated targets. They do not independently verify the reference values or the LOOCV evaluation procedure. The saved prediction figure and GitHub thumbnail were not available for inspection.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          10,
+          14,
+          18
+        ],
+        "evidence": "The attached plots show released predictors against measured Effective LAI and correlations from the same table. The observed versus predicted PNG was saved in cell 18 but omitted from the attachments, so its coverage and separation of observations from predictions could not be checked.",
+        "change": "Attach a decodable copy of the saved prediction figure and identify the prediction table it was generated from.",
+        "acceptance": "The figure and its provenance distinguish measured Effective LAI from held-out predictions and account for all eighty-two trees in each model panel."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          10,
+          14,
+          18
+        ],
+        "evidence": "The attached predictor and correlation plots are readable and crown radius is labeled in meters. The saved cell 18 PNG and GitHub thumbnail were unavailable for inspection, so the prediction comparison and thumbnail could not be assessed.",
+        "change": "Supply decodable copies of the saved comparison plot and thumbnail.",
+        "acceptance": "The comparison labels observed and predicted Effective LAI, identifies the models, and uses comparable scales or explains differences. The thumbnail conveys the tree-scale objective at preview size."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          13,
+          15,
+          16,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "evidence": "Saved tables show the four model scores and the equation match to the stated tolerance. They do not establish how feature selection, scaling, and tuning relate to each held-out prediction. The cited README Tree-scale analysis section and paper passages were not supplied. The radius-only score is a reference, not a result of this run.",
+        "change": "Provide relevant excerpts from the pinned release documenting the fold procedure, model settings, and reference values. Supply a paper passage only for claims retained as paper matches. Remove the radius-only comparison or label it as an unverified external reference.",
+        "acceptance": "Evidence shows how each held-out prediction was formed, including whether feature selection or tuning used held-out data, and supports the retained metric and coefficient comparisons. Report any reuse of folds or full-table selection without presenting the scores as independent validation."
+      }
+    ]
+  }
+}

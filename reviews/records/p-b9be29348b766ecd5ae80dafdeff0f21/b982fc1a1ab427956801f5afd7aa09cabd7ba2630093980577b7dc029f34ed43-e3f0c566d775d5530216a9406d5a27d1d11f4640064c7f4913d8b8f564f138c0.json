@@ -1,0 +1,93 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b9be29348b766ecd5ae80dafdeff0f21",
+  "source_commit": "3031f7832b47163f487e8858c9d23ef113fd1219",
+  "notebook_sha256": "b982fc1a1ab427956801f5afd7aa09cabd7ba2630093980577b7dc029f34ed43",
+  "preview_sha256": "81b17f11c3ff52a12d938b74d558a618eebfc72468642d42c330bb2de06b01e3",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a small clustering run, not verified fidelity to Section 3.1.1. The export count disagrees with the fitted assignments, and the comparison metric and PCA legend need correction. Supervised classifier performance is outside the declared scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "evidence": "The notebook computes embeddings and fits KMeans rather than hardcoding results. No passage from Section 3.1.1 or excerpt from the cited author commit was supplied to verify the claims of exact preprocessing, clustering settings, and folder organization.",
+        "change": "Supply the relevant paper passage and pinned author-code excerpts, or narrow the claim to an executed demonstration of the pipeline shown. No upstream code execution is needed.",
+        "acceptance": "Each retained fidelity claim is traceable to supplied evidence, or the notebook consistently presents the run as a standalone demonstration without claiming exact reproduction."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          10,
+          12,
+          18
+        ],
+        "evidence": "The fit and CSV report fifty assignments, but the folder counts total forty-nine. The fifth folder has four files for five assignments. Copying by basename permits overwrites, and existing folders can retain files from earlier runs.",
+        "change": "Export to a clean run directory using unique source identifiers, and check exported file counts against fitted assignments.",
+        "acceptance": "The saved run shows one exported file per assigned source entry, and every folder count matches the corresponding fitted cluster count."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          16,
+          19
+        ],
+        "evidence": "The attached thumbnail shows source-labeled input photographs, and the attached montage shows predicted cluster assignments, not disease annotations. The archive logs match checksums embedded in the code, but the record metadata supporting authorship, license, and folder meaning was not supplied.",
+        "change": "Include a short dated extract of the deposit metadata supporting the attribution, license, archive checksums, and meaning of the source folders.",
+        "acceptance": "The metadata supports the retained provenance claims, and the images remain labeled as examples from two sampled folders, not as ground-truth annotations or a representative survey of the full deposit."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          14,
+          19
+        ],
+        "evidence": "The reported purity takes the largest cluster count within each source row, not the largest source count within each predicted cluster. The five-cluster by two-source table has no natural diagonal, and similar-looking tiles in the montage warrant caution when interpreting source separation.",
+        "change": "Keep the table descriptive. Remove the purity and diagonal-dominance claims, or define the retained statistic by its aggregation direction and describe what it measures on this sample.",
+        "acceptance": "Any retained metric is correctly named and recomputable from the table. The interpretation does not imply class recovery, independent validation, or supervised accuracy."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          13,
+          14
+        ],
+        "evidence": "The attached PCA plot labels both axes and their explained variance, but its legend identifies only one source color and two of the five cluster markers. The plot therefore does not fully decode its own marks.",
+        "change": "Add separate legend keys for both source colors and all five predicted cluster markers. Describe the projection as exploratory because it captures about one fifth of the feature variance.",
+        "acceptance": "The saved plot makes every color and marker interpretable and does not treat separation or overlap in two dimensions as proof about the full feature space."
+      }
+    ]
+  }
+}
