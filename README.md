@@ -1,7 +1,7 @@
 # PhenoPaper Colab notebooks
 
 <!-- publication-summary:start -->
-<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 676 AI-verified notebooks" /></a></p>
+<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 677 AI-verified notebooks" /></a></p>
 <!-- publication-summary:end -->
 
 AI-verified Google Colab demonstrations for selected plant phenotyping papers. Each notebook runs a small, documented part of a paper’s workflow; it does not establish paper-wide performance or reproduce every experiment.
@@ -35,11 +35,11 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 
 ### Review status
 
-**レビュー結果公開済み / Published reviews**　674 / 676 (99.7%)　·　**合格合計 / Passed**　12
+**レビュー結果公開済み / Published reviews**　674 / 677 (99.6%)　·　**合格合計 / Passed**　12
 
 | Current notebook status / 公開版のレビュー状態 | Count / 件数 |
 | --- | ---: |
-| レビュー記録未公開 / No published review | 2 |
+| レビュー記録未公開 / No published review | 3 |
 | 初回合格 / Passed on first review | 0 |
 | 改訂後に再レビュー合格 / Passed after revision | 12 |
 | 要改訂 / Revision requested | 662 |
@@ -51,7 +51,7 @@ Each notebook counts once. Pending reviews and unpublished results appear under 
 
 ### Notebook index
 
-Browse all 676 AI-verified notebooks in the alphabetical catalog pages below.
+Browse all 677 AI-verified notebooks in the alphabetical catalog pages below.
 
 #### Detailed catalog with previews
 
@@ -68,7 +68,7 @@ Browse all 676 AI-verified notebooks in the alphabetical catalog pages below.
 - [Page 11: notebooks 501–550](catalog/page-011.md)
 - [Page 12: notebooks 551–600](catalog/page-012.md)
 - [Page 13: notebooks 601–650](catalog/page-013.md)
-- [Page 14: notebooks 651–676](catalog/page-014.md)
+- [Page 14: notebooks 651–677](catalog/page-014.md)
 
 <!-- notebook-index:end -->
 
@@ -84,12 +84,12 @@ Browse all 676 AI-verified notebooks in the alphabetical catalog pages below.
 
 <!-- publication-table:start -->
 
-Showing the 2 most recently published notebooks of 676.
+Showing the 2 most recently published notebooks of 677.
 
 | Paper and run details | Preview |
 | --- | --- |
+| **Use of images for disease detection in leaves and fruits of Physalis Peruviana (goldenberry) using image classification: safeguarding phytosanitary integrity in Physalis peruviana**<br><sub><b>Journal:</b> Frontiers in Artificial Intelligence<br><b>Authors:</b> Marco Yandún-Velasteguí · Luis Rivera · Eithan Yandún-Mora</sub><br><sub>public_id: <code>p-b9be29348b766ecd5ae80dafdeff0f21</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-b9be29348b766ecd5ae80dafdeff0f21) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.3389/frai.2026.1982308) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-b9be29348b766ecd5ae80dafdeff0f21.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-b9be29348b766ecd5ae80dafdeff0f21.ipynb) ![Validated 2026-12-23](https://img.shields.io/badge/validated-2026--12--23-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Executed the paper&#x27;s Section 3.1.1 leaf-clustering preprocessing (MobileNetV2 ImageNet features + KMeans k=5, author commit e0625c76) on a 50-image deterministic sample of the authors&#x27; CC-BY-4.0 Zenodo deposit; not a reproduction of the supervised 20-class classifier or its accuracy.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> environment:field, organ:fruit, organ:leaf, organ:stem, organ:whole_plant, task:classification, task:object_detection, task:stress_disease</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-b9be29348b766ecd5ae80dafdeff0f21.ipynb"><img src="assets/previews/p-b9be29348b766ecd5ae80dafdeff0f21.png" width="400" alt="Sampled Physalis peruviana leaf photographs labeled by author class (clase_1/clase_4) before clustering (Zenodo record 23983161, CC-BY-4.0)" /></a><br><sub>Sampled Physalis peruviana leaf photographs labeled by author class (clase_1/clase_4) before clustering (Zenodo record 23983161, CC-BY-4.0)</sub> |
 | **Label-efficient phylloxera gall segmentation via 3D bottom-to-top leaf registration.**<br><sub><b>Journal:</b> PloS one<br><b>Authors:</b> Stumpe E, Asayesh ZM, Forneck A, Zeppelzauer M.</sub><br><sub>public_id: <code>p-f6d28118580896b327092883d64acb45</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-f6d28118580896b327092883d64acb45) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1371/journal.pone.0353598) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-f6d28118580896b327092883d64acb45.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-f6d28118580896b327092883d64acb45.ipynb) ![Validated 2026-12-23](https://img.shields.io/badge/validated-2026--12--23-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Pretrained bottom-side MLP/Patch-CNN/UNET inference on one held-out gall test leaf (bottom + zero-shot top) plus the authors&#x27; transferred-mask comparison; single-leaf scope, registration and training not executed.</sub><br><sub><b>Review:</b> [要改訂 / Revision requested](reviews/records/p-f6d28118580896b327092883d64acb45/a168bc58e9d4f7d7ce81b9fd8f95c3a3f382d905242f81f002e8c88d057376d3-b3473de68e2e01c8444de6a88dc1b9b139a66be3cd5496e239bebff5cc3f01f4.json)</sub><br><br><sub><b>Semantic tags:</b> crop:grapevine, environment:field, environment:laboratory, modality:spectral, organ:leaf, organ:whole_plant, task:object_detection, task:registration, task:segmentation, task:stress_disease</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-f6d28118580896b327092883d64acb45.ipynb"><img src="assets/previews/p-f6d28118580896b327092883d64acb45.png" width="400" alt="Bottom-side test leaf exp01_setID0008: hyperspectral RGB with hand-labeled gall mask (red) and bottom-trained model segmentations (cyan)" /></a><br><sub>Bottom-side test leaf exp01_setID0008: hyperspectral RGB with hand-labeled gall mask (red) and bottom-trained model segmentations (cyan)</sub> |
-| **Robust cell tracking in epithelial tissues through identification of maximum common subgraphs.**<br><sub><b>Journal:</b> Journal of the Royal Society, Interface<br><b>Authors:</b> Kursawe J, Bardenet R, Zartman JJ, Baker RE, Fletcher AG.</sub><br><sub>public_id: <code>p-c7e0eec58fe9db89b840bf53a611f902</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-c7e0eec58fe9db89b840bf53a611f902) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1098/rsif.2016.0725) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-c7e0eec58fe9db89b840bf53a611f902.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-c7e0eec58fe9db89b840bf53a611f902.ipynb) ![Validated 2026-12-23](https://img.shields.io/badge/validated-2026--12--23-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Tracks cells across the author-supplied segmented Drosophila epidermis frames with the pinned MCSTracker maximum-common-subgraph pipeline (246/271 and 246/263 cells tracked on a CPU runtime); a minimal two-frame demonstration, not an accuracy validation.</sub><br><sub><b>Review:</b> [要改訂 / Revision requested](reviews/records/p-c7e0eec58fe9db89b840bf53a611f902/a9d4b5a75d99d5ffbbcf0ff4843b5f22e11ad6ae7eb41c087dbb5e5df6474208-03e6f4a2fdf0eeef98a7cab256a7a724eb6ecba7db6be0088f21232c12ffe598.json)</sub><br><br><sub><b>Semantic tags:</b> environment:field, modality:microscopy, organ:whole_plant, task:tracking</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-c7e0eec58fe9db89b840bf53a611f902.ipynb"><img src="assets/previews/p-c7e0eec58fe9db89b840bf53a611f902.png" width="400" alt="Author-supplied segmented frame (left) and the MCSTracker meshes of frames 1 and 2 colored by tracked global id; white cells are untracked (new/death/ambiguous)" /></a><br><sub>Author-supplied segmented frame (left) and the MCSTracker meshes of frames 1 and 2 colored by tracked global id; white cells are untracked (new/death/ambiguous)</sub> |
 
 <!-- publication-table:end -->
 

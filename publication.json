@@ -29439,6 +29439,46 @@
         "notebook_sha256": "a168bc58e9d4f7d7ce81b9fd8f95c3a3f382d905242f81f002e8c88d057376d3",
         "preview_sha256": "6ae3c5dbaaac7811c0d801340ea3af01726cf092bee6aaefe9ed4c3d950d3734"
       }
+    },
+    {
+      "public_id": "p-b9be29348b766ecd5ae80dafdeff0f21",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Use of images for disease detection in leaves and fruits of Physalis Peruviana (goldenberry) using image classification: safeguarding phytosanitary integrity in Physalis peruviana",
+      "journal": "Frontiers in Artificial Intelligence",
+      "authors": [
+        "Marco Yandún-Velasteguí",
+        "Luis Rivera",
+        "Eithan Yandún-Mora"
+      ],
+      "doi": "10.3389/frai.2026.1982308",
+      "compute": "CPU",
+      "validated_on": "2026-12-23",
+      "demonstration": "Executed the paper's Section 3.1.1 leaf-clustering preprocessing (MobileNetV2 ImageNet features + KMeans k=5, author commit e0625c76) on a 50-image deterministic sample of the authors' CC-BY-4.0 Zenodo deposit; not a reproduction of the supervised 20-class classifier or its accuracy.",
+      "semantic_tags": [
+        "environment:field",
+        "organ:fruit",
+        "organ:leaf",
+        "organ:stem",
+        "organ:whole_plant",
+        "task:classification",
+        "task:object_detection",
+        "task:stress_disease"
+      ],
+      "preview": {
+        "alt": "Sampled Physalis peruviana leaf photographs labeled by author class (clase_1/clase_4) before clustering (Zenodo record 23983161, CC-BY-4.0)",
+        "caption": "Sampled Physalis peruviana leaf photographs labeled by author class (clase_1/clase_4) before clustering (Zenodo record 23983161, CC-BY-4.0)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
