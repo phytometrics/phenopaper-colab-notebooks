@@ -29388,7 +29388,12 @@
         "caption": "Author-supplied segmented frame (left) and the MCSTracker meshes of frames 1 and 2 colored by tracked global id; white cells are untracked (new/death/ambiguous)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-c7e0eec58fe9db89b840bf53a611f902/a9d4b5a75d99d5ffbbcf0ff4843b5f22e11ad6ae7eb41c087dbb5e5df6474208-03e6f4a2fdf0eeef98a7cab256a7a724eb6ecba7db6be0088f21232c12ffe598.json",
+        "notebook_sha256": "a9d4b5a75d99d5ffbbcf0ff4843b5f22e11ad6ae7eb41c087dbb5e5df6474208",
+        "preview_sha256": "63c2aa0e1227cdb7e1ab427d6756b093687a6bfee15725a8dde229d29abdffea"
+      }
     }
   ]
 }
