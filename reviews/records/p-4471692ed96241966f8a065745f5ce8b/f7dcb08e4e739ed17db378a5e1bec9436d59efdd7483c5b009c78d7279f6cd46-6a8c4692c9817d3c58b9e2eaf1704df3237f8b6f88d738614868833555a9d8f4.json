@@ -1,0 +1,76 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4471692ed96241966f8a065745f5ce8b",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "f7dcb08e4e739ed17db378a5e1bec9436d59efdd7483c5b009c78d7279f6cd46",
+  "preview_sha256": "1795451f0b4d8c8473049186da3d3eee47d16f49eb5093397f0c4f49ce0aa23b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs show a real pretrained inference run on one author example, with nine detections and eight pore measurements. The overlay geometry and CSV units need correction, and rerunning in the same session breaks the output checks. This is not a paper performance reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          16,
+          18,
+          24
+        ],
+        "evidence": "The saved download log reports verification, but the cache path trusts file size alone. Both CSV writers append, while the final checks expect only the current run's rows, so a second Run all in the same session fails.",
+        "change": "Verify cached assets against the pinned digests and overwrite or isolate the default run's CSVs.",
+        "acceptance": "Saved logs show a fresh run and a same-session rerun passing the final checks, with digest verification and no duplicate CSV rows."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          18,
+          20,
+          22
+        ],
+        "evidence": "The aperture arrows use the major-axis direction with the minor-axis length. The pore fill passes scan-ordered region pixels to a polygon routine as if they were an ordered boundary. The saved views show overlays but do not validate their geometry.",
+        "change": "Draw the selected pore mask directly or trace its ordered boundary. Draw each aperture arrow along the minor axis of the same region used for its label.",
+        "acceptance": "A saved zoom shows the fill matching the selected mask, and a rotated-region check confirms that the arrow spans the minor axis and its calibrated length agrees with the label."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          17,
+          18,
+          24
+        ],
+        "evidence": "The detailed CSV labels major-axis values as micrometers but writes pixels. The notebook text discloses the mismatch and the summary column is correctly labeled, but the exported CSV is still misleading on its own.",
+        "change": "Correct the export header or convert the values. If an unchanged legacy CSV is retained, distinguish it from the analysis-ready export and document the mismatch alongside it.",
+        "acceptance": "The analysis-ready CSV agrees with the summary table on units, and a saved measured row demonstrates the correspondence."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          0,
+          7,
+          19,
+          23,
+          24
+        ],
+        "evidence": "The notebook claims exact or identical behavior and direct paper comparability. No paper section evidence or author reference output is supplied. Weight shapes, a zero-image probe, and the clipped table do not establish parity.",
+        "change": "Describe the implementation as a port and the measurements as this run's calibrated estimates. Remove unsupported equivalence and paper comparisons, or support any retained comparison with a cited reference and matched outputs.",
+        "acceptance": "The notebook clearly separates observed results from unverified parity. Any retained comparison has a supplied source locator, matched outputs, and a stated comparison criterion."
+      }
+    ]
+  }
+}

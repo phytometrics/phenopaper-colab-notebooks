@@ -29,7 +29,12 @@
         "Fumio Okura"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-744d06547d0cf81dc008f601a6fe839c/4014f7ebe54b04e0c6c61c6e0495feae5143567045ed1d5de2d84b4be7f34547-eca91ed57d90b9f67c91b910b230a1a19585345a79cdcb3a4868f02f5cdc6f6e.json",
+        "notebook_sha256": "4014f7ebe54b04e0c6c61c6e0495feae5143567045ed1d5de2d84b4be7f34547",
+        "preview_sha256": "ab1305921b0b5ebae11da5fa8a253df22710c3783508497c770f918f6c4374ff"
+      }
     },
     {
       "public_id": "p-02f6f83e31a71dc69ce32db56b013ca3",
@@ -212,7 +217,12 @@
         "Toshinori Kinoshita"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-4471692ed96241966f8a065745f5ce8b/f7dcb08e4e739ed17db378a5e1bec9436d59efdd7483c5b009c78d7279f6cd46-6a8c4692c9817d3c58b9e2eaf1704df3237f8b6f88d738614868833555a9d8f4.json",
+        "notebook_sha256": "f7dcb08e4e739ed17db378a5e1bec9436d59efdd7483c5b009c78d7279f6cd46",
+        "preview_sha256": "1795451f0b4d8c8473049186da3d3eee47d16f49eb5093397f0c4f49ce0aa23b"
+      }
     },
     {
       "public_id": "p-cac607b350005b99ef850fe315328b02",
@@ -246,7 +256,12 @@
         "Ieda D. A. Sanches"
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-cac607b350005b99ef850fe315328b02/c8d8c8fe9e4c6f92fee264bfd9c582cb69c322a7eda89f85749e61bda8d2c45e-4b9ea5a001d1be6e4fdd6a178031ed93fa297e6361258f7aaa72bc2a8d462ab1.json",
+        "notebook_sha256": "c8d8c8fe9e4c6f92fee264bfd9c582cb69c322a7eda89f85749e61bda8d2c45e",
+        "preview_sha256": "09b54ba454494ed3f014bb40fddfd1aae8aaa9291b8eaf470d8fa82dde3d4111"
+      }
     },
     {
       "public_id": "p-3f9aa46c732dc37158c82721d4b77927",
@@ -29293,7 +29308,12 @@
         "caption": "simplepict99-1.pbm (author sample input) with da/db/dc maximal-disc centers measured by the headless Branchometer run; notebook-created overlay."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-c0602b038a00f4c332cdbe4709c932e0/cc8ced9a1cfe826c2954ba7dedc41c277b0974d1ab3818ccf0f4999e4c3a0936-76be4f2e593ef2139e6279e45123d7c1a8a81a5a47a76535aa6b962339b73168.json",
+        "notebook_sha256": "cc8ced9a1cfe826c2954ba7dedc41c277b0974d1ab3818ccf0f4999e4c3a0936",
+        "preview_sha256": "36bd8544114f87e228d1b5410750b4edb8ef9fd74ea5a41e1e2c9c0352756cb3"
+      }
     },
     {
       "public_id": "p-34e54448ac4030a521ed8b0fb1e56dd1",
@@ -29329,7 +29349,12 @@
         "caption": "Validation scatter: observed vs predicted water content (20% validation split, 56 samples) with averaged robust regression line, 95% CI lines and 1:1 reference, from the 1000-iteration PLSR (20 factors)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-34e54448ac4030a521ed8b0fb1e56dd1/b838d3b80454098470680888a9a368fcb8fb5c9e9a6701323118fd64df4ffbda-cc19896929995648be3f78d8e7be53060f90a9d49cd6ceeec9715349aaabbaac.json",
+        "notebook_sha256": "b838d3b80454098470680888a9a368fcb8fb5c9e9a6701323118fd64df4ffbda",
+        "preview_sha256": "e34bca2741069342649755384d77dab1974c77b08c1c54bd37f0547d1783a90a"
+      }
     }
   ]
 }
