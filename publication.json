@@ -29479,6 +29479,48 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-b084d5b36d783744576902739902fc3c",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "UAV-based Effective LAI inversion and cross-scale mapping in mature trellised kiwifruit orchards using canopy geometry and texture",
+      "journal": "Computers and Electronics in Agriculture",
+      "authors": [
+        "Wenjie Li",
+        "Jianping Qian",
+        "Linghuan Ouyang",
+        "Qian Chen",
+        "Zhen Wang",
+        "Zhenzhong Lei",
+        "Jiali Li",
+        "邱哲明",
+        "Hongen Liu",
+        "Yongqiang Zheng"
+      ],
+      "doi": "10.1016/j.compag.2026.112826",
+      "compute": "CPU",
+      "validated_on": "2026-12-23",
+      "demonstration": "Runs the authors' unmodified scripts 01-03 from the pinned release zip (commit 9b36e03) on the released 82-tree table: LOOCV model comparison reproduces SVR R2=0.759/RMSE=0.272/RPD=2.051 and the published SVR equation to within 4e-5; orchard-scale mapping (scripts 04-09) is out of scope as its UAV raster inputs are not public.",
+      "semantic_tags": [
+        "environment:aerial",
+        "organ:whole_plant",
+        "task:morphology"
+      ],
+      "preview": {
+        "alt": "LOOCV observed-vs-predicted Effective LAI for PLSR, Linear SVR, Random Forest and BPNN on crown radius + Tex_Cor (author script 02; SVR R2=0.759 matches the released reference).",
+        "caption": "LOOCV observed-vs-predicted Effective LAI for PLSR, Linear SVR, Random Forest and BPNN on crown radius + Tex_Cor (author script 02; SVR R2=0.759 matches the released reference)."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
