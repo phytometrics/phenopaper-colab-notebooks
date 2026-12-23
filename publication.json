@@ -29433,7 +29433,12 @@
         "caption": "Bottom-side test leaf exp01_setID0008: hyperspectral RGB with hand-labeled gall mask (red) and bottom-trained model segmentations (cyan)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-f6d28118580896b327092883d64acb45/a168bc58e9d4f7d7ce81b9fd8f95c3a3f382d905242f81f002e8c88d057376d3-b3473de68e2e01c8444de6a88dc1b9b139a66be3cd5496e239bebff5cc3f01f4.json",
+        "notebook_sha256": "a168bc58e9d4f7d7ce81b9fd8f95c3a3f382d905242f81f002e8c88d057376d3",
+        "preview_sha256": "6ae3c5dbaaac7811c0d801340ea3af01726cf092bee6aaefe9ed4c3d950d3734"
+      }
     }
   ]
 }

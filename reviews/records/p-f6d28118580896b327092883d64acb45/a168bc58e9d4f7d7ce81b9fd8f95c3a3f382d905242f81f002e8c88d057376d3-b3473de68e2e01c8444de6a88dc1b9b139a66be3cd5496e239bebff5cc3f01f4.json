@@ -1,0 +1,74 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f6d28118580896b327092883d64acb45",
+  "source_commit": "11c57d4626c0bdbd1aea10fb2f4f20571e09e2eb",
+  "notebook_sha256": "a168bc58e9d4f7d7ce81b9fd8f95c3a3f382d905242f81f002e8c88d057376d3",
+  "preview_sha256": "6ae3c5dbaaac7811c0d801340ea3af01726cf092bee6aaefe9ed4c3d950d3734",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs and runnable code support pretrained inference and per-leaf scoring, not paper-level performance. Held-out status is not independently established, and the transferred-mask figure uses a different coordinate frame from its annotation and scores. Training and registration are outside scope.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          11,
+          12,
+          15,
+          16,
+          29,
+          30,
+          33
+        ],
+        "evidence": "Archive paths identify the cubes, RGB previews, and masks, but the supplied material contains no upstream split or pairing excerpt to verify that the two views are the same held-out leaf for these checkpoints. RGB previews are not model tensors. The optional dense case does not establish robustness or that it is the densest test leaf.",
+        "change": "Include the relevant released split, checkpoint protocol, and pairing entries without running upstream code. Label RGB images as previews of the hyperspectral inputs. Remove the dense case or mark it as an optional example and drop unsupported ranking and robustness claims.",
+        "acceptance": "Supplied release evidence ties both sample IDs to the same leaf and establishes its exclusion from checkpoint training. Captions distinguish previews from model inputs, and any dense example is clearly separated from the declared one-leaf evaluation."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          17,
+          18,
+          22,
+          26,
+          28
+        ],
+        "evidence": "Cell 28 contours full-frame transferred masks over cropped RGB and hand labels, while the metric loop crops the masks. Its PNG was not available for inspection; the finding is from code. The attached cell 18 overlay also tints background pixels. The thumbnail conveys the bottom comparison, but its labels are tiny.",
+        "change": "Crop transferred masks once and use those arrays for both plots and scores. Make non-gall pixels transparent in the annotation overlay. Add a readable shared legend and label the crop size in pixels.",
+        "acceptance": "Inspectable saved figures align each transferred variant with the same RGB crop and hand mask used for scoring. The legend distinguishes hand labels, model predictions, and released transfer masks, and the thumbnail is readable at display size."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          19,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          33
+        ],
+        "evidence": "The notebook invokes RQ2 and quotes dataset averages, author-method equivalence, and a peak-versus-supervised comparison without supplied paper passages or supporting excerpts. PatchCNN keeps the same object F1 on both sides of this leaf. Peak leads the released mask variants here, but that is not a supervised comparison.",
+        "change": "Keep the local metric definitions and measured tables. Remove unsupported author-equivalence and paper comparisons, or support retained claims with the relevant excerpts and clearly separate them from the per-leaf results.",
+        "acceptance": "Interpretation states which models changed on this leaf and compares peak only with the other scored transfer masks. Any retained RQ2 or dataset-level comparison has a supplied source locator and is explicitly not a reproduced result."
+      }
+    ]
+  }
+}
