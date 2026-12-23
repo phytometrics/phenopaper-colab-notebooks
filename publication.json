@@ -29394,6 +29394,46 @@
         "notebook_sha256": "a9d4b5a75d99d5ffbbcf0ff4843b5f22e11ad6ae7eb41c087dbb5e5df6474208",
         "preview_sha256": "63c2aa0e1227cdb7e1ab427d6756b093687a6bfee15725a8dde229d29abdffea"
       }
+    },
+    {
+      "public_id": "p-f6d28118580896b327092883d64acb45",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Label-efficient phylloxera gall segmentation via 3D bottom-to-top leaf registration.",
+      "journal": "PloS one",
+      "authors": [
+        "Stumpe E, Asayesh ZM, Forneck A, Zeppelzauer M."
+      ],
+      "doi": "10.1371/journal.pone.0353598",
+      "compute": "CPU",
+      "validated_on": "2026-12-23",
+      "demonstration": "Pretrained bottom-side MLP/Patch-CNN/UNET inference on one held-out gall test leaf (bottom + zero-shot top) plus the authors' transferred-mask comparison; single-leaf scope, registration and training not executed.",
+      "semantic_tags": [
+        "crop:grapevine",
+        "environment:field",
+        "environment:laboratory",
+        "modality:spectral",
+        "organ:leaf",
+        "organ:whole_plant",
+        "task:object_detection",
+        "task:registration",
+        "task:segmentation",
+        "task:stress_disease"
+      ],
+      "preview": {
+        "alt": "Bottom-side test leaf exp01_setID0008: hyperspectral RGB with hand-labeled gall mask (red) and bottom-trained model segmentations (cyan)",
+        "caption": "Bottom-side test leaf exp01_setID0008: hyperspectral RGB with hand-labeled gall mask (red) and bottom-trained model segmentations (cyan)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
