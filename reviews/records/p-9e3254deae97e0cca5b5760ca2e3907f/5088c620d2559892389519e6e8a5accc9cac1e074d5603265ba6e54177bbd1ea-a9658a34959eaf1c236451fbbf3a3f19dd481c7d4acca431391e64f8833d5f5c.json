@@ -1,0 +1,76 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-9e3254deae97e0cca5b5760ca2e3907f",
+  "source_commit": "7135297078e99d62daf462071dc0fed2e3a82ee5",
+  "notebook_sha256": "5088c620d2559892389519e6e8a5accc9cac1e074d5603265ba6e54177bbd1ea",
+  "preview_sha256": "3e222338f973f09cc476d7ebb90c23a84645d1747f62084bd8fdb3948b9cb395",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a checkpoint inference demo and a two-cluster rerun on released embeddings. They do not establish exact fidelity to the paper or independently reproduce the functional interpretation. The agreement checks need validation, and the activation figure clips most of its intended intensity range.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          20,
+          26,
+          28,
+          30,
+          34
+        ],
+        "evidence": "Cell 34 cites the paper abstract and flow phase filter_clustering, but no paper passage or pinned source excerpt is supplied. The outputs show what the notebook ran, not that its hooks and clustering settings exactly match the authors' workflow or that the clusters have the claimed functions.",
+        "change": "Supply the relevant paper passage and pinned source excerpts, or narrow the claim to sample inference, illustrative hook capture, and a clustering rerun compared with the released assignments.",
+        "acceptance": "Each retained paper or exact-method claim is supported by a supplied passage or source excerpt. Otherwise the scope and conclusions consistently describe only the artifact-based rerun and do not claim independent functional validation."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          25,
+          27,
+          29,
+          33
+        ],
+        "evidence": "The reference join runs after the embeddings are ordered for UMAP, but does not check key uniqueness, full coverage, or preserved order before attaching labels by position. The saved cross-tabulation is clipped, so it cannot independently substantiate the reported partition agreement.",
+        "change": "Attach coordinates and rerun labels to filter keys before joining the reference. Validate a one-to-one match with complete coverage and show the full cross-tabulation and agreement calculation.",
+        "acceptance": "Saved output verifies that every rerun filter matches exactly one reference filter and shows complete counts from which agreement after label alignment can be recalculated."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          11,
+          17
+        ],
+        "evidence": "The mask decoder maps unknown colors to the background label, and the printed percentage is rounded. The saved output therefore does not prove that every pixel has a valid class and matches the released prediction.",
+        "change": "Check equal mask dimensions and valid palette membership, then report exact matched and mismatched pixel counts against the released prediction, not the annotation.",
+        "acceptance": "Saved output confirms matching dimensions, no unknown colors, and zero label mismatches if exact agreement is retained."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          22,
+          23,
+          29,
+          31
+        ],
+        "evidence": "Cell 23 converts normalized floats to an eight-bit image but keeps display limits of zero to one, saturating values above the lowest nonzero level. The attached grid shows this clipping. Cells 29 and 31 have figure records, but their rendered plots were not available to inspect.",
+        "change": "Plot the normalized float arrays directly and label the shared intensity scale. Show the rerun cluster plot and label the score colorbars; use common score limits if the panels are meant for direct comparison.",
+        "acceptance": "An inspectable activation grid preserves graded intensity and identifies the per-layer normalization. Inspectable clustering plots distinguish rerun cluster IDs from probe scores and state whether score scales are shared."
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-1c64e1b52aaf4d64c855e88dab376876",
+  "source_commit": "71bde49ae4f1496263ed3f50c3ddf9253dc4acb8",
+  "notebook_sha256": "667399413988eba6be1c386cc2b5e5beae0c82159d221130d7c24a36e0aea7a0",
+  "preview_sha256": "eb97bb4177dbc2bc82deaca5f6f9773ad0f265031ec137d3398135f3a33816cc",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The intended scope is a one-image reproduction of the released preprocessing, not classification or paper performance. The notebook contains real computations, and the attached chart views support plausible localization and calibration. The supplied code cannot render the mask views as written, and one panel labeled as the final mask uses the initial mask.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          24,
+          26,
+          28,
+          29
+        ],
+        "evidence": "The display helper sends Boolean masks directly to OpenCV resize, which does not accept that dtype. Cell 24 should stop when building the montage, and cell 26 repeats the call. The saved figure records and clipped export do not reconcile this with the claimed fresh top-to-bottom run.",
+        "change": "Cast masks to a supported dtype before nearest-neighbor resizing, then convert them back to Boolean. Rerun the submitted notebook from a fresh CPU runtime.",
+        "acceptance": "A fresh run of the submitted cells completes download verification, calibration, mask rendering and CSV export, with saved figures and an unclipped results table."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          11,
+          12,
+          14,
+          29
+        ],
+        "evidence": "The orientation function reads HSV value for the first flip, while the text describes saturation. The saved no-flip result does not resolve that mismatch. The supplied evidence does not establish that the Python logic is an unchanged translation of the MATLAB source.",
+        "change": "Resolve the channel discrepancy and document the intended rule. Qualify or remove exact-fidelity claims that are not supported by the supplied evidence.",
+        "acceptance": "The orientation code and description agree, the localization output is regenerated, and any retained claim of matching MATLAB behavior is supported by a relevant source excerpt."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          0,
+          3,
+          4,
+          6,
+          26,
+          29
+        ],
+        "evidence": "The download and input preview identify sample three, but the closing reference says sample two. The selection narrative describes choosing a case after inspecting outcomes, so it supports a selected demonstration rather than representativeness. The green thumbnail overlay is an algorithm output, not ground truth.",
+        "change": "Correct the sample reference, describe the image as a selected author-provided demonstration, and label the green overlay as a computed ROI rather than an annotation.",
+        "acceptance": "The sample identifier is consistent throughout, outcome-based selection is disclosed, and the text does not claim segmentation accuracy or representativeness from this example."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          23,
+          24,
+          25,
+          26
+        ],
+        "evidence": "The montage panel labeled Final mask uses the initial mask. The supplied record shows figure entries for the montage and final comparison, but neither PNG is attached. The meaningful input, calibration and ROI thumbnail does not verify the saved cell figures.",
+        "change": "Use the final mask in the final montage panel, label each calibration row, and attach the regenerated montage and final comparison.",
+        "acceptance": "Both regenerated figures are inspectable, and the montage and final comparison display the computed final masks with clear labels distinguishing them from the input."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          0,
+          17,
+          19,
+          20,
+          29
+        ],
+        "evidence": "The reported mean CIE76 error rises for C1 and falls for C2 and C3 relative to raw. The broad improvement language obscures that result. The chart statistic uses the same patches used for calibration, and no Table 1 passage is supplied to verify the paper comparison.",
+        "change": "Use consistent CIE76 terminology, describe each method's direction of change, and label the statistic as a same-chart fit diagnostic. Remove the unsupported Table 1 comparison or substantiate it with the relevant passage.",
+        "acceptance": "The interpretation matches all three calibration results and does not present same-chart residuals as independent validation or paper performance."
+      }
+    ]
+  }
+}
