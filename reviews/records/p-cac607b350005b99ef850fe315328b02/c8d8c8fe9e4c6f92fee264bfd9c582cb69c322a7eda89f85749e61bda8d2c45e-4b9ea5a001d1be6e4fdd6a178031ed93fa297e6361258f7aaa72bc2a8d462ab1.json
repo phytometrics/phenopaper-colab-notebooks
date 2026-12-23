@@ -1,0 +1,98 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-cac607b350005b99ef850fe315328b02",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c8d8c8fe9e4c6f92fee264bfd9c582cb69c322a7eda89f85749e61bda8d2c45e",
+  "preview_sha256": "09b54ba454494ed3f014bb40fddfd1aae8aaa9291b8eaf470d8fa82dde3d4111",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a computed seasonal EVI fit and stage estimates for goodwaterbau in 2023, not paper-level performance. The seasonal plot connects dates out of order, stage labels disagree across outputs, and several reference comparisons exceed the evidence.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          7,
+          9,
+          14,
+          15,
+          17,
+          26
+        ],
+        "evidence": "Cell 9 checks jointly finite pixels for one acquisition, not every EVI raster or missing-data mask. Cell 17 compares footprint means, not raster pixels or sorted versus unsorted smoothing. The saved outputs do not establish the broader claims in cells 14 and 26.",
+        "change": "Limit the claims to the checks shown, or add compact diagnostics from the existing artifacts for the broader claims.",
+        "acceptance": "State the acquisition, overlap, and aggregation level for each comparison. Retain stack-wide equality or smoothing-order claims only if saved diagnostics directly support them."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          23,
+          24,
+          25
+        ],
+        "evidence": "Cell 24 promises an export containing site predictions, but cell 25 concatenates only gap-fill metrics, ENR metrics, and ADS stage dates.",
+        "change": "Add the site predictions to the export or narrow the export description.",
+        "acceptance": "The export description matches the code and saved output, including whether sowing and emergence predictions are exported."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          4,
+          5,
+          6,
+          8,
+          9
+        ],
+        "evidence": "The attached preview uses cloud-masked reflectance for RGB, raw packed Fmask for the quality panel, and computed EVI for the result. The caption describes flagged EVI as near zero, but cell 6 describes excluded pixels as missing. One acquisition does not establish seasonal representativeness.",
+        "change": "Label the processed RGB and computed EVI, explain the packed flags or show the decoded exclusion mask, and distinguish missing EVI from low EVI. Describe the date as illustrative and reconcile the inventory counts.",
+        "acceptance": "The preview distinguishes source quality flags, processed imagery, and derived EVI. Its caption explains missingness and selection, and the inventory separates unique dates from sensor acquisitions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          18,
+          19,
+          26
+        ],
+        "evidence": "The attached Fig. 6 style plot connects synthetic EVI points out of date order. The thumbnail calls the August transition Senescence and the September transition MidGreendown, reversing cell 18's mapping. The visible Dd reference is one day earlier, not equal as cell 26 claims.",
+        "change": "Sort paired dates and values before drawing connected lines. Reconcile stage IDs and names using Table 1 if supported, or use IDs consistently. Show the matched site-year differences or remove the stage agreement claim.",
+        "acceptance": "The seasonal line follows increasing day of year, EVI and GCC scales are explicit, and the thumbnail and stage outputs use consistent IDs and dates. Any retained reference comparison shows matched rows and signed differences in days."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          13,
+          14,
+          20,
+          21,
+          22,
+          23,
+          26
+        ],
+        "evidence": "The Fig. 4 style table gives mixed polynomial and harmonic rankings and no test of a statistical tie. The Fig. 8 benchmark is hardcoded and the paper passage is unavailable. Full-table tuning before ENR LOOCV makes those errors descriptive rather than an independent performance estimate.",
+        "change": "Report the held-date metrics against the median baseline and describe the mixed ranking. Remove unsupported paper benchmarks or substantiate them. Label ENR scores as non-nested and site predictions as illustrative; disclose site-year overlap if known.",
+        "acceptance": "The notebook identifies the held dates, loan-free comparison baseline, LOOCV split, and tuning reuse. It makes no unverified paper comparison or independent accuracy claim. The single-site fit and stage estimates remain usable without additional training."
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-34e54448ac4030a521ed8b0fb1e56dd1",
+  "source_commit": "814c4bc8fa8a4f650b123f4c8b5564cd37ebbaa6",
+  "notebook_sha256": "b838d3b80454098470680888a9a368fcb8fb5c9e9a6701323118fd64df4ffbda",
+  "preview_sha256": "e34bca2741069342649755384d77dab1974c77b08c1c54bd37f0547d1783a90a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a seeded Python run with one thousand fits and a mean robust-fit R squared near zero point nine one. They do not establish fidelity to the author example or independent validation performance. The figures also need corrections to units and statistical labels.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          13,
+          14,
+          16,
+          17,
+          18,
+          21,
+          22,
+          27
+        ],
+        "evidence": "The scikit-learn check covers the PLS core on a fixed subsample, not the full MATLAB translation. No pinned source excerpts or reference outputs substantiate the claimed split, factor indexing, and robust summaries. The notebook discloses different random streams and approximate intervals.",
+        "change": "Provide the relevant pinned source excerpts and map them to the Python split, factor selection, resampling, and metric definitions. Document approximations without claiming numerical agreement with MATLAB.",
+        "acceptance": "The supplied evidence supports the material steps of the author-example translation and distinguishes checked behavior from approximations. No upstream execution or paper table comparison is required."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          17,
+          18,
+          21,
+          22,
+          27
+        ],
+        "evidence": "Factor selection uses all samples, including those later scored as validation. The reported R squared averages robust regressions fitted on validation observations for each draw. It is not a direct prediction score for the averaged model or an independent held-out performance estimate.",
+        "change": "If retaining the author-example procedure, label the metrics as descriptive summaries and disclose the reuse of validation observations in factor selection. Do not frame the result as independent validation or ensemble prediction performance.",
+        "acceptance": "The scope and results identify what was fitted and scored, when validation observations were used, and why the reported value does not establish independent performance."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          18,
+          19,
+          20,
+          25,
+          26
+        ],
+        "evidence": "The factor figure marks the minimum at twenty factors although its MSE is from nineteen. The validation thumbnail labels fractional ticks as percentages and leaves RMSE units unstated. The robust fit regresses observed on predicted, but the display puts observed on the horizontal axis. Cell 26 has a figure record, but its saved PNG was not attached.",
+        "change": "Mark the minimum at nineteen factors and identify twenty as the count used. Use consistent scatter units, label RMSE as percent of trait range, align the fit with the plotted axes, and identify the blue lines as coefficient interval constructions rather than prediction bands.",
+        "acceptance": "The corrected saved figures and thumbnail show consistent units, a correctly placed minimum, and an interpretable fit, interval construction, and identity reference. The validation PNG is attached for review."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          9,
+          10,
+          27
+        ],
+        "evidence": "The notebook claims its range matches the Abstract, but its own printed upper endpoint is lower than the quoted endpoint. No Abstract passage or support for the sensor-simulated comparison was supplied.",
+        "change": "Report the computed example range and remove the unsupported paper comparisons, or provide the relevant passages and explain the differences in values and evaluation settings.",
+        "acceptance": "The notebook keeps the example measurements separate from any supported paper claims and does not imply a like-for-like comparison."
+      }
+    ]
+  }
+}

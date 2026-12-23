@@ -1,0 +1,122 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-744d06547d0cf81dc008f601a6fe839c",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "4014f7ebe54b04e0c6c61c6e0495feae5143567045ed1d5de2d84b4be7f34547",
+  "preview_sha256": "ab1305921b0b5ebae11da5fa8a253df22710c3783508497c770f918f6c4374ff",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support pretrained shape generation, deformation transfer, interpolation, and a synthetic fitting run. This goes beyond an execution check but does not reproduce paper performance. The fitting comparison cannot be visually verified, and the figures and interpretation need corrections.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          7,
+          25,
+          27,
+          29
+        ],
+        "evidence": "The notebook describes a CPU-only PyTorch3D fallback, but the fitting wrapper prefers CUDA whenever either input is on CUDA. The saved fitting logs support the recorded run, not the advertised CPU-only path.",
+        "change": "Report the extension capabilities used by the recorded run. Remove the CPU-only compatibility claim unless the fitting path supports it.",
+        "acceptance": "Setup and fitting documentation agree on which device runs Chamfer and which extension capabilities are required."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          10,
+          11,
+          13
+        ],
+        "evidence": "The checkpoint download logs show file sizes and digest prefixes, not verified hashes. If safe loading fails, the loader automatically retries with unrestricted deserialization.",
+        "change": "Require safe checkpoint loading and fail explicitly if it is unsupported. Describe printed digest prefixes as run identifiers, not integrity checks.",
+        "acceptance": "Loading downloaded checkpoints does not silently fall back to unrestricted deserialization, and the integrity language matches the check performed."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          21,
+          25,
+          27,
+          31
+        ],
+        "evidence": "The thumbnail matches the transfer panel labels and is meaningful, but the transfer cell itself has only a figure marker in the supplied text. The fitting panel is not attached. A skipped PNG is not a missing notebook output, but the supplied inventory does not identify its cell.",
+        "change": "Attach a decodable copy of the saved fitting panel and identify the thumbnail source. Label the registered points as model-generated input and distinguish the initialization and fitted prediction from any annotation.",
+        "acceptance": "The review can inspect the fitting panels and trace their roles to the synthetic target, registration, and prediction. Any saved but omitted PNG is identified by cell."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          0,
+          17,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          32
+        ],
+        "evidence": "Seeded checkpoint indices identify generated shapes, not verified species. One shared deformation code and one strip per interpolation type are illustrative, not evidence of general disentanglement or smoothness. The fitting code is unused in the shown examples, not held out from training.",
+        "change": "Describe transfer across selected generated shapes and interpolation for the shown pairs. Replace held-out with unused in the preceding examples. Treat Fig. 7 and Fig. S2 and S3 as references, not verified comparisons.",
+        "acceptance": "Claims match the provenance and selection of the examples, without implying species labels, training separation, or general behavior."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          15,
+          19,
+          21,
+          23,
+          31
+        ],
+        "evidence": "Mesh panels autoscale independently. Transfer also changes camera angle between base and deformed rows, the skinning colors repeat across control-point IDs, and the fitting scatter uses different scaling from the meshes.",
+        "change": "Use matched cameras and shared equal-aspect limits within comparisons, label the scale in canonical units, and disclose the repeating color mapping or use an unambiguous alternative.",
+        "acceptance": "Readers can compare geometry without mistaking camera or scale changes for deformation, and the skinning label accurately describes the colors."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          24,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "evidence": "Cell 28 promises a loss curve and CSV log, but cell 29 shows sparse console snapshots and cell 31 exports a final summary. The initial base mesh is not an encoder-initialized deformed prediction. The Chamfer convention is unspecified.",
+        "change": "Describe the actual summary and snapshots, define the Chamfer convention and units, and distinguish the initial base mesh from a quantitative baseline. Qualify or remove exact protocol claims tied to Sec. 5 and suppl. C.2 unless the passages are supplied.",
+        "acceptance": "The metric and initialization are interpretable, the stated outputs match the saved artifacts, and the round-trip does not imply verified paper performance or protocol equivalence."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          12,
+          32
+        ],
+        "evidence": "The pinned conference revision and checkpoint dimensions are logged. The supplied record has no paired core-file digests or paper passages to substantiate journal implementation equivalence or the claimed discrepancy with the supplement.",
+        "change": "Provide the existing paired digest evidence if retaining the file identity claim, or remove it. Report checkpoint dimensions as observed and drop unsupported paper comparisons.",
+        "acceptance": "The notebook identifies the implementation actually run without presenting unverified equivalence to the journal method in Sec. 3.1 and Sec. 3.3."
+      }
+    ]
+  }
+}

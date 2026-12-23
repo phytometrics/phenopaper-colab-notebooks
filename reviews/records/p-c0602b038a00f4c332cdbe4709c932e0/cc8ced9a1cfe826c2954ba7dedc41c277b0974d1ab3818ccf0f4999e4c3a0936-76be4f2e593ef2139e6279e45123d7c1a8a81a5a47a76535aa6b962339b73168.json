@@ -1,0 +1,64 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-c0602b038a00f4c332cdbe4709c932e0",
+  "source_commit": "b73bfb5eaa1bb940d82454128d201306d1564f64",
+  "notebook_sha256": "cc8ced9a1cfe826c2954ba7dedc41c277b0974d1ab3818ccf0f4999e4c3a0936",
+  "preview_sha256": "36bd8544114f87e228d1b5410750b4edb8ef9fd74ea5a41e1e2c9c0352756cb3",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support a headless build and run on the pinned repository sample. The clipped comparison outputs and a section row count discrepancy leave the claimed ten section agreement and deviation bounds unverified. The thumbnail also shows apparent overlay misalignment. This is not a reproduction of the paper's species discrimination results.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          20,
+          22,
+          24,
+          32,
+          33
+        ],
+        "evidence": "The saved outputs clip the complete match table and angle and length maxima. The export lists one hundred twenty-seven disc B angle rows against a declared ninety-four. The parser can count detail rows twice, and the angle comparison filters rows without verifying full coverage.",
+        "change": "Separate angle records from detail records, validate parsed row counts and schemas against both files, and save a compact, unclipped comparison with pairing coverage and maxima. Label each check as exact or tolerance based.",
+        "acceptance": "Saved output accounts for every expected row and shows the claimed count, coordinate, and pixel-length checks for the ten named sections, plus angle deviations below one degree and Euclidean-length deviations below half a pixel. Narrow any comparison not supported by the results."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          23,
+          24,
+          33
+        ],
+        "evidence": "The calibration fit and residuals do not establish which historical code revision produced the reference or why its contour and angle values differ. No paper excerpt or historical source comparison was supplied.",
+        "change": "Describe the calibration as an inference and report the residuals. Remove the specific revision and rounding explanations unless supported by evidence already available.",
+        "acceptance": "The notebook distinguishes observed differences, fitted calibration, and unverified causes without presenting the latter as established."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          20,
+          25,
+          26,
+          32
+        ],
+        "evidence": "The thumbnail shows many disc centers apparently displaced from the branches they describe. Cell 26 plots result coordinates directly on the raw bitmap without documenting a coordinate transform. The saved cell 26 PNG was omitted from the attachments and was not inspected.",
+        "change": "Establish the coordinate frame of the result rows and register them to the raw bitmap, or render them over the processed mask in their native frame. Update the thumbnail and supply a decodable saved overlay.",
+        "acceptance": "The attached overlay and thumbnail show registered junction, branch, and terminal measurements. The notebook documents the coordinate mapping and any display-only radius adjustment."
+      }
+    ]
+  }
+}
