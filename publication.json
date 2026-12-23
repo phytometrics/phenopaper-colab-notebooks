@@ -29355,6 +29355,40 @@
         "notebook_sha256": "b838d3b80454098470680888a9a368fcb8fb5c9e9a6701323118fd64df4ffbda",
         "preview_sha256": "e34bca2741069342649755384d77dab1974c77b08c1c54bd37f0547d1783a90a"
       }
+    },
+    {
+      "public_id": "p-c7e0eec58fe9db89b840bf53a611f902",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Robust cell tracking in epithelial tissues through identification of maximum common subgraphs.",
+      "journal": "Journal of the Royal Society, Interface",
+      "authors": [
+        "Kursawe J, Bardenet R, Zartman JJ, Baker RE, Fletcher AG."
+      ],
+      "doi": "10.1098/rsif.2016.0725",
+      "compute": "CPU",
+      "validated_on": "2026-12-23",
+      "demonstration": "Tracks cells across the author-supplied segmented Drosophila epidermis frames with the pinned MCSTracker maximum-common-subgraph pipeline (246/271 and 246/263 cells tracked on a CPU runtime); a minimal two-frame demonstration, not an accuracy validation.",
+      "semantic_tags": [
+        "environment:field",
+        "modality:microscopy",
+        "organ:whole_plant",
+        "task:tracking"
+      ],
+      "preview": {
+        "alt": "Author-supplied segmented frame (left) and the MCSTracker meshes of frames 1 and 2 colored by tracked global id; white cells are untracked (new/death/ambiguous)",
+        "caption": "Author-supplied segmented frame (left) and the MCSTracker meshes of frames 1 and 2 colored by tracked global id; white cells are untracked (new/death/ambiguous)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
