@@ -29716,7 +29716,12 @@
         "caption": "Rebuilt paper Figure 2: IoU F1 vs support size (RGB / depth / RGB+D) on the pineapple test split, regenerated from the authors' committed per-seed records"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-66c309c808d37635799b26731d9bb94b/1ca2b156b9fb8e605f46ba6dcfad15b7754fad439799fb51a5da9752d8693314-7b8939f39b09b0f01c371f21fb8cb0e451e8143c8ac22017ecf73e5da862da6e.json",
+        "notebook_sha256": "1ca2b156b9fb8e605f46ba6dcfad15b7754fad439799fb51a5da9752d8693314",
+        "preview_sha256": "b07b6a431e118a4b22bfc3687367af58f124b738d2df68f220356f23d5ceffdf"
+      }
     }
   ]
 }

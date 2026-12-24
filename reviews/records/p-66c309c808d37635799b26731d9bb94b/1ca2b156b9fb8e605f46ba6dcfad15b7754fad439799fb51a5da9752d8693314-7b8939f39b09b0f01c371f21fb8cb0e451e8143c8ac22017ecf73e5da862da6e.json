@@ -1,0 +1,87 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-66c309c808d37635799b26731d9bb94b",
+  "source_commit": "5f117e2bd7b5fc4dbe090f1dddef34f1df162a54",
+  "notebook_sha256": "1ca2b156b9fb8e605f46ba6dcfad15b7754fad439799fb51a5da9752d8693314",
+  "preview_sha256": "b07b6a431e118a4b22bfc3687367af58f124b738d2df68f220356f23d5ceffdf",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved logs report nineteen passing tests and a reduced T4 inference run with an IoU F1 close to the committed reference. This is more than an execution check, but it does not reproduce the paper's performance sweep. The evidence cannot verify the claimed match to the paper or complete table and figure coverage, and the cache cell has a clean-run defect.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          11,
+          23,
+          27,
+          29,
+          31,
+          33,
+          35
+        ],
+        "evidence": "Saved logs show a checkout, download, cache build, and inference rather than a hardcoded inference score. But cell 31 uses Path in the notebook kernel without importing it there. Shell pipelines can mask failures, the pin mismatch only prints a warning, and cell 23 prints fixed validation totals.",
+        "change": "Import Path in the notebook kernel, make checkout and pipeline failures stop dependent steps, and derive validation totals from test and artifact outputs rather than fixed text.",
+        "acceptance": "A clean run of the existing notebook reaches its selected endpoint without hidden state, stops on failed prerequisites, and summarizes observed tests and newly generated artifacts."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          26,
+          27,
+          29,
+          35
+        ],
+        "evidence": "The archive and packing logs establish split and label counts, but the attached images are aggregate plots. No source frames, ground-truth overlays, or live predictions are shown, so their visual provenance and representativeness cannot be assessed.",
+        "change": "Show a small, reproducibly selected preview from the existing splits with frame identifiers and roles. Separate raw RGB and ground-truth boxes from any saved predictions; disclose if predictions are not shown.",
+        "acceptance": "The preview identifies support and test roles and explains how frames were selected. Readers can distinguish RGB input, annotations, and any displayed predictions without treating examples as evidence of overall accuracy."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          9,
+          13,
+          15,
+          17,
+          19,
+          21,
+          22,
+          23,
+          38
+        ],
+        "evidence": "The thumbnail conveys IoU F1 versus support size, and the attached counting plot distinguishes encoders and modalities, but does not define its error bars. Cell 19 has a display record but no attached PNG bytes to inspect. Clipped listings and unavailable Section 5.2 and Table 1 cannot establish paper agreement or complete coverage.",
+        "change": "Define counting MAE in fruits per image and state what the error bars represent. Provide an unclipped artifact inventory and the relevant paper passages for retained agreement claims, or narrow the claim to regeneration from committed records.",
+        "acceptance": "Visible plots identify metrics, support size, and uncertainty. Any retained claim of paper agreement or complete coverage is backed by the relevant paper excerpts and a matching output inventory; otherwise it is removed."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          29,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "evidence": "No training iterations are needed for frozen inference. The command requests one RGB episode with forty supports on the test split, and the notebook compares its metrics to a committed record labeled seed zero. The shown runtime output does not independently identify the live seed or support draw, and the cause of the metric gap is not established.",
+        "change": "Use available run metadata to identify the actual seed and support and query split roles. If exact episode alignment is not recorded, qualify the committed-record comparison. Report both metric gaps without attributing them to GPU or driver differences.",
+        "acceptance": "The summary distinguishes demonstrated settings from assumptions, identifies the committed record as the reference rather than a rerun baseline, and does not infer performance equivalence from one episode."
+      }
+    ]
+  }
+}
