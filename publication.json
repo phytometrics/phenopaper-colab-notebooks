@@ -29672,6 +29672,51 @@
         "notebook_sha256": "46990bea3dc1a727717abcce2634ee01c3adfd0292035deb648ef1bb47a51ec0",
         "preview_sha256": "495ad346135b188cd8a585329c080da5a394efd4a764d1d3a577490f5a08b542"
       }
+    },
+    {
+      "public_id": "p-66c309c808d37635799b26731d9bb94b",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Decoding Frozen Vision Representations for Training-Free Few-Shot Pineapple Detection",
+      "journal": "arXiv",
+      "authors": [
+        "Manfred Gonzalez-Hernandez",
+        "Danny Xie-Li",
+        "Fabian Fallas-Moya",
+        "Camile Lendering",
+        "Joaquín Figueira",
+        "Erkut Akdag",
+        "Giacomo D'Amicantonio",
+        "Egor Bondarev"
+      ],
+      "doi": "10.48550/arxiv.2611.28442",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-24",
+      "demonstration": "Executed the authors' documented reproduction: all 19 golden-value/results tests pass and every table/figure is rebuilt from the committed per-seed records; on T4 a real DINOv2-B inference (seed 0, K=40, RGB) from the released 1.9 GB split archive reached IoU F1 0.591 vs the published seed-0 0.595 (AM-RADIO excluded for license; one-seed reduced scope).",
+      "semantic_tags": [
+        "crop:pineapple",
+        "environment:aerial",
+        "environment:field",
+        "modality:mri_pet",
+        "organ:whole_plant",
+        "task:counting",
+        "task:morphology",
+        "task:object_detection"
+      ],
+      "preview": {
+        "alt": "Rebuilt paper Figure 2: IoU F1 vs support size (RGB / depth / RGB+D) on the pineapple test split, regenerated from the authors' committed per-seed records",
+        "caption": "Rebuilt paper Figure 2: IoU F1 vs support size (RGB / depth / RGB+D) on the pineapple test split, regenerated from the authors' committed per-seed records"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
