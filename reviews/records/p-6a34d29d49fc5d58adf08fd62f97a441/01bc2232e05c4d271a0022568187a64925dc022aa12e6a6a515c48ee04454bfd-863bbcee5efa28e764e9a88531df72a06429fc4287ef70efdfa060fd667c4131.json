@@ -1,0 +1,87 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6a34d29d49fc5d58adf08fd62f97a441",
+  "source_commit": "d2738e2ddac9c39ede3a74284877af471410d118",
+  "notebook_sha256": "01bc2232e05c4d271a0022568187a64925dc022aa12e6a6a515c48ee04454bfd",
+  "preview_sha256": "611a749dd45cf38880dc6e62dbac140c4629174e1e8a7498983e632ea0f1f5fd",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support leakage failures for all five tested seeds, a repaired manifest that passes direct integrity checks, and a two-epoch smoke run. They do not establish the claimed mismatch with the paper's locked partition. The exact notebook revision is not fully validated, and the saved preprocessing PNG was not inspectable.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "pass"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          1,
+          5,
+          7,
+          11,
+          45
+        ],
+        "evidence": "The saved CPU run shows an archive download and Kaggle cache access. Cell 0 says two glue cells were edited after that run and full revalidation is pending, but cell 1 says Run all works. The dependency cell only installs kagglehub even if other required imports are absent.",
+        "change": "Identify the post-run edits, reconcile the dependency instructions with the code, and limit runtime and access claims to the evidence available for this revision.",
+        "acceptance": "A complete execution claim is backed by a clean-runtime log for the exact revision. Otherwise, state what the saved run covered and which edits, access paths, and runtime types remain unverified."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          6,
+          7,
+          10,
+          11,
+          17,
+          19,
+          21,
+          23,
+          45
+        ],
+        "evidence": "The outputs identify the fetched archive and loaded dataset, but no Code availability or Data availability passages establish that the paper declares these exact sources. The seed list is literal, and the clipped duplicate listing does not independently show every pair's size and class agreement. The upstream verifier stops before the manifest checks, which cell 23 runs separately.",
+        "change": "Supply the public availability excerpts or qualify the source attribution. Read repeated seeds from the loaded configuration and report compact checks for duplicate group size and class agreement.",
+        "acceptance": "Every paper-declared source is supported by its public passage or relabeled as the source tested. Saved output ties the sweep to the loaded seed list, verifies the duplicate-pair summary, and distinguishes direct manifest checks from the failed upstream verifier."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          27,
+          28,
+          29,
+          45
+        ],
+        "evidence": "The attached input grid shows a disclosed first-file sample across three crops. The thumbnail illustrates the derived mask separately from the input; it is not an annotation or classifier prediction. Cell 29 reports mask coverage, but its saved PNG was skipped at preflight and was not inspected.",
+        "change": "Provide a decodable copy of the saved cell 29 output, or describe the preprocessing claim as limited to the thumbnail and logged mask coverage.",
+        "acceptance": "The preprocessing preview is either inspectable as the saved notebook output or explicitly limited to the evidence shown. The overlay remains labeled as an unsupervised derived mask, with no claim of lesion accuracy."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          0,
+          24,
+          25,
+          31,
+          40,
+          41,
+          42,
+          45
+        ],
+        "evidence": "The split and smoke plots have clear labels and units. The measured repaired split is supported, but the paper counts attributed to Methodology, Dataset and endpoint and the metrics attributed to Abstract are entered reference values with no supplied passages. A noncomparability disclaimer does not verify them.",
+        "change": "Supply the public passages for the partition counts and their protocol context. Remove the optional full-scale metric table or substantiate its values and settings with the relevant passages.",
+        "acceptance": "Retain the paper-partition finding only if the cited passage supports the counts and the comparison clearly distinguishes the locked partition from the repaired split. Otherwise, narrow the stated scope to the observed code behavior and remove unsupported paper comparisons."
+      }
+    ]
+  }
+}
