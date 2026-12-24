@@ -29666,7 +29666,12 @@
         "caption": "Manhattan plot of the regenerated yield GWAS (2-dom dosage model, K correction, GWASpoly v2.13) with the m.eff significance threshold"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-74c50974ea919b0f3be58e58f4785a9e/46990bea3dc1a727717abcce2634ee01c3adfd0292035deb648ef1bb47a51ec0-e6850b6fe750eca115887c178031565774d57839e2b1f08c95a7ff403611ffb1.json",
+        "notebook_sha256": "46990bea3dc1a727717abcce2634ee01c3adfd0292035deb648ef1bb47a51ec0",
+        "preview_sha256": "495ad346135b188cd8a585329c080da5a394efd4a764d1d3a577490f5a08b542"
+      }
     }
   ]
 }
