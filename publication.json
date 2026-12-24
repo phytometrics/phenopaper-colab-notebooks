@@ -29760,7 +29760,12 @@
         "caption": "Original leaf image, CLAHE result, SLIC-K-means lesion-mask overlay, and masked VGG16 input (unsupervised derived mask from the authors' preprocessing)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-6a34d29d49fc5d58adf08fd62f97a441/01bc2232e05c4d271a0022568187a64925dc022aa12e6a6a515c48ee04454bfd-863bbcee5efa28e764e9a88531df72a06429fc4287ef70efdfa060fd667c4131.json",
+        "notebook_sha256": "01bc2232e05c4d271a0022568187a64925dc022aa12e6a6a515c48ee04454bfd",
+        "preview_sha256": "611a749dd45cf38880dc6e62dbac140c4629174e1e8a7498983e632ea0f1f5fd"
+      }
     }
   ]
 }
