@@ -29789,7 +29789,12 @@
         "caption": "Observed deltaF/F maps of recording AE2 (training input, 12 frames) with wound-centre marker"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-951311b5fa3700fe4cc6523bd1851d33/4f23ae7a9a9337cf321514dbed50b8c81c35368d9278bf26888e7928cdf760ac-b998ed14a5b81c7ffb6aaf9948e9101085b4d1179d7e606f2da08e520fed67d3.json",
+        "notebook_sha256": "4f23ae7a9a9337cf321514dbed50b8c81c35368d9278bf26888e7928cdf760ac",
+        "preview_sha256": "b0c86f52a2cdc60330d1e5e9b55dadd8b0b5df584f02defd678a3e0237dbe173"
+      }
     }
   ]
 }
