@@ -2191,6 +2191,21 @@
       "reason": "RAPTOR (Peters et al. 2018) reproduction: author R package verified and fully authored notebook ready; diagnostic probe passed on CPU (R 4.6.2, RAPTOR 1.0.1, full pipeline 60 s, batch.mode 68 s, all plots verified). Final fresh-runtime validation blocked by repeated Colab CPU allocation refusal: 5 attempts over ~10 min returned 'Allocation refused (precondition failed). Another Colab runtime allocation is in progress.' then tunnel-assign 'Service Unavailable' (logs/final_alloc.log). Notebook is preserved unexecuted for the queue's unverified-reference path; rerun with resume_run_dir for final validation.",
       "created_on": "2026-12-21",
       "notebook_path": "notebooks/unverified/p-a4a043880c43a15c12bdd8e9d93cacb0.ipynb"
+    },
+    {
+      "public_id": "p-6a34d29d49fc5d58adf08fd62f97a441",
+      "title": "Multi-attentive deep learning and bio-inspired optimization for enhanced plant disease identification",
+      "journal": "Scientific Reports",
+      "authors": [
+        "D. Mohan",
+        "M. S. Girija"
+      ],
+      "investigation_run_id": "p-6a34d29d49fc5d58adf08fd62f97a441-20261223T231021Z-773800",
+      "run_id": "p-6a34d29d49fc5d58adf08fd62f97a441-20261223T234842Z",
+      "status": "failed",
+      "reason": "All scientific cells executed successfully on a fresh CPU runtime (session aao-final2-cpu-234842), including the verified reproducibility finding that the authors' leakage guard rejects the paper-declared dataset for all five committed seeds and the labeled minimal repair. Two notebook-glue cells errored there (numpy JSON serialization; integrity-cell assert on the authors' self-flagging scan). Both were repaired in the delivered source, but the 3-session budget was exhausted (4th allocation refused by the session guard) before a fresh end-to-end revalidation, so the notebook is not execution-verified and was not published. CPU validation evidence: logs/FINAL2_cpu_output.ipynb; repaired source: deliverables/p-6a34d29d49fc5d58adf08fd62f97a441.ipynb.",
+      "created_on": "2026-12-24",
+      "notebook_path": "notebooks/unverified/p-6a34d29d49fc5d58adf08fd62f97a441.ipynb"
     }
   ]
 }

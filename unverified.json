@@ -648,6 +648,23 @@
       "notebook_sha256": "38d027b13acbe80e59466773b1532a7925bb837be9a921d331ed082ffffdc674",
       "source_sha256": "afb110cd42f6d3f1125a9020c97f0a1c4ff35c293a678898b9c17b2892085880",
       "code_cells": 15
+    },
+    {
+      "public_id": "p-6a34d29d49fc5d58adf08fd62f97a441",
+      "title": "Multi-attentive deep learning and bio-inspired optimization for enhanced plant disease identification",
+      "journal": "Scientific Reports",
+      "authors": [
+        "D. Mohan",
+        "M. S. Girija"
+      ],
+      "investigation_run_id": "p-6a34d29d49fc5d58adf08fd62f97a441-20261223T231021Z-773800",
+      "status": "failed",
+      "reason": "All scientific cells executed successfully on a fresh CPU runtime (session aao-final2-cpu-234842), including the verified reproducibility finding that the authors' leakage guard rejects the paper-declared dataset for all five committed seeds and the labeled minimal repair. Two notebook-glue cells errored there (numpy JSON serialization; integrity-cell assert on the authors' self-flagging scan). Both were repaired in the delivered source, but the 3-session budget was exhausted (4th allocation refused by the session guard) before a fresh end-to-end revalidation, so the notebook is not execution-verified and was not published. CPU validation evidence: logs/FINAL2_cpu_output.ipynb; repaired source: deliverables/p-6a34d29d49fc5d58adf08fd62f97a441.ipynb.",
+      "created_on": "2026-12-24",
+      "notebook_path": "notebooks/unverified/p-6a34d29d49fc5d58adf08fd62f97a441.ipynb",
+      "notebook_sha256": "10aa034614c2487f8021bdb0bae7ece987a5625161c131185d802703a17693ac",
+      "source_sha256": "e8a4a1af78060f3b442575a7a5383def96a559c901d327984bee436d4002aae2",
+      "code_cells": 21
     }
   ]
 }
