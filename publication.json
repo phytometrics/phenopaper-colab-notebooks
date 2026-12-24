@@ -29766,6 +29766,30 @@
         "notebook_sha256": "01bc2232e05c4d271a0022568187a64925dc022aa12e6a6a515c48ee04454bfd",
         "preview_sha256": "611a749dd45cf38880dc6e62dbac140c4629174e1e8a7498983e632ea0f1f5fd"
       }
+    },
+    {
+      "public_id": "p-951311b5fa3700fe4cc6523bd1851d33",
+      "generation": null,
+      "title": "Physics-informed reconstruction of glutamate reporter signals across imaging gaps in wounded Arabidopsis leaves",
+      "journal": null,
+      "authors": [
+        "Qian Z, Si C, Yau S, Yan M, Wu R."
+      ],
+      "doi": "10.21203/rs.3.rs-11978064/v1",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-24",
+      "demonstration": "Retrained the authors' frozen Product compleX-PINN fit R0196 (AE2 central 30% imaging gap, seed 0, 4097 parameters) for the full 8000-step schedule on a Colab T4 via the authors' own CLI, then evaluated the withheld-frame reconstruction; a single record/seed without the authors' unavailable photometric post-fit is demonstrated.",
+      "semantic_tags": [
+        "crop:arabidopsis",
+        "organ:leaf",
+        "task:reconstruction"
+      ],
+      "preview": {
+        "alt": "Observed deltaF/F maps of recording AE2 (training input, 12 frames) with wound-centre marker",
+        "caption": "Observed deltaF/F maps of recording AE2 (training input, 12 frames) with wound-centre marker"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
