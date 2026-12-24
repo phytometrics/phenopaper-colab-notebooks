@@ -29722,6 +29722,45 @@
         "notebook_sha256": "1ca2b156b9fb8e605f46ba6dcfad15b7754fad439799fb51a5da9752d8693314",
         "preview_sha256": "b07b6a431e118a4b22bfc3687367af58f124b738d2df68f220356f23d5ceffdf"
       }
+    },
+    {
+      "public_id": "p-6a34d29d49fc5d58adf08fd62f97a441",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Multi-attentive deep learning and bio-inspired optimization for enhanced plant disease identification",
+      "journal": "Scientific Reports",
+      "authors": [
+        "D. Mohan",
+        "M. S. Girija"
+      ],
+      "doi": "10.1038/s41598-026-83158-2",
+      "compute": "CPU",
+      "validated_on": "2026-12-24",
+      "demonstration": "Partial reproduction of the AAO-MARN data-preparation/reproducibility subsection on the paper-declared PlantVillage dataset: the authors' leakage guard rejects all five committed seeds (14 byte-identical duplicate pairs), a labeled minimal repair regenerates the manifest, and a clearly-labeled 2-epoch smoke training runs; the paper's full-scale metrics are not reproduced and the paper's stated test partition is inconsistent with the committed method.",
+      "semantic_tags": [
+        "crop:pepper",
+        "crop:potato",
+        "crop:tomato",
+        "environment:field",
+        "organ:leaf",
+        "organ:whole_plant",
+        "trait:disease_symptoms",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Original leaf image, CLAHE result, SLIC-K-means lesion-mask overlay, and masked VGG16 input (unsupervised derived mask from the authors' preprocessing)",
+        "caption": "Original leaf image, CLAHE result, SLIC-K-means lesion-mask overlay, and masked VGG16 input (unsupervised derived mask from the authors' preprocessing)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
