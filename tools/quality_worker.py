@@ -937,7 +937,11 @@ def draft_critic(root,row,args,target,entry,prior_notebook,prior_preview):
             if quality.CREDENTIAL.search(json.dumps(result,ensure_ascii=False)):
                 raise ValueError("Unsafe draft advice")
             checks=draft_audit.parse(result,cells)
-            return {"status":"checked","checks":checks,"prior_images":len(images)}
+            omitted=len(result["issues"])-len(checks)
+            if omitted:
+                print("Draft corrections excluded for length:",omitted,flush=True)
+            return {"status":"checked","checks":checks,"prior_images":len(images),
+                    "overlength_issues":omitted}
         except (ValueError,OSError,subprocess.SubprocessError,sqlite3.Error) as exc:
             # Optional advice cannot confer a pass, skip execution or trigger a second charge.
             reason=draft_audit.failure_category(exc)

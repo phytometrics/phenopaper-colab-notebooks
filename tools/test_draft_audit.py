@@ -131,3 +131,36 @@ class AuditTest(unittest.TestCase):
         for valid in ("This notebook checks the CSVs in cell 17.", "The full training has not yet been run.",
                       "この版では表の一致を検証します。", "Calibration remains unverified."):
             q.stages.reject_new_pending(doc(""),doc(valid))
+
+    def test_contract_does_not_depend_on_notebook_text(self):
+        prompt=audit.prompt(CELLS,"Demo",[],None,[],[])
+        self.assertIn("JSON object",prompt)
+        self.assertIn("8-450",prompt)
+        take=Mock()
+        with patch.object(q.review_model,"upstream") as send:
+            with self.assertRaisesRegex(ValueError,"Missing JSON"):
+                q.review_model.complete_console("fixture",'Return only {"issues":[]}',[],"dummy",
+                    budget=(None,2,10),reserve_call=take)
+            take.assert_not_called()
+            send.assert_not_called()
+            send.return_value=dict(model="fixture",status="completed",output=[dict(type="message",
+                content=[dict(type="output_text",text='{"issues":[]}')])])
+            q.review_model.complete_console("fixture",prompt,[],"dummy",budget=(None,2,10),
+                                            reserve_call=take,max_output=512)
+            self.assertEqual(send.call_args.args[1]["max_output_tokens"],512)
+            take.assert_called_once_with((len(prompt.encode())+256)*2+512*10)
+            for cap in (0,True,4097):
+                with self.assertRaises(ValueError):
+                    q.review_model.reserve_amount(prompt,0,2,10,max_output=cap)
+
+    def test_length_isolated_without_cutting_text_or_relaxing_safety(self):
+        exact={**ISSUE,"change":"x"*450}
+        long={**ISSUE,"change":"x"*504}
+        second={**ISSUE,"acceptance":"y"*552}
+        checks=audit.parse({"issues":[long,exact,second]},CELLS)
+        self.assertEqual([c["change"] for c in checks],["x"*450])
+        self.assertEqual(audit.parse({"issues":[]},CELLS),[])
+        with self.assertRaisesRegex(ValueError,"exceed"):
+            audit.parse({"issues":[long,second]},CELLS)
+        with self.assertRaisesRegex(ValueError,"Invalid draft correction"):
+            audit.parse({"issues":[exact,{**long,"acceptance":"https://bad.example"}]},CELLS)

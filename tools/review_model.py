@@ -105,12 +105,14 @@ def settle_reservations(ledger, rows):
         return used - sum(row["reserved"] - row["verified_max"] for row in pending)
 
 
-def reserve_amount(prompt, image_count, input_price, output_price):
+def reserve_amount(prompt, image_count, input_price, output_price, *, max_output=MAX_OUTPUT):
+    if type(max_output) is not int or not 1 <= max_output <= MAX_OUTPUT:
+        raise ValueError("Invalid Console output limit")
     # UTF-8 byte count bounds text tokens. Images are resized to at most
     # 1280x1280 and budgeted at 4096 tokens each, comfortably above current
     # supported OpenAI vision tiling/patch charges. Prices are USD/M tokens.
     units = (Decimal(len(prompt.encode()) + 256 + 4096 * image_count) * input_price
-             + Decimal(MAX_OUTPUT) * output_price)
+             + Decimal(max_output) * output_price)
     return int(units.to_integral_value(rounding=ROUND_CEILING))
 
 
@@ -160,7 +162,10 @@ def upstream(url, body, key, *, timeout=110):
 
 def complete_console(model, prompt, images, key, *, budget, max_output=MAX_OUTPUT, reserve_call=None, settle_call=None):
     ledger, input_price, output_price = budget
-    amount = reserve_amount(prompt, len(images), input_price, output_price)
+    # json_object requires an explicit JSON instruction, even on image-free requests.
+    if not re.search(r"\bjson\b",prompt,re.I):
+        raise ValueError("Missing JSON instruction before Console reservation")
+    amount = reserve_amount(prompt, len(images), input_price, output_price, max_output=max_output)
     ticket = None
     if reserve_call is None:
         reserve(ledger, amount, 5_000_000)
