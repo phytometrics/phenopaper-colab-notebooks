@@ -439,50 +439,6 @@
       }
     },
     {
-      "public_id": "p-fe5b7b0c511e3a6e2185295a6dd692ad",
-      "title": "OpenEar: an ultra-affordable, high-throughput, and accurate maize ear phenotyping system.",
-      "doi": "10.1186/s13007-026-01504-x",
-      "compute": "CPU + T4 GPU",
-      "validated_on": "2026-09-30",
-      "demonstration": "Processes one author-provided maize video through frame correction, cylindrical projection, YOLO segmentation, ten trait calculations, and CNN quality control. Fresh CPU and T4 runs completed all 14 code cells with matching outputs; sample-scale demonstration only, not a dataset benchmark.",
-      "semantic_tags": [
-        "crop:maize",
-        "organ:inflorescence",
-        "organ:seed",
-        "task:classification",
-        "task:morphology",
-        "task:segmentation",
-        "trait:reproductive_traits"
-      ],
-      "preview": {
-        "alt": "Kernel segmentation overlay from one author-provided maize video; one-sample demonstration.",
-        "caption": "Kernel segmentation overlay from one author-provided maize video; one-sample demonstration."
-      },
-      "generation": null,
-      "journal": "Plant Methods",
-      "authors": [
-        "Shaoqi Fan",
-        "Guoji Li",
-        "Revocatus Bahitwa",
-        "Zhiguo Jia",
-        "Hongwei Zhang",
-        "Jinghong Shao",
-        "Qiuying Yu",
-        "Xi Chen",
-        "Yiheng Qian",
-        "Mingchi Xu",
-        "Linlin Zhu",
-        "Hai Wang"
-      ],
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-fe5b7b0c511e3a6e2185295a6dd692ad/d833a7fc46eb30bdc4ae45dbffb8074dd699bdad9c2f3af14d4a051f1ce69de9-86262c85b5cb90a40be739f704132472650d39ebf2d3327a8b552676c7d2f18d.json",
-        "notebook_sha256": "d833a7fc46eb30bdc4ae45dbffb8074dd699bdad9c2f3af14d4a051f1ce69de9",
-        "preview_sha256": "6b30d5f75f1545e50307f144b4ca97bf26ec90570cf8708f78823d758de2f681"
-      }
-    },
-    {
       "public_id": "p-90a1ec533d4072d493ab8988b00cbe88",
       "title": "Light dynamically regulates growth rate and cellular organisation of the Arabidopsis root meristem.",
       "doi": "10.1101/353987",
@@ -29798,6 +29754,52 @@
         "preview_sha256": "d1f579985b272b8704fb01afafce73135d451c87c97065bf52d2f84306b53328",
         "revision_notes": "archive/p-bab1929257e5e75c090a909e256e0bc1/README.md#revision-fd3fbc4722ec",
         "initial_notebook_path": "archive/p-bab1929257e5e75c090a909e256e0bc1/initial.ipynb"
+      }
+    },
+    {
+      "public_id": "p-fe5b7b0c511e3a6e2185295a6dd692ad",
+      "generation": null,
+      "title": "OpenEar: an ultra-affordable, high-throughput, and accurate maize ear phenotyping system.",
+      "journal": "Plant Methods",
+      "authors": [
+        "Shaoqi Fan",
+        "Guoji Li",
+        "Revocatus Bahitwa",
+        "Zhiguo Jia",
+        "Hongwei Zhang",
+        "Jinghong Shao",
+        "Qiuying Yu",
+        "Xi Chen",
+        "Yiheng Qian",
+        "Mingchi Xu",
+        "Linlin Zhu",
+        "Hai Wang"
+      ],
+      "doi": "10.1186/s13007-026-01504-x",
+      "compute": "CPU + T4 GPU",
+      "validated_on": "2026-12-25",
+      "demonstration": "Reproduces the pinned OpenEar maize ear phenotyping pipeline on one author-provided turntable video—cylindrical projection, six ear views, YOLOv11-seg inference, ten trait calculations, and CNN quality control—as a sample-scale demonstration, not a dataset benchmark or accuracy verification.",
+      "semantic_tags": [
+        "crop:maize",
+        "organ:inflorescence",
+        "organ:seed",
+        "task:classification",
+        "task:morphology",
+        "task:segmentation",
+        "trait:reproductive_traits"
+      ],
+      "preview": {
+        "alt": "Maize ear frames selected from the OpenEar sample video 24-HN-004-09, before segmentation.",
+        "caption": "Maize ear frames selected from the OpenEar sample video 24-HN-004-09, before segmentation."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-fe5b7b0c511e3a6e2185295a6dd692ad/018c1219e00e0e7704aba8861441c613467cc1df2030aeecd826bed90236ba73-4b598cf4341e57d7b296c926e0f482315d70c3201a710147b5fcfb124a5cd7f2.json",
+        "notebook_sha256": "018c1219e00e0e7704aba8861441c613467cc1df2030aeecd826bed90236ba73",
+        "preview_sha256": "bec2162347f7af6094bb8b2378230969b8fc445c36d6085c1b21dd6ec8f9aa9a",
+        "revision_notes": "archive/p-fe5b7b0c511e3a6e2185295a6dd692ad/README.md#revision-018c1219e00e",
+        "initial_notebook_path": "archive/p-fe5b7b0c511e3a6e2185295a6dd692ad/initial.ipynb"
       }
     }
   ]

@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-fe5b7b0c511e3a6e2185295a6dd692ad",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "018c1219e00e0e7704aba8861441c613467cc1df2030aeecd826bed90236ba73",
+  "preview_sha256": "bec2162347f7af6094bb8b2378230969b8fc445c36d6085c1b21dd6ec8f9aa9a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "d833a7fc46eb30bdc4ae45dbffb8074dd699bdad9c2f3af14d4a051f1ce69de9",
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The saved CPU run processes one author-provided video into a cylindrical projection and six ear views, computes ten traits from model predictions, and applies both CNN quality checks. The attached figures distinguish inputs from predictions, and the thumbnail shows the projection. This supports the adapted one-video workflow, not paper-level accuracy or exact upstream equivalence.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": []
+  }
+}
