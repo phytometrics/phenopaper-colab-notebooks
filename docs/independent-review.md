@@ -429,3 +429,5 @@ Only the live review service's daily, monthly and backfill caps apply. Advisory 
 Preview single outstanding noncritical rejections with `python3 tools/recover_single_finding.py`. After checking the displayed versions, `--enqueue VERSION ...` can return up to ten to the normal repair queue once if the prior successful run, review and remaining repair allowance are verified. It never overwrites an edit, extends the two-repair limit or enqueues a paid request directly.
 
 Selected single-finding recoveries go first within the repair queue. For newly reviewed notebooks, preserve pilot and critical priority and prefer fresh versions, then one-finding edits within those groups. The feasibility screen still runs first.
+
+Evidence v5 bounds each detailed review image to 135,000 bytes before base64 transport. PNGs under the bound remain lossless. Larger images use an adaptive JPEG copy. The original run PNG, preview and artifact hashes remain unchanged. The optional check logs a sanitized failure category. Missing or ambiguous provider responses retain the existing reservation.
