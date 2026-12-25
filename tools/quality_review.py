@@ -810,18 +810,60 @@ def edit_effort(doc, findings, retry):
 
 
 def edit_groups(doc, tasks):
-    """Keep coupled code/prose together. Use reviewer priority for independent groups."""
-    code = {i for i, task in enumerate(tasks) if edit_effort(doc, [task], False) != "low"}
-    linked = {cell for i in code for cell in tasks[i]["cells"]}
-    while True:
-        more = {i for i, task in enumerate(tasks) if linked.intersection(task["cells"])} - code
-        if not more:
-            break
-        code.update(more)
-        linked.update(cell for i in more for cell in tasks[i]["cells"])
-    groups = [sorted(code), sorted(set(range(len(tasks))) - code)]
+    """One native session per connected set of cited cells, highest priority first."""
+    groups = []
+    for index, task in enumerate(tasks):
+        current = {index}
+        for group in groups.copy():
+            if any(set(tasks[i]["cells"]).intersection(task["cells"]) for i in group):
+                current.update(group)
+                groups.remove(group)
+        groups.append(current)
     rank = {"critical": 0, "high": 1}
-    return sorted(filter(bool, groups), key=lambda g: min(rank.get(tasks[i].get("priority"), 2) for i in g))
+    return sorted((sorted(g) for g in groups),
+                  key=lambda g: (min(rank.get(tasks[i].get("priority"), 2) for i in g), g[0]))
+
+
+def native_round(source, selected, turn, progress, check, run):
+    """Checkpoint only host-validated edits, never agent state, credentials or a pass."""
+    doc = json.loads(source)
+    tasks = revision_loop.linked_edits(selected, doc)
+    groups = edit_groups(doc, tasks)
+    key = records.digest(json.dumps([turn, records.digest(source), tasks, groups], sort_keys=True).encode())
+    saved = progress.data.get("native") if progress else None
+    cursor = 0
+    meta = dict(editor="opencode-native-v1", attempts=0, edited_cells=[], unresolved_findings=[], patch_protocol=3)
+    if saved:
+        if saved["key"] != key or not 0 < saved["cursor"] <= len(groups):
+            raise ValueError("Native edit checkpoint does not match this round")
+        doc, meta, cursor = saved["doc"], saved["meta"], saved["cursor"]
+        check(doc)
+        source = json.dumps(doc, ensure_ascii=False).encode()
+        print(f"Native edit resumed after {cursor}/{len(groups)} tasks", flush=True)
+    for index in range(cursor, len(groups)):
+        group = groups[index]
+        batch = [tasks[i] for i in group]
+        print(f"Native edit round={turn+1} task={index+1}/{len(groups)} findings={len(batch)}", flush=True)
+        try:
+            candidate, result = run(source, batch, bool(turn))
+        except revision_agent.TaskTimeout as exc:
+            revision_agent.check_ready()
+            raise stages.StageFailure(str(exc)) from None
+        except review_model.RevisionOutputError as exc:
+            if progress and index and cursor < index:
+                raise stages.StageFailure("Native edit interrupted after validated tasks: " + str(exc)[:140]) from None
+            raise
+        check(candidate)
+        doc = candidate
+        source = json.dumps(doc, ensure_ascii=False).encode()
+        meta["attempts"] += result["attempts"]
+        meta["edited_cells"] = sorted(set(meta["edited_cells"]).union(result["edited_cells"]))
+        meta["unresolved_findings"].extend(group[i] for i in result["unresolved_findings"])
+        meta["unresolved_findings"].sort()
+        if progress:
+            progress.save(native=dict(key=key, cursor=index+1, doc=doc, meta=meta))
+            print(f"Native task checkpoint={index+1}/{len(groups)}", flush=True)
+    return doc, meta
 
 
 def revise(args, original):
@@ -846,89 +888,46 @@ def revise(args, original):
             raise ValueError("Stopped before starting GLM authoring")
         return model_slot("colab", **({"stop_event": stop} if supports_stop else {}))
 
-    escalated = bool(latest or getattr(args, "working", None))
-
-    def next_effort(doc, tasks, retry):
-        effort = edit_effort(doc, tasks, retry)
-        print(f"GLM revision edit effort={effort}", flush=True)
-        return effort
-
-    def generate(prompt, effort="low"):
+    def generate(prompt):
+        # Local read-only feasibility, description and source audit. Never author edits here.
         if len(prompt.encode()) > MAX_PROMPT or CREDENTIAL.search(prompt):
             raise ValueError("Revision packet exceeds safe input limits")
         with slot():
             if stop is not None and stop.is_set():
                 raise ValueError("Stopped before starting GLM authoring")
-            return review_model.opencode(args.opencode, GLM_MODEL, lambda: review_model.complete_glm(GLM_MODEL, prompt, effort),
-                                         timeout=review_model.GLM_OPENCODE_TIMEOUT if effort == "low" else 755,
-                                         output_limit=review_model.GLM_MAX_OUTPUT if effort == "low" else review_model.GLM_EDIT_OUTPUT,
-                                         revision=True)
+            return review_model.opencode(args.opencode, GLM_MODEL, lambda: review_model.complete_glm(GLM_MODEL, prompt),
+                                         timeout=review_model.GLM_OPENCODE_TIMEOUT,
+                                         output_limit=review_model.GLM_MAX_OUTPUT, revision=True)
 
     paper = getattr(args, "paper_evidence", None)
     check = getattr(args, "check_candidate", None)
+    if check is None:
+        from quality_worker import verify_revision_draft
+        check = lambda doc: verify_revision_draft(original, doc)
+    progress = None
 
-    def edit(source, selected, direct):
-        nonlocal escalated
-        retry = escalated
-        escalated = True
-        start = current_from if selected == findings else 0
-        doc = json.loads(source)
-        selected = revision_loop.linked_edits(selected, doc)
-        groups = edit_groups(doc, selected)
-        if direct or start or len(groups) < 2:
-            return edit_batch(source, selected, direct, start, retry)
-        # Each batch must pass the same whole-draft checks. Preserve global finding indexes.
-        combined = {"attempts": 0, "edited_cells": [], "unresolved_findings": [], "patch_protocol": 1}
-        for group in groups:
-            doc, meta = edit_batch(source, [selected[i] for i in group], False, 0, retry)
-            source = json.dumps(doc, ensure_ascii=False).encode()
-            combined["attempts"] += meta["attempts"]
-            combined["edited_cells"].extend(meta["edited_cells"])
-            combined["unresolved_findings"].extend(group[i] for i in meta["unresolved_findings"])
-            combined["patch_protocol"] = max(combined["patch_protocol"], meta["patch_protocol"])
-        combined["edited_cells"].sort()
-        combined["unresolved_findings"].sort()
-        return doc, combined
+    def run_native(source, tasks, retry):
+        effort = edit_effort(json.loads(source), tasks, retry or bool(latest or getattr(args, "working", None)))
+        with slot():
+            if stop is not None and stop.is_set():
+                raise ValueError("Stopped before starting GLM authoring")
+            return revision_agent.revise(source, tasks, paper, args.opencode, apply=apply_edits,
+                check=check, credential_pattern=CREDENTIAL, effort=effort,
+                notice=lambda reason: print(f"Agent revision retry: {reason}", flush=True))
 
-    def edit_batch(source, selected, direct, start, retry):
-        doc = json.loads(source)
-        if direct:
-            with slot():
-                if stop is not None and stop.is_set():
-                    raise ValueError("Stopped before starting GLM authoring")
-                return revision_agent.revise(
-                    source, selected, paper, args.opencode, apply=apply_edits, check=check,
-                    current_from=start, credential_pattern=CREDENTIAL, effort=next_effort(doc, selected, retry),
-                    notice=lambda reason: print(f"Agent revision retry: {reason}", flush=True))
-        cells = evidence(source)[0]
-        packet = revision_prompt(cells, selected, paper, current_from=start)
-        tasks = selected
-
-        def generate_patch(text):
-            nonlocal retry
-            effort = next_effort(doc, tasks, retry)
-            retry = True
-            return generate(text, effort)
-
-        def focused(subset):
-            nonlocal tasks
-            tasks = subset
-            return revision_prompt(cells, subset, paper)
-
-        return propose_revision(source, selected, packet, generate_patch,
-            current_from=start, focused_prompt=focused if hasattr(args, "published_scope") else None,
-            notice=lambda reason: print(f"GLM patch retry: {reason}", file=sys.stderr, flush=True),
-            check_candidate=check)
+    def edit(source, selected, turn):
+        return native_round(source, selected, turn, progress, check, run_native)
 
     if hasattr(args, "published_scope"):
         progress = stages.Progress(args.candidate, original, working, args.published_scope, findings, paper)
-        escalated = escalated or "doc" in progress.data or bool(progress.data.get("history"))
         if progress.data.get("screened") and "doc" not in progress.data:
             stages.mandatory_input(latest or findings, paper)
         if not progress.data.get("screened"):
             stages.screen(latest or findings, args.published_scope, paper, generate)
             progress.save(screened=True)
         focus = getattr(args, "initial_active", None)
+        if current_from and not focus:
+            focus = list(range(current_from, len(findings)))
         if "narrative" not in progress.data and "doc" not in progress.data:
             extra = stages.narrative_checks(evidence(working)[0], findings, paper, generate)
             progress.save(narrative=extra)
@@ -939,8 +938,9 @@ def revise(args, original):
         findings = findings + extra
         base_count = len(findings)
         findings.extend(progress.data.get("draft_audit", {}).get("checks", []))
-        if "doc" in progress.data:
-            check(progress.data["doc"])
+        for field in ("doc", "next_source"):
+            if field in progress.data:
+                check(progress.data[field])
 
         def inspect_draft(doc, scope, outstanding):
             source = evidence(json.dumps(doc, ensure_ascii=False).encode())[0]
@@ -967,10 +967,10 @@ def revise(args, original):
 
         candidate, metadata = revision_loop.iterate(
             working, findings, args.published_scope, edit, inspect_draft,
-            first_agent=getattr(args, "agent_revision", False), progress=progress,
+            progress=progress,
             initial_active=focus)
     else:
-        candidate, metadata = edit(working, findings, False)
+        candidate, metadata = edit(working, findings[current_from:], 0)
     save_candidate(args.candidate, candidate)
     print(args.candidate)
     return metadata

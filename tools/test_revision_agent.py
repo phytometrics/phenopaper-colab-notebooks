@@ -22,6 +22,45 @@ class AgentRevisionTest(unittest.TestCase):
         tasks = [{"cells":[0,1]}, {"cells":[2],"priority":"critical"}, {"cells":[3]}, {"cells":[0,3]}]
         self.assertEqual(quality.edit_groups(doc,tasks), [[1],[0,2,3]])
 
+    def test_resume_after_task_failure_revalidates_and_preserves_completed_work(self):
+        raw = self.notebook()
+        tasks = [{"cells":[0]}, {"cells":[1]}]
+        calls = []
+        checked = []
+        def edit(source, batch, retry):
+            i = batch[0]["cells"][0]
+            calls.append(i)
+            if len(calls) == 2:
+                raise review_model.RevisionOutputError("local rejection")
+            if i == 1:
+                self.assertEqual(json.loads(source)["cells"][0]["source"], "New text")
+            doc = quality.apply_edits(source, {"edits":[{"cell":i,"source":("New text","print(3)")[i]}]})
+            return doc, dict(attempts=1,edited_cells=[i],unresolved_findings=[])
+        with tempfile.TemporaryDirectory() as tmp:
+            def progress():
+                return quality.stages.Progress(Path(tmp)/"candidate.ipynb",raw,raw,"scope",tasks,None)
+            with self.assertRaises(quality.stages.StageFailure):
+                quality.native_round(raw,tasks,0,progress(),checked.append,edit)
+            self.assertEqual(progress().data["native"]["cursor"],1)
+            with self.assertRaisesRegex(ValueError, "checkpoint"):
+                quality.native_round(raw,tasks[::-1],0,progress(),checked.append,edit)
+            doc, meta = quality.native_round(raw,tasks,0,progress(),checked.append,edit)
+            self.assertEqual(calls,[0,1,1])
+            self.assertEqual(checked[0],checked[1])
+            self.assertEqual(meta["edited_cells"],[0,1])
+            self.assertEqual(doc["cells"][1]["source"],"print(3)")
+
+    def test_no_cross_task_edits_or_leaked_retry_state(self):
+        seen = []
+        def edit(root, *_):
+            path = root/"cells/cell-0001.txt"
+            seen.append(path.read_text())
+            path.write_text("print(4)")
+        with self.assertRaisesRegex(review_model.RevisionOutputError, "current findings"):
+            agent.revise(self.notebook(), [{"cells":[0]}], None, Path("/opencode"),
+                apply=quality.apply_edits,check=lambda doc: None,credential_pattern=quality.CREDENTIAL,run=edit)
+        self.assertEqual(seen,["print(1 + 1)"]*2)
+
     def test_direct_editor_uses_bounded_local_reasoning(self):
         config = agent.configuration()
         provider, model = agent.MODEL.split("/")

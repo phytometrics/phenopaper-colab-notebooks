@@ -75,9 +75,11 @@ class StageTest(unittest.TestCase):
             slots = SimpleNamespace(model_slot=lambda role:contextlib.nullcontext())
             with (patch.dict(sys.modules, {"model_slots":slots}),
                   patch.object(quality.records,"load_record",return_value=before),
+                  patch.object(quality.revision_agent,"run_agent",side_effect=lambda root,*_:
+                      (root/"cells/cell-0000.txt").write_text("print('Time in s')")) as native,
                   patch.object(quality.review_model,"opencode",side_effect=[
-                      edit,{}, {}, {"demonstration":SCOPE}, {}, {}, audit]) as oc):
-                for count in (3,6):
+                      {}, {}, {"demonstration":SCOPE}, {}, {}, audit]) as oc):
+                for count in (2,5):
                     with self.assertRaises(stages.StageFailure):
                         quality.revise(args,raw)
                     self.assertEqual(oc.call_count,count)
@@ -86,7 +88,8 @@ class StageTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,"inputs changed"):
                     quality.revise(args,raw+b" ")
                 info = quality.revise(args,raw)
-                self.assertEqual(oc.call_count,7)
+                self.assertEqual(oc.call_count,6)
+                self.assertEqual(native.call_count,1)
                 self.assertEqual(info["scope_proposal"],SCOPE)
                 self.assertIn("Time in s",target.read_text())
 

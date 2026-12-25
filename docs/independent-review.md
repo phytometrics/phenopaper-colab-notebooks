@@ -17,9 +17,9 @@ python3 tools/quality_review.py review --commit COMMIT --public-id p-ID \
 
 Omit `--send-public-images` if approval for the images is missing and leave visual assessment open. Omit `--public-evidence` if no eligible primary excerpts are available; a claim of paper-level performance cannot pass on that input. Cached results are keyed by notebook hash and checked against model, rubric, origin commit, preview and evidence. The generation model comes from the publication manifest when recorded. Historical unrecorded model provenance remains unknown.
 
-## OpenCode source-editing pilot
+## OpenCode source editing and historical pilot
 
-The pilot enrolls exact current versions that previously failed patch generation
+All scheduled initial edits and repairs use the native OpenCode editor. Pilot enrollment is only for tracking and selectively revisiting older failures. The pilot enrolls exact current versions that previously failed patch generation
 or a completed independent re-review. Run `python3 tools/revision_pilot.py`
 on DGX for the read-only ten-version preview. Each selected version is checked
 against its pinned review and, when available, its fresh execution and re-review.
@@ -28,7 +28,7 @@ Enroll the resulting exact version IDs with
 requeue share a transaction and retain the prior candidate and review evidence.
 Use `python3 tools/revision_pilot.py --status` to observe the cohort.
 
-The enrolled versions use a local OpenCode editing agent in a read-only Docker
+All versions use a local OpenCode editing agent in a read-only Docker
 container (the cached node:22-bookworm image), with a writable directory containing
 only notebook cell source files. The agent reads reviewed findings and permitted
 primary evidence with locators. The shared DGX admission helper covers each
@@ -56,7 +56,7 @@ The new packet has a distinct cache and a separately accounted review request.
 
 ## Revise and validate
 
-1. For up to six selected actionable reviews, run `quality_review.py revise --commit COMMIT --public-id p-ID --before-review REVIEW.json --candidate PRIVATE_RUN/candidate.ipynb`. Run one at a time. It uses the installed DGX `spark-local/GLM-5.3-Flash` endpoint and existing Colab admission helper. The model can propose bounded cell edits, without receiving keys or running tools. It cannot replace the public notebook. Inspect the diff before any execution. If the fix requires new source assets or restructuring, use the same DGX Colab authoring workflow with the review findings and the repository's provider-download rules.
+1. For up to six selected actionable reviews, run `quality_review.py revise --commit COMMIT --public-id p-ID --before-review REVIEW.json --candidate PRIVATE_RUN/candidate.ipynb`. Run one at a time. It uses the installed DGX `spark-local/GLM-5.3-Flash` endpoint and existing Colab admission helper. The model uses isolated read and edit tools for cited cell files. It receives no credentials or shell access. It cannot replace the public notebook. Inspect the diff before any execution. If the fix requires new source assets or restructuring, use the same DGX Colab authoring workflow with the review findings and the repository's provider-download rules.
 2. Use the existing fresh Colab validation workflow, including its owned session names, compute requirements and log capture. Run the entire proposed notebook. Keep scientific code execution, downloads and model weights in Colab. Start only the runtimes required for the original supported paths; if T4 is unavailable, keep the current publication. Put the saved executed notebook, execution logs, paper API metadata and report into the existing publisher run-directory layout.
 3. Extract the exact saved PNG chosen for publication with `quality_review.py extract-preview EXECUTED.ipynb INDEX REVIEW.png`. Run the reviewer on the candidate with the same model and the original review, adding `--candidate EXECUTED.ipynb --candidate-preview REVIEW.png --before-review REVIEW.json`. The candidate must have the same bytes that the publisher will validate and ship.
 4. Prepare a fresh `codex/` release branch at current public origin/main, using a complete checkout for publication. Use the normal `publication.py publish` arguments with `--replace --before-review REVIEW.json --after-review PASSED.json --revision-summary "WHAT CHANGED" --archive-cleared`. Set archive clearance only after checking that the original notebook and preview are safe to keep publicly. This makes one local commit of the verified revision, its review records, the report links, and the first archived notebook and PNG. It does not push. Open a PR and check that the old notebook still matches the reviewed base before merging. Do not force-push or overwrite unrelated publications.
@@ -110,15 +110,16 @@ retain their existing daily sub-limit.
 
 One revision process consumes actionable reviews in severity order. It uses one
 of the existing Colab GLM admissions while editing or checking source. It never reserves idle
-GLM capacity or expands the common three-session limit. GLM proposes short exact
-source replacements in review-cited cells, not whole-cell rewrites. The worker
-accepts inclusive line ranges in explicitly listed editable cells or exact text
-anchors. It rejects truncated or ambiguous JSON, overlapping or stale edits, new URLs
-and new syntax errors in ordinary Python cells. It also checks Colab's unattended
-execution requirements while the proposal can still be corrected. The preflight
-also catches new unescaped braces or missing keyword arguments in literal Python
-format templates, including templates for embedded R scripts. It makes at most one targeted
-retry per patch round and releases admission between requests.
+GLM capacity or expands the common three-session limit. OpenCode runs a fresh isolated editing session
+for each group of findings that share target cells. Independent groups run
+in priority order. The editor reads the evidence and calls file tools. Python
+reconstructs the notebook, rejects edits outside the current targets and checks
+source, URLs, dependencies, syntax and unattended execution requirements.
+A rejected edit gets one clean retry with preflight feedback. There is no
+fallback to a JSON patch generator. Structured local requests remain for
+read-only screening, narrative checks, scope descriptions and source audits.
+Only Colab CLI executes the proposed notebook. The final decision still
+requires a separate review of its real outputs by Sol medium.
 
 ### Revision and scope checks
 
@@ -133,7 +134,7 @@ alone cannot block an edit. Ambiguous decisions proceed to normal validation.
 
 The worker makes up to three local edit rounds. A repeated identical set of
 unresolved findings stops further attempts. The isolated OpenCode editor handles
-the final round if reached. Description generation and source inspection are
+every round. Description generation and source inspection are
 separate local requests. Python checks the length, text safety, finding indexes
 and exact source quotations. Each successful stage is saved privately under
 `local-progress.json` next to the pending draft. Do not publish that file.
@@ -144,26 +145,23 @@ type after five minutes. No retries are added for ambiguous provider failures.
 Only a complete source check produces a draft for Colab. An unexecuted legacy
 draft with unresolved items returns to local repair first.
 
-If GLM reports an output token limit during a staged patch with multiple
-findings, the one retry uses only the highest-priority half of the current
-findings (rounded up), taking critical before high and high before normal. Earlier and deferred items remain open for the full
-source audit. The round limit, execution and independent review still apply.
+Each validated task is saved atomically in the private local progress file.
+Its cursor binds the round, source, expanded findings and task order. On
+a bounded local retry, the saved draft must pass preflight before the next
+task begins. A partially written file from an interrupted container is never
+accepted. A healthy server after an editor timeout allows the existing
+five-minute deferred retry without suspending other notebooks. A worker crash
+with an uncertain outcome still requires reconciliation.
 
-When a patch and its corrective retry are rejected, the next local round
-uses the isolated OpenCode cell editor. GLM uses low for Markdown-only targets and high for code or linked
-code and prose. Only corrective edits covering one finding on one or two
-cells use xhigh for code. The JSON patch path separates independent prose
-from code in priority order, keeping overlapping targets together. Repairs
-with a historical/current boundary and direct editor jobs stay together.
-The independent review supplies change, priority and acceptance conditions.
-Python checks patches and the full draft. Fresh Colab CLI execution remains required.
-JSON low uses 6,144 tokens and 360/395-second upstream/relay timeouts.
-Other JSON edits use 12,288 tokens and 720/755 seconds. The direct editor
-allows 12,288 output tokens per step. The
-20-step and 20-minute bounds remain in place. These settings do not change
-the independent reviewer. A result explicitly reporting no safe
-automatic edit stops immediately. Syntax feedback includes only the affected
-cell and edited line number. The existing 20-version pilot accepts an explicit
+Markdown tasks use low and code tasks use high. Only corrective code tasks
+with one finding on at most two cells can use xhigh. Each isolated attempt
+allows 16 steps, 15 minutes and 12,288 tokens per step. Automatic compaction
+and pruning are enabled within each session. Durable task progress is independent
+of conversation history. Logs include round, task, effort, attempt and observed
+session event counts. Never log prompts or cell contents. Read-only checks use
+low and 6,144 tokens. Admission is released between tasks.
+
+The existing 20-version pilot accepts an explicit
 version for an older syntax rejection on a repair only when the prior executed
 draft and review still match and the repair contains only a screening checkpoint.
 All source, execution and independent review checks still apply.
@@ -399,9 +397,7 @@ shorten saved text excerpts, keeping both ends and a clipping marker. The
 reviewer still receives all cell sources and the same image locators. When
 complete source cannot fit, the version needs operator attention.
 
-For both GLM patch generation and the OpenCode source editor, current_from is
-the zero-based index of the first finding for the current draft. Earlier
-findings remain available to prevent regressions. Cells that cannot be inspected
+For repairs, prioritize current findings and include every earlier condition in the full source audit. Cells that cannot be inspected
 are marked read_only. preserve_lines gives one-based inclusive ranges for shell
 commands and sensitive calls. These hints do not grant execution permission.
 Every draft still requires host preflight, a fresh Colab run, independent review
@@ -440,7 +436,7 @@ Selected single-finding recoveries go first within the repair queue. For newly r
 
 Evidence v5 bounds each detailed review image to 135,000 bytes before base64 transport. PNGs under the bound remain lossless. Larger images use an adaptive JPEG copy. The original run PNG, preview and artifact hashes remain unchanged. The optional check logs a sanitized failure category. Missing or ambiguous provider responses retain the existing reservation.
 
-Draft checks may name related cells in their correction. GLM can address up to five such targets together, while the source audit retains the original primary locator. If all independent conditions are locally covered after three rounds and only one changing advisory remains, allow one focused source patch with another complete audit. Repeated identical pending sets still stop. No additional paid advisory, Colab retry or automatic pass is granted.
+Draft checks may name related cells in their correction. GLM can address up to five such targets together, while the source audit retains the original primary locator. If all independent conditions are locally covered after three rounds and only one changing advisory remains, allow one focused native edit with another complete audit. Repeated identical pending sets still stop. No additional paid advisory, Colab retry or automatic pass is granted.
 
 The same Markdown ships after successful execution. Describe checks and point to output cells using wording that remains valid on either side of the run. Reject newly introduced English or Japanese statements that the current revision is pending execution. Keep unverified calibration, training and evidence limitations explicit. Never rewrite the executed notebook after validation.
 
