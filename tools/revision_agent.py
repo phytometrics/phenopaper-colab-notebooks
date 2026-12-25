@@ -17,8 +17,8 @@ IMAGE = "node:22-bookworm"
 MODEL = "spark-local/GLM-5.3-Flash"
 BASE_URL = "http://127.0.0.1:8020"
 TIMEOUT = 1200
-EDIT_EFFORT = "low"
-EDIT_OUTPUT = 6144
+EDIT_EFFORT = "high"
+EDIT_OUTPUT = review_model.GLM_EDIT_OUTPUT
 MAX_SOURCE_BYTES = 500_000
 MAX_CELL_BYTES = 25_000
 
@@ -37,7 +37,7 @@ def check_ready():
         raise review_model.RevisionConnectionRefused("Local GLM is not ready for agent start")
 
 
-def configuration():
+def configuration(effort=EDIT_EFFORT):
     permissions = {
         "*": "deny", "external_directory": "deny",
         # The container mounts /work read-only except for cells/. OpenCode
@@ -56,15 +56,15 @@ def configuration():
             "models": {MODEL.split("/")[1]: {
                 "name": "GLM-5.3 Flash", "tool_call": True, "reasoning": True,
                 "limit": {"context": 131072, "output": EDIT_OUTPUT},
-                "options": {"reasoningEffort": EDIT_EFFORT},
-                "variants": {EDIT_EFFORT: {"reasoningEffort": EDIT_EFFORT}},
+                "options": {"reasoningEffort": effort},
+                "variants": {effort: {"reasoningEffort": effort}},
             }},
         }},
         "agent": {"revision": {"mode": "primary", "steps": 20, "permission": permissions}},
     }
 
 
-def run_agent(root, opencode, prompt):
+def run_agent(root, opencode, prompt, effort):
     """Expose only source files to the agent and give it no shell or host credentials."""
     check_ready()
     name = "phenopaper-revision-" + uuid.uuid4().hex
@@ -88,7 +88,7 @@ def run_agent(root, opencode, prompt):
         command.extend(["--env", f"{key}={value}"])
     command.extend([IMAGE, "run", "--pure", "--dir", "/work", "--format", "json",
                     "--title", "PhenoPaper source revision", "--agent", "revision",
-                    "--model", MODEL, "--variant", EDIT_EFFORT, prompt])
+                    "--model", MODEL, "--variant", effort, prompt])
     try:
         result = subprocess.run(command, capture_output=True, timeout=TIMEOUT, check=False)
     except subprocess.TimeoutExpired:
@@ -144,7 +144,7 @@ def read_edits(directory, sources):
 
 
 def revise(notebook, findings, paper_evidence, opencode, *, apply, check, credential_pattern,
-           notice=lambda _: None, run=run_agent, current_from=0):
+           notice=lambda _: None, run=run_agent, current_from=0, effort=EDIT_EFFORT):
     """Rebuild the notebook from edited text, then require the existing independent preflight."""
     doc = json.loads(notebook)
     sources = {i: "".join(cell["source"]) for i, cell in enumerate(doc["cells"])
@@ -168,7 +168,6 @@ def revise(notebook, findings, paper_evidence, opencode, *, apply, check, creden
         for index, source in sources.items():
             (cells / f"cell-{index:04d}.txt").write_bytes(source.encode())
         (root / "findings.json").write_text(instructions, encoding="utf-8")
-        (root / "opencode.json").write_text(json.dumps(configuration()), encoding="utf-8")
         # A separate read per cell can consume the entire 20-step tool budget.
         # Snapshot only complete current targets. Never use this snapshot on retry.
         bundle = []
@@ -207,7 +206,10 @@ source edits are complete. A separate host process validates the entire notebook
                 hint = (" Read targets.txt for a partial, read-only snapshot of cited cells. "
                         "Read individual files for missing context. Edit only cells/*.txt."
                         if bundle and attempt == 1 else " Read current files directly in cells/.")
-                run(root, opencode, prompt + hint)
+                if attempt > 1:
+                    effort = "xhigh"
+                (root / "opencode.json").write_text(json.dumps(configuration(effort)), encoding="utf-8")
+                run(root, opencode, prompt + hint, effort)
                 edits = read_edits(cells, sources)
                 candidate = apply(notebook, {"edits": edits})
                 check(candidate)

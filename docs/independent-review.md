@@ -151,7 +151,10 @@ source audit. The round limit, execution and independent review still apply.
 
 When a patch and its corrective retry are rejected, the next local round
 uses the isolated OpenCode cell editor. For local GLM tool calls the editor
-requests low reasoning effort and declares 6,144 output tokens per step. The
+and JSON patch path request high on the first edit and xhigh on corrective
+retries, later rounds and repairs. Both allow 12,288 output tokens per edit
+step. JSON edits have a 720-second upstream timeout and 755-second relay
+timeout. Local screening and source checks retain low and 6,144 tokens. The
 20-step and 20-minute bounds remain in place. These settings do not change
 the independent reviewer. A result explicitly reporting no safe
 automatic edit stops immediately. Syntax feedback includes only the affected
