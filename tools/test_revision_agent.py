@@ -14,8 +14,8 @@ class AgentRevisionTest(unittest.TestCase):
         config = agent.configuration()
         provider, model = agent.MODEL.split("/")
         options = config["provider"][provider]["models"][model]
-        self.assertEqual(options["limit"]["output"], 6144)
-        self.assertEqual(options["options"]["reasoningEffort"], "low")
+        self.assertEqual(options["limit"]["output"], 12288)
+        self.assertEqual(options["options"]["reasoningEffort"], "high")
         self.assertEqual(options["variants"][agent.EDIT_EFFORT],options["options"])
         self.assertTrue(options["tool_call"])
         self.assertEqual(config["permission"]["*"],"deny")
@@ -30,7 +30,7 @@ class AgentRevisionTest(unittest.TestCase):
     def test_agent_edits_files_and_reuses_notebook_validation(self):
         calls = []
 
-        def edit(root, opencode, prompt):
+        def edit(root, opencode, prompt, effort):
             calls.append(prompt)
             (root/"cells"/"cell-0001.txt").write_text("print(2 + 2)")
 
@@ -46,8 +46,10 @@ class AgentRevisionTest(unittest.TestCase):
     def test_preflight_feedback_is_given_to_next_edit(self):
         calls = []
 
-        def edit(root, opencode, prompt):
+        def edit(root, opencode, prompt, effort):
             calls.append(prompt)
+            self.assertEqual(effort, "high" if len(calls) == 1 else "xhigh")
+            self.assertEqual(json.loads((root/"opencode.json").read_text()), agent.configuration(effort))
             self.assertEqual((root/"targets.txt").exists(), len(calls) == 1)
             (root/"cells"/"cell-0001.txt").write_text("print(2)" if len(calls)==1 else "print(3)")
 
@@ -80,7 +82,7 @@ class AgentRevisionTest(unittest.TestCase):
         data = json.dumps(doc).encode()
         findings = [{"cells": [1]}, {"cells": [0, 2]}]
 
-        def edit(root, opencode, prompt):
+        def edit(root, opencode, prompt, effort):
             packet = json.loads((root/"findings.json").read_text())
             self.assertEqual(packet["current_from"], 1)
             snapshot = (root/"targets.txt").read_text()

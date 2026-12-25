@@ -822,14 +822,24 @@ def revise(args, original):
             raise ValueError("Stopped before starting GLM authoring")
         return model_slot("colab", **({"stop_event": stop} if supports_stop else {}))
 
-    def generate(prompt):
+    escalated = bool(latest or getattr(args, "working", None))
+
+    def next_effort():
+        nonlocal escalated
+        effort = "xhigh" if escalated else "high"
+        escalated = True
+        print(f"GLM revision edit effort={effort}", flush=True)
+        return effort
+
+    def generate(prompt, effort="low"):
         if len(prompt.encode()) > MAX_PROMPT or CREDENTIAL.search(prompt):
             raise ValueError("Revision packet exceeds safe input limits")
         with slot():
             if stop is not None and stop.is_set():
                 raise ValueError("Stopped before starting GLM authoring")
-            return review_model.opencode(args.opencode, GLM_MODEL, lambda: review_model.complete_glm(GLM_MODEL, prompt),
-                                         timeout=review_model.GLM_OPENCODE_TIMEOUT, output_limit=review_model.GLM_MAX_OUTPUT,
+            return review_model.opencode(args.opencode, GLM_MODEL, lambda: review_model.complete_glm(GLM_MODEL, prompt, effort),
+                                         timeout=review_model.GLM_OPENCODE_TIMEOUT if effort == "low" else 755,
+                                         output_limit=review_model.GLM_MAX_OUTPUT if effort == "low" else review_model.GLM_EDIT_OUTPUT,
                                          revision=True)
 
     paper = getattr(args, "paper_evidence", None)
@@ -844,11 +854,11 @@ def revise(args, original):
                     raise ValueError("Stopped before starting GLM authoring")
                 return revision_agent.revise(
                     source, selected, paper, args.opencode, apply=apply_edits, check=check,
-                    current_from=start, credential_pattern=CREDENTIAL,
+                    current_from=start, credential_pattern=CREDENTIAL, effort=next_effort(),
                     notice=lambda reason: print(f"Agent revision retry: {reason}", flush=True))
         cells = evidence(source)[0]
         packet = revision_prompt(cells, selected, paper, current_from=start)
-        return propose_revision(source, selected, packet, generate, current_from=start,
+        return propose_revision(source, selected, packet, lambda text: generate(text, next_effort()), current_from=start,
             focused_prompt=(lambda subset: revision_prompt(cells, subset, paper))
                            if hasattr(args, "published_scope") else None,
             notice=lambda reason: print(f"GLM patch retry: {reason}", file=sys.stderr, flush=True),
@@ -856,6 +866,7 @@ def revise(args, original):
 
     if hasattr(args, "published_scope"):
         progress = stages.Progress(args.candidate, original, working, args.published_scope, findings, paper)
+        escalated = escalated or "doc" in progress.data or bool(progress.data.get("history"))
         if progress.data.get("screened") and "doc" not in progress.data:
             stages.mandatory_input(latest or findings, paper)
         if not progress.data.get("screened"):

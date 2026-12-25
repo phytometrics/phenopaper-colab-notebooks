@@ -20,6 +20,7 @@ CONSOLE = "https://opencode.ai/inference/openai/v1/responses"
 GLM = "http://127.0.0.1:8020/v1/chat/completions"
 MAX_OUTPUT = 4096
 GLM_MAX_OUTPUT = 6144
+GLM_EDIT_OUTPUT = 12288
 GLM_HTTP_TIMEOUT = 360
 GLM_OPENCODE_TIMEOUT = 395
 CONSOLE_OPENCODE_TIMEOUT = 300
@@ -197,11 +198,11 @@ def complete_console(model, prompt, images, key, *, budget, max_output=MAX_OUTPU
     return text
 
 
-def complete_glm(model, prompt):
+def complete_glm(model, prompt, effort="low"):
     body = {"model": model, "messages": [{"role": "user", "content": prompt}], "stream": False,
-            "max_tokens": GLM_MAX_OUTPUT, "reasoning_effort": "low", "response_format": {"type": "json_object"}}
+            "max_tokens": GLM_MAX_OUTPUT if effort == "low" else GLM_EDIT_OUTPUT, "reasoning_effort": effort, "response_format": {"type": "json_object"}}
     try:
-        result = upstream(GLM, body, "local", timeout=GLM_HTTP_TIMEOUT)
+        result = upstream(GLM, body, "local", timeout=GLM_HTTP_TIMEOUT if effort == "low" else 720)
     except (OSError, ValueError) as exc:
         reason = exc.reason if isinstance(exc, error.URLError) else exc
         if isinstance(reason, ConnectionRefusedError):
