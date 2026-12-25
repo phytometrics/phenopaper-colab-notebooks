@@ -157,7 +157,7 @@ class AuditTest(unittest.TestCase):
         exact={**ISSUE,"change":"x"*450}
         long={**ISSUE,"change":"x"*504}
         second={**ISSUE,"acceptance":"y"*552}
-        checks=audit.parse({"issues":[long,exact,second]},CELLS)
+        checks=audit.parse({"issues":[long,exact,{**second,"quote":"old draft excerpt"}]},CELLS)
         self.assertEqual([c["change"] for c in checks],["x"*450])
         self.assertEqual(audit.parse({"issues":[]},CELLS),[])
         with self.assertRaisesRegex(ValueError,"exceed"):

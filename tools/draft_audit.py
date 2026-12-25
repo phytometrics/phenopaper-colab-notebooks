@@ -56,11 +56,6 @@ def parse(result,cells):
     for issue in issues:
         if not isinstance(issue,dict) or set(issue)!={"cell","axis","quote","change","acceptance"}:
             raise ValueError("Invalid draft issue")
-        i,axis,quote=issue["cell"],issue["axis"],issue["quote"]
-        if (type(i) is not int or not 0<=i<len(cells) or cells[i]["type"] not in ("code","markdown")
-                or not isinstance(axis,str) or axis not in records.AXES or not isinstance(quote,str)
-                or not 6<=len(quote.strip())<=len(quote)<=160 or quote not in cells[i]["source"]):
-            raise ValueError("Draft issue has no exact source")
         fields=[issue["change"],issue["acceptance"]]
         if any(not isinstance(s,str) or not 8<=len(s.strip())
                or re.search(r"://|www\.|[\x00-\x1f]",s,re.I) for s in fields):
@@ -68,6 +63,11 @@ def parse(result,cells):
         if any(len(s)>450 for s in fields):
             # Truncation can reverse the meaning of a condition. Keep only complete siblings.
             continue
+        i,axis,quote=issue["cell"],issue["axis"],issue["quote"]
+        if (type(i) is not int or not 0<=i<len(cells) or cells[i]["type"] not in ("code","markdown")
+                or not isinstance(axis,str) or axis not in records.AXES or not isinstance(quote,str)
+                or not 6<=len(quote.strip())<=len(quote)<=160 or quote not in cells[i]["source"]):
+            raise ValueError("Draft issue has no exact source")
         output.append(dict(axis=axis,priority="high",cells=[i],evidence=quote,
                            change=fields[0],acceptance=fields[1],draft_check=True))
     if issues and not output:
