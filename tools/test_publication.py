@@ -127,6 +127,7 @@ class PublicationTests(unittest.TestCase):
 
     def test_large_catalog_is_split_by_utf8_bytes(self):
         entry = dict(publication.load_manifest()["notebooks"][0])
+        entry.pop("review", None)  # The generated IDs do not own the source review.
         entries = [dict(entry, public_id=f"p-{i:032x}", demonstration="あ" * 4000) for i in range(100)]
         pages = publication.render_catalog({"notebooks": entries})
         self.assertGreater(len(pages), 2)

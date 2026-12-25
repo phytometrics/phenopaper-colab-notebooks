@@ -419,3 +419,13 @@ before publication. Leave both the decision and dossier on DGX.
 ### Cross-cell narrative check
 
 After feasibility screening, OpenCode GLM scans English and Japanese Markdown against the code and available paper evidence once per new draft input. Up to two additional exact quotations can trigger private checks for unsupported comparisons, method equivalence or coordinate claims. Each check requires a source locator in that same Markdown cell. The private checkpoint retains these checks across retries. Existing in-progress edits resume unchanged. Missing or malformed optional suggestions confer no approval. The original findings, fresh Colab run and independent re-review remain mandatory.
+
+### Independent draft feedback and image evidence v4
+
+Enable the revision service's optional `--draft-audit` to request one private OpenCode Sol critique of GLM's first available draft before the final edit round. This sends the bounded proposed notebook source, permitted primary evidence, findings and selected **previous** public or validated Colab outputs to the review provider. No proposed output is treated as observed. The critic can return up to three cell- and quotation-grounded corrections. They return to GLM for editing and rechecking alongside all independent findings. No advice can grant a pass. Missing advice leaves the standard gates in place.
+
+Only the live review service's daily, monthly and backfill caps apply. Advisory calls use the same ledger, reserve once per version and depth, and additionally stop at one third of the daily or one quarter of the monthly limit, retaining at least USD 0.30 headroom. Unsettled reservations remain charged. The private local-progress record carries the critique status. Formal re-review still requires a new full Colab run, checks the entire declared scope and receives up to four images at up to 1280 pixels on a side under a distinct evidence cache. Earlier first-review receipts are unchanged.
+
+Preview single outstanding noncritical rejections with `python3 tools/recover_single_finding.py`. After checking the displayed versions, `--enqueue VERSION ...` can return up to ten to the normal repair queue once if the prior successful run, review and remaining repair allowance are verified. It never overwrites an edit, extends the two-repair limit or enqueues a paid request directly.
+
+Selected single-finding recoveries go first within the repair queue. For newly reviewed notebooks, preserve pilot and critical priority and prefer fresh versions, then one-finding edits within those groups. The feasibility screen still runs first.

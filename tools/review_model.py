@@ -107,7 +107,7 @@ def settle_reservations(ledger, rows):
 
 def reserve_amount(prompt, image_count, input_price, output_price):
     # UTF-8 byte count bounds text tokens. Images are resized to at most
-    # 512x512 and budgeted at 4096 tokens each, comfortably above current
+    # 1280x1280 and budgeted at 4096 tokens each, comfortably above current
     # supported OpenAI vision tiling/patch charges. Prices are USD/M tokens.
     units = (Decimal(len(prompt.encode()) + 256 + 4096 * image_count) * input_price
              + Decimal(MAX_OUTPUT) * output_price)

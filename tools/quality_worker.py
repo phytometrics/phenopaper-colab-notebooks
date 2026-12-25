@@ -22,6 +22,7 @@ from types import SimpleNamespace
 from urllib.parse import urlsplit
 import uuid
 
+import draft_audit
 import colab_validation as validation
 import quality_review as quality
 import review_records as records
@@ -206,7 +207,7 @@ def utc_periods(now):
     return int(day.timestamp()), int(month.timestamp())
 
 
-def reserve(db, row, amount, cap, month_cap, backfill_cap, now):
+def reserve(db, row, amount, cap, month_cap, backfill_cap, now, *, audit_key=None):
     day, month = utc_periods(now)
     with db:
         db.execute("BEGIN IMMEDIATE")
@@ -221,8 +222,24 @@ def reserve(db, row, amount, cap, month_cap, backfill_cap, now):
             raise ValueError("review-budget:all:" + str(day+86400))
         if not row["fresh"] and backfill+amount > backfill_cap:
             raise ValueError("review-budget:backfill:" + str(day+86400))
+        if audit_key:
+            if db.execute("SELECT 1 FROM meta WHERE key=?", (audit_key,)).fetchone():
+                raise ValueError("Draft check previously reserved")
+            hold = db.execute("SELECT value FROM meta WHERE key='review-hold-until'").fetchone()
+            if hold and int(hold[0])>now:
+                raise ValueError("Review hold active")
+            # Preserve room for formal reviews. The advisory uses the SAME ledger.
+            spent, today = db.execute("""SELECT coalesce(sum(micros),0),
+                coalesce(sum(case when at>=? then micros end),0) FROM reservations
+                WHERE at>=? AND id IN (SELECT CAST(value AS INTEGER) FROM meta
+                WHERE key LIKE 'draft-audit:%')""",(day,month)).fetchone()
+            if (spent+amount>month_cap//4 or today+amount>cap//3
+                    or total+amount+300000>month_cap or daily+amount+300000>cap):
+                raise ValueError("Draft audit allocation exhausted")
         inserted = db.execute("INSERT INTO reservations(at,version,backfill,micros) VALUES(?,?,?,?)",
                               (now,row["id"],1-row["fresh"],amount))
+        if audit_key:
+            db.execute("INSERT INTO meta VALUES(?,?)",(audit_key,str(inserted.lastrowid)))
         if "review_turn" in row.keys():
             next_turn = (row["review_turn"] + 1) % len(REVIEW_TURNS)
             db.execute("INSERT OR REPLACE INTO meta VALUES('next-review-turn',?)", (str(next_turn),))
@@ -307,7 +324,8 @@ def claim(db, role, now, *, queue_commit=None):
         if role == "revision":
             row = db.execute("""SELECT * FROM versions WHERE active=1 AND review='revise'
                 AND revision='repair_queued' AND defer_until<=?
-                ORDER BY EXISTS(SELECT 1 FROM meta WHERE key='agent-revision:'||versions.id) DESC,
+                ORDER BY EXISTS(SELECT 1 FROM meta WHERE key='single-finding:'||versions.id) DESC,
+                EXISTS(SELECT 1 FROM meta WHERE key='agent-revision:'||versions.id) DESC,
                 revision_rank DESC,fresh DESC,seen DESC,pid LIMIT 1""",
                 (now,)).fetchone()
             if row:
@@ -326,7 +344,9 @@ def claim(db, role, now, *, queue_commit=None):
         row = db.execute("""SELECT * FROM versions WHERE active=1 AND revision='queued'
             AND review='revise' AND record IS NOT NULL AND defer_until<=?
             ORDER BY EXISTS(SELECT 1 FROM meta WHERE key='agent-revision:'||versions.id) DESC,
-            revision_rank DESC,fresh DESC,validation_date DESC,seen DESC,pid LIMIT 1""", (now,)).fetchone()
+            (revision_rank>=30) DESC, fresh DESC,
+            EXISTS(SELECT 1 FROM meta WHERE key='focused-edit:'||versions.id) DESC,
+            revision_rank DESC,validation_date DESC,seen DESC,pid LIMIT 1""", (now,)).fetchone()
         if row:
             db.execute("UPDATE versions SET revision='running',message=NULL WHERE id=?",(row["id"],))
         return row
@@ -802,7 +822,7 @@ def publication_evidence(root, row, entry, original):
 def rereview_cache(folder, paper, scope=None):
     # A new output-evidence packet needs a distinct cache even when the
     # executed candidate and paper evidence remain the same.
-    inputs = {"paper":paper,"output_evidence":3}
+    inputs = {"paper":paper,"output_evidence":4}
     if scope is not None:
         inputs["scope_proposal"] = scope
     identity = json.dumps(inputs,sort_keys=True)
@@ -881,6 +901,49 @@ def legacy_focus(report, metadata, count):
     return sorted(ids)
 
 
+def draft_critic(root,row,args,target,entry,prior_notebook,prior_preview):
+    if not getattr(args,"draft_audit",False):
+        return None
+    generation=(entry.get("generation") or {}).get("model") or ""
+    if re.search("gpt|openai",generation,re.I):
+        return None
+    def critique(cells,scope,findings,paper):
+        if STOP.is_set():
+            raise ValueError("Stopped before starting GLM authoring")
+        try:
+            cited={i for f in findings for i in f["cells"]}
+            groups=[f["cells"] for f in findings if f["axis"] in ("images","visualization")]
+            previous,images,labels=quality.evidence(prior_notebook,prior_preview,True,
+                priority=cited,image_groups=groups,extra_text=2400,detail=True)
+            excerpts=[dict(cell=c["cell"],outputs=c["outputs"]) for c in previous
+                      if c["cell"] in cited and c["outputs"]]
+            prompt=draft_audit.prompt(cells,scope,findings,paper,excerpts,labels)
+            if len(prompt.encode())>quality.MAX_PROMPT:
+                prompt=draft_audit.prompt(cells,scope,findings,paper,[],labels)
+            if len(prompt.encode())>quality.MAX_PROMPT or quality.CREDENTIAL.search(prompt):
+                return {"status":"input_limit","checks":[]}
+            def take(amount):
+                limits=draft_audit.live_limits()
+                other=connect(root)
+                try:
+                    key="draft-audit:"+row["id"]+":"+str(len(target.relative_to(root).parts))
+                    return reserve(other,row,amount,*limits,int(time.time()),audit_key=key)
+                finally:
+                    other.close()
+            request=SimpleNamespace(output_root=target.parent/"private-draft-audit",
+                model=quality.CONSOLE_MODEL,opencode=args.opencode,durable_provider_response=True,
+                input_usd=Decimal(2),output_usd=Decimal(10),reserve_call=take,settle_call=settle_for(root))
+            result=quality.review_response(request,{"version":row["id"],"model":request.model},prompt,images)
+            if quality.CREDENTIAL.search(json.dumps(result,ensure_ascii=False)):
+                raise ValueError("Unsafe draft advice")
+            checks=draft_audit.parse(result,cells)
+            return {"status":"checked","checks":checks,"prior_images":len(images)}
+        except (ValueError,OSError,subprocess.SubprocessError,sqlite3.Error) as exc:
+            # Optional advice cannot confer a pass, skip execution or trigger a second charge.
+            return {"status":"unavailable","reason":type(exc).__name__,"checks":[]}
+    return critique
+
+
 def repair_one(db,root,row,args):
     target = candidate_path(root,row)
     if not repair_available(db,root,row,target.parent):
@@ -918,6 +981,10 @@ def repair_one(db,root,row,args):
             "acceptance":"A new full run produces its required outputs with no exceptions or use of old runtime state."}]
     output = target.parent/"repair"/"draft.ipynb"
     previous = release.load(target.parent/"revision.json")
+    prior,preview=original,old_preview
+    if report.get("status")=="validation_passed" and not report.get("preflight_only"):
+        _,_,_,_,prior,_,preview,_=release.gather(target.parent,row["pid"],entry,original,
+                                                old_preview,before,before["source_commit"])
     focus = None
     if not additional and target.parent.name != "repair":
         focus = legacy_focus(report,previous,len(before["result"]["findings"]))
@@ -929,6 +996,7 @@ def repair_one(db,root,row,args):
         raise ValueError("Stopped before starting GLM authoring")
     result = quality.revise(SimpleNamespace(public_id=row["pid"],commit=before["source_commit"],before_review=before_path,
         candidate=output,opencode=args.opencode,stop=STOP,working=working,repair_findings=additional,
+        draft_critic=draft_critic(root,row,args,output,entry,prior,preview),
         published_scope=previous.get("scope_proposal",entry["demonstration"]),initial_active=focus,
         paper_evidence=publication_evidence(root,row,entry,original),agent_revision=agent_selected(db,row),
         check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
@@ -946,6 +1014,8 @@ def finish_review(db, row, path, review):
                 + (2 if f["axis"] in {"execution","training"} else 0)
                 for f in review["result"].get("findings",[])),default=0)
     with db:
+        if decision=="revise" and len(review["result"].get("findings",[]))==1:
+            db.execute("INSERT OR REPLACE INTO meta VALUES(?,?)",("focused-edit:"+row["id"],"1"))
         db.execute("""UPDATE versions SET review=?, record=?, revision_rank=?,
                    revision=CASE WHEN ?='revise' AND revision='none' THEN 'queued' ELSE revision END,
                    message=NULL WHERE id=?""",(decision,str(path),rank,decision,row["id"]))
@@ -978,9 +1048,10 @@ def review_one(db, root, row, args):
 def revise_one(db, root, row, args):
     review = json.loads(Path(row["record"]).read_bytes())
     commit = review["source_commit"]
-    entry, original, _ = quality.source(commit,row["pid"])
+    entry, original, original_preview = quality.source(commit,row["pid"])
     target = candidate_path(root,row)
     metadata = quality.revise(SimpleNamespace(public_id=row["pid"],commit=commit,before_review=Path(row["record"]),
+        draft_critic=draft_critic(root,row,args,target,entry,original,original_preview),
         candidate=target,opencode=args.opencode,stop=STOP,paper_evidence=publication_evidence(root,row,entry,original),
         agent_revision=agent_selected(db,row),published_scope=entry["demonstration"],
         check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
@@ -1032,6 +1103,7 @@ def main():
     parser.add_argument("role", choices=("review","revision","validation","status"))
     parser.add_argument("--state",type=Path,default=DEFAULT_STATE)
     parser.add_argument("--opencode",type=Path,default=Path.home()/".opencode/bin/opencode")
+    parser.add_argument("--draft-audit",action="store_true")
     parser.add_argument("--day",type=int,default=1_000_000,help="Review daily limit, millionths of a US dollar")
     parser.add_argument("--month",type=int,default=15_000_000)
     parser.add_argument("--backfill",type=int,default=350_000)

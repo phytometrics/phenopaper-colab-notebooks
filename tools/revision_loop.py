@@ -40,7 +40,7 @@ def audit(result, cells, findings):
             continue
         if type(cell) is not int or not -1 <= cell < len(cells):
             raise ValueError("Invalid source locator")
-        if findings[i].get("axis") == "local_narrative" and cell not in findings[i]["cells"]:
+        if (findings[i].get("axis") == "local_narrative" or findings[i].get("draft_check")) and cell not in findings[i]["cells"]:
             pending.append(i)
             continue
         text = scope if cell == -1 else cells[cell]["source"]
