@@ -119,3 +119,15 @@ class AuditTest(unittest.TestCase):
                 with self.assertRaisesRegex(q.review_model.RevisionOutputError,"after 3 rounds"):
                     run()
                 self.assertEqual(edit.call_count,3)
+
+    def test_stale_run_claims(self):
+        def doc(s):
+            return dict(cells=[dict(cell_type="markdown",source=[s])])
+        for text in ("The checks are **pending re-execution**.", "This revision has not yet been run.",
+                     "本改訂（図のみ）は再実行前で未検証です。"):
+            with self.assertRaisesRegex(q.review_model.RevisionOutputError,"Cell 0"):
+                q.stages.reject_new_pending(doc(""),doc(text))
+            q.stages.reject_new_pending(doc(text),doc(text))
+        for valid in ("This notebook checks the CSVs in cell 17.", "The full training has not yet been run.",
+                      "この版では表の一致を検証します。", "Calibration remains unverified."):
+            q.stages.reject_new_pending(doc(""),doc(valid))

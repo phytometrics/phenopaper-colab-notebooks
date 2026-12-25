@@ -232,3 +232,23 @@ Use zero-based markdown cell indexes. kind must be comparison, geometry or metho
         if check not in checks:
             checks.append(check)
     return checks
+
+
+STALE_RUN = re.compile(
+    r"\bpending (?:re[- ]?)?execution\b|"
+    r"\b(?:this|the (?:current|new|revised)) (?:revision|draft|notebook|version)\b"
+    r"[^.\n]{0,70}\b(?:not (?:yet )?(?:been )?(?:executed|run|rerun)|awaits (?:a )?(?:fresh )?run)\b|"
+    r"(?:本改訂|この改訂|本修正版|本版|この版|本ノートブック)[^。\n]{0,60}(?:再実行前|未実行|実行待ち|まだ実行していません)",
+    re.I)
+
+
+def reject_new_pending(original,candidate):
+    for index,(before,after) in enumerate(zip(original["cells"],candidate["cells"])):
+        if after["cell_type"]!="markdown":
+            continue
+        old="".join(before["source"])
+        new="".join(after["source"])
+        if any(match.group() not in old for match in STALE_RUN.finditer(new)):
+            raise model.RevisionOutputError(
+                f"Cell {index} introduces a stale execution status. Describe what the code checks "
+                "in both languages. Cite the output cell. Do not say pending or claim a future success.")
