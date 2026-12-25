@@ -832,7 +832,7 @@ def native_round(source, selected, turn, progress, check, run):
     key = records.digest(json.dumps([turn, records.digest(source), tasks, groups], sort_keys=True).encode())
     saved = progress.data.get("native") if progress else None
     cursor = 0
-    meta = dict(attempts=0, edited_cells=[], unresolved_findings=[], patch_protocol=3)
+    meta = dict(editor="opencode-native-v1", attempts=0, edited_cells=[], unresolved_findings=[], patch_protocol=3)
     if saved:
         if saved["key"] != key or not 0 < saved["cursor"] <= len(groups):
             raise ValueError("Native edit checkpoint does not match this round")
@@ -862,6 +862,7 @@ def native_round(source, selected, turn, progress, check, run):
         meta["unresolved_findings"].sort()
         if progress:
             progress.save(native=dict(key=key, cursor=index+1, doc=doc, meta=meta))
+            print(f"Native task checkpoint={index+1}/{len(groups)}", flush=True)
     return doc, meta
 
 
