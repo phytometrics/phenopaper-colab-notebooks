@@ -520,7 +520,7 @@ class IndependentQualityTest(unittest.TestCase):
                          {"type": "output_text", "text": '{"image":true}'}
                      ]}]}
             with patch.object(model, "upstream", return_value=reply) as upstream:
-                text = model.complete_console(VERSION, "inspect", ["data:image/png;base64,fixture"], key,
+                text = model.complete_console(VERSION, "inspect and return JSON", ["data:image/png;base64,fixture"], key,
                                               budget=(Path(folder)/"budget", Decimal(4), Decimal(15)))
             self.assertEqual(json.loads(text), {"image": True})
             url, body, key = upstream.call_args.args
