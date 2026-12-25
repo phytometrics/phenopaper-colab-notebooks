@@ -92,3 +92,30 @@ class AuditTest(unittest.TestCase):
         Image.open(io.BytesIO(base64.b64decode(encoded.split(",")[1]))).verify()
         self.assertEqual(audit.failure_category(ValueError("OpenCode review did not complete: Model gateway HTTP 413")),"http_413")
         self.assertEqual(audit.failure_category(ValueError("raw data")),"ValueError")
+
+    def test_explicit_related_cells(self):
+        doc={"cells":[{"cell_type":k} for k in ("markdown","raw","code","markdown","code")]}
+        item={"cells":[3],"draft_check":True,
+              "change":"Fix cells 0 and 3, then cell 2. Ignore cells 1, 3 and 79. Use 4 units."}
+        linked=q.revision_loop.linked_edits([item],doc)
+        self.assertEqual(linked[0]["cells"],[3,0,2])
+        self.assertEqual(item["cells"],[3])
+        self.assertEqual(q.revision_loop.linked_edits([{**item,"draft_check":False}],doc)[0]["cells"],[3])
+
+    def test_only_one_final_local_issue_can_receive_targeted_patch(self):
+        for advisory in (True,False):
+            item={"draft_check":advisory,"cells":[0]}
+            work=Mock(data={})
+            work.save=lambda **values:work.data.update(values)
+            meta=dict(unresolved_findings=[],edited_cells=[0],patch_protocol=2)
+            edit=Mock(return_value=({"cells":[]},meta))
+            check=Mock(side_effect=[("scope",f,[]) for f in ([0,1],[0],[1],[])])
+            run=lambda:q.revision_loop.iterate(b"{}",[{},item],"scope",edit,check,progress=work)
+            if advisory:
+                run()
+                self.assertEqual(edit.call_count,4)
+                self.assertEqual(edit.call_args.args[1:],([item],False))
+            else:
+                with self.assertRaisesRegex(q.review_model.RevisionOutputError,"after 3 rounds"):
+                    run()
+                self.assertEqual(edit.call_count,3)

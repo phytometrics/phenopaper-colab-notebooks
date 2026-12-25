@@ -635,7 +635,10 @@ Address findings starting at current_from first. Earlier findings concern an old
 their fixes and do not redo completed work. For draft_check issues, correct the cited
 draft, not the prior outputs. Make plots readable at 512px width: few panels, concise labels,
 explicit units, legible legend, comparable scales unless disclosed. Compute counts from data.
-Use a new caption only if the requested change concerns wording. Never edit read_only cells or preserve_lines ranges
+Update linked cells together. For narrative about past execution, replace stale success
+claims in BOTH languages with time-independent descriptions of what the cells check.
+Do not say a future run succeeded or leave a permanent "not yet run" statement after execution.
+When an earlier quote is already gone, locate the remaining contradiction, not the old wording. Never edit read_only cells or preserve_lines ranges
 (one-based inclusive pairs). Avoid new imports. Use only the zero-based cell indexes in editable_cells. Keep explanatory markdown before code.
 Preserve existing dependency installation, shell commands, download and authentication calls, and dynamic
 code execution. Leave findings that require changes to those operations unresolved.
@@ -834,6 +837,7 @@ def revise(args, original):
 
     def edit(source, selected, direct):
         start = current_from if selected == findings else 0
+        selected = revision_loop.linked_edits(selected, json.loads(source))
         if direct:
             with slot():
                 if stop is not None and stop.is_set():

@@ -63,7 +63,7 @@ def iterate(working, findings, scope, edit, inspect, *, first_agent=False, progr
     history = list(state.get("history", []))
     changed = set(state.get("changed", []))
     scope = state.get("prior_scope", scope)
-    for turn in range(state.get("turn", 0), 3):
+    for turn in range(state.get("turn", 0), 4):
         # A rejected patch already consumed the corrective retry. Switch
         # interfaces once instead of asking for the same patch again.
         fallback = bool(history and history[-1].get("patch_rejected"))
@@ -74,7 +74,7 @@ def iterate(working, findings, scope, edit, inspect, *, first_agent=False, progr
             try:
                 doc, meta = edit(working, [findings[i] for i in active], direct)
             except model.RevisionOutputError as exc:
-                if turn == 2 or (history and "edit_error" in history[-1]):
+                if turn >= 2 or (history and "edit_error" in history[-1]):
                     raise
                 if "no safe automatic edit" in str(exc):
                     raise
@@ -93,5 +93,27 @@ def iterate(working, findings, scope, edit, inspect, *, first_agent=False, progr
         if (len(history) >= 2 and history[-2].get("pending") == active
                 and progress is not None):
             raise model.RevisionOutputError(f"No local progress on findings {active}; stop before Colab")
+        if turn == 2 and (not progress or len(active) != 1 or not (
+                findings[active[0]].get("draft_check") or findings[active[0]].get("axis") == "local_narrative")):
+            break
         working = json.dumps(doc, ensure_ascii=False).encode()
-    raise model.RevisionOutputError(f"Local revision incomplete after 3 rounds; pending findings {active}")
+    raise model.RevisionOutputError(f"Local revision incomplete after {turn+1} rounds; pending findings {active}")
+
+
+def linked_edits(findings, doc):
+    """Expand only explicit cross-references in an advisory, never a new code permission."""
+    result = []
+    for item in findings:
+        if not item.get("draft_check"):
+            result.append(item)
+            continue
+        cited = list(item["cells"])
+        for group in re.findall(r"\bcells?\s+(\d{1,5}(?:(?:,\s*(?:and\s+)?|\s+and\s+)\d{1,5})*)",
+                                item["change"], re.I):
+            for value in re.findall(r"\d+", group):
+                i = int(value)
+                if (i < len(doc["cells"]) and i not in cited and len(cited) < 5
+                        and doc["cells"][i]["cell_type"] in ("code", "markdown")):
+                    cited.append(i)
+        result.append(dict(item, cells=cited))
+    return result
