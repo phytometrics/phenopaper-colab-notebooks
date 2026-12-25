@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-bab1929257e5e75c090a909e256e0bc1",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "fd3fbc4722ec0c6dd80c384ec28b04b2ece850f9723bb25a1eb46e224af2b194",
+  "preview_sha256": "d1f579985b272b8704fb01afafce73135d451c87c97065bf52d2f84306b53328",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "1404197f87210a94ae94d716ab394088477dd7de7faa46edb4309ccd4aa944a7",
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The saved CPU run supports the declared FieldSpec 3 PLSR demonstration. It computes the bundled demo baseline, searches one to twenty components with seeded shuffled five-fold cross-validation, and reports pooled selection-fold metrics and coefficient extrema. The figures distinguish spectral inputs, laboratory references, and predictions. The scatter thumbnail labels the selection-fold score. No independent-test or paper-performance claim is made.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "pass"
+    },
+    "findings": []
+  }
+}

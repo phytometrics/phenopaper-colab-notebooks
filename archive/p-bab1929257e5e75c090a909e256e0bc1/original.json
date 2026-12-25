@@ -1,0 +1,7 @@
+{
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1404197f87210a94ae94d716ab394088477dd7de7faa46edb4309ccd4aa944a7",
+  "preview_sha256": "273fbee938a01ce4282ca58963f0d48b73bc09330254ca8c82f3690201ac116d",
+  "validated_on": "2026-10-01",
+  "preview_caption": "Pre-processed leaf reflectance spectra (first 10 samples) for the three sensors"
+}
