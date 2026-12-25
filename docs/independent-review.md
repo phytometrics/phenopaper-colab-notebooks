@@ -431,3 +431,5 @@ Preview single outstanding noncritical rejections with `python3 tools/recover_si
 Selected single-finding recoveries go first within the repair queue. For newly reviewed notebooks, preserve pilot and critical priority and prefer fresh versions, then one-finding edits within those groups. The feasibility screen still runs first.
 
 Evidence v5 bounds each detailed review image to 135,000 bytes before base64 transport. PNGs under the bound remain lossless. Larger images use an adaptive JPEG copy. The original run PNG, preview and artifact hashes remain unchanged. The optional check logs a sanitized failure category. Missing or ambiguous provider responses retain the existing reservation.
+
+Draft checks may name related cells in their correction. GLM can address up to five such targets together, while the source audit retains the original primary locator. If all independent conditions are locally covered after three rounds and only one changing advisory remains, allow one focused source patch with another complete audit. Repeated identical pending sets still stop. No additional paid advisory, Colab retry or automatic pass is granted.
