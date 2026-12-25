@@ -800,6 +800,30 @@ def stage_reviews(paths, *, queue_state=None, limit=100):
     print(json.dumps({"staged_reviews": len(checked), **skipped}, sort_keys=True))
 
 
+def edit_effort(doc, findings, retry):
+    targets = {i for item in findings for i in item["cells"]}
+    if targets and all(doc["cells"][i]["cell_type"] == "markdown" for i in targets):
+        return "low"
+    if retry and len(findings) == 1 and 0 < len(targets) <= 2:
+        return "xhigh"
+    return "high"
+
+
+def edit_groups(doc, tasks):
+    """Keep coupled code/prose together. Use reviewer priority for independent groups."""
+    code = {i for i, task in enumerate(tasks) if edit_effort(doc, [task], False) != "low"}
+    linked = {cell for i in code for cell in tasks[i]["cells"]}
+    while True:
+        more = {i for i, task in enumerate(tasks) if linked.intersection(task["cells"])} - code
+        if not more:
+            break
+        code.update(more)
+        linked.update(cell for i in more for cell in tasks[i]["cells"])
+    groups = [sorted(code), sorted(set(range(len(tasks))) - code)]
+    rank = {"critical": 0, "high": 1}
+    return sorted(filter(bool, groups), key=lambda g: min(rank.get(tasks[i].get("priority"), 2) for i in g))
+
+
 def revise(args, original):
     before = records.load_record(args.before_review, args.public_id, original)
     if before["result"]["decision"] != "revise" or before["source_commit"] != args.commit:
@@ -824,10 +848,8 @@ def revise(args, original):
 
     escalated = bool(latest or getattr(args, "working", None))
 
-    def next_effort():
-        nonlocal escalated
-        effort = "xhigh" if escalated else "high"
-        escalated = True
+    def next_effort(doc, tasks, retry):
+        effort = edit_effort(doc, tasks, retry)
         print(f"GLM revision edit effort={effort}", flush=True)
         return effort
 
@@ -846,21 +868,55 @@ def revise(args, original):
     check = getattr(args, "check_candidate", None)
 
     def edit(source, selected, direct):
+        nonlocal escalated
+        retry = escalated
+        escalated = True
         start = current_from if selected == findings else 0
-        selected = revision_loop.linked_edits(selected, json.loads(source))
+        doc = json.loads(source)
+        selected = revision_loop.linked_edits(selected, doc)
+        groups = edit_groups(doc, selected)
+        if direct or start or len(groups) < 2:
+            return edit_batch(source, selected, direct, start, retry)
+        # Each batch must pass the same whole-draft checks. Preserve global finding indexes.
+        combined = {"attempts": 0, "edited_cells": [], "unresolved_findings": [], "patch_protocol": 1}
+        for group in groups:
+            doc, meta = edit_batch(source, [selected[i] for i in group], False, 0, retry)
+            source = json.dumps(doc, ensure_ascii=False).encode()
+            combined["attempts"] += meta["attempts"]
+            combined["edited_cells"].extend(meta["edited_cells"])
+            combined["unresolved_findings"].extend(group[i] for i in meta["unresolved_findings"])
+            combined["patch_protocol"] = max(combined["patch_protocol"], meta["patch_protocol"])
+        combined["edited_cells"].sort()
+        combined["unresolved_findings"].sort()
+        return doc, combined
+
+    def edit_batch(source, selected, direct, start, retry):
+        doc = json.loads(source)
         if direct:
             with slot():
                 if stop is not None and stop.is_set():
                     raise ValueError("Stopped before starting GLM authoring")
                 return revision_agent.revise(
                     source, selected, paper, args.opencode, apply=apply_edits, check=check,
-                    current_from=start, credential_pattern=CREDENTIAL, effort=next_effort(),
+                    current_from=start, credential_pattern=CREDENTIAL, effort=next_effort(doc, selected, retry),
                     notice=lambda reason: print(f"Agent revision retry: {reason}", flush=True))
         cells = evidence(source)[0]
         packet = revision_prompt(cells, selected, paper, current_from=start)
-        return propose_revision(source, selected, packet, lambda text: generate(text, next_effort()), current_from=start,
-            focused_prompt=(lambda subset: revision_prompt(cells, subset, paper))
-                           if hasattr(args, "published_scope") else None,
+        tasks = selected
+
+        def generate_patch(text):
+            nonlocal retry
+            effort = next_effort(doc, tasks, retry)
+            retry = True
+            return generate(text, effort)
+
+        def focused(subset):
+            nonlocal tasks
+            tasks = subset
+            return revision_prompt(cells, subset, paper)
+
+        return propose_revision(source, selected, packet, generate_patch,
+            current_from=start, focused_prompt=focused if hasattr(args, "published_scope") else None,
             notice=lambda reason: print(f"GLM patch retry: {reason}", file=sys.stderr, flush=True),
             check_candidate=check)
 

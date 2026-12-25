@@ -529,6 +529,12 @@ class IndependentQualityTest(unittest.TestCase):
             self.assertEqual(body["input"][0]["content"][1]["type"], "input_image")
             self.assertFalse(body["store"])
             self.assertEqual(key, "console-fixture")
+            with patch.object(model, "upstream", return_value={**reply, "model": model.ASTRA}) as send:
+                with self.assertRaisesRegex(ValueError, "Astra reserve rates"):
+                    model.complete_console(model.ASTRA,"return JSON",[],key,budget=(None,2,10))
+                send.assert_not_called()
+                model.complete_console(model.ASTRA,"return JSON",[],key,budget=(None,8,40),reserve_call=lambda _: 1)
+                self.assertEqual(send.call_args.args[1]["reasoning"], {"effort":"low"})
             auth.chmod(0o644)
             with self.assertRaisesRegex(ValueError, "owner-only"):
                 model.console_key(auth)

@@ -247,7 +247,11 @@ def reserve(db, row, amount, cap, month_cap, backfill_cap, now, *, audit_key=Non
 
 
 def reconcile_charge(db,ticket,reserved,used,model,input_tokens,output_tokens):
-    if not 0<used<=reserved or (input_tokens*2+output_tokens*10)!=used:
+    rates = next((pair for name, pair in quality.review_model.CONSOLE_RATES.items()
+                  if model == name or model.startswith(name + "-")), None)
+    if (not rates or not 0 < used <= reserved or
+            any(type(n) is not int or n < 0 for n in (input_tokens, output_tokens)) or
+            input_tokens*rates[0] + output_tokens*rates[1] != used):
         raise ValueError("Console settlement does not match configured rates")
     with db:
         db.execute("BEGIN IMMEDIATE")

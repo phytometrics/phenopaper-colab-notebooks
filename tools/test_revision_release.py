@@ -273,6 +273,9 @@ class RevisionRelease(unittest.TestCase):
             self.assertTrue(worker.reconcile_charge(db,first,300,100,"gpt-6.2-sol",45,1))
             self.assertFalse(worker.reconcile_charge(db,first,300,100,"gpt-6.2-sol",45,1))
             self.assertEqual(dict(db.execute("SELECT id,micros FROM reservations")),{first:100,uncertain:200})
+            with self.assertRaises(ValueError):
+                worker.reconcile_charge(db,uncertain,200,30,"gpt-6.3-astra",10,1)
+            self.assertTrue(worker.reconcile_charge(db,uncertain,200,120,"gpt-6.3-astra",10,1))
             db.close()
 
 
