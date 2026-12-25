@@ -81,3 +81,14 @@ class AuditTest(unittest.TestCase):
                 folder.mkdir(parents=True)
                 (folder/"revision.json").touch()
             self.assertIsNone(recovery.eligible(None,root,row))
+
+    def test_detail_transport_bound_and_safe_diagnostics(self):
+        original=Image.effect_noise((1500,1500),96)
+        buf=io.BytesIO()
+        original.save(buf,"PNG")
+        encoded=q.thumbnail(buf.getvalue(),1280)
+        self.assertTrue(encoded.startswith("data:image/jpeg;base64,"))
+        self.assertLessEqual(len(encoded),180024)
+        Image.open(io.BytesIO(base64.b64decode(encoded.split(",")[1]))).verify()
+        self.assertEqual(audit.failure_category(ValueError("OpenCode review did not complete: Model gateway HTTP 413")),"http_413")
+        self.assertEqual(audit.failure_category(ValueError("raw data")),"ValueError")

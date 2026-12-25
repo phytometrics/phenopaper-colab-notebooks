@@ -113,7 +113,18 @@ def thumbnail(raw, size=512):
             raise ValueError("Oversized image")
         image.thumbnail((size, size))
         out = io.BytesIO()
-        image.convert("RGB").save(out, "PNG")
+        rgb = image.convert("RGB")
+        rgb.save(out, "PNG")
+        if size>512 and out.tell()>135_000:
+            # Bound the transport copy only. Prefer the original PNG for line art.
+            for edge,quality in ((1280,90),(1120,82),(960,76),(800,72),(640,65),(512,55),(384,45)):
+                reduced=rgb.copy()
+                reduced.thumbnail((edge,edge))
+                out=io.BytesIO()
+                reduced.save(out,"JPEG",quality=quality,optimize=True)
+                if out.tell()<=135_000:
+                    return "data:image/jpeg;base64," + base64.b64encode(out.getvalue()).decode()
+            raise ValueError("Cannot bound preview transport")
     return "data:image/png;base64," + base64.b64encode(out.getvalue()).decode()
 
 

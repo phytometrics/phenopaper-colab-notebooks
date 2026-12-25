@@ -61,3 +61,18 @@ def parse(result,cells):
         output.append(dict(axis=axis,priority="high",cells=[i],evidence=quote,
                            change=fields[0],acceptance=fields[1],draft_check=True))
     return output
+
+
+def failure_category(exc):
+    """Keep generated content and private paths out of worker logs."""
+    text=str(exc)
+    match=re.fullmatch(r"OpenCode review did not complete: Model gateway HTTP ([1-5]\d\d)",text)
+    if match:
+        return "http_"+match[1]
+    for label,phrase in (("budget","review-budget:"),("budget","Draft audit allocation exhausted"),
+                         ("reserved","Draft check previously reserved"),("hold","Review hold active"),
+                         ("incomplete","Incomplete Console response"),("format","Invalid draft"),
+                         ("locator","Draft issue has no exact source"),("relay","OpenCode review did not complete")):
+        if phrase in text:
+            return label
+    return type(exc).__name__

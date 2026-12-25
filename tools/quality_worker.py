@@ -822,7 +822,7 @@ def publication_evidence(root, row, entry, original):
 def rereview_cache(folder, paper, scope=None):
     # A new output-evidence packet needs a distinct cache even when the
     # executed candidate and paper evidence remain the same.
-    inputs = {"paper":paper,"output_evidence":4}
+    inputs = {"paper":paper,"output_evidence":5}
     if scope is not None:
         inputs["scope_proposal"] = scope
     identity = json.dumps(inputs,sort_keys=True)
@@ -940,7 +940,9 @@ def draft_critic(root,row,args,target,entry,prior_notebook,prior_preview):
             return {"status":"checked","checks":checks,"prior_images":len(images)}
         except (ValueError,OSError,subprocess.SubprocessError,sqlite3.Error) as exc:
             # Optional advice cannot confer a pass, skip execution or trigger a second charge.
-            return {"status":"unavailable","reason":type(exc).__name__,"checks":[]}
+            reason=draft_audit.failure_category(exc)
+            print("Draft audit unavailable:",reason,flush=True)
+            return {"status":"unavailable","reason":reason,"checks":[]}
     return critique
 
 
