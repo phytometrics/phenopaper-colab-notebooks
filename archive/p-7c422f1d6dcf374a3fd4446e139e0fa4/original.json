@@ -1,0 +1,7 @@
+{
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "c25aab6b0910d0b8691d5a79a8a69c2dbbd30ae589622938ef08d6c9a517a860",
+  "preview_sha256": "f1e68eb581edbe88877ce90a097740c161a965bd1f6b6bca89411d318eb92158",
+  "validated_on": "2026-10-26",
+  "preview_caption": "Demo test image: authors' reference labels (87 panicles, green) vs released best.pt predictions (100 panicles, red)"
+}

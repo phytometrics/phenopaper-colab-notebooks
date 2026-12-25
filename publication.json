@@ -15889,55 +15889,6 @@
       }
     },
     {
-      "public_id": "p-7c422f1d6dcf374a3fd4446e139e0fa4",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.18.34",
-        "model": "spark-local/GLM-5.3-Flash-EXL3",
-        "parameters": {
-          "variant": "high",
-          "reasoning_effort": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "MPRT-DETR: Multi-Platform Real-Time Rice Panicle Detection and Counting Based on the Transformer Method and Complex Field Imagery",
-      "journal": "SSRN Electronic Journal",
-      "authors": [
-        "Jianmin Wu",
-        "Lei Zhang",
-        "Xiaolei Qiu",
-        "Jun Lu",
-        "D Wang",
-        "Yangyang Gu",
-        "Yan Zhu",
-        "Xia Yao"
-      ],
-      "doi": "10.2139/ssrn.6927664",
-      "compute": "CPU",
-      "validated_on": "2026-10-26",
-      "demonstration": "Loads the authors' released MPRT-DETR best.pt with their pinned code and runs single-image rice panicle detection/counting on their demo image with predict.py settings (100 predicted vs 87 reference panicles); not a dataset-level benchmark reproduction.",
-      "semantic_tags": [
-        "crop:rice",
-        "environment:field",
-        "organ:inflorescence",
-        "organ:whole_plant",
-        "task:counting",
-        "task:object_detection"
-      ],
-      "preview": {
-        "alt": "Demo test image: authors' reference labels (87 panicles, green) vs released best.pt predictions (100 panicles, red)",
-        "caption": "Demo test image: authors' reference labels (87 panicles, green) vs released best.pt predictions (100 panicles, red)"
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-7c422f1d6dcf374a3fd4446e139e0fa4/c25aab6b0910d0b8691d5a79a8a69c2dbbd30ae589622938ef08d6c9a517a860-4cab6fa5b4c38d1b662e306ae8b68e785ad12ef4ebebbbc00539c636371a485c.json",
-        "notebook_sha256": "c25aab6b0910d0b8691d5a79a8a69c2dbbd30ae589622938ef08d6c9a517a860",
-        "preview_sha256": "f1e68eb581edbe88877ce90a097740c161a965bd1f6b6bca89411d318eb92158"
-      }
-    },
-    {
       "public_id": "p-4f03152d8d9d30cded27ff9116b1ad1a",
       "generation": {
         "harness": "OpenCode",
@@ -29794,6 +29745,57 @@
         "record_path": "reviews/records/p-951311b5fa3700fe4cc6523bd1851d33/4f23ae7a9a9337cf321514dbed50b8c81c35368d9278bf26888e7928cdf760ac-b998ed14a5b81c7ffb6aaf9948e9101085b4d1179d7e606f2da08e520fed67d3.json",
         "notebook_sha256": "4f23ae7a9a9337cf321514dbed50b8c81c35368d9278bf26888e7928cdf760ac",
         "preview_sha256": "b0c86f52a2cdc60330d1e5e9b55dadd8b0b5df584f02defd678a3e0237dbe173"
+      }
+    },
+    {
+      "public_id": "p-7c422f1d6dcf374a3fd4446e139e0fa4",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash-EXL3",
+        "parameters": {
+          "variant": "high",
+          "reasoning_effort": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "MPRT-DETR: Multi-Platform Real-Time Rice Panicle Detection and Counting Based on the Transformer Method and Complex Field Imagery",
+      "journal": "SSRN Electronic Journal",
+      "authors": [
+        "Jianmin Wu",
+        "Lei Zhang",
+        "Xiaolei Qiu",
+        "Jun Lu",
+        "D Wang",
+        "Yangyang Gu",
+        "Yan Zhu",
+        "Xia Yao"
+      ],
+      "doi": "10.2139/ssrn.6927664",
+      "compute": "CPU",
+      "validated_on": "2026-12-22",
+      "demonstration": "Runs the authors' released MPRT-DETR checkpoint with their pinned fork and predict settings on a single provided rice-field demo image, counting detected panicles against the authors' reference labels; a plausibility check only, not a dataset-level reproduction of the paper's benchmark, training, or reported metrics.",
+      "semantic_tags": [
+        "crop:rice",
+        "environment:field",
+        "organ:inflorescence",
+        "organ:whole_plant",
+        "task:counting",
+        "task:object_detection"
+      ],
+      "preview": {
+        "alt": "Rice panicle detection on one demo image. The authors supplied 87 reference annotations (left). MPRT-DETR returned 100 detections (right).",
+        "caption": "Rice panicle detection on one demo image. The authors supplied 87 reference annotations (left). MPRT-DETR returned 100 detections (right)."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-7c422f1d6dcf374a3fd4446e139e0fa4/bd678f86e76442fbdf6be6f85493b836bc868c299df25b6f97a7d85ffb02bbaf-8d4b40f5346a5d3d38064dada75ec62ab2fa72aa151949f41552e45d692f8349.json",
+        "notebook_sha256": "bd678f86e76442fbdf6be6f85493b836bc868c299df25b6f97a7d85ffb02bbaf",
+        "preview_sha256": "e58e93dc93555cb53663e18fbd3ec505a30389374585553873c1df5d9eaa3c21",
+        "revision_notes": "archive/p-7c422f1d6dcf374a3fd4446e139e0fa4/README.md#revision-bd678f86e764",
+        "initial_notebook_path": "archive/p-7c422f1d6dcf374a3fd4446e139e0fa4/initial.ipynb"
       }
     }
   ]
