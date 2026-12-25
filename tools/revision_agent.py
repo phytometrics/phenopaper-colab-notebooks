@@ -188,7 +188,8 @@ def revise(notebook, findings, paper_evidence, opencode, *, apply, check, creden
                 f"----- cells/cell-{i:04d}.txt -----\n{text}" for i, text in bundle), encoding="utf-8")
         prompt = """Read findings.json. Correct draft_check issues in the actual cited source. For visual fixes,
 use concise labels, legible legends, explicit units and meaningful comparisons even at thumbnail size.
-Derive values from data and update related bilingual captions. Work on the highest-priority current issue first.
+Derive values from data and update related bilingual captions. Never insert temporary pending-run
+language. Describe checks and point to output cells, without predicting success. Work on the highest-priority current issue first.
 After reading the cited source, make a small exact replacement first. Avoid full-cell rewrites. You have only 20 steps including reads.
 Use OpenCode's file editing tools to revise
 the sources so the notebook meets every applicable acceptance condition.

@@ -34,7 +34,9 @@ reproduction check only the demonstrated method. For performance claims require 
 data, split, protocol and evidence. Do not require new studies, private data or benchmark
 parity outside scope. Flag only specific, material issues fixable in editable source.
 When a correction spans multiple cells, name every related zero-based index as "cells 1, 2 and 3"
-in change. Prefer assertions or time-independent wording over claims about future validation.
+in change. This same text will ship AFTER a fresh execution. Require time-independent descriptions
+of the checks and pointers to their actual output cells. Never ask to add pending, unexecuted,
+awaiting rerun or equivalent provisional text. Never require predictions of success.
 Prefer concrete changes to plotting code over prose about readability. No new dependencies,
 network calls, credentials or URLs. Do not flag absent future outputs or suggest cosmetic edits.
 """ + loop.source_packet(packet,"draft",cells) + """
