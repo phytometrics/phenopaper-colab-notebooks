@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-7c422f1d6dcf374a3fd4446e139e0fa4",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "bd678f86e76442fbdf6be6f85493b836bc868c299df25b6f97a7d85ffb02bbaf",
+  "preview_sha256": "e58e93dc93555cb53663e18fbd3ec505a30389374585553873c1df5d9eaa3c21",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "c25aab6b0910d0b8691d5a79a8a69c2dbbd30ae589622938ef08d6c9a517a860",
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "execution_check",
+    "summary": "The verified CPU run used the pinned fork and released checkpoint. The saved output shows that the inference parameters match the pinned predict script, with one image selected instead of the test directory. The labeled comparison and pixel-coordinate table support the reported count of one hundred detections versus eighty-seven reference annotations. This is a one-image plausibility check, not a benchmark reproduction.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": []
+  }
+}
