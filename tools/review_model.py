@@ -25,6 +25,8 @@ GLM_HTTP_TIMEOUT = 360
 GLM_OPENCODE_TIMEOUT = 395
 CONSOLE_OPENCODE_TIMEOUT = 300
 MAX_RESPONSE = 1_000_000
+ASTRA = "gpt-6.3-astra"
+CONSOLE_RATES = {"gpt-6.2-sol": (2, 10), ASTRA: (8, 40)}
 
 
 class RevisionOutputError(ValueError):
@@ -163,6 +165,8 @@ def upstream(url, body, key, *, timeout=110):
 
 def complete_console(model, prompt, images, key, *, budget, max_output=MAX_OUTPUT, reserve_call=None, settle_call=None):
     ledger, input_price, output_price = budget
+    if model == ASTRA and (input_price, output_price) != CONSOLE_RATES[ASTRA]:
+        raise ValueError("Incorrect Astra reserve rates")
     # json_object requires an explicit JSON instruction, even on image-free requests.
     if not re.search(r"\bjson\b",prompt,re.I):
         raise ValueError("Missing JSON instruction before Console reservation")
@@ -176,7 +180,7 @@ def complete_console(model, prompt, images, key, *, budget, max_output=MAX_OUTPU
         {"type": "input_text", "text": prompt},
         *({"type": "input_image", "image_url": image, "detail": "high"} for image in images),
     ]}], "stream": False, "store": False, "max_output_tokens": max_output,
-        "reasoning": {"effort": "medium"}, "text": {"format": {"type": "json_object"}}}
+        "reasoning": {"effort": "low" if model == ASTRA else "medium"}, "text": {"format": {"type": "json_object"}}}
     result = upstream(CONSOLE, body, key)
     served = result.get("model")
     if not isinstance(served, str) or (served != model and not served.startswith(model + "-")):

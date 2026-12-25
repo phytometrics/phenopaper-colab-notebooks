@@ -123,3 +123,38 @@ class RevisionLoopTest(unittest.TestCase):
             self.assertEqual(info["scope_proposal"],SCOPE)
             self.assertEqual(info["unresolved_findings"],[])
             self.assertTrue(target.is_file())
+
+    def test_mixed_batch_preserves_cells_and_indices(self):
+        import contextlib
+        import json
+        import sys
+        import tempfile
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        import quality_review as quality
+        before = {"source_commit":"a"*40, "result":{"decision":"revise","findings":[
+            {"cells":[0],"change":"Add the time units"},{"cells":[1],"change":"Fix caption","priority":"critical"}]}}
+        raw = json.dumps({"nbformat":4,"cells":[{"cell_type":"code","source":"print('time')"},{"cell_type":"markdown","source":"Time label"}]}).encode()
+        edit = {"edits":[{"cell":0,"old":"time","new":"Time in s"}],"unresolved":[0]}
+        caption = {"edits":[{"cell":1,"old":"Time label","new":"Time in seconds"}],"unresolved":[]}
+        audit = {"demonstration":SCOPE,"checks":[{"finding":0,"cell":0,"quote":"Time in s"},{"finding":1,"cell":1,"quote":"Time in seconds"}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)/"draft.ipynb"
+            args = SimpleNamespace(commit="a"*40,public_id="pid",before_review=None,opencode="fixture",
+                                   candidate=target,published_scope="The old claim",check_candidate=Mock())
+            slots = SimpleNamespace(model_slot=lambda role:contextlib.nullcontext())
+            with (patch.dict(sys.modules, {"model_slots":slots}),
+                  patch.object(quality.records,"load_record",return_value=before),
+                  patch.object(quality.review_model,"opencode",side_effect=[{"claims":[]},caption,edit,{"demonstration":SCOPE},{"checks":audit["checks"]}]) as oc):
+                info = quality.revise(args, raw)
+            self.assertEqual(oc.call_count,5)
+            with patch.object(quality.review_model,"complete_glm") as complete:
+                for call in oc.call_args_list:
+                    call.args[2]()
+                self.assertEqual([call.args[2] for call in complete.call_args_list],
+                                 ["low", "low", "high", "low", "low"])
+            self.assertEqual(info["scope_proposal"],SCOPE)
+            self.assertEqual(info["unresolved_findings"],[])
+            self.assertEqual(info["edited_cells"],[0,1])
+            self.assertEqual(info["local_rounds"][0]["author_open"],[0])
+            self.assertEqual(json.loads(target.read_text())["cells"][1]["source"],"Time in seconds")

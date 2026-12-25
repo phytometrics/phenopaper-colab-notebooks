@@ -10,6 +10,18 @@ import review_model
 
 
 class AgentRevisionTest(unittest.TestCase):
+    def test_route_by_target_and_retry(self):
+        doc = {"cells": [{"cell_type": t} for t in ("markdown","code","code")]}
+        for ids, retry, expected in [([0],False,"low"),([0],True,"low"),([1],False,"high"),
+                                     ([0,1],True,"xhigh"),([0,1,2],True,"high")]:
+            self.assertEqual(quality.edit_effort(doc,[{"cells":ids}],retry),expected)
+        self.assertEqual(quality.edit_effort(doc,[{"cells":[1]},{"cells":[2]}],True),"high")
+
+    def test_coupled_and_separate_tasks(self):
+        doc = {"cells": [{"cell_type": t} for t in ("markdown","code","markdown","markdown")]}
+        tasks = [{"cells":[0,1]}, {"cells":[2],"priority":"critical"}, {"cells":[3]}, {"cells":[0,3]}]
+        self.assertEqual(quality.edit_groups(doc,tasks), [[1],[0,2,3]])
+
     def test_direct_editor_uses_bounded_local_reasoning(self):
         config = agent.configuration()
         provider, model = agent.MODEL.split("/")

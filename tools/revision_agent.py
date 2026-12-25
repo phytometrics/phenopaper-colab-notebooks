@@ -206,7 +206,7 @@ source edits are complete. A separate host process validates the entire notebook
                 hint = (" Read targets.txt for a partial, read-only snapshot of cited cells. "
                         "Read individual files for missing context. Edit only cells/*.txt."
                         if bundle and attempt == 1 else " Read current files directly in cells/.")
-                if attempt > 1:
+                if attempt > 1 and effort == "high" and len(findings) == 1 and len(findings[0]["cells"]) <= 2:
                     effort = "xhigh"
                 (root / "opencode.json").write_text(json.dumps(configuration(effort)), encoding="utf-8")
                 run(root, opencode, prompt + hint, effort)

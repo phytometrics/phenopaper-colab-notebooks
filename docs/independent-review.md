@@ -6,7 +6,7 @@ The existing production authoring queue continues to create new notebooks. Run q
 
 1. Fetch main from the public repo and pin its full SHA. Save the output of `python3 tools/quality_review.py pilot --commit COMMIT` to the operator's private run folder. Review only the entries from this list. Before sending any images or paper excerpts, check redistribution and external processing permissions. Only use published notebook content and permitted primary evidence with section/page labels. Keep all source payloads, samples and weights in Colab.
 2. On DGX, the reviewer reads the existing owner-only OpenCode **Console** (formerly Zen) API credential. It does not read the Go credential, require a separate OpenAI key, or expose the Console key to the isolated OpenCode subprocess. The default model is `gpt-6.2-sol` with `medium` reasoning effort. Run `quality_review.py vision-canary --commit COMMIT --public-id p-ID` on an approved public preview first. Confirm the response describes the actual illustration and reports token usage before running the pilot.
-3. Review requests use Console's Responses endpoint. The worker reserves conservative text, image and completion estimates in the owner-only ledger at `~/.local/state/phenopaper-colab-review-budget` before each request. It stops at the cumulative $5 ceiling. Keep that ledger across the canary, pilot and re-reviews. Failed and ambiguous requests still reserve their allowance. The default Sol reserve uses the published rates within the capped input size ($2 input / $10 output per million); pass verified reserve rates explicitly for a different model. This is a local spending guard, not a provider billing cap.
+3. Review requests use Console's Responses endpoint. The worker reserves conservative text, image and completion estimates in the owner-only ledger at `~/.local/state/phenopaper-colab-review-budget` before each request. It stops at the cumulative $5 ceiling. Keep that ledger across the canary, pilot and re-reviews. Failed and ambiguous requests still reserve their allowance. The default Sol reserve uses the published rates within the capped input size ($2 input / $10 output per million); pass verified reserve rates explicitly for a different model. For an explicit Astra low trial use `--model gpt-6.3-astra --input-usd 8 --output-usd 40` at the verified short-context rates. This is a local spending guard, not a provider billing cap.
 4. Review summaries are written to a private output root. The tool never sends the local environment to the agent, reads only the pinned public notebook and provided public evidence, disables model tools, and makes at most one upstream request per invocation. It never runs notebook code or publishes. The batch option `stage-reviews --queue-state STATE_DIR --limit N` selects current completed first-review records from the read-only queue. Use a clean `codex/` branch at the latest GitHub main, inspect the generated diff, and publish through a PR. See [the public manifest contract](../PUBLISHING.md#reviewed-revisions).
 
 ```sh
@@ -150,11 +150,16 @@ findings (rounded up), taking critical before high and high before normal. Earli
 source audit. The round limit, execution and independent review still apply.
 
 When a patch and its corrective retry are rejected, the next local round
-uses the isolated OpenCode cell editor. For local GLM tool calls the editor
-and JSON patch path request high on the first edit and xhigh on corrective
-retries, later rounds and repairs. Both allow 12,288 output tokens per edit
-step. JSON edits have a 720-second upstream timeout and 755-second relay
-timeout. Local screening and source checks retain low and 6,144 tokens. The
+uses the isolated OpenCode cell editor. GLM uses low for Markdown-only targets and high for code or linked
+code and prose. Only corrective edits covering one finding on one or two
+cells use xhigh for code. The JSON patch path separates independent prose
+from code in priority order, keeping overlapping targets together. Repairs
+with a historical/current boundary and direct editor jobs stay together.
+The independent review supplies change, priority and acceptance conditions.
+Python checks patches and the full draft. Fresh Colab CLI execution remains required.
+JSON low uses 6,144 tokens and 360/395-second upstream/relay timeouts.
+Other JSON edits use 12,288 tokens and 720/755 seconds. The direct editor
+allows 12,288 output tokens per step. The
 20-step and 20-minute bounds remain in place. These settings do not change
 the independent reviewer. A result explicitly reporting no safe
 automatic edit stops immediately. Syntax feedback includes only the affected
