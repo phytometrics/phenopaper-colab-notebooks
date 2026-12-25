@@ -53,8 +53,9 @@ class AuditTest(unittest.TestCase):
         before={"source_commit":"a"*40,"result":{"decision":"revise","findings":[
             {"cells":[0],"change":"Change the caption"}]}}
         raw=json.dumps({"nbformat":4,"cells":[{"cell_type":"code","source":"print('caption')"}]}).encode()
-        def edit(old,new):
-            return {"edits":[dict(cell=0,old=old,new=new)],"unresolved":[]}
+        changes=iter(["print('time')", "print('time in seconds')"])
+        def edit(root,*_):
+            (root/"cells/cell-0000.txt").write_text(next(changes))
         scope={"demonstration":"Demonstrates the local measurement for a single sample only."}
         critic=Mock(return_value=dict(status="checked",checks=audit.parse(dict(issues=[ISSUE]),CELLS)))
         with tempfile.TemporaryDirectory() as tmp:
@@ -62,9 +63,10 @@ class AuditTest(unittest.TestCase):
                 candidate=Path(tmp)/"draft.ipynb",published_scope="Previous",check_candidate=Mock(),draft_critic=critic)
             with (patch.dict(sys.modules,{"model_slots":SimpleNamespace(model_slot=lambda role:contextlib.nullcontext())}),
                   patch.object(q.records,"load_record",return_value=before),
+                  patch.object(q.revision_agent,"run_agent",side_effect=edit),
                   patch.object(q.review_model,"opencode",side_effect=[
-                      edit("caption","time"),scope,{"checks":[dict(finding=0,cell=0,quote="time")]},
-                      edit("time","time in seconds"),scope,{"checks":[dict(finding=i,cell=0,quote="time in seconds") for i in range(2)]}])):
+                      scope,{"checks":[dict(finding=0,cell=0,quote="time")]},
+                      scope,{"checks":[dict(finding=i,cell=0,quote="time in seconds") for i in range(2)]}])):
                 meta=q.revise(args,raw)
             self.assertEqual(critic.call_count,1)
             self.assertEqual(len(meta["source_checks"]),2)
@@ -114,7 +116,7 @@ class AuditTest(unittest.TestCase):
             if advisory:
                 run()
                 self.assertEqual(edit.call_count,4)
-                self.assertEqual(edit.call_args.args[1:],([item],False))
+                self.assertEqual(edit.call_args.args[1:],([item],3))
             else:
                 with self.assertRaisesRegex(q.review_model.RevisionOutputError,"after 3 rounds"):
                     run()

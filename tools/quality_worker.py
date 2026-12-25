@@ -1008,7 +1008,7 @@ def repair_one(db,root,row,args):
         candidate=output,opencode=args.opencode,stop=STOP,working=working,repair_findings=additional,
         draft_critic=draft_critic(root,row,args,output,entry,prior,preview),
         published_scope=previous.get("scope_proposal",entry["demonstration"]),initial_active=focus,
-        paper_evidence=publication_evidence(root,row,entry,original),agent_revision=agent_selected(db,row),
+        paper_evidence=publication_evidence(root,row,entry,original),
         check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
     draft = validation.read(output,quality.MAX_NOTEBOOK)
     validation.eligible(original,draft)
@@ -1063,7 +1063,7 @@ def revise_one(db, root, row, args):
     metadata = quality.revise(SimpleNamespace(public_id=row["pid"],commit=commit,before_review=Path(row["record"]),
         draft_critic=draft_critic(root,row,args,target,entry,original,original_preview),
         candidate=target,opencode=args.opencode,stop=STOP,paper_evidence=publication_evidence(root,row,entry,original),
-        agent_revision=agent_selected(db,row),published_scope=entry["demonstration"],
+        published_scope=entry["demonstration"],
         check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
     records.dump(target.parent/"revision.json",{"public_id":row["pid"],"source_commit":commit,
         "original_sha256":records.digest(original),"draft_sha256":records.digest(target.read_bytes()),

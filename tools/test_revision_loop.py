@@ -13,16 +13,13 @@ META = {"unresolved_findings":[0],"edited_cells":[0],"patch_protocol":2}
 
 
 class RevisionLoopTest(unittest.TestCase):
-    def test_failed_patch_switches_to_agent_without_skipping_checks(self):
-        edit = Mock(side_effect=[RevisionOutputError("patch rejected"), ({"cells":CELLS}, META)])
-        inspect = Mock(return_value=(SCOPE,[],[]))
-        loop.iterate(b"{}",FINDINGS,SCOPE,edit,inspect)
-        self.assertEqual([call.args[2] for call in edit.call_args_list],[False,True])
-        inspect.assert_called_once_with({"cells":CELLS},SCOPE,[0])
-        edit = Mock(side_effect=RevisionOutputError("GLM found no safe automatic edit; manual revision needed"))
-        with self.assertRaisesRegex(RevisionOutputError,"no safe"):
-            loop.iterate(b"{}",FINDINGS,SCOPE,edit,inspect)
-        self.assertEqual(edit.call_count,1)
+    def test_editor_rejection_never_falls_back_to_json(self):
+        edit = Mock(side_effect=RevisionOutputError("editor rejected"))
+        inspect = Mock()
+        with self.assertRaisesRegex(RevisionOutputError, "editor rejected"):
+            loop.iterate(b"{}", FINDINGS, SCOPE, edit, inspect)
+        self.assertEqual(edit.call_count, 1)
+        inspect.assert_not_called()
 
     def test_legacy_focus_requires_consistent_identity_and_ids(self):
         common = dict(public_id="p",draft_sha256="d",source_commit="c",review_record="r",
@@ -92,38 +89,6 @@ class RevisionLoopTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             quality.revision_prompt(cells,findings)
 
-    def test_real_patch_audit_boundary(self):
-        import contextlib
-        import json
-        import sys
-        import tempfile
-        from types import SimpleNamespace
-        from unittest.mock import patch
-        import quality_review as quality
-        before = {"source_commit":"a"*40, "result":{"decision":"revise","findings":[
-            {"cells":[0],"change":"Add the time units"}]}}
-        raw = json.dumps({"nbformat":4,"cells":[{"cell_type":"code","source":"print('time')"}]}).encode()
-        edit = {"edits":[{"cell":0,"old":"time","new":"Time in s"}],"unresolved":[0]}
-        audit = {"demonstration":SCOPE,"checks":[{"finding":0,"cell":0,"quote":"Time in s"}]}
-        with tempfile.TemporaryDirectory() as tmp:
-            target = Path(tmp)/"draft.ipynb"
-            args = SimpleNamespace(commit="a"*40,public_id="pid",before_review=None,opencode="fixture",
-                                   candidate=target,published_scope="The old claim",check_candidate=Mock())
-            slots = SimpleNamespace(model_slot=lambda role:contextlib.nullcontext())
-            with (patch.dict(sys.modules, {"model_slots":slots}),
-                  patch.object(quality.records,"load_record",return_value=before),
-                  patch.object(quality.review_model,"opencode",side_effect=[quality.review_model.RevisionOutputError("invalid patch"),edit,{"demonstration":SCOPE},{"checks":audit["checks"]}]) as oc):
-                info = quality.revise(args, raw)
-            self.assertEqual(oc.call_count,4)
-            with patch.object(quality.review_model,"complete_glm") as complete:
-                for call in oc.call_args_list:
-                    call.args[2]()
-                self.assertEqual([call.args[2] for call in complete.call_args_list],
-                                 ["high", "xhigh", "low", "low"])
-            self.assertEqual(info["scope_proposal"],SCOPE)
-            self.assertEqual(info["unresolved_findings"],[])
-            self.assertTrue(target.is_file())
-
     def test_mixed_batch_preserves_cells_and_indices(self):
         import contextlib
         import json
@@ -135,8 +100,14 @@ class RevisionLoopTest(unittest.TestCase):
         before = {"source_commit":"a"*40, "result":{"decision":"revise","findings":[
             {"cells":[0],"change":"Add the time units"},{"cells":[1],"change":"Fix caption","priority":"critical"}]}}
         raw = json.dumps({"nbformat":4,"cells":[{"cell_type":"code","source":"print('time')"},{"cell_type":"markdown","source":"Time label"}]}).encode()
-        edit = {"edits":[{"cell":0,"old":"time","new":"Time in s"}],"unresolved":[0]}
-        caption = {"edits":[{"cell":1,"old":"Time label","new":"Time in seconds"}],"unresolved":[]}
+        efforts = []
+        def agent(root, opencode, prompt, effort):
+            efforts.append(effort)
+            if effort == "low":
+                (root/"cells/cell-0001.txt").write_text("Time in seconds")
+            else:
+                self.assertEqual((root/"cells/cell-0001.txt").read_text(), "Time in seconds")
+                (root/"cells/cell-0000.txt").write_text("print('Time in s')")
         audit = {"demonstration":SCOPE,"checks":[{"finding":0,"cell":0,"quote":"Time in s"},{"finding":1,"cell":1,"quote":"Time in seconds"}]}
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp)/"draft.ipynb"
@@ -145,16 +116,13 @@ class RevisionLoopTest(unittest.TestCase):
             slots = SimpleNamespace(model_slot=lambda role:contextlib.nullcontext())
             with (patch.dict(sys.modules, {"model_slots":slots}),
                   patch.object(quality.records,"load_record",return_value=before),
-                  patch.object(quality.review_model,"opencode",side_effect=[{"claims":[]},caption,edit,{"demonstration":SCOPE},{"checks":audit["checks"]}]) as oc):
+                  patch.object(quality.revision_agent,"run_agent",side_effect=agent),
+                  patch.object(quality.review_model,"opencode",side_effect=[{"claims":[]},{"demonstration":SCOPE},{"checks":audit["checks"]}]) as oc):
                 info = quality.revise(args, raw)
-            self.assertEqual(oc.call_count,5)
-            with patch.object(quality.review_model,"complete_glm") as complete:
-                for call in oc.call_args_list:
-                    call.args[2]()
-                self.assertEqual([call.args[2] for call in complete.call_args_list],
-                                 ["low", "low", "high", "low", "low"])
+            self.assertEqual(oc.call_count,3)
+            self.assertEqual(efforts, ["low", "high"])
             self.assertEqual(info["scope_proposal"],SCOPE)
             self.assertEqual(info["unresolved_findings"],[])
             self.assertEqual(info["edited_cells"],[0,1])
-            self.assertEqual(info["local_rounds"][0]["author_open"],[0])
+            self.assertEqual(info["local_rounds"][0]["author_open"],[])
             self.assertEqual(json.loads(target.read_text())["cells"][1]["source"],"Time in seconds")
