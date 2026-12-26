@@ -809,8 +809,8 @@ def edit_effort(doc, findings, retry):
     return "high"
 
 
-def edit_groups(doc, tasks):
-    """One native session per connected set of cited cells, highest priority first."""
+def legacy_groups(tasks):
+    """Reconstruct the exact order of a pre-split checkpoint only."""
     groups = []
     for index, task in enumerate(tasks):
         current = {index}
@@ -824,18 +824,39 @@ def edit_groups(doc, tasks):
                   key=lambda g: (min(rank.get(tasks[i].get("priority"), 2) for i in g), g[0]))
 
 
+def edit_groups(doc, tasks):
+    """One finding per session, with every cell needed for that finding."""
+    rank = {"critical": 0, "high": 1}
+    return [[i] for i in sorted(range(len(tasks)), key=lambda i: rank.get(tasks[i].get("priority"), 2))]
+
+
+def task_plan(source, tasks, turn, saved):
+    def identity(plan):
+        return records.digest(json.dumps([turn, records.digest(source), tasks, plan], sort_keys=True).encode())
+
+    groups = edit_groups(json.loads(source), tasks)
+    if not saved:
+        return groups, identity(groups)
+    previous = saved.get("plan", legacy_groups(tasks))
+    cursor = saved["cursor"]
+    if (saved["key"] != identity(previous) or type(cursor) is not int or not 0 < cursor <= len(previous)
+            or sorted(i for group in previous for i in group) != list(range(len(tasks)))):
+        raise ValueError("Native edit checkpoint does not match this round")
+    done = previous[:cursor]
+    complete = {i for group in done for i in group}
+    plan = done + [group for group in groups if group[0] not in complete]
+    return plan, identity(plan)
+
+
 def native_round(source, selected, turn, progress, check, run):
     """Checkpoint only host-validated edits, never agent state, credentials or a pass."""
     doc = json.loads(source)
     tasks = revision_loop.linked_edits(selected, doc)
-    groups = edit_groups(doc, tasks)
-    key = records.digest(json.dumps([turn, records.digest(source), tasks, groups], sort_keys=True).encode())
     saved = progress.data.get("native") if progress else None
+    groups, key = task_plan(source, tasks, turn, saved)
     cursor = 0
     meta = dict(editor="opencode-native-v1", attempts=0, edited_cells=[], unresolved_findings=[], patch_protocol=3)
     if saved:
-        if saved["key"] != key or not 0 < saved["cursor"] <= len(groups):
-            raise ValueError("Native edit checkpoint does not match this round")
         doc, meta, cursor = saved["doc"], saved["meta"], saved["cursor"]
         check(doc)
         source = json.dumps(doc, ensure_ascii=False).encode()
@@ -861,7 +882,7 @@ def native_round(source, selected, turn, progress, check, run):
         meta["unresolved_findings"].extend(group[i] for i in result["unresolved_findings"])
         meta["unresolved_findings"].sort()
         if progress:
-            progress.save(native=dict(key=key, cursor=index+1, doc=doc, meta=meta))
+            progress.save(native=dict(key=key, plan=groups, cursor=index+1, doc=doc, meta=meta))
             print(f"Native task checkpoint={index+1}/{len(groups)}", flush=True)
     return doc, meta
 

@@ -198,7 +198,7 @@ def revise(notebook, findings, paper_evidence, opencode, *, apply, check, creden
 use concise labels, legible legends, explicit units and meaningful comparisons even at thumbnail size.
 Derive values from data and update related bilingual captions. Never insert temporary pending-run
 language. Describe checks and point to output cells, without predicting success. Work on the highest-priority current issue first.
-After reading the cited source, make a small exact replacement first. Avoid full-cell rewrites. You have only 16 steps including reads.
+Address only the current finding, preserving all prior edits. Read the first target file directly and make a small exact replacement before exploring other cells. Avoid full-cell rewrites. You have only 16 steps including reads.
 Use OpenCode's file editing tools to revise
 the sources so the notebook meets every applicable acceptance condition.
 Start at zero-based finding current_from. Earlier findings refer to an older version. Preserve
