@@ -111,8 +111,10 @@ retain their existing daily sub-limit.
 One revision process consumes actionable reviews in severity order. It uses one
 of the existing Colab GLM admissions while editing or checking source. It never reserves idle
 GLM capacity or expands the common three-session limit. OpenCode runs a fresh isolated editing session
-for each group of findings that share target cells. Independent groups run
-in priority order. The editor reads the evidence and calls file tools. Python
+per finding in priority order, even when findings share a cell. Each finding
+retains all of its linked cells. The next session starts from the validated
+source including prior edits. Existing multi-finding checkpoints keep their
+completed groups and split only their remaining work. The editor reads the evidence and calls file tools. Python
 reconstructs the notebook, rejects edits outside the current targets and checks
 source, URLs, dependencies, syntax and unattended execution requirements.
 A rejected edit gets one clean retry with preflight feedback. There is no

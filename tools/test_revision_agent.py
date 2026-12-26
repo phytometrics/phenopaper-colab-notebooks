@@ -20,7 +20,14 @@ class AgentRevisionTest(unittest.TestCase):
     def test_coupled_and_separate_tasks(self):
         doc = {"cells": [{"cell_type": t} for t in ("markdown","code","markdown","markdown")]}
         tasks = [{"cells":[0,1]}, {"cells":[2],"priority":"critical"}, {"cells":[3]}, {"cells":[0,3]}]
-        self.assertEqual(quality.edit_groups(doc,tasks), [[1],[0,2,3]])
+        self.assertEqual(quality.edit_groups(doc,tasks), [[1],[0],[2],[3]])
+        self.assertEqual(quality.legacy_groups(tasks), [[1],[0,2,3]])
+        source = json.dumps(doc).encode()
+        old_key = quality.records.digest(json.dumps([0,quality.records.digest(source),tasks,[[1],[0,2,3]]],
+                                                    sort_keys=True).encode())
+        groups, key = quality.task_plan(source,tasks,0,dict(key=old_key,cursor=1))
+        self.assertEqual(groups,[[1],[0],[2],[3]])
+        self.assertEqual(quality.task_plan(source,tasks,0,dict(key=key,cursor=2,plan=groups)),(groups,key))
 
     def test_resume_after_task_failure_revalidates_and_preserves_completed_work(self):
         raw = self.notebook()
