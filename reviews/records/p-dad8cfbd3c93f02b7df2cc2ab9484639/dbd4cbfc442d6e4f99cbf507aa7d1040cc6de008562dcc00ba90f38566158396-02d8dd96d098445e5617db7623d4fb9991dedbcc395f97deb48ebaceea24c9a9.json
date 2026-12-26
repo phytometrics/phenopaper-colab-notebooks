@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-dad8cfbd3c93f02b7df2cc2ab9484639",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "dbd4cbfc442d6e4f99cbf507aa7d1040cc6de008562dcc00ba90f38566158396",
+  "preview_sha256": "9ff734ac3cc8b20bba70bb5fbf74e354445edefed9612b7e7517a1fa3a624f4c",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "8b158293dede7156108a888882d96ff61f0c09fef7ea624ce2ff97cc80d1b547",
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The saved CPU run shows the six-checkpoint Flask inference path on one author-provided image and four DenseNet121 CAM overlays with a disclosed adaptation. The revised grid includes ScoreCAM, and the thumbnail chart has a complete probability axis label and readable class labels. This demonstrates inference, not prediction correctness or paper performance.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": []
+  }
+}
