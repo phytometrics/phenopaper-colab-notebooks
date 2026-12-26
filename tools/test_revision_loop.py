@@ -98,7 +98,7 @@ class RevisionLoopTest(unittest.TestCase):
         from unittest.mock import patch
         import quality_review as quality
         before = {"source_commit":"a"*40, "result":{"decision":"revise","findings":[
-            {"cells":[0],"change":"Add the time units"},{"cells":[1],"change":"Fix caption","priority":"critical"}]}}
+            {"cells":[0],"axis":"execution","change":"Add the time units"},{"cells":[1],"change":"Fix caption","priority":"critical"}]}}
         raw = json.dumps({"nbformat":4,"cells":[{"cell_type":"code","source":"print('time')"},{"cell_type":"markdown","source":"Time label"}]}).encode()
         efforts = []
         def agent(root, opencode, prompt, effort):
@@ -119,10 +119,10 @@ class RevisionLoopTest(unittest.TestCase):
                   patch.object(quality.revision_agent,"run_agent",side_effect=agent),
                   patch.object(quality.review_model,"opencode",side_effect=[{"claims":[]},{"demonstration":SCOPE},{"checks":audit["checks"]}]) as oc):
                 info = quality.revise(args, raw)
-            self.assertEqual(oc.call_count,3)
+            oc.assert_not_called()
             self.assertEqual(efforts, ["low", "high"])
-            self.assertEqual(info["scope_proposal"],SCOPE)
+            self.assertNotIn("scope_proposal",info)
             self.assertEqual(info["unresolved_findings"],[])
             self.assertEqual(info["edited_cells"],[0,1])
-            self.assertEqual(info["local_rounds"][0]["author_open"],[])
+            self.assertEqual(info["workflow"],"execution-first-v1")
             self.assertEqual(json.loads(target.read_text())["cells"][1]["source"],"Time in seconds")

@@ -64,7 +64,7 @@ class StageTest(unittest.TestCase):
 
     def test_resume_only_failed_step_and_reject_changed_input(self):
         before = {"source_commit":"a"*40, "result":{"decision":"revise","findings":[
-            {"cells":[0],"change":"Add the time units"}]}}
+            {"cells":[0],"change":"Add the time units to the catalog"}]}}
         raw = json.dumps({"nbformat":4,"cells":[{"cell_type":"code","source":"print('time')"}]}).encode()
         edit = {"edits":[{"cell":0,"old":"time","new":"Time in s"}],"unresolved":[0]}
         audit = {"checks":[{"finding":0,"cell":0,"quote":"Time in s"}]}
@@ -78,8 +78,8 @@ class StageTest(unittest.TestCase):
                   patch.object(quality.revision_agent,"run_agent",side_effect=lambda root,*_:
                       (root/"cells/cell-0000.txt").write_text("print('Time in s')")) as native,
                   patch.object(quality.review_model,"opencode",side_effect=[
-                      {}, {}, {"demonstration":SCOPE}, {}, {}, audit]) as oc):
-                for count in (2,5):
+                      {}, {}, {"demonstration":SCOPE}]) as oc):
+                for count in (2,):
                     with self.assertRaises(stages.StageFailure):
                         quality.revise(args,raw)
                     self.assertEqual(oc.call_count,count)
@@ -88,7 +88,7 @@ class StageTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,"inputs changed"):
                     quality.revise(args,raw+b" ")
                 info = quality.revise(args,raw)
-                self.assertEqual(oc.call_count,6)
+                self.assertEqual(oc.call_count,3)
                 self.assertEqual(native.call_count,1)
                 self.assertEqual(info["scope_proposal"],SCOPE)
                 self.assertIn("Time in s",target.read_text())

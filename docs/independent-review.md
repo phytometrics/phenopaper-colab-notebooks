@@ -119,7 +119,7 @@ reconstructs the notebook, rejects edits outside the current targets and checks
 source, URLs, dependencies, syntax and unattended execution requirements.
 A rejected edit gets one clean retry with preflight feedback. There is no
 fallback to a JSON patch generator. Structured local requests remain for
-read-only screening, narrative checks, scope descriptions and source audits.
+read-only feasibility screening and explicitly requested scope descriptions.
 Only Colab CLI executes the proposed notebook. The final decision still
 requires a separate review of its real outputs by Sol medium.
 
@@ -134,18 +134,22 @@ actual change or acceptance text. The version waits in `needs_evidence` with
 its finding index and reason. It keeps its existing public review. A keyword
 alone cannot block an edit. Ambiguous decisions proceed to normal validation.
 
-The worker makes up to three local edit rounds. A repeated identical set of
-unresolved findings stops further attempts. The isolated OpenCode editor handles
-every round. Description generation and source inspection are
-separate local requests. Python checks the length, text safety, finding indexes
-and exact source quotations. Each successful stage is saved privately under
-`local-progress.json` next to the pending draft. Do not publish that file.
-The checkpoint binds the original, working draft, description, findings and
-paper evidence. A changed input requires reconciliation. A malformed response
-gets one local correction and at most one deferred retry per version and job
-type after five minutes. No retries are added for ambiguous provider failures.
-Only a complete source check produces a draft for Colab. An unexecuted legacy
-draft with unresolved items returns to local repair first.
+The revision worker performs one native edit pass over the actionable independent
+findings or observed runtime errors. It does not create extra narrative findings,
+pay for a draft critique or run a GLM self-review. Keep the existing catalog
+description unless the review asks for a change. Check that every targeted
+finding has a net source change in at least one cited cell. This is only a
+routing check. A verified fresh run and an independent review of the complete
+executed notebook, figures, both languages and prior findings decide acceptance.
+Source-only checks cannot grant a pass. No change to the two-repair limit,
+shared runtime admission, review budget, clearance or publication checks.
+
+Use `python3 tools/recover_advisory.py` for a read-only preview of unexecuted
+native drafts stopped solely on extra advisory findings. After inspecting
+the exact versions, `--enqueue VERSION ...` queues up to four once. Never
+requeue ambiguous executions or paid calls. The draft, source and review
+must still match at validation. These candidates go through the same full
+execution and independent gate.
 
 Each validated task is saved atomically in the private local progress file.
 Its cursor binds the round, source, expanded findings and task order. On
@@ -155,8 +159,8 @@ accepted. A healthy server after an editor timeout allows the existing
 five-minute deferred retry without suspending other notebooks. A worker crash
 with an uncertain outcome still requires reconciliation.
 
-Markdown tasks use low and code tasks use high. Only corrective code tasks
-with one finding on at most two cells can use xhigh. Each isolated attempt
+Markdown and small presentation edits use low. Execution, training, larger
+code changes and code retries use high. No xhigh calls are made. Each isolated attempt
 allows 16 steps, 15 minutes and 12,288 tokens per step. Automatic compaction
 and pruning are enabled within each session. Durable task progress is independent
 of conversation history. Logs include round, task, effort, attempt and observed
@@ -181,7 +185,7 @@ mark clipped text. Output evidence version 3 uses a separate cache.
 For legacy drafts stopped before execution, the first repair targets only
 unresolved finding indexes if the preflight and saved draft metadata agree
 on the reviewed version and indexes. Corrections remain subject to the full
-source audit, including findings previously marked resolved. New execution
+post-execution review, including findings previously marked resolved. New execution
 errors and independent re-review findings take precedence over legacy hints.
 
 Before authoring, hold a mandatory request to supply absent primary passages
@@ -399,7 +403,7 @@ shorten saved text excerpts, keeping both ends and a clipping marker. The
 reviewer still receives all cell sources and the same image locators. When
 complete source cannot fit, the version needs operator attention.
 
-For repairs, prioritize current findings and include every earlier condition in the full source audit. Cells that cannot be inspected
+For repairs, prioritize current findings and include every earlier condition in the post-execution review. Cells that cannot be inspected
 are marked read_only. preserve_lines gives one-based inclusive ranges for shell
 commands and sensitive calls. These hints do not grant execution permission.
 Every draft still requires host preflight, a fresh Colab run, independent review
@@ -422,23 +426,13 @@ It does not assert a license grant. Preserve any prior redistribution investigat
 The existing handoff verifies execution, independent review, preview and archive
 before publication. Leave both the decision and dossier on DGX.
 
-### Cross-cell narrative check
-
-After feasibility screening, OpenCode GLM scans English and Japanese Markdown against the code and available paper evidence once per new draft input. Up to two additional exact quotations can trigger private checks for unsupported comparisons, method equivalence or coordinate claims. Each check requires a source locator in that same Markdown cell. The private checkpoint retains these checks across retries. Existing in-progress edits resume unchanged. Missing or malformed optional suggestions confer no approval. The original findings, fresh Colab run and independent re-review remain mandatory.
-
-### Independent draft feedback and image evidence v4
-
-Enable the revision service's optional `--draft-audit` to request one private OpenCode Sol critique of GLM's first available draft before the final edit round. This sends the bounded proposed notebook source, permitted primary evidence, findings and selected **previous** public or validated Colab outputs to the review provider. No proposed output is treated as observed. The critic can return up to three cell- and quotation-grounded corrections. They return to GLM for editing and rechecking alongside all independent findings. No advice can grant a pass. Missing advice leaves the standard gates in place.
-
-Only the live review service's daily, monthly and backfill caps apply. Advisory calls use the same ledger, reserve once per version and depth, and additionally stop at one third of the daily or one quarter of the monthly limit, retaining at least USD 0.30 headroom. Unsettled reservations remain charged. The private local-progress record carries the critique status. Formal re-review still requires a new full Colab run, checks the entire declared scope and receives up to four images at up to 1280 pixels on a side under a distinct evidence cache. Earlier first-review receipts are unchanged.
+### Recovery and final review evidence
 
 Preview single outstanding noncritical rejections with `python3 tools/recover_single_finding.py`. After checking the displayed versions, `--enqueue VERSION ...` can return up to ten to the normal repair queue once if the prior successful run, review and remaining repair allowance are verified. It never overwrites an edit, extends the two-repair limit or enqueues a paid request directly.
 
 Selected single-finding recoveries go first within the repair queue. For newly reviewed notebooks, preserve pilot and critical priority and prefer fresh versions, then one-finding edits within those groups. The feasibility screen still runs first.
 
 Evidence v5 bounds each detailed review image to 135,000 bytes before base64 transport. PNGs under the bound remain lossless. Larger images use an adaptive JPEG copy. The original run PNG, preview and artifact hashes remain unchanged. The optional check logs a sanitized failure category. Missing or ambiguous provider responses retain the existing reservation.
-
-Draft checks may name related cells in their correction. GLM can address up to five such targets together, while the source audit retains the original primary locator. If all independent conditions are locally covered after three rounds and only one changing advisory remains, allow one focused native edit with another complete audit. Repeated identical pending sets still stop. No additional paid advisory, Colab retry or automatic pass is granted.
 
 The same Markdown ships after successful execution. Describe checks and point to output cells using wording that remains valid on either side of the run. Reject newly introduced English or Japanese statements that the current revision is pending execution. Keep unverified calibration, training and evidence limitations explicit. Never rewrite the executed notebook after validation.
 
