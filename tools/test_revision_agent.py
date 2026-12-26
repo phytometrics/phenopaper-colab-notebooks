@@ -12,8 +12,8 @@ import review_model
 class AgentRevisionTest(unittest.TestCase):
     def test_route_by_target_and_retry(self):
         doc = {"cells": [{"cell_type": t} for t in ("markdown","code","code")]}
-        for ids, retry, expected in [([0],False,"low"),([0],True,"low"),([1],False,"high"),
-                                     ([0,1],True,"xhigh"),([0,1,2],True,"high")]:
+        for ids, retry, expected in [([0],False,"low"),([0],True,"low"),([1],False,"low"),
+                                     ([0,1],True,"high"),([0,1,2],True,"high")]:
             self.assertEqual(quality.edit_effort(doc,[{"cells":ids}],retry),expected)
         self.assertEqual(quality.edit_effort(doc,[{"cells":[1]},{"cells":[2]}],True),"high")
 
@@ -106,7 +106,7 @@ class AgentRevisionTest(unittest.TestCase):
 
         def edit(root, opencode, prompt, effort):
             calls.append(prompt)
-            self.assertEqual(effort, "high" if len(calls) == 1 else "xhigh")
+            self.assertEqual(effort, "high")
             self.assertEqual(json.loads((root/"opencode.json").read_text()), agent.configuration(effort))
             self.assertEqual((root/"targets.txt").exists(), len(calls) == 1)
             (root/"cells"/"cell-0001.txt").write_text("print(2)" if len(calls)==1 else "print(3)")

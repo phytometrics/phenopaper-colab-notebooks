@@ -11,6 +11,23 @@ import revision_pilot
 
 
 class WorkerQueueTest(unittest.TestCase):
+    def test_advisory_recovery_is_one_time_and_only_for_post_review_extras(self):
+        import recover_advisory as ra
+        data = dict(meta={"editor":"opencode-native-v1"},screened=True,narrative=[{}],draft_audit={"checks":[{}]})
+        msg = "No local progress on findings [2, 3]; stop before Colab"
+        self.assertTrue(ra.advisory_only(msg,2,data))
+        for bad in ("[0, 2]", "[2, 4]", "[]"):
+            self.assertFalse(ra.advisory_only(msg.replace("[2, 3]",bad),2,data))
+        self.assertFalse(ra.advisory_only(msg,2,dict(data,native={"cursor":1})))
+        worker.sync(self.db,self.baseline,"a"*40,self.now)
+        with self.db:
+            self.db.execute("UPDATE versions SET review='revise',revision='attention',message=?,record='p'",(msg,))
+        row=self.row(self.old)
+        ra.enqueue(self.db,row,"e"*64)
+        self.assertEqual(self.row(self.old)["revision"],"queued")
+        with self.assertRaises(ValueError):
+            ra.enqueue(self.db,row,"e"*64)
+
     def test_local_rejection_does_not_pause_other_reviews(self):
         for message in ("Review input is oversized or contains possible credentials",
                         "Primary evidence contains possible credentials"):

@@ -49,7 +49,7 @@ class AuditTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"hold"):take("d")
             db.close()
 
-    def test_new_issue_forces_edit_and_full_recheck(self):
+    def test_advisory_cannot_add_a_pre_execution_round(self):
         before={"source_commit":"a"*40,"result":{"decision":"revise","findings":[
             {"cells":[0],"change":"Change the caption"}]}}
         raw=json.dumps({"nbformat":4,"cells":[{"cell_type":"code","source":"print('caption')"}]}).encode()
@@ -68,10 +68,10 @@ class AuditTest(unittest.TestCase):
                       scope,{"checks":[dict(finding=0,cell=0,quote="time")]},
                       scope,{"checks":[dict(finding=i,cell=0,quote="time in seconds") for i in range(2)]}])):
                 meta=q.revise(args,raw)
-            self.assertEqual(critic.call_count,1)
-            self.assertEqual(len(meta["source_checks"]),2)
-            self.assertEqual(meta["local_rounds"][0]["pending"],[1])
-            self.assertIn("time in seconds",args.candidate.read_text())
+            critic.assert_not_called()
+            self.assertEqual(meta["requested_findings"],[0])
+            self.assertEqual(meta["edited_cells"],[0])
+            self.assertIn("print('time')",args.candidate.read_text())
 
     def test_no_recovery_after_exhaustion(self):
         with tempfile.TemporaryDirectory() as tmp:

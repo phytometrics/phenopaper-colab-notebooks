@@ -804,9 +804,10 @@ def edit_effort(doc, findings, retry):
     targets = {i for item in findings for i in item["cells"]}
     if targets and all(doc["cells"][i]["cell_type"] == "markdown" for i in targets):
         return "low"
-    if retry and len(findings) == 1 and 0 < len(targets) <= 2:
-        return "xhigh"
-    return "high"
+    # Reserve high for multi-cell code, execution repairs and substantive computation.
+    if retry or len(targets) > 2 or any(f.get("axis") in {"execution", "training"} for f in findings):
+        return "high"
+    return "low"
 
 
 def legacy_groups(tasks):
@@ -910,7 +911,7 @@ def revise(args, original):
         return model_slot("colab", **({"stop_event": stop} if supports_stop else {}))
 
     def generate(prompt):
-        # Local read-only feasibility, description and source audit. Never author edits here.
+        # Local read-only feasibility and scope description. Never author edits here.
         if len(prompt.encode()) > MAX_PROMPT or CREDENTIAL.search(prompt):
             raise ValueError("Revision packet exceeds safe input limits")
         with slot():
@@ -941,55 +942,41 @@ def revise(args, original):
 
     if hasattr(args, "published_scope"):
         progress = stages.Progress(args.candidate, original, working, args.published_scope, findings, paper)
-        if progress.data.get("screened") and "doc" not in progress.data:
-            stages.mandatory_input(latest or findings, paper)
-        if not progress.data.get("screened"):
-            stages.screen(latest or findings, args.published_scope, paper, generate)
-            progress.save(screened=True)
         focus = getattr(args, "initial_active", None)
-        if current_from and not focus:
+        if not focus:
             focus = list(range(current_from, len(findings)))
-        if "narrative" not in progress.data and "doc" not in progress.data:
-            extra = stages.narrative_checks(evidence(working)[0], findings, paper, generate)
-            progress.save(narrative=extra)
-            print(f"Local narrative checks: {len(extra)}", flush=True)
-        extra = progress.data.get("narrative", [])
-        if focus and extra:
-            focus = [*focus, *range(len(findings), len(findings) + len(extra))]
-        findings = findings + extra
-        base_count = len(findings)
-        findings.extend(progress.data.get("draft_audit", {}).get("checks", []))
-        for field in ("doc", "next_source"):
-            if field in progress.data:
-                check(progress.data[field])
-
-        def inspect_draft(doc, scope, outstanding):
-            source = evidence(json.dumps(doc, ensure_ascii=False).encode())[0]
-            description = progress.data.get("description")
-            if description is None:
-                description = stages.describe(source, scope, findings, generate)
-                progress.save(description=description)
-            turn = progress.data["turn"]
-            critic = getattr(args,"draft_critic",None)
-            audit = progress.data.get("draft_audit")
-            if critic and audit is None and turn < 2:
-                audit = dict(critic(source,description,findings,paper),turn=turn)
-                progress.save(draft_audit=audit)
-                findings.extend(audit["checks"])
-                print("Independent draft audit",audit["status"],len(audit["checks"]),flush=True)
-            # A newly located defect must go back to the editor. It cannot
-            # disappear because the model approves its own still-unchanged edit.
-            fresh = audit and turn == audit["turn"] and audit["checks"]
-            subset = findings[:base_count] if fresh else findings
-            scope, pending, refs = stages.inspect(source,description,subset,outstanding,paper,generate)
-            if fresh:
-                pending.extend(range(base_count,len(findings)))
-            return scope,pending,refs
-
-        candidate, metadata = revision_loop.iterate(
-            working, findings, args.published_scope, edit, inspect_draft,
-            progress=progress,
-            initial_active=focus)
+        selected = [findings[i] for i in focus]
+        stages.mandatory_input(selected, paper)
+        if not progress.data.get("screened"):
+            stages.screen(selected, args.published_scope, paper, generate)
+            progress.save(screened=True)
+        if getattr(args, "recovered_hash", None):
+            candidate = progress.data["doc"]
+            if records.digest(json.dumps(candidate, sort_keys=True).encode()) != args.recovered_hash:
+                raise ValueError("Recovered draft changed after inspection")
+            metadata = {"editor":"opencode-native-v1", "recovered":True,
+                        "unresolved_findings":[], "patch_protocol":3}
+        else:
+            if any(k in progress.data for k in ("next_source","doc","draft_audit","narrative")):
+                raise ValueError("Older source checkpoint requires explicit reconciliation")
+            candidate, metadata = edit(working, selected, 0)
+        check(candidate)
+        changed = [i for i, (old, new) in enumerate(zip(json.loads(working)["cells"],candidate["cells"]))
+                   if lines(old.get("source")) != lines(new.get("source"))]
+        if metadata["unresolved_findings"] or any(set(changed).isdisjoint(f["cells"]) for f in selected):
+            raise review_model.RevisionOutputError("A requested finding has no net source edit")
+        metadata.update(edited_cells=changed, requested_findings=focus, workflow="execution-first-v1")
+        # Preserve the current public scope unless a review asks for a description change.
+        # The final reviewer receives the exact proposed wording and all original findings.
+        if metadata.get("recovered"):
+            metadata["scope_proposal"] = revision_loop.scope_text(progress.data["description"])
+        elif any(re.search(r"catalog|manifest|public description|published scope|demonstration description",
+                           f.get("change","")+" "+f.get("acceptance",""),re.I) for f in selected):
+            cells = evidence(json.dumps(candidate,ensure_ascii=False).encode())[0]
+            metadata["scope_proposal"] = stages.describe(cells,args.published_scope,selected,generate)
+        elif getattr(args, "inherited_scope", False):
+            metadata["scope_proposal"] = revision_loop.scope_text(args.published_scope)
+        print(f"Execution-first preflight passed: {len(changed)} changed cells, {len(selected)} findings", flush=True)
     else:
         candidate, metadata = edit(working, findings[current_from:], 0)
     save_candidate(args.candidate, candidate)
@@ -1076,6 +1063,7 @@ def main():
             raise ValueError("Supply --candidate and --before-review together for re-review")
         review(args, entry, notebook, preview)
     else:
+        args.published_scope = entry["demonstration"]
         revise(args, notebook)
 
 

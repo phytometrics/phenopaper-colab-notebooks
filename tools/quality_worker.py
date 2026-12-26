@@ -22,7 +22,6 @@ from types import SimpleNamespace
 from urllib.parse import urlsplit
 import uuid
 
-import draft_audit
 import colab_validation as validation
 import quality_review as quality
 import review_records as records
@@ -347,7 +346,8 @@ def claim(db, role, now, *, queue_commit=None):
             return row
         row = db.execute("""SELECT * FROM versions WHERE active=1 AND revision='queued'
             AND review='revise' AND record IS NOT NULL AND defer_until<=?
-            ORDER BY EXISTS(SELECT 1 FROM meta WHERE key='agent-revision:'||versions.id) DESC,
+            ORDER BY EXISTS(SELECT 1 FROM meta WHERE key='early-draft:'||versions.id) DESC,
+            EXISTS(SELECT 1 FROM meta WHERE key='agent-revision:'||versions.id) DESC,
             (revision_rank>=30) DESC, fresh DESC,
             EXISTS(SELECT 1 FROM meta WHERE key='focused-edit:'||versions.id) DESC,
             revision_rank DESC,validation_date DESC,seen DESC,pid LIMIT 1""", (now,)).fetchone()
@@ -905,55 +905,6 @@ def legacy_focus(report, metadata, count):
     return sorted(ids)
 
 
-def draft_critic(root,row,args,target,entry,prior_notebook,prior_preview):
-    if not getattr(args,"draft_audit",False):
-        return None
-    generation=(entry.get("generation") or {}).get("model") or ""
-    if re.search("gpt|openai",generation,re.I):
-        return None
-    def critique(cells,scope,findings,paper):
-        if STOP.is_set():
-            raise ValueError("Stopped before starting GLM authoring")
-        try:
-            cited={i for f in findings for i in f["cells"]}
-            groups=[f["cells"] for f in findings if f["axis"] in ("images","visualization")]
-            previous,images,labels=quality.evidence(prior_notebook,prior_preview,True,
-                priority=cited,image_groups=groups,extra_text=2400,detail=True)
-            excerpts=[dict(cell=c["cell"],outputs=c["outputs"]) for c in previous
-                      if c["cell"] in cited and c["outputs"]]
-            prompt=draft_audit.prompt(cells,scope,findings,paper,excerpts,labels)
-            if len(prompt.encode())>quality.MAX_PROMPT:
-                prompt=draft_audit.prompt(cells,scope,findings,paper,[],labels)
-            if len(prompt.encode())>quality.MAX_PROMPT or quality.CREDENTIAL.search(prompt):
-                return {"status":"input_limit","checks":[]}
-            def take(amount):
-                limits=draft_audit.live_limits()
-                other=connect(root)
-                try:
-                    key="draft-audit:"+row["id"]+":"+str(len(target.relative_to(root).parts))
-                    return reserve(other,row,amount,*limits,int(time.time()),audit_key=key)
-                finally:
-                    other.close()
-            request=SimpleNamespace(output_root=target.parent/"private-draft-audit",
-                model=quality.CONSOLE_MODEL,opencode=args.opencode,durable_provider_response=True,
-                input_usd=Decimal(2),output_usd=Decimal(10),reserve_call=take,settle_call=settle_for(root))
-            result=quality.review_response(request,{"version":row["id"],"model":request.model},prompt,images)
-            if quality.CREDENTIAL.search(json.dumps(result,ensure_ascii=False)):
-                raise ValueError("Unsafe draft advice")
-            checks=draft_audit.parse(result,cells)
-            omitted=len(result["issues"])-len(checks)
-            if omitted:
-                print("Draft corrections excluded for length:",omitted,flush=True)
-            return {"status":"checked","checks":checks,"prior_images":len(images),
-                    "overlength_issues":omitted}
-        except (ValueError,OSError,subprocess.SubprocessError,sqlite3.Error) as exc:
-            # Optional advice cannot confer a pass, skip execution or trigger a second charge.
-            reason=draft_audit.failure_category(exc)
-            print("Draft audit unavailable:",reason,flush=True)
-            return {"status":"unavailable","reason":reason,"checks":[]}
-    return critique
-
-
 def repair_one(db,root,row,args):
     target = candidate_path(root,row)
     if not repair_available(db,root,row,target.parent):
@@ -991,10 +942,6 @@ def repair_one(db,root,row,args):
             "acceptance":"A new full run produces its required outputs with no exceptions or use of old runtime state."}]
     output = target.parent/"repair"/"draft.ipynb"
     previous = release.load(target.parent/"revision.json")
-    prior,preview=original,old_preview
-    if report.get("status")=="validation_passed" and not report.get("preflight_only"):
-        _,_,_,_,prior,_,preview,_=release.gather(target.parent,row["pid"],entry,original,
-                                                old_preview,before,before["source_commit"])
     focus = None
     if not additional and target.parent.name != "repair":
         focus = legacy_focus(report,previous,len(before["result"]["findings"]))
@@ -1006,7 +953,7 @@ def repair_one(db,root,row,args):
         raise ValueError("Stopped before starting GLM authoring")
     result = quality.revise(SimpleNamespace(public_id=row["pid"],commit=before["source_commit"],before_review=before_path,
         candidate=output,opencode=args.opencode,stop=STOP,working=working,repair_findings=additional,
-        draft_critic=draft_critic(root,row,args,output,entry,prior,preview),
+        inherited_scope="scope_proposal" in previous,
         published_scope=previous.get("scope_proposal",entry["demonstration"]),initial_active=focus,
         paper_evidence=publication_evidence(root,row,entry,original),
         check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
@@ -1060,8 +1007,9 @@ def revise_one(db, root, row, args):
     commit = review["source_commit"]
     entry, original, original_preview = quality.source(commit,row["pid"])
     target = candidate_path(root,row)
+    receipt = db.execute("SELECT value FROM meta WHERE key=?", ("early-draft:"+row["id"],)).fetchone()
     metadata = quality.revise(SimpleNamespace(public_id=row["pid"],commit=commit,before_review=Path(row["record"]),
-        draft_critic=draft_critic(root,row,args,target,entry,original,original_preview),
+        recovered_hash=receipt[0] if receipt else None,
         candidate=target,opencode=args.opencode,stop=STOP,paper_evidence=publication_evidence(root,row,entry,original),
         published_scope=entry["demonstration"],
         check_candidate=lambda candidate: verify_revision_draft(original,candidate)),original)
@@ -1115,7 +1063,6 @@ def main():
     parser.add_argument("role", choices=("review","revision","validation","status"))
     parser.add_argument("--state",type=Path,default=DEFAULT_STATE)
     parser.add_argument("--opencode",type=Path,default=Path.home()/".opencode/bin/opencode")
-    parser.add_argument("--draft-audit",action="store_true")
     parser.add_argument("--day",type=int,default=1_000_000,help="Review daily limit, millionths of a US dollar")
     parser.add_argument("--month",type=int,default=15_000_000)
     parser.add_argument("--backfill",type=int,default=350_000)

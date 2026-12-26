@@ -194,7 +194,7 @@ def revise(notebook, findings, paper_evidence, opencode, *, apply, check, creden
         if bundle:
             (root / "targets.txt").write_text("\n".join(
                 f"----- cells/cell-{i:04d}.txt -----\n{text}" for i, text in bundle), encoding="utf-8")
-        prompt = """Read findings.json. Correct draft_check issues in the actual cited source. For visual fixes,
+        prompt = """Read findings.json. Correct the cited issue in the actual source. Check the corresponding English and Japanese wording within your targets. For visual fixes,
 use concise labels, legible legends, explicit units and meaningful comparisons even at thumbnail size.
 Derive values from data and update related bilingual captions. Never insert temporary pending-run
 language. Describe checks and point to output cells, without predicting success. Work on the highest-priority current issue first.
@@ -220,8 +220,8 @@ source edits are complete. A separate host process validates the entire notebook
                 hint = (" Read targets.txt for a partial, read-only snapshot of cited cells. "
                         "Read individual files for missing context. Edit only cells/*.txt."
                         if bundle and attempt == 1 else " Read current files directly in cells/.")
-                if attempt > 1 and effort == "high" and len(findings) == 1 and len(findings[0]["cells"]) <= 2:
-                    effort = "xhigh"
+                if attempt > 1 and any(doc["cells"][i]["cell_type"] == "code" for i in targets):
+                    effort = "high"
                 (root / "opencode.json").write_text(json.dumps(configuration(effort)), encoding="utf-8")
                 print(f"GLM revision edit effort={effort} native_attempt={attempt}", flush=True)
                 (run or run_agent)(root, opencode, prompt + hint, effort)
