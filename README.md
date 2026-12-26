@@ -1,7 +1,7 @@
 # PhenoPaper Colab notebooks
 
 <!-- publication-summary:start -->
-<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 684 AI-verified notebooks" /></a></p>
+<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 685 AI-verified notebooks" /></a></p>
 <!-- publication-summary:end -->
 
 AI-verified Google Colab demonstrations for selected plant phenotyping papers. Each notebook runs a small, documented part of a paper’s workflow; it does not establish paper-wide performance or reproduce every experiment.
@@ -35,11 +35,11 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 
 ### Review status
 
-**レビュー結果公開済み / Published reviews**　682 / 684 (99.7%)　·　**合格合計 / Passed**　16
+**レビュー結果公開済み / Published reviews**　682 / 685 (99.6%)　·　**合格合計 / Passed**　16
 
 | Current notebook status / 公開版のレビュー状態 | Count / 件数 |
 | --- | ---: |
-| レビュー記録未公開 / No published review | 2 |
+| レビュー記録未公開 / No published review | 3 |
 | 初回合格 / Passed on first review | 0 |
 | 改訂後に再レビュー合格 / Passed after revision | 16 |
 | 要改訂 / Revision requested | 666 |
@@ -51,7 +51,7 @@ Each notebook counts once. Pending reviews and unpublished results appear under 
 
 ### Notebook index
 
-Browse all 684 AI-verified notebooks in the alphabetical catalog pages below.
+Browse all 685 AI-verified notebooks in the alphabetical catalog pages below.
 
 #### Detailed catalog with previews
 
@@ -68,7 +68,7 @@ Browse all 684 AI-verified notebooks in the alphabetical catalog pages below.
 - [Page 11: notebooks 501–550](catalog/page-011.md)
 - [Page 12: notebooks 551–600](catalog/page-012.md)
 - [Page 13: notebooks 601–650](catalog/page-013.md)
-- [Page 14: notebooks 651–684](catalog/page-014.md)
+- [Page 14: notebooks 651–685](catalog/page-014.md)
 
 <!-- notebook-index:end -->
 
@@ -84,12 +84,12 @@ Browse all 684 AI-verified notebooks in the alphabetical catalog pages below.
 
 <!-- publication-table:start -->
 
-Showing the 2 most recently published notebooks of 684.
+Showing the 2 most recently published notebooks of 685.
 
 | Paper and run details | Preview |
 | --- | --- |
+| **Knowledge-Integrated Explainable Deep Learning Framework for Robust Multicrop Plant Disease Diagnosis Applications**<br><sub><b>Journal:</b> Journal not supplied<br><b>Authors:</b> Nandi A, Chowdhury M, Dey J, Sengupta S, Das O, Alu S, Das AK.</sub><br><sub>public_id: <code>p-5457264d7de421548ed01faf2dfa986a</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-5457264d7de421548ed01faf2dfa986a) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.21203/rs.3.rs-11798669/v1) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-5457264d7de421548ed01faf2dfa986a.ipynb) [![Compute: CPU + T4 GPU](https://img.shields.io/badge/compute-CPU%20%2B%20T4%20GPU-purple?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-5457264d7de421548ed01faf2dfa986a.ipynb) ![Validated 2026-12-26](https://img.shields.io/badge/validated-2026--12--26-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Executes the authors&#x27; complete KINN teacher-student training pipeline (ResNet-18 backbone, 8-concept knowledge branch, distillation losses) end to end in their own SMOKE_TEST configuration on the full 35,725-image 23-class Kaggle dataset, with test evaluation, bootstrap CI and single-image prediction; 1+1 epochs, so results demonstrate the pipeline and do not verify the paper&#x27;s 30-epoch 99.72% metrics.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> organ:leaf, organ:stem, task:classification</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-5457264d7de421548ed01faf2dfa986a.ipynb"><img src="assets/previews/p-5457264d7de421548ed01faf2dfa986a.png" width="400" alt="Sample input leaf images from the Kaggle plant-disease-detection v1 dataset with their true 23-class disease labels (one per class, first 8 classes)" /></a><br><sub>Sample input leaf images from the Kaggle plant-disease-detection v1 dataset with their true 23-class disease labels (one per class, first 8 classes)</sub> |
 | **A Deep Ensemble Learning and Explainable Ai Framework for Accurate Bottle Gourd Disease Diagnosis and Deployment**<br><sub><b>Journal:</b> Journal not supplied<br><b>Authors:</b> Md. Naimul Islam Nuhash · Md Maruf Kamran Sohag · Shahriar Sultan Ramit · Raja Tariqul Hasan Tusher</sub><br><sub>public_id: <code>p-dad8cfbd3c93f02b7df2cc2ab9484639</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-dad8cfbd3c93f02b7df2cc2ab9484639) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.2139/ssrn.5398840) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-dad8cfbd3c93f02b7df2cc2ab9484639.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-dad8cfbd3c93f02b7df2cc2ab9484639.ipynb) ![Validated 2026-12-26](https://img.shields.io/badge/validated-2026--12--26-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.18.34 · spark-local/GLM-5.3-Flash-EXL3 · variant: high · reasoning effort: high</sub><br><sub><b>Demonstration:</b> Executed the authors&#x27; pinned six-checkpoint probability-averaging ensemble through their own Flask /predict handler on one author-provided testing image, plus DenseNet121 Grad-CAM/Grad-CAM++/EigenCAM/ScoreCAM from their pinned cam_visualizer.py; one-example demo only, no dataset-level metrics and no reference annotations for correctness.</sub><br><sub><b>Review:</b> [改訂後に再レビュー合格 / Passed after revision](archive/p-dad8cfbd3c93f02b7df2cc2ab9484639/README.md#revision-dbd4cbfc442d) · v2</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-dad8cfbd3c93f02b7df2cc2ab9484639.ipynb"><img src="assets/previews/p-dad8cfbd3c93f02b7df2cc2ab9484639.png" width="400" alt="Class probabilities from the six-model ensemble for one repository image of a bottle gourd leaf." /></a><br><sub>Class probabilities from the six-model ensemble for one repository image of a bottle gourd leaf.</sub> |
-| **OpenEar: an ultra-affordable, high-throughput, and accurate maize ear phenotyping system.**<br><sub><b>Journal:</b> Plant Methods<br><b>Authors:</b> Shaoqi Fan · Guoji Li · Revocatus Bahitwa · Zhiguo Jia · Hongwei Zhang · Jinghong Shao · Qiuying Yu · Xi Chen · Yiheng Qian · Mingchi Xu · Linlin Zhu · Hai Wang</sub><br><sub>public_id: <code>p-fe5b7b0c511e3a6e2185295a6dd692ad</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-fe5b7b0c511e3a6e2185295a6dd692ad) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1186/s13007-026-01504-x) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-fe5b7b0c511e3a6e2185295a6dd692ad.ipynb) [![Compute: CPU + T4 GPU](https://img.shields.io/badge/compute-CPU%20%2B%20T4%20GPU-purple?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-fe5b7b0c511e3a6e2185295a6dd692ad.ipynb) ![Validated 2026-12-25](https://img.shields.io/badge/validated-2026--12--25-6c757d?style=flat-square) <br><sub><b>Generated with:</b> Generation conditions not recorded</sub><br><sub><b>Demonstration:</b> Reproduces the pinned OpenEar maize ear phenotyping pipeline on one author-provided turntable video—cylindrical projection, six ear views, YOLOv11-seg inference, ten trait calculations, and CNN quality control—as a sample-scale demonstration, not a dataset benchmark or accuracy verification.</sub><br><sub><b>Review:</b> [改訂後に再レビュー合格 / Passed after revision](archive/p-fe5b7b0c511e3a6e2185295a6dd692ad/README.md#revision-018c1219e00e) · v2</sub><br><br><sub><b>Semantic tags:</b> crop:maize, organ:inflorescence, organ:seed, task:classification, task:morphology, task:segmentation, trait:reproductive_traits</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-fe5b7b0c511e3a6e2185295a6dd692ad.ipynb"><img src="assets/previews/p-fe5b7b0c511e3a6e2185295a6dd692ad.png" width="400" alt="Maize ear frames selected from the OpenEar sample video 24-HN-004-09, before segmentation." /></a><br><sub>Maize ear frames selected from the OpenEar sample video 24-HN-004-09, before segmentation.</sub> |
 
 <!-- publication-table:end -->
 

@@ -29803,6 +29803,39 @@
         "revision_notes": "archive/p-dad8cfbd3c93f02b7df2cc2ab9484639/README.md#revision-dbd4cbfc442d",
         "initial_notebook_path": "archive/p-dad8cfbd3c93f02b7df2cc2ab9484639/initial.ipynb"
       }
+    },
+    {
+      "public_id": "p-5457264d7de421548ed01faf2dfa986a",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Knowledge-Integrated Explainable Deep Learning Framework for Robust Multicrop Plant Disease Diagnosis Applications",
+      "journal": null,
+      "authors": [
+        "Nandi A, Chowdhury M, Dey J, Sengupta S, Das O, Alu S, Das AK."
+      ],
+      "doi": "10.21203/rs.3.rs-11798669/v1",
+      "compute": "CPU + T4 GPU",
+      "validated_on": "2026-12-26",
+      "demonstration": "Executes the authors' complete KINN teacher-student training pipeline (ResNet-18 backbone, 8-concept knowledge branch, distillation losses) end to end in their own SMOKE_TEST configuration on the full 35,725-image 23-class Kaggle dataset, with test evaluation, bootstrap CI and single-image prediction; 1+1 epochs, so results demonstrate the pipeline and do not verify the paper's 30-epoch 99.72% metrics.",
+      "semantic_tags": [
+        "organ:leaf",
+        "organ:stem",
+        "task:classification"
+      ],
+      "preview": {
+        "alt": "Sample input leaf images from the Kaggle plant-disease-detection v1 dataset with their true 23-class disease labels (one per class, first 8 classes)",
+        "caption": "Sample input leaf images from the Kaggle plant-disease-detection v1 dataset with their true 23-class disease labels (one per class, first 8 classes)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
