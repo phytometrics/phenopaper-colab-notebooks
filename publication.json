@@ -29835,7 +29835,12 @@
         "caption": "Sample input leaf images from the Kaggle plant-disease-detection v1 dataset with their true 23-class disease labels (one per class, first 8 classes)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-5457264d7de421548ed01faf2dfa986a/6ff25211604572ac7de70c1d58d2509b87414b389ca7444d9b5843b3ac235b0f-b01d88b17455bb63b6a465bcfd7c9e7de73e79bea27354074b14fbac06e7c5a7.json",
+        "notebook_sha256": "6ff25211604572ac7de70c1d58d2509b87414b389ca7444d9b5843b3ac235b0f",
+        "preview_sha256": "3c37298bfaa4149509a646168131c5a15a8d7ed2e8539d3172c8c4a80397d7e2"
+      }
     }
   ]
 }

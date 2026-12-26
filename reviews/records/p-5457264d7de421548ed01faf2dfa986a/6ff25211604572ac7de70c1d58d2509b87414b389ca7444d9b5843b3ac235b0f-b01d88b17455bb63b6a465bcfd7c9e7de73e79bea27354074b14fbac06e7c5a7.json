@@ -1,0 +1,84 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-5457264d7de421548ed01faf2dfa986a",
+  "source_commit": "73c1446c6fdca051a8fd95bb97d48ec9d73215e5",
+  "notebook_sha256": "6ff25211604572ac7de70c1d58d2509b87414b389ca7444d9b5843b3ac235b0f",
+  "preview_sha256": "3c37298bfaa4149509a646168131c5a15a8d7ed2e8539d3172c8c4a80397d7e2",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The saved GPU outputs support an end-to-end KINN smoke run with one epoch each for teacher and student, held-out evaluation, a bootstrap interval, and single-image inference. They do not establish fidelity to the authors' pinned configuration or verify paper performance. The training plots show no visible data marks.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          39,
+          40
+        ],
+        "evidence": "The thumbnail is a meaningful input preview with class labels, but covers only apple and corn. Cell 40 distinguishes the true class, predicted class, and predicted concept scores in text. Its figure summary and PNG save call are supplied, but the single-image PNG bytes are not attached for inspection.",
+        "change": "Attach a safely decodable copy of the saved prediction figure. Keep the thumbnail labeled as a limited input preview rather than a representative sample of all crops.",
+        "acceptance": "The attached prediction figure shows the held-out input, clearly separates the dataset class label from the model prediction, and labels the displayed scores. The preview does not imply coverage of all crops or classes."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          29,
+          30,
+          32
+        ],
+        "evidence": "The attached training plots are blank because each line has one value and no marker, and the implicit epoch index starts at zero. The attached confusion matrix labels true and predicted classes but does not identify the color scale as image counts.",
+        "change": "Use visible markers at the actual epoch number or a labeled train and validation table. Label the confusion-matrix color scale as test-image counts.",
+        "acceptance": "The saved output visibly distinguishes train and validation loss and accuracy for epoch one without implying a trend. The confusion-matrix color scale states what is counted."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          4,
+          9,
+          10,
+          12,
+          16,
+          20,
+          22,
+          26,
+          28
+        ],
+        "evidence": "The code and logs support a seeded stratified split and one epoch per stage, which is enough for the smoke objective. The author-defined configuration, implementation fidelity, and annotation provenance remain unverified. Cell 12 checks the local matrix structure, not whether its entries match the author's saved matrix.",
+        "change": "Supply static evidence from the cited commit: the smoke configuration, the full saved knowledge matrix in class and concept order, and relevant model and training excerpts or an auditable diff documenting adaptations. No upstream execution is needed.",
+        "acceptance": "The supplied evidence independently establishes that the local smoke configuration, matrix entries, model and loss definitions, and core training loops match the pinned author notebook apart from disclosed adaptations."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          0,
+          31,
+          32,
+          34,
+          35,
+          38,
+          43
+        ],
+        "evidence": "Held-out metrics are computed, but full-training reference numbers and claims about the paper's bootstrap procedure lack supplied paper passages. The notebook cites the Abstract for dataset scale, not for these comparisons or methods.",
+        "change": "Remove unsupported paper references and side-by-side numbers while retaining the computed smoke metrics, or attach the relevant paper passages with section labels and state the protocol differences.",
+        "acceptance": "Every retained paper-specific claim is supported by a supplied passage. The outputs are explicitly smoke-run measurements and do not imply performance reproduction or a matched baseline."
+      }
+    ]
+  }
+}
