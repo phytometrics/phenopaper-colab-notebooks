@@ -1,0 +1,80 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-52428e09dbc67a788a02f043998e26bf",
+  "source_commit": "4b33738ee651f6a7721629ae90b0bf611eacd4cf",
+  "notebook_sha256": "dcd1b0bc8fa026cb161fd9e96b039486666f91246450d2de7ed8c51433d1eb06",
+  "preview_sha256": "e950f67f9878cdd5b5350a56d6ea6942610b6861a6bdd9e2aff90da281d220e1",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "performance_reproduction",
+    "summary": "The notebook shows an executed eight-model benchmark on 101 held-out records. Despite the partial-demonstration label, its claim of agreement with published results is a performance-reproduction claim. The paper evidence is unavailable, key outputs are clipped, and the code does not enforce the stated one-day stage separation.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          18,
+          20,
+          21,
+          22,
+          24,
+          27,
+          28,
+          31
+        ],
+        "evidence": "Paper Tables 3 through 7 are unavailable for verification. The saved Table 4 comparison is clipped, so exact thermal and coarse GCC agreement cannot be checked. Against the notebook's own Table 7 transcription, Maktau assigns zero weight to fine GCC and more weight to calendar than reported.",
+        "change": "Provide the cited table excerpts and compact, unclipped comparisons for the claims retained. Report the fold-weight differences separately from errors measured in days. Alternatively, remove unsupported paper-match claims and present the computed benchmark as a partial reproduction.",
+        "acceptance": "Every retained match claim is traceable to a supplied paper value and an unclipped computed value. Any exact match states the precision checked. If the comparisons are removed, the scope and conclusion describe only what the notebook demonstrates."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          13,
+          14,
+          15,
+          16,
+          18
+        ],
+        "evidence": "The projection described under Sections 2.6 and 2.7 promises a gap of at least one day, but the code leaves positive gaps shorter than one day unchanged. The Equation 6 fit description says only successful fits are retained, but the code ranks fits without checking solver success.",
+        "change": "Align both implementations with the stated rules, or document them as deviations from the cited methods where supported. Regenerate the held-out results after any implementation change.",
+        "acceptance": "Saved checks cover a fractional stage gap and show that the selected double-logistic starts converged if success is required. Reported metrics come from the final implementation."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          12,
+          16,
+          27,
+          28
+        ],
+        "evidence": "The Table 3 description says the protocols use unit record weights. The code scores with unweighted RMSE but selects GCC thresholds using context-balanced calibration weights. The supplied evidence does not establish whether Table 3 uses unit weights in calibration as well as scoring.",
+        "change": "Distinguish calibration weights from scoring weights. Support the retained Table 3 comparison with the relevant protocol excerpt, or report these runs without claiming protocol equivalence.",
+        "acceptance": "Both weighting choices are explicit and match the supplied Table 3 protocol if equivalence is claimed. Otherwise the two computed scores are clearly labeled as notebook results under the implemented protocol."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          25,
+          26
+        ],
+        "evidence": "The attached chart labels weighted RMSE in days and distinguishes computed results from reference bars, but the bars labeled as published Table 4 values come from a notebook transcription without the source table supplied.",
+        "change": "Supply the Table 4 excerpt for the reference bars or redraw the chart using only the computed results.",
+        "acceptance": "Every displayed reference bar is traceable to Table 4, or the chart makes no published comparison and retains the model labels and RMSE units."
+      }
+    ]
+  }
+}
