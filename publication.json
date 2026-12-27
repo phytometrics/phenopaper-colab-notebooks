@@ -29971,7 +29971,12 @@
         "caption": "Ten-partition fold-mean macro-F1 with corrected-resampled-t 95% intervals: sensor procedures (blue, scored from the authors' shipped OOF) vs timing/metadata controls (grey, refit in Colab); the timing-only model T (0.834) sits above every sensor."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-92468784a545e76ddba9eed474f1cb57/b19cc98355bf7bbce5737f47ac4dd03ca23b842a2ca2ce87014177ffc60f61a9-4708e8b1ae6f7e5d8e481922326d326eb7ca14ff8d40576f5c039fba43ad04cf.json",
+        "notebook_sha256": "b19cc98355bf7bbce5737f47ac4dd03ca23b842a2ca2ce87014177ffc60f61a9",
+        "preview_sha256": "b4693898ae0e44495307cd885b79d67060933d42b35439f186c3f1f71b9cd146"
+      }
     },
     {
       "public_id": "p-e2727814ee437b33e6263d6b36f75784",
@@ -30028,7 +30033,12 @@
         "caption": "Wheat growth-stage benchmark inputs (WGSP subset) with class-folder labels, as consumed by the frozen FoMo4Wheat linear probe"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-e2727814ee437b33e6263d6b36f75784/0aeedbe50cf036aea812d93021e6752d062be69556d7d66eb23d47d4e02f3ba8-ddbb90b8040850261a7e318fc901f1b3ab1fc5baded948aaa445c418cc90c4f0.json",
+        "notebook_sha256": "0aeedbe50cf036aea812d93021e6752d062be69556d7d66eb23d47d4e02f3ba8",
+        "preview_sha256": "c1caf4e0e4a4c8846fa063c68823f67574665b76df5be4ce9754bef85f1da248"
+      }
     }
   ]
 }

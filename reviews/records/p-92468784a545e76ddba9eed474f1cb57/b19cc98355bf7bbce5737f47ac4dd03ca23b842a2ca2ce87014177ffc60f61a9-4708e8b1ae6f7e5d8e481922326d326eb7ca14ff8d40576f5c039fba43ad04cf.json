@@ -1,0 +1,81 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-92468784a545e76ddba9eed474f1cb57",
+  "source_commit": "6d5ad4acfff77b268e895df2c4d969060c7f898c",
+  "notebook_sha256": "b19cc98355bf7bbce5737f47ac4dd03ca23b842a2ca2ce87014177ffc60f61a9",
+  "preview_sha256": "b4693898ae0e44495307cd885b79d67060933d42b35439f186c3f1f71b9cd146",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook reports a successful cached-prediction B1 run with timing controls refit and sensor procedures scored without retraining. The reference check compares the output file with itself, and the paper evidence needed to verify the claimed match to Sections 3–4 and Table 4 was not supplied.",
+    "axes": {
+      "execution": "revise",
+      "images": "not_applicable",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          5,
+          11,
+          13,
+          14,
+          15,
+          17,
+          20
+        ],
+        "evidence": "Cell 11 records a successful script exit, but cell 15 reads the same post-run path that cell 13 used. The reported zero difference is a self-comparison. The check covers six fields in the three-class controls table, not every regenerated number.",
+        "change": "Preserve the downloaded references separately before running B1. Require newly generated outputs, then check exact model sets, finite values and numeric differences against the untouched references. Limit the verification claim to the tables and fields actually checked.",
+        "acceptance": "Saved output shows that B1 created fresh files, identifies the separate reference and generated artifacts, and reports the measured differences and tolerance verdict for every comparison claimed."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          8,
+          9,
+          10,
+          16,
+          17,
+          20
+        ],
+        "evidence": "The notebook describes fruit-grouped splits, nested tuning, seed, baselines and macro-F1, but the cached prediction preview does not establish how the predictions were produced. No passages from Sections 3–4, Table 4 or the revision-1b plan were supplied to verify the paper match or the preregistered rule.",
+        "change": "Supply the specific source excerpts supporting the split and prediction provenance, B1 comparison and decision rule, or describe the result as a package-level analysis and remove the unverified paper match and leakage guarantee. No sensor refit is needed.",
+        "acceptance": "Retained paper and provenance claims are supported by supplied excerpts. Otherwise, the notebook clearly distinguishes what it scored from what it assumes about the cached predictions and does not claim a verified paper match."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          10,
+          16,
+          17,
+          20
+        ],
+        "evidence": "Cell 10 says every sensor-minus-timing interval includes zero, but cell 17 reports four of seven and counts after rounding. Its displayed wording supports no demonstrated improvement under the stated rule, not proof that sensors add no information.",
+        "change": "Apply the rule and count zero crossings before rounding. Show all seven interval bounds and rule outcomes in a compact, unclipped output. Use the same qualified conclusion in the objective, methods and interpretation.",
+        "acceptance": "Saved bounds support the reported zero-crossing count and show that no lower bound is above zero if that conclusion is retained. The notebook does not equate failure to show improvement with evidence of no added information."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          18,
+          19
+        ],
+        "evidence": "The attached GitHub thumbnail shows the intended comparison and a labeled macro-F1 axis. The plotting code labels majority and uniform random as refitted timing controls, and the prose mixes score units and percentage points. The notebook records a saved PNG, but its full-size bytes were not attached or inspected.",
+        "change": "Distinguish simple baselines from refitted metadata controls in the plot and legend. Describe interval widths in macro-F1 score units or correctly converted percentage points, and refresh the thumbnail.",
+        "acceptance": "The updated visualization distinguishes cached sensor procedures, refitted metadata models and simple baselines. Its interval description agrees with the axis units, and the thumbnail still communicates the main comparison."
+      }
+    ]
+  }
+}
