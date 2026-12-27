@@ -30039,6 +30039,45 @@
         "notebook_sha256": "0aeedbe50cf036aea812d93021e6752d062be69556d7d66eb23d47d4e02f3ba8",
         "preview_sha256": "c1caf4e0e4a4c8846fa063c68823f67574665b76df5be4ce9754bef85f1da248"
       }
+    },
+    {
+      "public_id": "p-52428e09dbc67a788a02f043998e26bf",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Retrospective Cross-Site Maize Phenology Estimation Using Constrained Fusion of Calendar, Field-Camera Greenness, and Thermal Time",
+      "journal": "Remote Sensing",
+      "authors": [
+        "Konstantinos Tsaramirsis",
+        "Dimitrios Piromalis"
+      ],
+      "doi": "10.3390/rs18244411",
+      "compute": "CPU",
+      "validated_on": "2026-12-27",
+      "demonstration": "Reimplements the paper's strict leave-one-site-out benchmark (8 models, 101 records) from the released Zenodo CSVs; results match published Tables 3-7 within ~0.1-0.4 days, with the standalone thermal/GCC estimators exact, noting the declared supplementary code bundle is absent.",
+      "semantic_tags": [
+        "crop:maize",
+        "environment:field",
+        "modality:thermal",
+        "organ:root",
+        "organ:whole_plant",
+        "task:preprocessing",
+        "trait:growth_development",
+        "trait:pigment_color"
+      ],
+      "preview": {
+        "alt": "Released Savitzky-Golay-smoothed GCC trajectories (teal) for Kishenyi KSH2.1 S1 and Kabete KBT3.1 S2 with field-observed target-stage dates (dotted navy)",
+        "caption": "Released Savitzky-Golay-smoothed GCC trajectories (teal) for Kishenyi KSH2.1 S1 and Kabete KBT3.1 S2 with field-observed target-stage dates (dotted navy)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
