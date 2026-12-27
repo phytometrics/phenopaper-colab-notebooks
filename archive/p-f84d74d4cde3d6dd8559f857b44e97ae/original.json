@@ -1,0 +1,7 @@
+{
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "7cd31dab65bbf36c909baedb0c671b9a3df7284f5110fc3aef82855afb36b543",
+  "preview_sha256": "7f50bcd83c5aff8540c9949dcc68c8d0140f1032c592503698cb71058b99a9fe",
+  "validated_on": "2026-10-07",
+  "preview_caption": "Ovule 1135 crop: noisy H2B input, reference gold annotation (red) and StarDist-ResNet prediction (green) boundaries"
+}
