@@ -29933,6 +29933,45 @@
         "notebook_sha256": "941a2c53332c6c32721f3e57cf848cafbbb66c6628af1c56c67af033d014f83c",
         "preview_sha256": "fd5c4dfb5fb07340b788a9fbfee25648871d287f09508aa4e9828b85407abf0b"
       }
+    },
+    {
+      "public_id": "p-92468784a545e76ddba9eed474f1cb57",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "A Fruit-Grouped, Confound-Aware Audit of Four-Sensor Durian Ripeness Classification on a Public Dataset",
+      "journal": "Digital",
+      "authors": [
+        "Jongsuk Kongsen",
+        "Sakon Chankhachon",
+        "Hathai Kaewkorn",
+        "Jakkarin Weekaew",
+        "Azim Zaliha Abd Aziz"
+      ],
+      "doi": "10.3390/digital0004726002",
+      "compute": "CPU",
+      "validated_on": "2026-12-27",
+      "demonstration": "Regenerates the authors' revision-1b B1 analysis verbatim (timing controls refit from metadata, sensor procedures scored from shipped nested-family OOF) and reproduces the paper's headline result that no sensor adds information beyond acquisition timing; Level-A cached-predictions scope only, raw 23.4 GB archives and CNN refits out of scope.",
+      "semantic_tags": [
+        "modality:spectral",
+        "modality:thermal",
+        "organ:fruit",
+        "task:classification",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "Ten-partition fold-mean macro-F1 with corrected-resampled-t 95% intervals: sensor procedures (blue, scored from the authors' shipped OOF) vs timing/metadata controls (grey, refit in Colab); the timing-only model T (0.834) sits above every sensor.",
+        "caption": "Ten-partition fold-mean macro-F1 with corrected-resampled-t 95% intervals: sensor procedures (blue, scored from the authors' shipped OOF) vs timing/metadata controls (grey, refit in Colab); the timing-only model T (0.834) sits above every sensor."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
