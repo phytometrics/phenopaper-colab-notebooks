@@ -12206,49 +12206,6 @@
       }
     },
     {
-      "public_id": "p-070481a9ada817e77906bdbcf9389030",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.18.34",
-        "model": "spark-local/GLM-5.3-Flash-EXL3",
-        "parameters": {
-          "variant": "high",
-          "reasoning_effort": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "Quantification of Cell Division Angles in the Arabidopsis Root.",
-      "journal": "Methods in molecular biology (Clifton, N.J.)",
-      "authors": [
-        "Belcram K, Legland D, Pastuglia M."
-      ],
-      "doi": "10.1007/978-1-0716-1744-1_12",
-      "compute": "CPU",
-      "validated_on": "2026-10-09",
-      "demonstration": "Headless CPU run of the author's Cell File Angles ImageJ plugin (pinned commit) on the plugin's own calcofluor Col-0 root test sample, validated against the author's JUnit expected label sequence; chapter text is paywalled and the GUI is not reproduced.",
-      "semantic_tags": [
-        "crop:arabidopsis",
-        "environment:laboratory",
-        "modality:microscopy",
-        "organ:cell",
-        "organ:root",
-        "task:morphology",
-        "trait:architecture"
-      ],
-      "preview": {
-        "alt": "Measurement overlay on the original calcofluor image: cell-file path through centroids (red), inner-to-outer boundary segments (green), boundary extremities (dots)",
-        "caption": "Measurement overlay on the original calcofluor image: cell-file path through centroids (red), inner-to-outer boundary segments (green), boundary extremities (dots)"
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-070481a9ada817e77906bdbcf9389030/64e0873fec9e47c945cb638df7ff0d97894f81e0d9a72f3e364040c075d82522-9ef255b39a5ee505aa3973e99dde2634d1dc68361d4b45834bbaf3f16723b3b4.json",
-        "notebook_sha256": "64e0873fec9e47c945cb638df7ff0d97894f81e0d9a72f3e364040c075d82522",
-        "preview_sha256": "85fd90538fec39898856b24ed6870f61f8fe429d688134db786c8084fc505acb"
-      }
-    },
-    {
       "public_id": "p-1699fa4ab602fbed6ba6f77154fe49e0",
       "generation": {
         "harness": "OpenCode",
@@ -29880,6 +29837,51 @@
         "record_path": "reviews/records/p-8204fdfe6e4f4a682f3ef2672c3b49f5/5b28199e2b3cb22a2daae6e4a58702aac77a4fd4d58c8f91e71e4010fc25017f-6a89cad26d871e4feb732ab94a4cc388cb0736271260830cef52d17c4e271764.json",
         "notebook_sha256": "5b28199e2b3cb22a2daae6e4a58702aac77a4fd4d58c8f91e71e4010fc25017f",
         "preview_sha256": "6b455956ac5b4a9ca812af773f0c9b7aa19ee992df77532a143a4ff71497e1c3"
+      }
+    },
+    {
+      "public_id": "p-070481a9ada817e77906bdbcf9389030",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash-EXL3",
+        "parameters": {
+          "variant": "high",
+          "reasoning_effort": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Quantification of Cell Division Angles in the Arabidopsis Root.",
+      "journal": "Methods in molecular biology (Clifton, N.J.)",
+      "authors": [
+        "Belcram K, Legland D, Pastuglia M."
+      ],
+      "doi": "10.1007/978-1-0716-1744-1_12",
+      "compute": "CPU",
+      "validated_on": "2026-12-26",
+      "demonstration": "Headless CPU run of the author's Cell File Angles ImageJ plugin (pinned commit) on the plugin's own calcofluor Col-0 root test sample, validated against the author's JUnit expected label sequence; chapter text is paywalled and the GUI is not reproduced.",
+      "semantic_tags": [
+        "crop:arabidopsis",
+        "environment:laboratory",
+        "modality:microscopy",
+        "organ:cell",
+        "organ:root",
+        "task:morphology",
+        "trait:architecture"
+      ],
+      "preview": {
+        "alt": "Cell file analysis overlaid on an Arabidopsis root section.",
+        "caption": "Cell file analysis overlaid on an Arabidopsis root section."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-070481a9ada817e77906bdbcf9389030/ffdd6b2fccf23d615d7e05ea5aa0b6eab08b64f144abddff3a5c216ced269b76-029e0e03b31f48b0029882f209fc6112514ec043eff0b55f3662b2074b4ee1e9.json",
+        "notebook_sha256": "ffdd6b2fccf23d615d7e05ea5aa0b6eab08b64f144abddff3a5c216ced269b76",
+        "preview_sha256": "fe5b031bde24258aeabb16a15d22fdc01ea4513bf3288a46e79fb66f957ad463",
+        "revision_notes": "archive/p-070481a9ada817e77906bdbcf9389030/README.md#revision-ffdd6b2fccf2",
+        "initial_notebook_path": "archive/p-070481a9ada817e77906bdbcf9389030/initial.ipynb"
       }
     }
   ]

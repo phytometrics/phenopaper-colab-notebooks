@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-070481a9ada817e77906bdbcf9389030",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ffdd6b2fccf23d615d7e05ea5aa0b6eab08b64f144abddff3a5c216ced269b76",
+  "preview_sha256": "fe5b031bde24258aeabb16a15d22fdc01ea4513bf3288a46e79fb66f957ad463",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "64e0873fec9e47c945cb638df7ff0d97894f81e0d9a72f3e364040c075d82522",
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "execution_check",
+    "summary": "The pinned plugin ran headlessly on its own root fixture, matched the author's expected label sequence, and exported seventeen computed angles. The input preview distinguishes the micrograph from the supplied annotation. The matching overlay and thumbnail clearly show the computed path and magnified crop, and the histogram labels the perpendicular reference. Neither the sample angles nor the chapter protocol were independently validated.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": []
+  }
+}

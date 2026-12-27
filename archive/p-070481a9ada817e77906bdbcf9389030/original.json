@@ -1,0 +1,7 @@
+{
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "64e0873fec9e47c945cb638df7ff0d97894f81e0d9a72f3e364040c075d82522",
+  "preview_sha256": "85fd90538fec39898856b24ed6870f61f8fe429d688134db786c8084fc505acb",
+  "validated_on": "2026-10-09",
+  "preview_caption": "Measurement overlay on the original calcofluor image: cell-file path through centroids (red), inner-to-outer boundary segments (green), boundary extremities (dots)"
+}
