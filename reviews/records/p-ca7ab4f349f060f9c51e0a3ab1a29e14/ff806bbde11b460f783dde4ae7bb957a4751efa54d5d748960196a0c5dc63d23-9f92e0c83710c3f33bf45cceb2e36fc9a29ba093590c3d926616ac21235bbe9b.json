@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ca7ab4f349f060f9c51e0a3ab1a29e14",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ff806bbde11b460f783dde4ae7bb957a4751efa54d5d748960196a0c5dc63d23",
+  "preview_sha256": "8aac87159e1bd5e2fd9ba6a090ba176c2380d67234c0d33613ef9e7e0aea279f",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "432349506db708346a6697c0fa2bbdd36b29604074c9fbc57231a9695f1b0d29",
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The saved T4 run completed fold-zero Arabidopsis inference and temporal post-processing on six early demo frames. The attached thumbnail distinguishes the input, new prediction, and shipped reference with matched close-ups and pixel scale bars. The tables report stronger agreement for seeds than for main roots and separate jointly absent classes. This is a demo comparison, not a ground-truth or paper performance result.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": []
+  }
+}

@@ -11241,66 +11241,6 @@
       }
     },
     {
-      "public_id": "p-ca7ab4f349f060f9c51e0a3ab1a29e14",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.18.34",
-        "model": "spark-local/GLM-5.3-Flash-EXL3",
-        "parameters": {
-          "variant": "high",
-          "reasoning_effort": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "ChronoRoot 2.0: An Open AI-Powered Platform for 2D Temporal Plant Phenotyping",
-      "journal": "CONICET Digital (CONICET)",
-      "authors": [
-        "Rafael Nicolás Gaggion Zulpo",
-        "Rodrigo Bonazzola",
-        "María Florencia Legascue",
-        "María Florencia Mammarella",
-        "Florencia S. Rodríguez",
-        "Federico Emanuel Aballay",
-        "Florencia Belén Catulo",
-        "Andana Fleur Jami Charlotte Barrios",
-        "Franco Accavallo",
-        "Santiago Nahuel Villarreal",
-        "Martin Crespi",
-        "Martiniano M. Ricardi",
-        "Ezequiel Petrillo",
-        "Thomas Blein",
-        "Federico Ariel",
-        "Enzo Ferrante"
-      ],
-      "doi": null,
-      "compute": "T4 GPU",
-      "validated_on": "2026-10-09",
-      "demonstration": "Runs the authors' Segmentation App CLI (nnU-Net Arabidopsis fold-0 inference plus alpha=0.85 temporal post-processing) on a 6-frame subset of the official rpi101_roots demo series and compares the masks with the authors' shipped reference outputs.",
-      "semantic_tags": [
-        "crop:arabidopsis",
-        "organ:root",
-        "organ:whole_plant",
-        "task:morphology",
-        "task:time_series",
-        "task:tracking",
-        "trait:architecture",
-        "trait:growth_development",
-        "trait:root_architecture"
-      ],
-      "preview": {
-        "alt": "Demo IR input (left) with this run's predicted mask (center) and the authors' shipped Ensemble_color reference (right) for the same frame; author colormap.",
-        "caption": "Demo IR input (left) with this run's predicted mask (center) and the authors' shipped Ensemble_color reference (right) for the same frame; author colormap."
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-ca7ab4f349f060f9c51e0a3ab1a29e14/432349506db708346a6697c0fa2bbdd36b29604074c9fbc57231a9695f1b0d29-7add4234a049aed284803247bc81049680c3f14a349462a4779beb0d898643f8.json",
-        "notebook_sha256": "432349506db708346a6697c0fa2bbdd36b29604074c9fbc57231a9695f1b0d29",
-        "preview_sha256": "9e3a3bdd2e5dbc5716f704e900d4d664a54d070f19ddf34c5c719a4df1b4ccb5"
-      }
-    },
-    {
       "public_id": "p-907e1df7e3c1fa6fcd55ff01f69cfba9",
       "generation": {
         "harness": "OpenCode",
@@ -29886,6 +29826,68 @@
         "preview_sha256": "0d32387f0be153ebd1709e1b2afe6842da90a2913a08edc7c76540c0ad34a126",
         "revision_notes": "archive/p-51129a1dd360cad6da8a7b15817ed28d/README.md#revision-ff8d1d03e523",
         "initial_notebook_path": "archive/p-51129a1dd360cad6da8a7b15817ed28d/initial.ipynb"
+      }
+    },
+    {
+      "public_id": "p-ca7ab4f349f060f9c51e0a3ab1a29e14",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash-EXL3",
+        "parameters": {
+          "variant": "high",
+          "reasoning_effort": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "ChronoRoot 2.0: An Open AI-Powered Platform for 2D Temporal Plant Phenotyping",
+      "journal": "CONICET Digital (CONICET)",
+      "authors": [
+        "Rafael Nicolás Gaggion Zulpo",
+        "Rodrigo Bonazzola",
+        "María Florencia Legascue",
+        "María Florencia Mammarella",
+        "Florencia S. Rodríguez",
+        "Federico Emanuel Aballay",
+        "Florencia Belén Catulo",
+        "Andana Fleur Jami Charlotte Barrios",
+        "Franco Accavallo",
+        "Santiago Nahuel Villarreal",
+        "Martin Crespi",
+        "Martiniano M. Ricardi",
+        "Ezequiel Petrillo",
+        "Thomas Blein",
+        "Federico Ariel",
+        "Enzo Ferrante"
+      ],
+      "doi": null,
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-26",
+      "demonstration": "Runs the authors' Segmentation App CLI (nnU-Net Arabidopsis fold-0 inference plus alpha=0.85 temporal post-processing) on a 6-frame subset of the official rpi101_roots demo series and compares the masks with the authors' shipped reference outputs.",
+      "semantic_tags": [
+        "crop:arabidopsis",
+        "organ:root",
+        "organ:whole_plant",
+        "task:morphology",
+        "task:time_series",
+        "task:tracking",
+        "trait:architecture",
+        "trait:growth_development",
+        "trait:root_architecture"
+      ],
+      "preview": {
+        "alt": "Root imagery with fold-zero segmentation and the supplied ensemble reference.",
+        "caption": "Root imagery with fold-zero segmentation and the supplied ensemble reference."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-ca7ab4f349f060f9c51e0a3ab1a29e14/ff806bbde11b460f783dde4ae7bb957a4751efa54d5d748960196a0c5dc63d23-9f92e0c83710c3f33bf45cceb2e36fc9a29ba093590c3d926616ac21235bbe9b.json",
+        "notebook_sha256": "ff806bbde11b460f783dde4ae7bb957a4751efa54d5d748960196a0c5dc63d23",
+        "preview_sha256": "8aac87159e1bd5e2fd9ba6a090ba176c2380d67234c0d33613ef9e7e0aea279f",
+        "revision_notes": "archive/p-ca7ab4f349f060f9c51e0a3ab1a29e14/README.md#revision-ff806bbde11b",
+        "initial_notebook_path": "archive/p-ca7ab4f349f060f9c51e0a3ab1a29e14/initial.ipynb"
       }
     }
   ]

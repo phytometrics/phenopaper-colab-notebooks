@@ -1,0 +1,7 @@
+{
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "432349506db708346a6697c0fa2bbdd36b29604074c9fbc57231a9695f1b0d29",
+  "preview_sha256": "9e3a3bdd2e5dbc5716f704e900d4d664a54d070f19ddf34c5c719a4df1b4ccb5",
+  "validated_on": "2026-10-09",
+  "preview_caption": "Demo IR input (left) with this run's predicted mask (center) and the authors' shipped Ensemble_color reference (right) for the same frame; author colormap."
+}
