@@ -1,0 +1,72 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-e2727814ee437b33e6263d6b36f75784",
+  "source_commit": "9cd1f3e9f917dde962bcc0efa10a6bb2ee1ca1d4",
+  "notebook_sha256": "0aeedbe50cf036aea812d93021e6752d062be69556d7d66eb23d47d4e02f3ba8",
+  "preview_sha256": "c1caf4e0e4a4c8846fa063c68823f67574665b76df5be4ce9754bef85f1da248",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a seeded frozen-backbone run of the full head grid on the released archive. They do not establish paper-level performance: the head was selected on the test set, the protocol differs, and the cited paper passages were not supplied.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          1,
+          12,
+          13,
+          22,
+          23,
+          25,
+          26,
+          27,
+          32
+        ],
+        "evidence": "Cell 25 ranks all heads by test mAP and cell 27 reports the winner on that same set. The archive split differs from the split attributed to Supplementary Note 4.2. Neither Supplementary Note 4.2 nor Supplementary Table 8 was supplied to verify the metric definitions, protocol, or reference scores.",
+        "change": "Keep the adapted run and remove the unsupported paper comparison, or supply the relevant excerpts and label the paper scores as context only. Describe the notebook scores as exploratory and selected on the test set wherever they appear.",
+        "acceptance": "The published scope and notebook agree on the archive split and test-set selection. Any retained reference values are traceable to the supplied paper passages, and no score is presented as an independent test estimate or evidence of matching paper performance."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          0,
+          1,
+          13,
+          17,
+          20,
+          21
+        ],
+        "evidence": "The prose cites six hundred seventy-one training images, two thousand six hundred eighty-four cached views, and four thousand updates per head. The run used six hundred training images and two thousand four hundred views, yielding three thousand six hundred updates per head with dropped final batches.",
+        "change": "Correct the protocol text and derive the image, view, and optimizer update counts from the executed configuration.",
+        "acceptance": "The prose and saved outputs agree on the archive counts, augmentation views, epoch count, and updates per head."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "evidence": "The attached t-SNE has a class legend but does not say that colors are ground-truth folder labels, not predictions. Metric displays mix percentages and fractions without explicit units. The claimed correspondence to Fig. 3b cannot be checked from the supplied evidence.",
+        "change": "Identify the t-SNE coordinates as unitless and its colors as ground-truth labels. Label metric scales explicitly and keep the retrained head distinct from the grid winner. Describe the plot as notebook-generated without claiming correspondence to Fig. 3b unless supported.",
+        "acceptance": "The saved plot and result displays make the label source, metric scale, and evaluated head clear. Any retained comparison to Fig. 3b is supported by supplied evidence."
+      }
+    ]
+  }
+}
