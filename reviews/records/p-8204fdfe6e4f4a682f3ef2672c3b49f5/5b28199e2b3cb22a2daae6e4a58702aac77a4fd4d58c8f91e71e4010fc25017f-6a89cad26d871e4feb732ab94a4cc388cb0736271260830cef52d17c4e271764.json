@@ -1,0 +1,57 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-8204fdfe6e4f4a682f3ef2672c3b49f5",
+  "source_commit": "e42e9ffeeaae970bbf679b5d29c61e111ed14624",
+  "notebook_sha256": "5b28199e2b3cb22a2daae6e4a58702aac77a4fd4d58c8f91e71e4010fc25017f",
+  "preview_sha256": "6b455956ac5b4a9ca812af773f0c9b7aa19ee992df77532a143a4ff71497e1c3",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved logs support execution of six pinned scripts on the shipped archives, with results read from generated files rather than hardcoded in the notebook. Missing paper references, clipped results and unavailable plot bytes prevent verification of the full regeneration claim. Retraining, raw image auditing and Grad-CAM map generation are outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "not_applicable",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          12,
+          16,
+          19,
+          21,
+          23,
+          24,
+          25,
+          27,
+          28
+        ],
+        "evidence": "Saved logs show all six scripts finished, but several result dumps are clipped and no paper passages were supplied. The visible outputs do not establish that every published table, statistic and figure was regenerated. Cell 24 names Table 7, but cell 25 previews architecture ranks rather than the ablation.",
+        "change": "Map the existing generated outputs to the published items claimed, with paper locators and readable result excerpts. Where the published reference is unavailable, state that agreement was not checked and limit the claim to the archive analyses evidenced by the notebook.",
+        "acceptance": "Each retained paper comparison has a readable generated result, a published reference and a stated comparison criterion. Otherwise the notebook claims only the archive outputs it demonstrates, not agreement with or coverage of the full paper."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          19,
+          23,
+          25
+        ],
+        "evidence": "The thumbnail is a meaningful macro F1 comparison, but it does not verify the saved Figure 2 PNG, which was present but not attached. Figure 3 labels true and predicted classes but not the units or normalization. The reliability and rank plots are readable; plot bytes for Figures 10 and 8 are unavailable.",
+        "change": "Provide safely decodable copies of the existing saved plots used to support figure claims, or narrow the claims to inspectable outputs. Caption Figure 3 with cell units, normalization and the meaning of blank cells.",
+        "acceptance": "Each retained figure claim is backed by an inspectable saved plot with clear labels, units and comparison groups. Figure 3 explains how to read its cells, and the repository thumbnail is not treated as proof of the notebook output."
+      }
+    ]
+  }
+}
