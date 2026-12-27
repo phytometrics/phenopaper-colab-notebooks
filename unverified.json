@@ -648,6 +648,26 @@
       "notebook_sha256": "38d027b13acbe80e59466773b1532a7925bb837be9a921d331ed082ffffdc674",
       "source_sha256": "afb110cd42f6d3f1125a9020c97f0a1c4ff35c293a678898b9c17b2892085880",
       "code_cells": 15
+    },
+    {
+      "public_id": "p-92468784a545e76ddba9eed474f1cb57",
+      "title": "A Fruit-Grouped, Confound-Aware Audit of Four-Sensor Durian Ripeness Classification on a Public Dataset",
+      "journal": "Digital",
+      "authors": [
+        "Jongsuk Kongsen",
+        "Sakon Chankhachon",
+        "Hathai Kaewkorn",
+        "Jakkarin Weekaew",
+        "Azim Zaliha Abd Aziz"
+      ],
+      "investigation_run_id": "p-92468784a545e76ddba9eed474f1cb57-20261227T001625Z-1086952",
+      "status": "failed",
+      "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-12-27T02:29:24.889Z] PYEOF | [2026-12-27T02:29:24.889Z] colab exec -s durian-b1-final -f logs/probe_keys.ipynb --timeout 120 2>&1 | tail -12 failed | [2026-12-27T02:29:24.889Z] Error: The user rejected permission to use this specific tool call. | Required queue-result.json is unavailable or invalid: FileNotFoundError",
+      "created_on": "2026-12-27",
+      "notebook_path": "notebooks/unverified/p-92468784a545e76ddba9eed474f1cb57.ipynb",
+      "notebook_sha256": "c9d5bc266010d21d4075d7c4641af766d8fc3659257dca53233c45d69cc5f317",
+      "source_sha256": "727dd49c945eec10b9ba393a57aa7595dcd1f33bd595c6f1f477f6eb69344396",
+      "code_cells": 9
     }
   ]
 }

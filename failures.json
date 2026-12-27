@@ -2206,6 +2206,24 @@
       "reason": "All scientific cells executed successfully on a fresh CPU runtime (session aao-final2-cpu-234842), including the verified reproducibility finding that the authors' leakage guard rejects the paper-declared dataset for all five committed seeds and the labeled minimal repair. Two notebook-glue cells errored there (numpy JSON serialization; integrity-cell assert on the authors' self-flagging scan). Both were repaired in the delivered source, but the 3-session budget was exhausted (4th allocation refused by the session guard) before a fresh end-to-end revalidation, so the notebook is not execution-verified and was not published. CPU validation evidence: logs/FINAL2_cpu_output.ipynb; repaired source: deliverables/p-6a34d29d49fc5d58adf08fd62f97a441.ipynb.",
       "created_on": "2026-12-24",
       "notebook_path": "notebooks/unverified/p-6a34d29d49fc5d58adf08fd62f97a441.ipynb"
+    },
+    {
+      "public_id": "p-92468784a545e76ddba9eed474f1cb57",
+      "title": "A Fruit-Grouped, Confound-Aware Audit of Four-Sensor Durian Ripeness Classification on a Public Dataset",
+      "journal": "Digital",
+      "authors": [
+        "Jongsuk Kongsen",
+        "Sakon Chankhachon",
+        "Hathai Kaewkorn",
+        "Jakkarin Weekaew",
+        "Azim Zaliha Abd Aziz"
+      ],
+      "investigation_run_id": "p-92468784a545e76ddba9eed474f1cb57-20261227T001625Z-1086952",
+      "run_id": "p-92468784a545e76ddba9eed474f1cb57-20261227T014304Z",
+      "status": "failed",
+      "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-12-27T02:29:24.889Z] PYEOF | [2026-12-27T02:29:24.889Z] colab exec -s durian-b1-final -f logs/probe_keys.ipynb --timeout 120 2>&1 | tail -12 failed | [2026-12-27T02:29:24.889Z] Error: The user rejected permission to use this specific tool call. | Required queue-result.json is unavailable or invalid: FileNotFoundError",
+      "created_on": "2026-12-27",
+      "notebook_path": "notebooks/unverified/p-92468784a545e76ddba9eed474f1cb57.ipynb"
     }
   ]
 }
