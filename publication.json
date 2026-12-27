@@ -29841,6 +29841,41 @@
         "notebook_sha256": "6ff25211604572ac7de70c1d58d2509b87414b389ca7444d9b5843b3ac235b0f",
         "preview_sha256": "3c37298bfaa4149509a646168131c5a15a8d7ed2e8539d3172c8c4a80397d7e2"
       }
+    },
+    {
+      "public_id": "p-8204fdfe6e4f4a682f3ef2672c3b49f5",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Cross-Dataset Generalization of Deep Learning Classifiers for Mango Fruit Diseases: A Leakage-Audited Benchmark",
+      "journal": "AgriEngineering",
+      "authors": [
+        "Diego Orozco-Gómez",
+        "Sergio-Hernando Ruiz-Obando",
+        "Jesús-Ignacio Calle-Pérez"
+      ],
+      "doi": "10.3390/agriengineering0004751314",
+      "compute": "CPU",
+      "validated_on": "2026-12-27",
+      "demonstration": "Runs the authors' pinned analysis scripts unmodified on their shipped per-run archives to regenerate the paper's tables, statistics and figures without retraining; training, image audit and Grad-CAM map generation are out of scope.",
+      "semantic_tags": [
+        "crop:mango",
+        "organ:fruit",
+        "task:preprocessing"
+      ],
+      "preview": {
+        "alt": "Figure 2 regenerated in Colab: cross-source macro-F1 matrices (in-source diagonal vs cross-dataset transfer) recomputed from the authors' shipped per-run results",
+        "caption": "Figure 2 regenerated in Colab: cross-source macro-F1 matrices (in-source diagonal vs cross-dataset transfer) recomputed from the authors' shipped per-run results"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }

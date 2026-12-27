@@ -1,7 +1,7 @@
 # PhenoPaper Colab notebooks
 
 <!-- publication-summary:start -->
-<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 685 AI-verified notebooks" /></a></p>
+<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 686 AI-verified notebooks" /></a></p>
 <!-- publication-summary:end -->
 
 AI-verified Google Colab demonstrations for selected plant phenotyping papers. Each notebook runs a small, documented part of a paper’s workflow; it does not establish paper-wide performance or reproduce every experiment.
@@ -35,11 +35,11 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 
 ### Review status
 
-**レビュー結果公開済み / Published reviews**　683 / 685 (99.7%)　·　**合格合計 / Passed**　16
+**レビュー結果公開済み / Published reviews**　683 / 686 (99.6%)　·　**合格合計 / Passed**　16
 
 | Current notebook status / 公開版のレビュー状態 | Count / 件数 |
 | --- | ---: |
-| レビュー記録未公開 / No published review | 2 |
+| レビュー記録未公開 / No published review | 3 |
 | 初回合格 / Passed on first review | 0 |
 | 改訂後に再レビュー合格 / Passed after revision | 16 |
 | 要改訂 / Revision requested | 667 |
@@ -51,7 +51,7 @@ Each notebook counts once. Pending reviews and unpublished results appear under 
 
 ### Notebook index
 
-Browse all 685 AI-verified notebooks in the alphabetical catalog pages below.
+Browse all 686 AI-verified notebooks in the alphabetical catalog pages below.
 
 #### Detailed catalog with previews
 
@@ -68,7 +68,7 @@ Browse all 685 AI-verified notebooks in the alphabetical catalog pages below.
 - [Page 11: notebooks 501–550](catalog/page-011.md)
 - [Page 12: notebooks 551–600](catalog/page-012.md)
 - [Page 13: notebooks 601–650](catalog/page-013.md)
-- [Page 14: notebooks 651–685](catalog/page-014.md)
+- [Page 14: notebooks 651–686](catalog/page-014.md)
 
 <!-- notebook-index:end -->
 
@@ -84,12 +84,12 @@ Browse all 685 AI-verified notebooks in the alphabetical catalog pages below.
 
 <!-- publication-table:start -->
 
-Showing the 2 most recently published notebooks of 685.
+Showing the 2 most recently published notebooks of 686.
 
 | Paper and run details | Preview |
 | --- | --- |
+| **Cross-Dataset Generalization of Deep Learning Classifiers for Mango Fruit Diseases: A Leakage-Audited Benchmark**<br><sub><b>Journal:</b> AgriEngineering<br><b>Authors:</b> Diego Orozco-Gómez · Sergio-Hernando Ruiz-Obando · Jesús-Ignacio Calle-Pérez</sub><br><sub>public_id: <code>p-8204fdfe6e4f4a682f3ef2672c3b49f5</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-8204fdfe6e4f4a682f3ef2672c3b49f5) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.3390/agriengineering0004751314) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-8204fdfe6e4f4a682f3ef2672c3b49f5.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-8204fdfe6e4f4a682f3ef2672c3b49f5.ipynb) ![Validated 2026-12-27](https://img.shields.io/badge/validated-2026--12--27-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Runs the authors&#x27; pinned analysis scripts unmodified on their shipped per-run archives to regenerate the paper&#x27;s tables, statistics and figures without retraining; training, image audit and Grad-CAM map generation are out of scope.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> crop:mango, organ:fruit, task:preprocessing</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-8204fdfe6e4f4a682f3ef2672c3b49f5.ipynb"><img src="assets/previews/p-8204fdfe6e4f4a682f3ef2672c3b49f5.png" width="400" alt="Figure 2 regenerated in Colab: cross-source macro-F1 matrices (in-source diagonal vs cross-dataset transfer) recomputed from the authors&#x27; shipped per-run results" /></a><br><sub>Figure 2 regenerated in Colab: cross-source macro-F1 matrices (in-source diagonal vs cross-dataset transfer) recomputed from the authors&#x27; shipped per-run results</sub> |
 | **Knowledge-Integrated Explainable Deep Learning Framework for Robust Multicrop Plant Disease Diagnosis Applications**<br><sub><b>Journal:</b> Journal not supplied<br><b>Authors:</b> Nandi A, Chowdhury M, Dey J, Sengupta S, Das O, Alu S, Das AK.</sub><br><sub>public_id: <code>p-5457264d7de421548ed01faf2dfa986a</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-5457264d7de421548ed01faf2dfa986a) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.21203/rs.3.rs-11798669/v1) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-5457264d7de421548ed01faf2dfa986a.ipynb) [![Compute: CPU + T4 GPU](https://img.shields.io/badge/compute-CPU%20%2B%20T4%20GPU-purple?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-5457264d7de421548ed01faf2dfa986a.ipynb) ![Validated 2026-12-26](https://img.shields.io/badge/validated-2026--12--26-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Executes the authors&#x27; complete KINN teacher-student training pipeline (ResNet-18 backbone, 8-concept knowledge branch, distillation losses) end to end in their own SMOKE_TEST configuration on the full 35,725-image 23-class Kaggle dataset, with test evaluation, bootstrap CI and single-image prediction; 1+1 epochs, so results demonstrate the pipeline and do not verify the paper&#x27;s 30-epoch 99.72% metrics.</sub><br><sub><b>Review:</b> [要改訂 / Revision requested](reviews/records/p-5457264d7de421548ed01faf2dfa986a/6ff25211604572ac7de70c1d58d2509b87414b389ca7444d9b5843b3ac235b0f-b01d88b17455bb63b6a465bcfd7c9e7de73e79bea27354074b14fbac06e7c5a7.json)</sub><br><br><sub><b>Semantic tags:</b> organ:leaf, organ:stem, task:classification</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-5457264d7de421548ed01faf2dfa986a.ipynb"><img src="assets/previews/p-5457264d7de421548ed01faf2dfa986a.png" width="400" alt="Sample input leaf images from the Kaggle plant-disease-detection v1 dataset with their true 23-class disease labels (one per class, first 8 classes)" /></a><br><sub>Sample input leaf images from the Kaggle plant-disease-detection v1 dataset with their true 23-class disease labels (one per class, first 8 classes)</sub> |
-| **A Deep Ensemble Learning and Explainable Ai Framework for Accurate Bottle Gourd Disease Diagnosis and Deployment**<br><sub><b>Journal:</b> Journal not supplied<br><b>Authors:</b> Md. Naimul Islam Nuhash · Md Maruf Kamran Sohag · Shahriar Sultan Ramit · Raja Tariqul Hasan Tusher</sub><br><sub>public_id: <code>p-dad8cfbd3c93f02b7df2cc2ab9484639</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-dad8cfbd3c93f02b7df2cc2ab9484639) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.2139/ssrn.5398840) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-dad8cfbd3c93f02b7df2cc2ab9484639.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-dad8cfbd3c93f02b7df2cc2ab9484639.ipynb) ![Validated 2026-12-26](https://img.shields.io/badge/validated-2026--12--26-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.18.34 · spark-local/GLM-5.3-Flash-EXL3 · variant: high · reasoning effort: high</sub><br><sub><b>Demonstration:</b> Executed the authors&#x27; pinned six-checkpoint probability-averaging ensemble through their own Flask /predict handler on one author-provided testing image, plus DenseNet121 Grad-CAM/Grad-CAM++/EigenCAM/ScoreCAM from their pinned cam_visualizer.py; one-example demo only, no dataset-level metrics and no reference annotations for correctness.</sub><br><sub><b>Review:</b> [改訂後に再レビュー合格 / Passed after revision](archive/p-dad8cfbd3c93f02b7df2cc2ab9484639/README.md#revision-dbd4cbfc442d) · v2</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-dad8cfbd3c93f02b7df2cc2ab9484639.ipynb"><img src="assets/previews/p-dad8cfbd3c93f02b7df2cc2ab9484639.png" width="400" alt="Class probabilities from the six-model ensemble for one repository image of a bottle gourd leaf." /></a><br><sub>Class probabilities from the six-model ensemble for one repository image of a bottle gourd leaf.</sub> |
 
 <!-- publication-table:end -->
 
