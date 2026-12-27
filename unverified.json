@@ -648,24 +648,6 @@
       "notebook_sha256": "38d027b13acbe80e59466773b1532a7925bb837be9a921d331ed082ffffdc674",
       "source_sha256": "afb110cd42f6d3f1125a9020c97f0a1c4ff35c293a678898b9c17b2892085880",
       "code_cells": 15
-    },
-    {
-      "public_id": "p-b04d519b5b999923e0fe94321d0e661d",
-      "title": "PMD-DETR: a lightweight strawberry disease detection model based on improved RT-DETR",
-      "journal": "Frontiers in Plant Science",
-      "authors": [
-        "Yueling Yan",
-        "Cunli Song",
-        "Jiaqi Wang"
-      ],
-      "investigation_run_id": "p-b04d519b5b999923e0fe94321d0e661d-20261227T074756Z-1494031",
-      "status": "failed",
-      "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-12-27T09:06:14.778Z] --preview-index 1 \\ | [2026-12-27T09:06:14.778Z] --preview-caption \"Validation image angular_leafspot14.jpg: original input, authors' reference annotation (polygon labels drawn as minimum boxes), and PMD-DETR prediction at conf 0.2 without NMS\" 2>&1 | tail -20 f | [2026-12-27T09:06:14.778Z] Error: The user rejected permission to use this specific tool call. | Required queue-result.json is unavailable or invalid: FileNotFoundError",
-      "created_on": "2026-12-27",
-      "notebook_path": "notebooks/unverified/p-b04d519b5b999923e0fe94321d0e661d.ipynb",
-      "notebook_sha256": "bba5ff19318aa421294c0c75151be6b4375de0eb7c363506a6a56846e731541e",
-      "source_sha256": "6249474f9fcbb3cc70980e090e82130931aca5baa540e4bb10e5ef5f35de5e09",
-      "code_cells": 9
     }
   ]
 }

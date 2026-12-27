@@ -30078,6 +30078,42 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-b04d519b5b999923e0fe94321d0e661d",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "PMD-DETR: a lightweight strawberry disease detection model based on improved RT-DETR",
+      "journal": "Frontiers in Plant Science",
+      "authors": [
+        "Yueling Yan",
+        "Cunli Song",
+        "Jiaqi Wang"
+      ],
+      "doi": "10.3389/fpls.2026.2016483",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-27",
+      "demonstration": "Loads the released PMD-DETR checkpoint with the authors' own runtime/evaluate code and reproduces the validation protocol on the bundled 307-image strawberry val split (AP50 90.08 vs paper 90.09) plus a single-image prediction; training, test split and FPS benchmark are out of scope, and the pinned fork requires a T4 GPU runtime.",
+      "semantic_tags": [
+        "crop:strawberry",
+        "task:object_detection",
+        "task:stress_disease",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Validation image angular_leafspot14.jpg: original input, authors' reference annotation (polygon labels drawn as minimum boxes), and PMD-DETR prediction at conf 0.2 without NMS",
+        "caption": "Validation image angular_leafspot14.jpg: original input, authors' reference annotation (polygon labels drawn as minimum boxes), and PMD-DETR prediction at conf 0.2 without NMS"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
