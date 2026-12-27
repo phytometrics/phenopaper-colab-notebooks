@@ -29875,7 +29875,12 @@
         "caption": "Figure 2 regenerated in Colab: cross-source macro-F1 matrices (in-source diagonal vs cross-dataset transfer) recomputed from the authors' shipped per-run results"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-8204fdfe6e4f4a682f3ef2672c3b49f5/5b28199e2b3cb22a2daae6e4a58702aac77a4fd4d58c8f91e71e4010fc25017f-6a89cad26d871e4feb732ab94a4cc388cb0736271260830cef52d17c4e271764.json",
+        "notebook_sha256": "5b28199e2b3cb22a2daae6e4a58702aac77a4fd4d58c8f91e71e4010fc25017f",
+        "preview_sha256": "6b455956ac5b4a9ca812af773f0c9b7aa19ee992df77532a143a4ff71497e1c3"
+      }
     }
   ]
 }
