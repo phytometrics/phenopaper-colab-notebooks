@@ -1,0 +1,66 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f99f65398d3792a2975656cf6b37507a",
+  "source_commit": "6bd4bd265664f18460cf3158ea74f1d98e0d07cf",
+  "notebook_sha256": "ffb27522d2a81269e31401b615730cd4de97a9c3cdeb57f3fb7710bbd0791cf3",
+  "preview_sha256": "5406025a5d60dec8dcbc0937d40a56edc16d6d995a79f87e415859862b2bbfb8",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved run supports a real evaluation of the released checkpoint on the 1,083-image test split. It does not establish exact parity with the pinned evaluation script or verify the reported reference. The thumbnail conveys the comparison, but the full saved overlay was unavailable for inspection.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          21,
+          22,
+          23,
+          24,
+          29
+        ],
+        "evidence": "Validation computes metrics from the loaded checkpoint. No pinned val.py excerpt, reference table excerpt, or paper passage is supplied to verify exact protocol parity or the quoted comparison. The run does not isolate GPU or dependency effects.",
+        "change": "Include the relevant pinned evaluation call, metric definitions, and reference rows as static evidence, or remove unsupported exact-protocol and reference claims and retain the measured test-split evaluation. Do not attribute differences to hardware or dependencies without evidence.",
+        "acceptance": "Every retained comparison is traceable to a supplied source with matching metric definitions and evaluation settings. Otherwise, report the measured results under the notebook's stated settings without claiming parity."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          19,
+          20,
+          27,
+          28
+        ],
+        "evidence": "The attached preview uses released labels and a deterministic sample from the first four class indices. The thumbnail shows the paired layout, and cell 28 logs box counts. The saved cell 28 PNG was not attached, so the full overlay could not be inspected.",
+        "change": "Provide a decodable copy of the saved overlay or readable crops of its existing panels. Keep the sample IDs and describe the selection as a spot check, not as representative of all ten classes.",
+        "acceptance": "The supplied panels allow inspection of the same test images in both rows and distinguish released annotations from model predictions, with image IDs that match the logged samples."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          20,
+          25,
+          26,
+          27,
+          28
+        ],
+        "evidence": "The thumbnail is meaningful but its long titles crowd the panels. The overlay caption says predictions are red, but the drawing code renders them blue and does not display per-box confidence as promised. The bar chart labels individual class AP as mAP.",
+        "change": "Use short panel IDs and readable row labels, match the legend to the rendered colors, and display per-box scores or say only that predictions are thresholded. Label the bars as per-class AP at the stated IoU and the mean line as mAP.",
+        "acceptance": "The thumbnail remains understandable at preview size, the legend matches the displayed boxes, the confidence description matches what is shown, and the chart distinguishes class AP from the all-class mean."
+      }
+    ]
+  }
+}

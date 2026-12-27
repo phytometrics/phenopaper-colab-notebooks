@@ -30077,7 +30077,12 @@
         "caption": "Released Savitzky-Golay-smoothed GCC trajectories (teal) for Kishenyi KSH2.1 S1 and Kabete KBT3.1 S2 with field-observed target-stage dates (dotted navy)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-52428e09dbc67a788a02f043998e26bf/dcd1b0bc8fa026cb161fd9e96b039486666f91246450d2de7ed8c51433d1eb06-edfe62709081c688679a5a08fea7610fdd1ee12f70f9f93551592a7695ea1e6f.json",
+        "notebook_sha256": "dcd1b0bc8fa026cb161fd9e96b039486666f91246450d2de7ed8c51433d1eb06",
+        "preview_sha256": "e950f67f9878cdd5b5350a56d6ea6942610b6861a6bdd9e2aff90da281d220e1"
+      }
     },
     {
       "public_id": "p-b04d519b5b999923e0fe94321d0e661d",
@@ -30113,7 +30118,12 @@
         "caption": "Validation image angular_leafspot14.jpg: original input, authors' reference annotation (polygon labels drawn as minimum boxes), and PMD-DETR prediction at conf 0.2 without NMS"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-b04d519b5b999923e0fe94321d0e661d/6249474f9fcbb3cc70980e090e82130931aca5baa540e4bb10e5ef5f35de5e09-009955e05d14107cf9601bdc428a6aaee14791c29f15a0503239fef87ed1ce3e.json",
+        "notebook_sha256": "6249474f9fcbb3cc70980e090e82130931aca5baa540e4bb10e5ef5f35de5e09",
+        "preview_sha256": "264ed68eaa5a71ca9bfcb5b0964259639e912bd74adb12ed146714b5f2ee2c98"
+      }
     },
     {
       "public_id": "p-f99f65398d3792a2975656cf6b37507a",
@@ -30150,7 +30160,12 @@
         "caption": "Test-split inputs with released ground-truth boxes (green) vs MGP2-YOLO predictions (red) from the author's best.pt"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-f99f65398d3792a2975656cf6b37507a/ffb27522d2a81269e31401b615730cd4de97a9c3cdeb57f3fb7710bbd0791cf3-8dd388f62c0cc418f8f552ca395b0f34d8f18552e6dd6137c90a1c9e46c23f95.json",
+        "notebook_sha256": "ffb27522d2a81269e31401b615730cd4de97a9c3cdeb57f3fb7710bbd0791cf3",
+        "preview_sha256": "5406025a5d60dec8dcbc0937d40a56edc16d6d995a79f87e415859862b2bbfb8"
+      }
     }
   ]
 }
