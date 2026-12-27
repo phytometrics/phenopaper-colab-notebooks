@@ -2224,6 +2224,22 @@
       "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-12-27T02:29:24.889Z] PYEOF | [2026-12-27T02:29:24.889Z] colab exec -s durian-b1-final -f logs/probe_keys.ipynb --timeout 120 2>&1 | tail -12 failed | [2026-12-27T02:29:24.889Z] Error: The user rejected permission to use this specific tool call. | Required queue-result.json is unavailable or invalid: FileNotFoundError",
       "created_on": "2026-12-27",
       "notebook_path": "notebooks/unverified/p-92468784a545e76ddba9eed474f1cb57.ipynb"
+    },
+    {
+      "public_id": "p-b04d519b5b999923e0fe94321d0e661d",
+      "title": "PMD-DETR: a lightweight strawberry disease detection model based on improved RT-DETR",
+      "journal": "Frontiers in Plant Science",
+      "authors": [
+        "Yueling Yan",
+        "Cunli Song",
+        "Jiaqi Wang"
+      ],
+      "investigation_run_id": "p-b04d519b5b999923e0fe94321d0e661d-20261227T074756Z-1494031",
+      "run_id": "p-b04d519b5b999923e0fe94321d0e661d-20261227T081404Z",
+      "status": "failed",
+      "reason": "OpenCode exited with status 0 without a valid queue-result.json. Last captured output: [2026-12-27T09:06:14.778Z] --preview-index 1 \\ | [2026-12-27T09:06:14.778Z] --preview-caption \"Validation image angular_leafspot14.jpg: original input, authors' reference annotation (polygon labels drawn as minimum boxes), and PMD-DETR prediction at conf 0.2 without NMS\" 2>&1 | tail -20 f | [2026-12-27T09:06:14.778Z] Error: The user rejected permission to use this specific tool call. | Required queue-result.json is unavailable or invalid: FileNotFoundError",
+      "created_on": "2026-12-27",
+      "notebook_path": "notebooks/unverified/p-b04d519b5b999923e0fe94321d0e661d.ipynb"
     }
   ]
 }
