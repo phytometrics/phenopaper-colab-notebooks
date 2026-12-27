@@ -8301,56 +8301,6 @@
       }
     },
     {
-      "public_id": "p-f84d74d4cde3d6dd8559f857b44e97ae",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.18.34",
-        "model": "spark-local/GLM-5.3-Flash-EXL3",
-        "parameters": {
-          "variant": "high",
-          "reasoning_effort": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "A deep learning-based toolkit for 3D nuclei segmentation and quantitative analysis in cellular and tissue context",
-      "doi": "10.1242/dev.202800",
-      "compute": "CPU",
-      "validated_on": "2026-10-07",
-      "demonstration": "Runs the released StarDist-ResNet platinum model on the authors' 100-voxel validation-ovule crop and scores average precision against the shipped gold annotation; a single border-truncated crop, not the paper's dataset-level accuracy.",
-      "semantic_tags": [
-        "organ:cell",
-        "organ:tissue",
-        "task:morphology",
-        "task:segmentation"
-      ],
-      "preview": {
-        "alt": "Ovule 1135 crop: noisy H2B input, reference gold annotation (red) and StarDist-ResNet prediction (green) boundaries",
-        "caption": "Ovule 1135 crop: noisy H2B input, reference gold annotation (red) and StarDist-ResNet prediction (green) boundaries"
-      },
-      "journal": "Development",
-      "authors": [
-        "Athul Vijayan",
-        "Tejasvinee Atul Mody",
-        "Qin Yu",
-        "Adrian Wolny",
-        "Lorenzo Cerrone",
-        "Soeren Strauss",
-        "Miltos Tsiantis",
-        "Richard S. Smith",
-        "Fred A. Hamprecht",
-        "Anna Kreshuk",
-        "Kay Schneitz"
-      ],
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-f84d74d4cde3d6dd8559f857b44e97ae/7cd31dab65bbf36c909baedb0c671b9a3df7284f5110fc3aef82855afb36b543-9e3ebfcbee2595fe31b2778cbee45dd6c4aef34e7981cbcd513a5ddf504da3b4.json",
-        "notebook_sha256": "7cd31dab65bbf36c909baedb0c671b9a3df7284f5110fc3aef82855afb36b543",
-        "preview_sha256": "7f50bcd83c5aff8540c9949dcc68c8d0140f1032c592503698cb71058b99a9fe"
-      }
-    },
-    {
       "public_id": "p-44844a141a913a88054c011c6f6323cb",
       "generation": {
         "harness": "OpenCode",
@@ -29888,6 +29838,58 @@
         "preview_sha256": "8aac87159e1bd5e2fd9ba6a090ba176c2380d67234c0d33613ef9e7e0aea279f",
         "revision_notes": "archive/p-ca7ab4f349f060f9c51e0a3ab1a29e14/README.md#revision-ff806bbde11b",
         "initial_notebook_path": "archive/p-ca7ab4f349f060f9c51e0a3ab1a29e14/initial.ipynb"
+      }
+    },
+    {
+      "public_id": "p-f84d74d4cde3d6dd8559f857b44e97ae",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash-EXL3",
+        "parameters": {
+          "variant": "high",
+          "reasoning_effort": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "A deep learning-based toolkit for 3D nuclei segmentation and quantitative analysis in cellular and tissue context",
+      "journal": "Development",
+      "authors": [
+        "Athul Vijayan",
+        "Tejasvinee Atul Mody",
+        "Qin Yu",
+        "Adrian Wolny",
+        "Lorenzo Cerrone",
+        "Soeren Strauss",
+        "Miltos Tsiantis",
+        "Richard S. Smith",
+        "Fred A. Hamprecht",
+        "Anna Kreshuk",
+        "Kay Schneitz"
+      ],
+      "doi": "10.1242/dev.202800",
+      "compute": "CPU",
+      "validated_on": "2026-12-26",
+      "demonstration": "Runs the released StarDist-ResNet platinum model on the authors' 100-voxel validation-ovule crop and scores average precision against the shipped gold annotation; a single border-truncated crop, not the paper's dataset-level accuracy.",
+      "semantic_tags": [
+        "organ:cell",
+        "organ:tissue",
+        "task:morphology",
+        "task:segmentation"
+      ],
+      "preview": {
+        "alt": "Raw nuclei, reference labels and predicted instances on a single validation crop.",
+        "caption": "Raw nuclei, reference labels and predicted instances on a single validation crop."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-f84d74d4cde3d6dd8559f857b44e97ae/80edce47f37535c4e47c027ef4a40ff48ad2b6ca439429ab4a42b397d2607ef2-e83125fc478111fa79cdb8785945d1d5e4e0898c6b29934b57048a169cb16c64.json",
+        "notebook_sha256": "80edce47f37535c4e47c027ef4a40ff48ad2b6ca439429ab4a42b397d2607ef2",
+        "preview_sha256": "5cb580af290d0924c7d0a4916b29d61565229acae04cc4f4b5fc348cb1dd3e71",
+        "revision_notes": "archive/p-f84d74d4cde3d6dd8559f857b44e97ae/README.md#revision-80edce47f375",
+        "initial_notebook_path": "archive/p-f84d74d4cde3d6dd8559f857b44e97ae/initial.ipynb"
       }
     }
   ]

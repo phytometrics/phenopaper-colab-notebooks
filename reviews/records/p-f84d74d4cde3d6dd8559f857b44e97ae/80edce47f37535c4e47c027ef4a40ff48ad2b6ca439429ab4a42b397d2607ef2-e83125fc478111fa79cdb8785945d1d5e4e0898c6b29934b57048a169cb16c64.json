@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f84d74d4cde3d6dd8559f857b44e97ae",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "80edce47f37535c4e47c027ef4a40ff48ad2b6ca439429ab4a42b397d2607ef2",
+  "preview_sha256": "5cb580af290d0924c7d0a4916b29d61565229acae04cc4f4b5fc348cb1dd3e71",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "7cd31dab65bbf36c909baedb0c671b9a3df7284f5110fc3aef82855afb36b543",
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The verified Colab CPU run loads the released weights, predicts 3D nuclei, and computes a mean AP of 0.3808 against the shipped gold labels on one validation crop. The preview and thumbnail distinguish raw input, annotation, and prediction on aligned physical scales. This is a crop-level result, not a reproduction of Table 1 or an independent verification of upstream code equivalence.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": []
+  }
+}
