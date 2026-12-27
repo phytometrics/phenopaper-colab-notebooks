@@ -1,7 +1,7 @@
 # PhenoPaper Colab notebooks
 
 <!-- publication-summary:start -->
-<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 686 AI-verified notebooks" /></a></p>
+<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 687 AI-verified notebooks" /></a></p>
 <!-- publication-summary:end -->
 
 AI-verified Google Colab demonstrations for selected plant phenotyping papers. Each notebook runs a small, documented part of a paper’s workflow; it does not establish paper-wide performance or reproduce every experiment.
@@ -35,11 +35,11 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 
 ### Review status
 
-**レビュー結果公開済み / Published reviews**　684 / 686 (99.7%)　·　**合格合計 / Passed**　21
+**レビュー結果公開済み / Published reviews**　684 / 687 (99.6%)　·　**合格合計 / Passed**　21
 
 | Current notebook status / 公開版のレビュー状態 | Count / 件数 |
 | --- | ---: |
-| レビュー記録未公開 / No published review | 2 |
+| レビュー記録未公開 / No published review | 3 |
 | 初回合格 / Passed on first review | 0 |
 | 改訂後に再レビュー合格 / Passed after revision | 21 |
 | 要改訂 / Revision requested | 663 |
@@ -51,7 +51,7 @@ Each notebook counts once. Pending reviews and unpublished results appear under 
 
 ### Notebook index
 
-Browse all 686 AI-verified notebooks in the alphabetical catalog pages below.
+Browse all 687 AI-verified notebooks in the alphabetical catalog pages below.
 
 #### Detailed catalog with previews
 
@@ -68,7 +68,7 @@ Browse all 686 AI-verified notebooks in the alphabetical catalog pages below.
 - [Page 11: notebooks 501–550](catalog/page-011.md)
 - [Page 12: notebooks 551–600](catalog/page-012.md)
 - [Page 13: notebooks 601–650](catalog/page-013.md)
-- [Page 14: notebooks 651–686](catalog/page-014.md)
+- [Page 14: notebooks 651–687](catalog/page-014.md)
 
 <!-- notebook-index:end -->
 
@@ -84,12 +84,12 @@ Browse all 686 AI-verified notebooks in the alphabetical catalog pages below.
 
 <!-- publication-table:start -->
 
-Showing the 2 most recently published notebooks of 686.
+Showing the 2 most recently published notebooks of 687.
 
 | Paper and run details | Preview |
 | --- | --- |
+| **The Euler Characteristic Transform enables classification of complex plant shapes and prediction of leaf venation from blade geometry**<br><sub><b>Journal:</b> The New phytologist<br><b>Authors:</b> Ayub Y, McGuire-Scullen S, Percival S, Weaver WN, Karki N, Yahiaoui W, Astudillo-Pavón K, Barrios A, Check JC, Colchado-López J, Dolgikh BA, Espinosa-Martínez DV, Fu Q, Galvan-Lara KM, García-Chávez JN, Garcia-Rios S, Grabb CN, Guadir-Lara GE, Hawkins JC, Hendrickson CL, Hightower AT, Hurtado-Olvera JJ, Kianian S, Lennon J, Li Z, Li J, Lieb B, Lin J, López-Sánchez P, Luna-Alvarez M, Martínez-Martínez C, Montemayor-Lara A, Moreno NA, Obisesan IA, Pérez-Flores O, Pimentel-Ruiz C, Pineda-Hernández E, Purvis C, Sharpe L, Smail S, Tajik F, Temple JA, Ticoras MA, Trusky JK, Van Wyk JJ, Villarreal-Huerta D, Wang EX, Willey N, Zheng J, Montgomery BL, Romero-Hernandez A, Josephs EB, Migicovsky Z, Diaz-Garcia L, Husbands AY, Smith SA, Laiadi Z, VanBuren R, Rougon-Cardoso A, Munch E, Chitwood DH.</sub><br><sub>public_id: <code>p-22d7aba627595c61f324fff90a46fb19</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-22d7aba627595c61f324fff90a46fb19) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1111/nph.71848) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-22d7aba627595c61f324fff90a46fb19.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-22d7aba627595c61f324fff90a46fb19.ipynb) ![Validated 2026-12-27](https://img.shields.io/badge/validated-2026--12--27-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Reduced-scale reproduction of the paper&#x27;s ECT-to-CNN leaf classification: committed-checkpoint forensics (degenerate majority-class weights, documented) plus training the authors&#x27; CNN on 4 Li-2017 figshare classes with the authors&#x27; pinned code, reaching 0.947 held-out accuracy on 244 outlines (CPU, 4 of 16 classes).</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> crop:grapevine, organ:leaf, task:classification, task:morphology, task:reconstruction, trait:architecture, trait:leaf_traits</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-22d7aba627595c61f324fff90a46fb19.ipynb"><img src="assets/previews/p-22d7aba627595c61f324fff90a46fb19.png" width="400" alt="Held-out Li-2017 test outlines per class: raw input (top) beside its 64x64 radial ECT image (bottom), titled with the true class and the trained model&#x27;s top-1 prediction and confidence." /></a><br><sub>Held-out Li-2017 test outlines per class: raw input (top) beside its 64x64 radial ECT image (bottom), titled with the true class and the trained model&#x27;s top-1 prediction and confidence.</sub> |
 | **A deep learning-based toolkit for 3D nuclei segmentation and quantitative analysis in cellular and tissue context**<br><sub><b>Journal:</b> Development<br><b>Authors:</b> Athul Vijayan · Tejasvinee Atul Mody · Qin Yu · Adrian Wolny · Lorenzo Cerrone · Soeren Strauss · Miltos Tsiantis · Richard S. Smith · Fred A. Hamprecht · Anna Kreshuk · Kay Schneitz</sub><br><sub>public_id: <code>p-f84d74d4cde3d6dd8559f857b44e97ae</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-f84d74d4cde3d6dd8559f857b44e97ae) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1242/dev.202800) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-f84d74d4cde3d6dd8559f857b44e97ae.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-f84d74d4cde3d6dd8559f857b44e97ae.ipynb) ![Validated 2026-12-26](https://img.shields.io/badge/validated-2026--12--26-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.18.34 · spark-local/GLM-5.3-Flash-EXL3 · variant: high · reasoning effort: high</sub><br><sub><b>Demonstration:</b> Runs the released StarDist-ResNet platinum model on the authors&#x27; 100-voxel validation-ovule crop and scores average precision against the shipped gold annotation; a single border-truncated crop, not the paper&#x27;s dataset-level accuracy.</sub><br><sub><b>Review:</b> [改訂後に再レビュー合格 / Passed after revision](archive/p-f84d74d4cde3d6dd8559f857b44e97ae/README.md#revision-80edce47f375) · v2</sub><br><br><sub><b>Semantic tags:</b> organ:cell, organ:tissue, task:morphology, task:segmentation</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-f84d74d4cde3d6dd8559f857b44e97ae.ipynb"><img src="assets/previews/p-f84d74d4cde3d6dd8559f857b44e97ae.png" width="400" alt="Raw nuclei, reference labels and predicted instances on a single validation crop." /></a><br><sub>Raw nuclei, reference labels and predicted instances on a single validation crop.</sub> |
-| **ChronoRoot 2.0: An Open AI-Powered Platform for 2D Temporal Plant Phenotyping**<br><sub><b>Journal:</b> CONICET Digital (CONICET)<br><b>Authors:</b> Rafael Nicolás Gaggion Zulpo · Rodrigo Bonazzola · María Florencia Legascue · María Florencia Mammarella · Florencia S. Rodríguez · Federico Emanuel Aballay · Florencia Belén Catulo · Andana Fleur Jami Charlotte Barrios · Franco Accavallo · Santiago Nahuel Villarreal · Martin Crespi · Martiniano M. Ricardi · Ezequiel Petrillo · Thomas Blein · Federico Ariel · Enzo Ferrante</sub><br><sub>public_id: <code>p-ca7ab4f349f060f9c51e0a3ab1a29e14</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-ca7ab4f349f060f9c51e0a3ab1a29e14) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-ca7ab4f349f060f9c51e0a3ab1a29e14.ipynb) [![Compute: T4 GPU](https://img.shields.io/badge/compute-T4%20GPU-blue?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-ca7ab4f349f060f9c51e0a3ab1a29e14.ipynb) ![Validated 2026-12-26](https://img.shields.io/badge/validated-2026--12--26-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.18.34 · spark-local/GLM-5.3-Flash-EXL3 · variant: high · reasoning effort: high</sub><br><sub><b>Demonstration:</b> Runs the authors&#x27; Segmentation App CLI (nnU-Net Arabidopsis fold-0 inference plus alpha=0.85 temporal post-processing) on a 6-frame subset of the official rpi101_roots demo series and compares the masks with the authors&#x27; shipped reference outputs.</sub><br><sub><b>Review:</b> [改訂後に再レビュー合格 / Passed after revision](archive/p-ca7ab4f349f060f9c51e0a3ab1a29e14/README.md#revision-ff806bbde11b) · v2</sub><br><br><sub><b>Semantic tags:</b> crop:arabidopsis, organ:root, organ:whole_plant, task:morphology, task:time_series, task:tracking, trait:architecture, trait:growth_development, trait:root_architecture</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-ca7ab4f349f060f9c51e0a3ab1a29e14.ipynb"><img src="assets/previews/p-ca7ab4f349f060f9c51e0a3ab1a29e14.png" width="400" alt="Root imagery with fold-zero segmentation and the supplied ensemble reference." /></a><br><sub>Root imagery with fold-zero segmentation and the supplied ensemble reference.</sub> |
 
 <!-- publication-table:end -->
 

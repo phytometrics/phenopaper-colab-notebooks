@@ -2,7 +2,7 @@
 
 [README / notebook index](../README.md#notebooks) · [Previous](page-011.md) · [Next](page-013.md)
 
-Alphabetical entries 551–600 of 686. Generated from publication.json; includes generation conditions and execution previews.
+Alphabetical entries 551–600 of 687. Generated from publication.json; includes generation conditions and execution previews.
 
 | Paper and run details | Preview |
 | --- | --- |
