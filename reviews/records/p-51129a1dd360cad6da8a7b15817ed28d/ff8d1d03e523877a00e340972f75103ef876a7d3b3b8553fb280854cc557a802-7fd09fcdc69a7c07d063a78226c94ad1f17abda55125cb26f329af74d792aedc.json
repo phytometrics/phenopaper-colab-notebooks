@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-51129a1dd360cad6da8a7b15817ed28d",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ff8d1d03e523877a00e340972f75103ef876a7d3b3b8553fb280854cc557a802",
+  "preview_sha256": "0d32387f0be153ebd1709e1b2afe6842da90a2913a08edc7c76540c0ad34a126",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "1e58d1beaa287ac8da94c9e6bc255d042c0e0491668e62e8d4c64e5cdadaa918",
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The recorded CPU run downloads and loads the model, computes four detections, and writes a Pascal VOC style XML. The attached figures and pixel tables distinguish predictions from references and support four distinct IoU matches and one unmatched reference. Despite the XML size mismatch, the boxes visibly align with the sample. This is a one-image demonstration, not evidence of held-out or dataset-level performance.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": []
+  }
+}
