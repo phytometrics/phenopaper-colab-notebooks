@@ -1,7 +1,7 @@
 # PhenoPaper Colab notebooks
 
 <!-- publication-summary:start -->
-<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 691 AI-verified notebooks" /></a></p>
+<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 692 AI-verified notebooks" /></a></p>
 <!-- publication-summary:end -->
 
 AI-verified Google Colab demonstrations for selected plant phenotyping papers. Each notebook runs a small, documented part of a paper’s workflow; it does not establish paper-wide performance or reproduce every experiment.
@@ -35,11 +35,11 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 
 ### Review status
 
-**レビュー結果公開済み / Published reviews**　687 / 691 (99.4%)　·　**合格合計 / Passed**　21
+**レビュー結果公開済み / Published reviews**　687 / 692 (99.3%)　·　**合格合計 / Passed**　21
 
 | Current notebook status / 公開版のレビュー状態 | Count / 件数 |
 | --- | ---: |
-| レビュー記録未公開 / No published review | 4 |
+| レビュー記録未公開 / No published review | 5 |
 | 初回合格 / Passed on first review | 0 |
 | 改訂後に再レビュー合格 / Passed after revision | 21 |
 | 要改訂 / Revision requested | 666 |
@@ -51,7 +51,7 @@ Each notebook counts once. Pending reviews and unpublished results appear under 
 
 ### Notebook index
 
-Browse all 691 AI-verified notebooks in the alphabetical catalog pages below.
+Browse all 692 AI-verified notebooks in the alphabetical catalog pages below.
 
 #### Detailed catalog with previews
 
@@ -68,7 +68,7 @@ Browse all 691 AI-verified notebooks in the alphabetical catalog pages below.
 - [Page 11: notebooks 501–550](catalog/page-011.md)
 - [Page 12: notebooks 551–600](catalog/page-012.md)
 - [Page 13: notebooks 601–650](catalog/page-013.md)
-- [Page 14: notebooks 651–691](catalog/page-014.md)
+- [Page 14: notebooks 651–692](catalog/page-014.md)
 
 <!-- notebook-index:end -->
 
@@ -84,12 +84,12 @@ Browse all 691 AI-verified notebooks in the alphabetical catalog pages below.
 
 <!-- publication-table:start -->
 
-Showing the 2 most recently published notebooks of 691.
+Showing the 2 most recently published notebooks of 692.
 
 | Paper and run details | Preview |
 | --- | --- |
+| **MGP2-YOLO: an efficient tomato leaf disease detection model for smart agricultural systems**<br><sub><b>Journal:</b> Signal, Image and Video Processing<br><b>Authors:</b> Xianyi Chen · Guocheng Zhang · Junfeng Wang · Yande Liu</sub><br><sub>public_id: <code>p-f99f65398d3792a2975656cf6b37507a</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-f99f65398d3792a2975656cf6b37507a) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1007/s11760-026-05907-0) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-f99f65398d3792a2975656cf6b37507a.ipynb) [![Compute: T4 GPU](https://img.shields.io/badge/compute-T4%20GPU-blue?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-f99f65398d3792a2975656cf6b37507a.ipynb) ![Validated 2026-12-27](https://img.shields.io/badge/validated-2026--12--27-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Evaluates the released MGP2-YOLO best.pt with the author&#x27;s val.py protocol on the public 1,083-image test split (measured mAP@50 0.696 vs 0.704 reported), with ground-truth-vs-prediction overlays; training and the FPS benchmark are out of scope.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> crop:tomato, organ:leaf, task:object_detection, task:stress_disease</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-f99f65398d3792a2975656cf6b37507a.ipynb"><img src="assets/previews/p-f99f65398d3792a2975656cf6b37507a.png" width="400" alt="Test-split inputs with released ground-truth boxes (green) vs MGP2-YOLO predictions (red) from the author&#x27;s best.pt" /></a><br><sub>Test-split inputs with released ground-truth boxes (green) vs MGP2-YOLO predictions (red) from the author&#x27;s best.pt</sub> |
 | **PMD-DETR: a lightweight strawberry disease detection model based on improved RT-DETR**<br><sub><b>Journal:</b> Frontiers in Plant Science<br><b>Authors:</b> Yueling Yan · Cunli Song · Jiaqi Wang</sub><br><sub>public_id: <code>p-b04d519b5b999923e0fe94321d0e661d</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-b04d519b5b999923e0fe94321d0e661d) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.3389/fpls.2026.2016483) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-b04d519b5b999923e0fe94321d0e661d.ipynb) [![Compute: T4 GPU](https://img.shields.io/badge/compute-T4%20GPU-blue?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-b04d519b5b999923e0fe94321d0e661d.ipynb) ![Validated 2026-12-27](https://img.shields.io/badge/validated-2026--12--27-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Loads the released PMD-DETR checkpoint with the authors&#x27; own runtime/evaluate code and reproduces the validation protocol on the bundled 307-image strawberry val split (AP50 90.08 vs paper 90.09) plus a single-image prediction; training, test split and FPS benchmark are out of scope, and the pinned fork requires a T4 GPU runtime.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> crop:strawberry, task:object_detection, task:stress_disease, trait:yield</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-b04d519b5b999923e0fe94321d0e661d.ipynb"><img src="assets/previews/p-b04d519b5b999923e0fe94321d0e661d.png" width="400" alt="Validation image angular_leafspot14.jpg: original input, authors&#x27; reference annotation (polygon labels drawn as minimum boxes), and PMD-DETR prediction at conf 0.2 without NMS" /></a><br><sub>Validation image angular_leafspot14.jpg: original input, authors&#x27; reference annotation (polygon labels drawn as minimum boxes), and PMD-DETR prediction at conf 0.2 without NMS</sub> |
-| **Retrospective Cross-Site Maize Phenology Estimation Using Constrained Fusion of Calendar, Field-Camera Greenness, and Thermal Time**<br><sub><b>Journal:</b> Remote Sensing<br><b>Authors:</b> Konstantinos Tsaramirsis · Dimitrios Piromalis</sub><br><sub>public_id: <code>p-52428e09dbc67a788a02f043998e26bf</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-52428e09dbc67a788a02f043998e26bf) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.3390/rs18244411) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-52428e09dbc67a788a02f043998e26bf.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-52428e09dbc67a788a02f043998e26bf.ipynb) ![Validated 2026-12-27](https://img.shields.io/badge/validated-2026--12--27-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Reimplements the paper&#x27;s strict leave-one-site-out benchmark (8 models, 101 records) from the released Zenodo CSVs; results match published Tables 3-7 within ~0.1-0.4 days, with the standalone thermal/GCC estimators exact, noting the declared supplementary code bundle is absent.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> crop:maize, environment:field, modality:thermal, organ:root, organ:whole_plant, task:preprocessing, trait:growth_development, trait:pigment_color</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-52428e09dbc67a788a02f043998e26bf.ipynb"><img src="assets/previews/p-52428e09dbc67a788a02f043998e26bf.png" width="400" alt="Released Savitzky-Golay-smoothed GCC trajectories (teal) for Kishenyi KSH2.1 S1 and Kabete KBT3.1 S2 with field-observed target-stage dates (dotted navy)" /></a><br><sub>Released Savitzky-Golay-smoothed GCC trajectories (teal) for Kishenyi KSH2.1 S1 and Kabete KBT3.1 S2 with field-observed target-stage dates (dotted navy)</sub> |
 
 <!-- publication-table:end -->
 

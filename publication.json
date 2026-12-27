@@ -30114,6 +30114,43 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-f99f65398d3792a2975656cf6b37507a",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "MGP2-YOLO: an efficient tomato leaf disease detection model for smart agricultural systems",
+      "journal": "Signal, Image and Video Processing",
+      "authors": [
+        "Xianyi Chen",
+        "Guocheng Zhang",
+        "Junfeng Wang",
+        "Yande Liu"
+      ],
+      "doi": "10.1007/s11760-026-05907-0",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-27",
+      "demonstration": "Evaluates the released MGP2-YOLO best.pt with the author's val.py protocol on the public 1,083-image test split (measured mAP@50 0.696 vs 0.704 reported), with ground-truth-vs-prediction overlays; training and the FPS benchmark are out of scope.",
+      "semantic_tags": [
+        "crop:tomato",
+        "organ:leaf",
+        "task:object_detection",
+        "task:stress_disease"
+      ],
+      "preview": {
+        "alt": "Test-split inputs with released ground-truth boxes (green) vs MGP2-YOLO predictions (red) from the author's best.pt",
+        "caption": "Test-split inputs with released ground-truth boxes (green) vs MGP2-YOLO predictions (red) from the author's best.pt"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
