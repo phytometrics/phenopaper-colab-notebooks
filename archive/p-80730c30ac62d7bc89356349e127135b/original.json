@@ -1,0 +1,7 @@
+{
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "42fa072a89849320fc1456f16c991875fa87be7b3aa06b5946c28064896b98f3",
+  "preview_sha256": "785758ccfa6d9cb22bf3ebbbba130e5e299ba4fc36138055804917ec62eea073",
+  "validated_on": "2026-10-09",
+  "preview_caption": "img_test sample (left) beside the authors' draw_inferences overlay from YOLO-TGI-N ONNX inference (green=Healthy leaf, red=Tomato fruit, yellow=Unhealthy leaf)."
+}

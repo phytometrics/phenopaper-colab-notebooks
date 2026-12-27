@@ -11153,53 +11153,6 @@
       }
     },
     {
-      "public_id": "p-80730c30ac62d7bc89356349e127135b",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.18.34",
-        "model": "spark-local/GLM-5.3-Flash-EXL3",
-        "parameters": {
-          "variant": "high",
-          "reasoning_effort": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "Toward Real Scenery: A Lightweight Tomato Growth Inspection Algorithm for Leaf Disease Detection and Fruit Counting",
-      "journal": "Plant phenomics (Washington, D.C.)",
-      "authors": [
-        "Kang R, Huang J, Zhou X, Ren N, Sun S."
-      ],
-      "doi": "10.34133/plantphenomics.0174",
-      "compute": "CPU",
-      "validated_on": "2026-10-09",
-      "demonstration": "Single-image leaf-disease and tomato-fruit detection with the authors' released YOLO-TGI-N ONNX weights on the repository's img_test samples; one-example plausibility check on CPU, not a dataset-level benchmark.",
-      "semantic_tags": [
-        "crop:tomato",
-        "environment:greenhouse",
-        "organ:fruit",
-        "organ:leaf",
-        "task:counting",
-        "task:object_detection",
-        "task:stress_disease",
-        "task:tracking",
-        "trait:disease_symptoms",
-        "trait:growth_development",
-        "trait:reproductive_traits"
-      ],
-      "preview": {
-        "alt": "img_test sample (left) beside the authors' draw_inferences overlay from YOLO-TGI-N ONNX inference (green=Healthy leaf, red=Tomato fruit, yellow=Unhealthy leaf).",
-        "caption": "img_test sample (left) beside the authors' draw_inferences overlay from YOLO-TGI-N ONNX inference (green=Healthy leaf, red=Tomato fruit, yellow=Unhealthy leaf)."
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-80730c30ac62d7bc89356349e127135b/42fa072a89849320fc1456f16c991875fa87be7b3aa06b5946c28064896b98f3-f967296c7b14ea5296aabad82fdc79939d5553bcb65b8ec47a2121259f4b5d28.json",
-        "notebook_sha256": "42fa072a89849320fc1456f16c991875fa87be7b3aa06b5946c28064896b98f3",
-        "preview_sha256": "785758ccfa6d9cb22bf3ebbbba130e5e299ba4fc36138055804917ec62eea073"
-      }
-    },
-    {
       "public_id": "p-2a008c1d33407a4fc692d3f464b17bc5",
       "generation": {
         "harness": "OpenCode",
@@ -29882,6 +29835,55 @@
         "preview_sha256": "fe5b031bde24258aeabb16a15d22fdc01ea4513bf3288a46e79fb66f957ad463",
         "revision_notes": "archive/p-070481a9ada817e77906bdbcf9389030/README.md#revision-ffdd6b2fccf2",
         "initial_notebook_path": "archive/p-070481a9ada817e77906bdbcf9389030/initial.ipynb"
+      }
+    },
+    {
+      "public_id": "p-80730c30ac62d7bc89356349e127135b",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash-EXL3",
+        "parameters": {
+          "variant": "high",
+          "reasoning_effort": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Toward Real Scenery: A Lightweight Tomato Growth Inspection Algorithm for Leaf Disease Detection and Fruit Counting",
+      "journal": "Plant phenomics (Washington, D.C.)",
+      "authors": [
+        "Kang R, Huang J, Zhou X, Ren N, Sun S."
+      ],
+      "doi": "10.34133/plantphenomics.0174",
+      "compute": "CPU",
+      "validated_on": "2026-12-26",
+      "demonstration": "Single-image leaf-disease and tomato-fruit detection with the authors' released YOLO-TGI-N ONNX weights on the repository's img_test samples; one-example plausibility check on CPU, not a dataset-level benchmark.",
+      "semantic_tags": [
+        "crop:tomato",
+        "environment:greenhouse",
+        "organ:fruit",
+        "organ:leaf",
+        "task:counting",
+        "task:object_detection",
+        "task:stress_disease",
+        "task:tracking",
+        "trait:disease_symptoms",
+        "trait:growth_development",
+        "trait:reproductive_traits"
+      ],
+      "preview": {
+        "alt": "Tomato test images alongside the detector output.",
+        "caption": "Tomato test images alongside the detector output."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-80730c30ac62d7bc89356349e127135b/ffe2ee7f25d7bc985a711f9426c6b5403ea5fe9bc92b11ba090361a41b8e6301-0e40df72babb00930716d7178f8de6d5a87eff58084f382a8b85b7fccd9fef4a.json",
+        "notebook_sha256": "ffe2ee7f25d7bc985a711f9426c6b5403ea5fe9bc92b11ba090361a41b8e6301",
+        "preview_sha256": "142bd9806a4435e0df779e9d00b0b1f119d31291edc37f82dece3d7dafee52ef",
+        "revision_notes": "archive/p-80730c30ac62d7bc89356349e127135b/README.md#revision-ffe2ee7f25d7",
+        "initial_notebook_path": "archive/p-80730c30ac62d7bc89356349e127135b/initial.ipynb"
       }
     }
   ]
