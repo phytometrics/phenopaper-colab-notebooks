@@ -418,7 +418,15 @@ and asset paths. Exclude direct paper extractions, unclear provenance and explic
 restrictions. Keep attribution and existing notices. A repository link alone
 cannot establish the origin of an image.
 
-For confirmed repository-only assets, use `tools/repository_reuse.py --bundle
+Repository examples include the authors’ official demo files hosted externally
+when the pinned repository documentation or its linked example identifies the
+download. Record the documentation path, external provider, archive or file ID,
+sample path and corresponding notebook outputs in the locator. Check that the
+download used by both notebooks matches the example. The same exclusions apply
+to externally hosted samples. Unrelated third-party datasets are outside this
+policy.
+
+For confirmed repository examples under this definition, use `tools/repository_reuse.py --bundle
 RELEASE --repository OWNER/REPO --commit FULL_SHA --locator ASSET_PATH
 --confirmed-repository-assets-only --caption CAPTION --summary SUMMARY` on DGX.
 This records an owner publication decision with exact hashes and source evidence.
