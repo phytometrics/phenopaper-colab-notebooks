@@ -465,7 +465,13 @@ def review(args, entry, original, preview):
             "from small preview layout. For each material issue name the visible or computed mismatch, "
             "include all linked editable cells and a feasible correction. Distinguish a declared one-sample "
             "plausibility check from a benchmark. Do not require unclaimed metrics. Keep all earlier "
-            "conditions, including the chosen alternative where equivalent options were offered.")
+            "conditions, including the chosen alternative where equivalent options were offered. "
+            "Check earlier acceptance criteria against current evidence, not the old defect description. "
+            "Accept equivalent corrections. Do not reopen a resolved issue for styling or require every "
+            "detail of a readable full figure to fit its thumbnail. The preview must still convey the "
+            "main result. Raise new blockers only for concrete material defects affecting correctness, "
+            "reproducibility, interpretation or evidence. Explain that impact and consolidate related "
+            "symptoms. Retain all scientific, safety and evidence requirements.")
         packet["verified_execution_receipt"] = verified
     prompt = fit_review_prompt(packet)
     record = {"rubric": records.RUBRIC, "public_id": args.public_id, "source_commit": args.commit,
@@ -933,7 +939,8 @@ def revise(args, original):
         with slot():
             if stop is not None and stop.is_set():
                 raise ValueError("Stopped before starting GLM authoring")
-            return revision_agent.revise(source, tasks, paper, args.opencode, apply=apply_edits,
+            guards = [dict(cells=f["cells"], acceptance=f["acceptance"]) for f in findings if f not in tasks and f.get("acceptance")]
+            return revision_agent.revise(source, tasks, paper, args.opencode, apply=apply_edits, preserve=guards,
                 check=check, credential_pattern=CREDENTIAL, effort=effort,
                 notice=lambda reason: print(f"Agent revision retry: {reason}", flush=True))
 

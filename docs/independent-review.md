@@ -445,3 +445,17 @@ Evidence v5 bounds each detailed review image to 135,000 bytes before base64 tra
 The same Markdown ships after successful execution. Describe checks and point to output cells using wording that remains valid on either side of the run. Reject newly introduced English or Japanese statements that the current revision is pending execution. Keep unverified calibration, training and evidence limitations explicit. Never rewrite the executed notebook after validation.
 
 Console JSON mode requires the word JSON in the instruction independently of notebook content. All Console requests check for it before reserving funds. The reservation uses the actual requested completion ceiling (4096 by default, at most 4096). Draft feedback explicitly limits change and acceptance to 8–450 characters each. Discard an overlong correction whole and count it in overlength_issues while retaining complete valid siblings. An entirely overlong list is unavailable, never an empty successful critique. Invalid evidence locations and unsafe content still fail closed. Do not resend ambiguous earlier requests or release unmetered funds.
+
+### Focused repairs during idle periods
+
+Each OpenCode edit receives the other acceptance criteria as preservation constraints.
+Only the current batch determines editable cells. Re-review checks equivalent fixes
+against executed evidence. Styling preferences alone do not block release. Material
+errors, misleading previews and unsupported claims still block publication.
+
+When the pipeline is idle, the continuous revision worker checks active versions
+in rereview_attention. It verifies the saved execution and independent revise
+decision and admits one candidate with one or two noncritical findings at a time.
+The existing two-repair limit and evidence checks apply. A focused-retry marker
+prevents repeated admission of the same version. Fresh Colab validation and an
+independent pass are still required before publication.
