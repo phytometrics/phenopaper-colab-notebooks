@@ -369,6 +369,61 @@ def agent_selected(db, row):
     return db.execute("SELECT 1 FROM meta WHERE key=?", ("agent-revision:"+row["id"],)).fetchone() is not None
 
 
+def focused_retry(db, root, now, checked):
+    """Use spare capacity for a single bounded, verified repair. Never reset attempts."""
+    if db.execute("""SELECT 1 FROM versions WHERE active=1 AND revision IN
+            ('queued','running','repair_queued','repair_running','awaiting_validation',
+             'validation_running','validation_passed','rereview_running')""").fetchone():
+        return False
+    if db.execute("""SELECT 1 FROM meta WHERE
+            (key IN ('review-hold-until','revision-hold-until') AND CAST(value AS INTEGER)>?)
+            OR key='validation-cleanup-hold'""",(now,)).fetchone():
+        return False
+    rows=db.execute("""SELECT * FROM versions WHERE active=1 AND review='revise'
+        AND revision='rereview_attention' AND defer_until<=? AND record IS NOT NULL
+        AND message='Independent review did not pass; retain existing publication'
+        AND NOT EXISTS(SELECT 1 FROM meta WHERE key='focused-retry:'||versions.id)
+        ORDER BY seen DESC,revision_rank DESC,pid""",(now,)).fetchall()
+    scanned = 0
+    for row in rows:
+        if scanned >= 5 or STOP.is_set():
+            break
+        if row["id"] in checked:
+            continue
+        folder=candidate_path(root,row).parent
+        if not repair_available(db,root,row,folder) or (folder/"repair").exists() or (folder/"release").exists():
+            checked.add(row["id"])
+            continue
+        scanned += 1
+        try:
+            report=release.load(folder/"validation.json")
+            if report.get("version")!=row["id"] or report.get("status")!="validation_passed":
+                checked.add(row["id"])
+                continue
+            path=Path(row["record"])
+            entry,original,preview=quality.source(release.load(path)["source_commit"],row["pid"])
+            before=records.load_record(path,row["pid"],original)
+            issues=prior_candidate_findings(folder,row["pid"],entry,original,preview,before)
+            if not 1<=len(issues)<=2 or any(i["priority"]=="critical" for i in issues):
+                checked.add(row["id"])
+                continue
+            quality.stages.mandatory_input(issues,publication_evidence(root,row,entry,original))
+        except (ValueError,OSError,KeyError,TypeError,subprocess.SubprocessError) as exc:
+            print("Focused retry skipped",row["pid"],type(exc).__name__,flush=True)
+            checked.add(row["id"])
+            continue
+        with db:
+            changed=db.execute("""UPDATE versions SET revision='repair_queued',message=NULL
+                WHERE id=? AND active=1 AND revision='rereview_attention' AND review='revise'
+                AND record=? AND message=? AND defer_until<=?""",
+                (row["id"],row["record"],row["message"],now))
+            if changed.rowcount:
+                db.execute("INSERT INTO meta VALUES(?,?)",("focused-retry:"+row["id"],str(now)))
+                print("Focused retry queued",row["pid"],len(issues),flush=True)
+                return True
+    return False
+
+
 def repair_available(db, root, row, folder):
     base = root/"candidates"/row["pid"]/row["id"]
     attempt = len(folder.relative_to(base).parts)
@@ -826,7 +881,7 @@ def publication_evidence(root, row, entry, original):
 def rereview_cache(folder, paper, scope=None):
     # A new output-evidence packet needs a distinct cache even when the
     # executed candidate and paper evidence remain the same.
-    inputs = {"paper":paper,"output_evidence":5}
+    inputs = {"paper":paper,"output_evidence":6}
     if scope is not None:
         inputs["scope_proposal"] = scope
     identity = json.dumps(inputs,sort_keys=True)
@@ -1109,6 +1164,7 @@ def main():
             recover_rscript_failures(db, root)
         else:
             recover(db,root,args.role)
+        checked_retries = set()
         next_fetch = 0
         queue_commit = None
         while not STOP.is_set():
@@ -1132,6 +1188,9 @@ def main():
                     continue
             row = claim(db,args.role,now,queue_commit=queue_commit)
             if not row:
+                if (args.role=="revision" and not args.once and queue_commit
+                        and focused_retry(db,root,now,checked_retries)):
+                    continue
                 if args.once:
                     break
                 STOP.wait(15)

@@ -153,7 +153,7 @@ def read_edits(directory, sources):
 
 
 def revise(notebook, findings, paper_evidence, opencode, *, apply, check, credential_pattern,
-           notice=lambda _: None, run=None, current_from=0, effort=EDIT_EFFORT):
+           notice=lambda _: None, run=None, current_from=0, effort=EDIT_EFFORT, preserve=()):
     """Rebuild the notebook from edited text, then require the existing independent preflight."""
     doc = json.loads(notebook)
     sources = {i: "".join(cell["source"]) for i, cell in enumerate(doc["cells"])
@@ -162,7 +162,7 @@ def revise(notebook, findings, paper_evidence, opencode, *, apply, check, creden
     guidance = {i: validation.edit_guidance(text) for i, text in sources.items()
                 if doc["cells"][i]["cell_type"] == "code"}
     instructions = json.dumps({
-        "current_from": current_from,
+        "current_from": current_from, "preserve_acceptance": preserve,
         "cells": [{"cell": i, "type": doc["cells"][i]["cell_type"], "file": f"cells/cell-{i:04d}.txt", **guidance.get(i, {})}
                   for i in sources],
         "findings": findings, "primary_evidence_with_locators": paper_evidence,
@@ -198,7 +198,9 @@ def revise(notebook, findings, paper_evidence, opencode, *, apply, check, creden
 use concise labels, legible legends, explicit units and meaningful comparisons even at thumbnail size.
 Derive values from data and update related bilingual captions. Never insert temporary pending-run
 language. Describe checks and point to output cells, without predicting success. Work on the highest-priority current issue first.
-Address only the current finding, preserving all prior edits. Read the first target file directly and make a small exact replacement before exploring other cells. Avoid full-cell rewrites. You have only 16 steps including reads.
+Address every current finding in this batch. Preserve prior edits. Cross-check preserve_acceptance
+against your changes without reopening unrelated cells. For crowded figures separate dense labels
+from the image using keyed tables, sparse callouts or enlarged panels. Keep original measurements. Read the first target file directly and make a small exact replacement before exploring other cells. Avoid full-cell rewrites. You have only 16 steps including reads.
 Use OpenCode's file editing tools to revise
 the sources so the notebook meets every applicable acceptance condition.
 Start at zero-based finding current_from. Earlier findings refer to an older version. Preserve

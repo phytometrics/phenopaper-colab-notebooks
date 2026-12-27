@@ -143,6 +143,7 @@ class AgentRevisionTest(unittest.TestCase):
         def edit(root, opencode, prompt, effort):
             packet = json.loads((root/"findings.json").read_text())
             self.assertEqual(packet["current_from"], 1)
+            self.assertEqual(packet["preserve_acceptance"], [{"acceptance":"Keep units"}])
             snapshot = (root/"targets.txt").read_text()
             self.assertIn("Explain the sum.", snapshot)
             self.assertNotIn("requests.get", snapshot)
@@ -151,7 +152,7 @@ class AgentRevisionTest(unittest.TestCase):
             self.assertTrue(packet["cells"][2]["read_only"])
             (root/"cells"/"cell-0000.txt").write_text("Explain the example.")
 
-        agent.revise(data, findings, None, Path("/opencode"), current_from=1,
+        agent.revise(data, findings, None, Path("/opencode"), current_from=1, preserve=[{"acceptance":"Keep units"}],
             apply=quality.apply_edits, check=lambda candidate: None,
             credential_pattern=quality.CREDENTIAL, run=edit)
         cells, _, _ = quality.evidence(data)

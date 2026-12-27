@@ -35,6 +35,29 @@ class WorkerQueueTest(unittest.TestCase):
         self.assertTrue(worker.provider_incident(worker.quality.review_model.ConsoleCredentialError("missing")))
         self.assertTrue(worker.provider_incident(ValueError("Model gateway HTTP 429")))
 
+    def test_focused_retry_respects_limits_and_runs_once(self):
+        worker.sync(self.db,self.baseline,"a"*40,self.now)
+        def reset():
+            with self.db:
+                self.db.execute("""UPDATE versions SET review='revise',revision='rereview_attention',
+                    record='test',message='Independent review did not pass; retain existing publication'""")
+        reset()
+        row=self.row(self.old)
+        report=dict(version=row["id"],status="validation_passed",source_commit="a"*40)
+        def retry():
+            return worker.focused_retry(self.db,self.root,self.now,set())
+        with patch.object(worker.release,"load",return_value=report), patch.object(
+                worker.quality,"source",return_value=({},b"",b"")), patch.object(
+                worker.records,"load_record",return_value={}), patch.object(worker,"prior_candidate_findings") as prior:
+            for bad in ([],[dict(priority="critical")],[dict(priority="normal")]*3):
+                prior.return_value=bad
+                self.assertFalse(retry())
+            prior.return_value=[dict(priority="normal")]*2
+            self.assertTrue(retry())
+            self.assertEqual(self.row(self.old)["revision"],"repair_queued")
+            reset()
+            self.assertFalse(retry())
+
     def setUp(self):
         self.temp = TemporaryDirectory()
         self.root = Path(self.temp.name)
