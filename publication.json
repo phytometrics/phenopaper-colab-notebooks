@@ -29972,6 +29972,63 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-e2727814ee437b33e6263d6b36f75784",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "A globally curated wheat image dataset enables biologically informative crop-specific vision foundation models",
+      "journal": "Springer Science and Business Media LLC",
+      "authors": [
+        "Shouyang Liu",
+        "Bing Han",
+        "Chen Zhu",
+        "Dong Han",
+        "Rui Yu",
+        "Songliang Cao",
+        "Jianhui Wu",
+        "Scott Chapman",
+        "Zijian Wang",
+        "Bangyou Zheng",
+        "Wei GUO",
+        "Marie Weiss",
+        "Benoit Solan",
+        "Andreas Hund",
+        "Lukas Roth",
+        "Kirchgessner Norbert",
+        "Andrea Visioni",
+        "Yufeng Ge",
+        "Wenjuan Li",
+        "Alexis Comar",
+        "Dong Jiang",
+        "Dejun Han",
+        "Fred Baret",
+        "Yanfeng Ding",
+        "Hao Lu"
+      ],
+      "doi": "10.21203/rs.3.rs-7563096/v1",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-27",
+      "demonstration": "Linear-probe reproduction of FoMo4Wheat ViT-B/14 on the authors' wheat growth-stage benchmark (6 classes, frozen released checkpoint, full 52-head grid): measured balanced accuracy 92.71 and mAP 96.89 vs the paper's 92.1/96.3; single seeded run on the archive's own 600/2753 split, other benchmarks and pretraining out of scope.",
+      "semantic_tags": [
+        "crop:wheat",
+        "organ:seed",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Wheat growth-stage benchmark inputs (WGSP subset) with class-folder labels, as consumed by the frozen FoMo4Wheat linear probe",
+        "caption": "Wheat growth-stage benchmark inputs (WGSP subset) with class-folder labels, as consumed by the frozen FoMo4Wheat linear probe"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
