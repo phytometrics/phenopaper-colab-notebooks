@@ -1,0 +1,97 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-22d7aba627595c61f324fff90a46fb19",
+  "source_commit": "5643e6362238d06179b689d229aad81dda951c9b",
+  "notebook_sha256": "941a2c53332c6c32721f3e57cf848cafbbb66c6628af1c56c67af033d014f83c",
+  "preview_sha256": "fd5c4dfb5fb07340b788a9fbfee25648871d287f09508aa4e9828b85407abf0b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs support four checkpoint probes and a four-class ECT-to-CNN run reporting about ninety-five percent test accuracy on 244 outlines. They do not establish checkpoint-wide majority-class behavior, independence of source leaves across splits, or fidelity to the paper. The reduced run is not a reproduction of paper-level performance.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          6,
+          8,
+          13,
+          14,
+          27
+        ],
+        "evidence": "Four computed predictions are all Tomato. Cell 14 hardcodes zero of 120, places it next to the Tomato prediction count, and supplies no development records. Cell 13 gives a sampling description that does not reconcile with 120, and archive byte share does not establish class prevalence by example.",
+        "change": "Limit the forensic conclusion to the four observed probes unless saved evidence supports a broader claim. Remove the checkpoint-to-report mismatch conclusion unless artifact linkage or a comparable evaluation supports it.",
+        "acceptance": "Every retained count is computed and names its denominator. Any retained broader finding has saved sample IDs, labels, pipeline variants and predictions. Any retained majority-share or report mismatch claim has example counts or direct artifact evidence, respectively."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          2,
+          20,
+          24
+        ],
+        "evidence": "The saved run is CPU-only. On the advertised optional GPU path, cell 24 moves predictions to CPU but builds the per-class indexing mask from GPU labels.",
+        "change": "Compute all evaluation metrics on one device or declare the notebook CPU-only.",
+        "acceptance": "Evaluation uses predictions and masks on the same device, and the advertised runtime matches the supported path."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          18,
+          22,
+          24,
+          26
+        ],
+        "evidence": "The attached outline and ECT panels distinguish inputs from predictions, and the thumbnail is meaningful. ECT x ticks are array indices but are labeled radial threshold. The thumbnail shows only correct predictions despite logged errors. No separate cell 26 PNG is attached for inspection.",
+        "change": "Label ECT dimensions as indices unless actual coordinates are shown, explain the normalized color values, and either state that the thumbnail examples are illustrative or show a logged error alongside correct examples.",
+        "acceptance": "Saved plots use accurate axis and color labels, and the thumbnail or its caption makes the sample selection and its limits clear."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          10,
+          15,
+          16,
+          20,
+          23,
+          24
+        ],
+        "evidence": "The seeded eight-epoch run selects weights on validation data. The split holds out filenames, but no source-leaf grouping or overlap audit is shown. The saved log gives 61 test outlines per class, not the stated 60. The per-class output is clipped, and no same-split baseline is printed.",
+        "change": "Document the split unit and audit shared source leaves, variants and duplicates using existing data. Correct the counts and show complete test metrics plus a constant-class baseline fitted on the training labels.",
+        "acceptance": "Saved evidence establishes the claimed holdout unit with an overlap audit or grouped split, and complete metrics and baseline use that split. If source identity cannot be established, qualify the accuracy as filename-held-out only."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          3,
+          4,
+          9,
+          15,
+          16,
+          19,
+          27
+        ],
+        "evidence": "Pinned imports and run logs support a repository-based demonstration. No paper passage or section locator was supplied to verify the claimed dataset and method correspondence, and the notebook does not substantiate exact parity for the locally written preprocessing and training glue.",
+        "change": "Provide the relevant paper section labels and excerpts for the dataset and ECT-to-CNN method, and identify which operations use pinned imports versus local adaptations. Otherwise describe the run as a repository-based demonstration without exact paper-fidelity claims.",
+        "acceptance": "Any retained paper-method claim is traceable to supplied passages, and any retained exact-code claim is supported by the relevant pinned source excerpts or a parity record. No full-scale rerun is needed."
+      }
+    ]
+  }
+}
