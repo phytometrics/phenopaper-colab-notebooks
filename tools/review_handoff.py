@@ -12,6 +12,7 @@ import shlex
 import sqlite3
 import subprocess
 import sys
+import os
 import time
 from tempfile import TemporaryDirectory
 from uuid import uuid4
@@ -137,6 +138,9 @@ def stage_release(base, branch, state):
     result = {"public_id": None, "awaiting_clearance": [], "clearance_attention": [],
               "source_changed": [], "release_attention": []}
     dossier_errors = (OSError, ValueError, RuntimeProblem, KeyError, AttributeError, TypeError, subprocess.SubprocessError)
+    policy = state/"allow-repository-screen"
+    screening = (policy.is_file() and not policy.is_symlink() and policy.stat().st_uid==os.getuid()
+                 and not policy.stat().st_mode & 0o077 and policy.read_bytes()==b"pinned-repository-examples-v1\n")
     for row in ready:
         pid = row["pid"]
         folder = candidate_path(state,row).parent/"release"
@@ -144,8 +148,16 @@ def stage_release(base, branch, state):
             result["release_attention"].append(pid)
             continue
         if not ((folder/"clearance.json").is_file() or (folder.parent/"validated-assets-clearance.json").is_file()):
-            result["awaiting_clearance"].append(pid)
-            continue
+            if screening and not (folder.parent/"repository-screen.json").exists():
+                import reuse_screen
+                try:
+                    reuse_screen.screen(folder)
+                    screening=False
+                except dossier_errors as exc:
+                    print("Repository screen held",pid,type(exc).__name__,file=sys.stderr)
+            if not (folder/"clearance.json").is_file():
+                result["awaiting_clearance"].append(pid)
+                continue
         try:
             checked_clearance(folder)
             dossier = load(folder/"release.json")

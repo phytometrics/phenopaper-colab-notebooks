@@ -14,3 +14,23 @@ class RepositoryReuseTest(unittest.TestCase):
                     source+" article.pdf", "https://github.com/example/plant"):
             with self.assertRaises(ValueError):
                 check_source(notebook(bad), "example/plant", sha)
+
+class ReuseScreenTest(unittest.TestCase):
+    def test_unknown_or_partial_evidence_cannot_authorize(self):
+        import reuse_screen as screen
+        info=dict(png_cells=[4,7],preview_cell=7)
+        answer=dict(repository_only=True,no_restrictions=True,old=[4,7],new=[4,7],paths=["img/a.png"],caption="Detected objects.")
+        self.assertIn("img/a.png",screen.validate(answer,answer["paths"],info,info)[0])
+        for change in (dict(repository_only=False),dict(no_restrictions=1),dict(old=[4]),dict(new=[]),
+                       dict(paths=["b.jpg"]),dict(caption="https://untrusted"),dict(paths=[])):
+            with self.assertRaises(ValueError):
+                screen.validate(dict(answer,**change),answer["paths"],info,info)
+
+    def test_external_inputs_and_terms_are_held(self):
+        import reuse_screen as screen
+        source="https://github.com/org/repo " + "a"*40
+        for extra in (" https://external.invalid/photo"," paper.pdf"," do not redistribute",
+                      " https://github.com/org/other"," no derivatives"," "+ "b"*40):
+            raw=json.dumps(dict(nbformat=4,cells=[dict(source=source+extra)])).encode()
+            with self.assertRaisesRegex(ValueError,"Ambiguous|External|restriction"):
+                screen.packet(raw,b"x")
