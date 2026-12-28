@@ -88,6 +88,10 @@ class WorkerQueueTest(unittest.TestCase):
         self.assertTrue(ok("Describe the actual translation"))
         self.assertFalse(ok("Supply the methods and describe the reference"))
         self.assertFalse(ok("Attach a source excerpt"))
+        self.assertTrue(ok("Show each computed p in scientific notation."))
+        self.assertTrue(ok("Describe the adaptation and remove the unsupported comparison. If retaining parity, supply source excerpts."))
+        self.assertFalse(ok("Describe the method. If retaining the objective, supply a missing dataset."))
+        self.assertFalse(ok("Show each computed p and obtain a private reference."))
         self.assertFalse(worker.actionable_final([]))
 
     def test_late_evidence_reuses_verified_execution_once(self):
