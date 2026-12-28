@@ -1,0 +1,7 @@
+[Unit]
+Description=Check unresolved Colab source requests
+[Timer]
+OnStartupSec=4min
+OnUnitInactiveSec=3h
+[Install]
+WantedBy=timers.target
