@@ -490,3 +490,13 @@ Local presentation corrections include showing already computed quantities.
 When a reviewer explicitly allows removing an unsupported comparison and only
 requires more sources if it is retained, the editor can take the removal route.
 Keep complete findings for feasibility screening, editing and independent review.
+
+### Temporary data server failures
+
+When validation is idle, a finished Colab attempt with a confirmed HTTP 503
+or 504 in the first failing cell can use a fresh runtime once per version.
+Match the active draft digest, cell sources, failure cell and cleanup result.
+Wait at least 15 minutes after failure and space these recoveries at least
+15 minutes apart. Keep the failed attempt. Honor normal validation admission
+and all release checks. Never use this path for HTTP 403/404, a lost kernel,
+a timeout, uncertain cleanup or a request to the paid review provider.

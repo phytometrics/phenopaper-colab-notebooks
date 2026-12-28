@@ -778,6 +778,69 @@ def recover_rscript_failures(db, root):
             continue
 
 
+def temporary_http_error(doc, index):
+    for i,cell in enumerate(doc["cells"]):
+        for output in cell.get("outputs",[]):
+            if output.get("output_type")=="error":
+                return (i==index and output.get("ename")=="HTTPError" and bool(re.match(
+                    r"^(?:HTTP Error (?:503|504):|(?:503|504) Server Error:)",str(output.get("evalue","")))))
+    return False
+
+
+def retry_temporary_http(db,root,now,seen):
+    """Idle validation only. A confirmed server error may use one fresh runtime."""
+    if db.execute("""SELECT 1 FROM meta WHERE key='validation-cleanup-hold'
+            OR (key IN ('validation-hold-until','review-hold-until') AND CAST(value AS INTEGER)>?)
+            OR (key LIKE 'retry-http5xx:%' AND CAST(value AS INTEGER)>?)""",(now,now-900)).fetchone():
+        return False
+    if db.execute("""SELECT 1 FROM versions WHERE active AND revision IN
+            ('awaiting_validation','validation_running','validation_passed')""").fetchone():
+        return False
+    rows=db.execute("""SELECT * FROM versions WHERE active=1 AND review='revise'
+        AND revision='validation_failed' AND message LIKE 'Notebook cell %: HTTPError'
+        AND defer_until<=? AND NOT EXISTS(SELECT 1 FROM meta WHERE key='retry-http5xx:'||versions.id)
+        ORDER BY seen DESC,revision_rank DESC,pid""",(now,)).fetchall()
+    for row in rows:
+        if STOP.is_set():
+            break
+        path=candidate_path(root,row)
+        if path in seen:
+            continue
+        try:
+            report=release.load(path.parent/"validation.json")
+            if datetime.fromisoformat(report["finished_at"]).timestamp()>now-900:
+                continue
+            seen.add(path)
+            draft=validation.read(path,quality.MAX_NOTEBOOK)
+            detail=report["notebook_error"]
+            if (report["version"]!=row["id"] or report["status"]!="validation_failed"
+                    or report["draft_sha256"]!=val_digest(draft) or detail["type"]!="HTTPError"):
+                continue
+            attempts=sorted(path.parent.glob("colab-*/attempt.json"),key=lambda p:p.stat().st_mtime)
+            if not attempts:
+                continue
+            last=release.load(attempts[-1])
+            if (last.get("phase")!="finished" or last.get("failure")!="BadExecution"
+                    or last.get("draft_sha256")!=report["draft_sha256"]):
+                continue
+            output=validation.notebook(validation.read(attempts[-1].parent/"candidate_output.ipynb"))
+            if (validation.cells(output)!=validation.cells(validation.notebook(draft))
+                    or not temporary_http_error(output,detail["cell"])):
+                continue
+        except (KeyError,TypeError,ValueError,OSError,validation.RuntimeProblem,validation.ManualValidation):
+            seen.add(path)
+            continue
+        with db:
+            changed=db.execute("""UPDATE versions SET revision='awaiting_validation',message=NULL
+                WHERE id=? AND active=1 AND review='revise' AND revision='validation_failed'
+                AND message=? AND defer_until<=?""",(row["id"],row["message"],now))
+            if changed.rowcount:
+                db.execute("INSERT INTO meta VALUES(?,?)",("retry-http5xx:"+row["id"],str(now)))
+                print("Transient download retry",row["pid"],flush=True)
+                return True
+    return False
+
+
 def validation_one(db, root, row, args):
     from colab_allocation import AllocationUncertain, AllocationWait, admission
     target = candidate_path(root,row)
@@ -1256,6 +1319,9 @@ def main():
                     continue
             row = claim(db,args.role,now,queue_commit=queue_commit)
             if not row:
+                if (args.role=="validation" and not args.once and queue_commit
+                        and retry_temporary_http(db,root,now,checked_retries)):
+                    continue
                 if (args.role=="revision" and not args.once and queue_commit
                         and focused_retry(db,root,now,checked_retries)):
                     continue
