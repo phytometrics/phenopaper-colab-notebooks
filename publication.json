@@ -20046,52 +20046,6 @@
       }
     },
     {
-      "public_id": "p-dbe8ba0bb7a0dac24ca9bf981de73e62",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.18.34",
-        "model": "spark-local/GLM-5.3-Flash",
-        "parameters": {
-          "variant": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "Characteristics of chlorophyll fluorescence in the light‐adapted state as indicators of plant leaf relative water content",
-      "journal": "Applications in Plant Sciences",
-      "authors": [
-        "Junqing Chen",
-        "Lijiang Fu",
-        "Ya Guo",
-        "Felix B. Fritschi",
-        "Jinglu Tan"
-      ],
-      "doi": "10.1002/aps3.70090",
-      "compute": "CPU",
-      "validated_on": "2026-11-27",
-      "demonstration": "Reproduced Figures 2 and 4: pooled OLS regressions of NPQ, Y(II), PQ and Y(II)' vs RWC for Arabidopsis and spinach from the author's embedded MATLAB data, with all computed R2/p matching the paper's reported values; raw fluorometer time courses, Table 1 and Figures 3/6 are not reproducible from the deposit.",
-      "semantic_tags": [
-        "crop:arabidopsis",
-        "crop:spinach",
-        "modality:fluorescence",
-        "organ:leaf",
-        "task:physiology",
-        "trait:photosynthesis",
-        "trait:water_status"
-      ],
-      "preview": {
-        "alt": "Reproduced Figure 2 (Arabidopsis): NPQ, Y(II), PQ and Y(II)' versus RWC - author-embedded measurements with the ported OLS regression; computed R2/p match the paper-reported values.",
-        "caption": "Reproduced Figure 2 (Arabidopsis): NPQ, Y(II), PQ and Y(II)' versus RWC - author-embedded measurements with the ported OLS regression; computed R2/p match the paper-reported values."
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-dbe8ba0bb7a0dac24ca9bf981de73e62/1c3b3ace8d55f5e75c89765c7c2d33bdfbbc70e740f72d5d1eb3b7927ef17f76-753ad5e46d1121f0ef0fff01488d74977e37e38afc80271549ef8c807cbf9057.json",
-        "notebook_sha256": "1c3b3ace8d55f5e75c89765c7c2d33bdfbbc70e740f72d5d1eb3b7927ef17f76",
-        "preview_sha256": "45366c09970e0d1f3585cc6f549af088f01d6868660b8defede55673a54d68dd"
-      }
-    },
-    {
       "public_id": "p-036221a7a78d36e0505cdffd620e1d60",
       "generation": {
         "harness": "OpenCode",
@@ -30173,6 +30127,54 @@
         "preview_sha256": "d834afeca55a1a2608168adae640ff0b1f5e07f09d80307bbadb13dcdd81f223",
         "revision_notes": "archive/p-e2727814ee437b33e6263d6b36f75784/README.md#revision-b8aad3ea45f0",
         "initial_notebook_path": "archive/p-e2727814ee437b33e6263d6b36f75784/initial.ipynb"
+      }
+    },
+    {
+      "public_id": "p-dbe8ba0bb7a0dac24ca9bf981de73e62",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Characteristics of chlorophyll fluorescence in the light‐adapted state as indicators of plant leaf relative water content",
+      "journal": "Applications in Plant Sciences",
+      "authors": [
+        "Junqing Chen",
+        "Lijiang Fu",
+        "Ya Guo",
+        "Felix B. Fritschi",
+        "Jinglu Tan"
+      ],
+      "doi": "10.1002/aps3.70090",
+      "compute": "CPU",
+      "validated_on": "2026-12-28",
+      "demonstration": "Reproduced Figures 2 and 4: pooled OLS regressions of NPQ, Y(II), PQ and Y(II)' vs RWC for Arabidopsis and spinach from the author's embedded MATLAB data, with all computed R2/p matching the paper's reported values; raw fluorometer time courses, Table 1 and Figures 3/6 are not reproducible from the deposit.",
+      "semantic_tags": [
+        "crop:arabidopsis",
+        "crop:spinach",
+        "modality:fluorescence",
+        "organ:leaf",
+        "task:physiology",
+        "trait:photosynthesis",
+        "trait:water_status"
+      ],
+      "preview": {
+        "alt": "Arabidopsis leaf relative water content and four fluorescence indicators with pooled linear fits.",
+        "caption": "Arabidopsis leaf relative water content and four fluorescence indicators with pooled linear fits."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-dbe8ba0bb7a0dac24ca9bf981de73e62/0f8b66f8f8eaf4c0e27220bd1ce096ff6d5a5356e90986e6824df292c3fb7ea5-f0837f304ead48b23deeb7dd037efcf5fd3fe9da0a349ce779b595167eceff1d.json",
+        "notebook_sha256": "0f8b66f8f8eaf4c0e27220bd1ce096ff6d5a5356e90986e6824df292c3fb7ea5",
+        "preview_sha256": "50315b11e33f7348204f5d686af6aee4c02e419f16415c6996f12610316c5304",
+        "revision_notes": "archive/p-dbe8ba0bb7a0dac24ca9bf981de73e62/README.md#revision-0f8b66f8f8ea",
+        "initial_notebook_path": "archive/p-dbe8ba0bb7a0dac24ca9bf981de73e62/initial.ipynb"
       }
     }
   ]

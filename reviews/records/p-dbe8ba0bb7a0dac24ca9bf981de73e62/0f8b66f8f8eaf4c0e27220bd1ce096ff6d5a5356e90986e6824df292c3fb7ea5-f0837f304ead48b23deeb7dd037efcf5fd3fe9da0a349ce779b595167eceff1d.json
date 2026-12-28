@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-dbe8ba0bb7a0dac24ca9bf981de73e62",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "0f8b66f8f8eaf4c0e27220bd1ce096ff6d5a5356e90986e6824df292c3fb7ea5",
+  "preview_sha256": "50315b11e33f7348204f5d686af6aee4c02e419f16415c6996f12610316c5304",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "1c3b3ace8d55f5e75c89765c7c2d33bdfbbc70e740f72d5d1eb3b7927ef17f76",
+  "images_inspected": 2,
+  "evidence_sha256": "de31318e95678000f601effc19b6cd516214a571732296c43fdeec4f149eda74",
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The verified Colab run computed all eight pooled OLS fits from the pinned author data. R squared and p match the printed precision or thresholds in Results, Sample-to-sample NPQ variations, Formulation of ChlF-based indicators, and Testing applicability in spinach. The cell 16 thumbnail and cell 18 figure distinguish measurements from fits and show nonzero p values in scientific notation. This is not predictive validation.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "pass"
+    },
+    "findings": []
+  }
+}

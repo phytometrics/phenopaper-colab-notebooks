@@ -1,0 +1,7 @@
+{
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1c3b3ace8d55f5e75c89765c7c2d33bdfbbc70e740f72d5d1eb3b7927ef17f76",
+  "preview_sha256": "45366c09970e0d1f3585cc6f549af088f01d6868660b8defede55673a54d68dd",
+  "validated_on": "2026-11-27",
+  "preview_caption": "Reproduced Figure 2 (Arabidopsis): NPQ, Y(II), PQ and Y(II)' versus RWC - author-embedded measurements with the ported OLS regression; computed R2/p match the paper-reported values."
+}
