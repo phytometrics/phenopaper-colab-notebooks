@@ -20886,44 +20886,6 @@
       }
     },
     {
-      "public_id": "p-cdfaf849ff5c1247b0bea93fd852360c",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.18.34",
-        "model": "spark-local/GLM-5.3-Flash",
-        "parameters": {
-          "variant": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "Modelling of pome fruit pollen performance using machine learning.",
-      "journal": "Scientific reports",
-      "authors": [
-        "Güçlü SF."
-      ],
-      "doi": "10.1038/s41598-025-91286-4",
-      "compute": "CPU",
-      "validated_on": "2026-11-29",
-      "demonstration": "Retrains the paper's two-hidden-layer pollen-germination ANN on the authors' 336-record pln2.csv (CPU) and reproduces the Adam/RMSProp/Adamax vs linear-regression comparison; the paper-text configuration reaches R2 0.73 while the authors' released 5-feature/MSE configuration reaches R2 0.89, matching the published anchor.",
-      "semantic_tags": [
-        "environment:laboratory",
-        "task:physiology",
-        "trait:reproductive_traits"
-      ],
-      "preview": {
-        "alt": "Predicted vs actual germination rate on the 68-record validation set (ANN, Adam optimizer, paper-text 3-input configuration)",
-        "caption": "Predicted vs actual germination rate on the 68-record validation set (ANN, Adam optimizer, paper-text 3-input configuration)"
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-cdfaf849ff5c1247b0bea93fd852360c/ca645661eeabd2c760e9265f6921137675704d1d4d489974a6b461dd9988094d-ca1b6b3d860d64c4edc395bb0667da8fb1280bdd46d764fd7ad9dac02ceb05d4.json",
-        "notebook_sha256": "ca645661eeabd2c760e9265f6921137675704d1d4d489974a6b461dd9988094d",
-        "preview_sha256": "c82592f31cfc1003c3b8d7423a5a936bedb6a6d8707af858785304b4ebe432bc"
-      }
-    },
-    {
       "public_id": "p-02a628970a7c316662ce50acce50c289",
       "generation": {
         "harness": "OpenCode",
@@ -30169,6 +30131,46 @@
         "preview_sha256": "e62a9743103eef8fe176a9c353d9ce932365344d589ab3293bc43b0095015202",
         "revision_notes": "archive/p-4f6790541459c0a5a9f94f1f4e097108/README.md#revision-3102c7f1fa3d",
         "initial_notebook_path": "archive/p-4f6790541459c0a5a9f94f1f4e097108/initial.ipynb"
+      }
+    },
+    {
+      "public_id": "p-cdfaf849ff5c1247b0bea93fd852360c",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Modelling of pome fruit pollen performance using machine learning.",
+      "journal": "Scientific reports",
+      "authors": [
+        "Güçlü SF."
+      ],
+      "doi": "10.1038/s41598-025-91286-4",
+      "compute": "CPU",
+      "validated_on": "2026-12-28",
+      "demonstration": "Retrains the paper's two-hidden-layer pollen-germination ANN on the authors' 336-record pln2.csv (CPU), comparing Adam, RMSProp, Adamax and linear regression; labeled a partial reproduction because the paper's full protocol cannot be verified.",
+      "semantic_tags": [
+        "environment:laboratory",
+        "task:physiology",
+        "trait:reproductive_traits"
+      ],
+      "preview": {
+        "alt": "Validation results and training curves for the pollen performance model.",
+        "caption": "Validation results and training curves for the pollen performance model."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-cdfaf849ff5c1247b0bea93fd852360c/62e7a2394ba44d1dccfc0ac2d7bcccc4da1391ab7b9e659c594c0dcaa7437868-30fcd0e0f2743aab65db4cfc891526865d47ab7880ad6af91bba276e18a4a908.json",
+        "notebook_sha256": "62e7a2394ba44d1dccfc0ac2d7bcccc4da1391ab7b9e659c594c0dcaa7437868",
+        "preview_sha256": "c82592f31cfc1003c3b8d7423a5a936bedb6a6d8707af858785304b4ebe432bc",
+        "revision_notes": "archive/p-cdfaf849ff5c1247b0bea93fd852360c/README.md#revision-62e7a2394ba4",
+        "initial_notebook_path": "archive/p-cdfaf849ff5c1247b0bea93fd852360c/initial.ipynb"
       }
     }
   ]
