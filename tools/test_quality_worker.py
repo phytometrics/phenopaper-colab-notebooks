@@ -58,6 +58,13 @@ class WorkerQueueTest(unittest.TestCase):
             reset()
             self.assertFalse(retry())
 
+    def test_new_issue_must_be_locally_actionable_and_disjoint(self):
+        local = dict(priority="normal",change="Describe the file checks",cells=[6,7,16,17])
+        self.assertTrue(worker.new_issue([local],[dict(cells=[14,15])]))
+        self.assertFalse(worker.new_issue([local],[dict(cells=[14,17])]))
+        self.assertFalse(worker.new_issue([local],[]))
+        self.assertFalse(worker.new_issue([dict(local,priority="critical")],[dict(cells=[15])]))
+
     def test_extra_repair_requires_locally_actionable_change(self):
         def ok(text):
             return worker.actionable_final([dict(priority="normal",change=text)])
@@ -202,6 +209,14 @@ class WorkerQueueTest(unittest.TestCase):
         self.assertEqual(worker.candidate_path(self.root,claimed).parent,folder)
         self.assertFalse(worker.repair_available(self.db,self.root,claimed,folder))
         self.db.execute("INSERT INTO meta VALUES(?,?)",("evidence-edit:"+claimed["id"],"1"))
+        self.assertTrue(worker.repair_available(self.db,self.root,claimed,folder))
+        folder=folder/"repair"
+        folder.mkdir()
+        (folder/"revision.json").write_text("{}")
+        self.assertEqual(worker.candidate_path(self.root,claimed).parent,folder)
+        self.assertFalse(worker.repair_available(self.db,self.root,claimed,folder))
+
+        self.db.execute("INSERT INTO meta VALUES(?,?)",("new-issue:"+claimed["id"],"1"))
         self.assertTrue(worker.repair_available(self.db,self.root,claimed,folder))
         folder=folder/"repair"
         folder.mkdir()

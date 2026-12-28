@@ -460,12 +460,16 @@ The ordinary allowance is two repairs with evidence checks. A focused-retry mark
 prevents repeated admission of the same version. Fresh Colab validation and an
 independent pass are still required before publication.
 
-After those attempts, the idle worker can authorize one final edit per version
+After those attempts, the idle worker can authorize one additional edit per version
 for one or two noncritical, locally actionable corrections on a verified run.
 The evidence-edit marker limits this to one extra repair. Never remove the core
 objective to pass. Preserve the original claims for comparison, identify local
 adaptations, and correct both the catalog scope and notebook when necessary.
-All workers and the remote handoff must use the three-level candidate lookup.
+If that edit passes Colab but independent review identifies locally actionable
+issues entirely outside the preceding findings' cells, one new-issue marker
+allows a fourth and last repair. Overlap, missing review history or an unresolved
+external requirement prevents this extension. All workers and the remote handoff
+must use the four-level candidate lookup. New evidence takes priority over edits.
 
 If approved primary evidence arrives for a previously reviewed execution without
 it, verify the prior decision and use the same executed bytes for one independent

@@ -358,7 +358,7 @@ def claim(db, role, now, *, queue_commit=None):
 
 def candidate_path(root, row):
     parent = root/"candidates"/row["pid"]/row["id"]
-    for _ in range(3):
+    for _ in range(4):
         if not (parent/"repair"/"revision.json").is_file():
             break
         parent /= "repair"
@@ -386,6 +386,13 @@ def actionable_final(issues):
     return True
 
 
+def new_issue(issues, previous):
+    if not previous or not actionable_final(issues):
+        return False
+    earlier={i for f in previous for i in f["cells"]}
+    return bool(earlier) and all(f["cells"] and earlier.isdisjoint(f["cells"]) for f in issues)
+
+
 def focused_retry(db, root, now, checked):
     """Use spare capacity for a single bounded, verified repair. Never reset attempts."""
     if db.execute("""SELECT 1 FROM versions WHERE active=1 AND revision IN
@@ -400,6 +407,9 @@ def focused_retry(db, root, now, checked):
         AND revision='rereview_attention' AND defer_until<=? AND record IS NOT NULL
         AND message='Independent review did not pass; retain existing publication'
         ORDER BY seen DESC,revision_rank DESC,pid""",(now,)).fetchall()
+    # A newly supplied packet can resolve a review without a new edit or runtime.
+    rows.sort(key=lambda r: (not (root/"paper-evidence"/r["pid"]/(r["id"]+".json")).is_file(),
+                             not (root/"candidates"/r["pid"]/r["id"]/"repair"/"repair"/"repair"/"revision.json").is_file()))
     scanned = 0
     for row in rows:
         if scanned >= 5 or STOP.is_set():
@@ -409,9 +419,10 @@ def focused_retry(db, root, now, checked):
         token=(row["id"],folder,proof.exists())
         if token in checked:
             continue
-        final=folder.name=="repair" and folder.parent.name=="repair"
-        spent=final and folder.parent.parent.name=="repair"
-        marker=("evidence-edit:" if final else "focused-retry:")+row["id"]
+        depth=len(folder.relative_to(root/"candidates"/row["pid"]/row["id"]).parts)
+        final=depth>=2
+        spent=depth>=4
+        marker=("new-issue:" if depth>=3 else "evidence-edit:" if final else "focused-retry:")+row["id"]
         spent=spent or bool(db.execute("SELECT 1 FROM meta WHERE key=?",(marker,)).fetchone())
         if ((folder/"repair").exists() or (folder/"release").exists() or (spent and not proof.exists())):
             checked.add(token)
@@ -449,6 +460,11 @@ def focused_retry(db, root, now, checked):
             if final and not actionable_final(issues):
                 checked.add(token)
                 continue
+            if depth==3:
+                previous=prior_candidate_findings(folder.parent,row["pid"],entry,original,preview,before)
+                if not new_issue(issues,previous):
+                    checked.add(token)
+                    continue
             quality.stages.mandatory_input(issues,paper)
         except (ValueError,OSError,KeyError,TypeError,subprocess.SubprocessError) as exc:
             print("Focused retry skipped",row["pid"],type(exc).__name__,flush=True)
@@ -469,8 +485,12 @@ def focused_retry(db, root, now, checked):
 def repair_available(db, root, row, folder):
     base = root/"candidates"/row["pid"]/row["id"]
     attempt = len(folder.relative_to(base).parts)
-    return attempt < 2 or (attempt == 2 and db is not None and bool(db.execute(
-        "SELECT 1 FROM meta WHERE key=?",("evidence-edit:"+row["id"],)).fetchone()))
+    if attempt < 2:
+        return True
+    if db is None or attempt >= 4:
+        return False
+    marker = "new-issue:" if attempt == 3 else "evidence-edit:"
+    return db.execute("SELECT 1 FROM meta WHERE key=?",(marker+row["id"],)).fetchone() is not None
 
 
 def defer_disconnected_revision(db, row, reason, now):
