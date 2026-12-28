@@ -40,3 +40,16 @@ class ReuseScreenTest(unittest.TestCase):
         table='<table border="1" class="dataframe"><tr><td>4</td></tr></table>'
         self.assertFalse(screen.standard_table(table+'<script>anything</script>'))
         self.assertFalse(screen.standard_table(table.replace("4","<img src=x>")))
+
+    def test_archive_inputs_bound_to_open_record_and_both_drafts(self):
+        import reuse_screen as screen
+        digest="a"*32
+        meta=dict(id=123,metadata=dict(license=dict(id="cc-by-4.0"),access_right="open"),
+                  files=[dict(key="data.zip",checksum="md5:"+digest)])
+        data=dict(cells=["CC-BY-4.0 data.zip "+digest+"\nassert md5sum(path)==md5"])
+        self.assertEqual(screen.archive_files("123",meta,data,data),["data.zip"])
+        for bad in [dict(meta,id=124),dict(meta,files=[]),dict(meta,metadata=dict(license=dict(id="cc-by-nc-4.0")))]:
+            with self.assertRaises(ValueError):
+                screen.archive_files("123",bad,data,data)
+        with self.assertRaises(ValueError):
+            screen.archive_files("123",meta,data,dict(cells=["CC-BY-4.0 data.zip"]))
