@@ -894,7 +894,12 @@
         "Aono AH, Nagai JS, Dickel GDSM, Marinho RC, de Oliveira PEAM, Papa JP, Faria FA."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-aed3b833ea96ef7e087ce2bdfd29de23/985ddde133aac17339f1eb849e7bd8aa78f4d403cc11429baa71658112b484d5-dc8d1ea3ea5ddf9879d5c11aa654b634dbe2183201301305368da9ac1ac54888.json",
+        "notebook_sha256": "985ddde133aac17339f1eb849e7bd8aa78f4d403cc11429baa71658112b484d5",
+        "preview_sha256": "69413eb19bedb40a88d3b607c137d7cb1bef0c918a9744185d8e36ec927adda8"
+      }
     },
     {
       "public_id": "p-4ac8d64107193c40c6d43e0cc1923edd",
@@ -7705,7 +7710,12 @@
         "Dai J, Wen Z, Ali M, Huang J, Liu S, Zhao J, Pinheiro F, Yang C, Wang B, Ye L, Guan X, Zhou J."
       ],
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-5cde365672db8ac0d0a4a5592fc30d2e/1ffed07068f58e94f4a299a56d125fc0727f2e6e82f2b5ae301a8f0d7bee6172-0b0bd58a11ef2f2c91de45e519afcdd355cb53faac8dc908af7d553020170d3f.json",
+        "notebook_sha256": "1ffed07068f58e94f4a299a56d125fc0727f2e6e82f2b5ae301a8f0d7bee6172",
+        "preview_sha256": "5f4257afa325d50c8b856a33794b20f3322c07c3bdd1b51713c1848a25566fd6"
+      }
     },
     {
       "public_id": "p-db3f8be98b089c555cac68adece401c3",
