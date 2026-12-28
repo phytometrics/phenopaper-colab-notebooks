@@ -27688,49 +27688,6 @@
       }
     },
     {
-      "public_id": "p-3ece9b7f2c5fc79ab10c45cebee6a435",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.19.6",
-        "model": "spark-local/GLM-5.3-Flash",
-        "parameters": {
-          "variant": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "FvCB-augmented machine learning surrogate for coupled C3 leaf gas exchange",
-      "journal": "Frontiers in Plant Science",
-      "authors": [
-        "Jiyong Lee",
-        "Kyungdahm Yun"
-      ],
-      "doi": "10.3389/fpls.2026.1924486",
-      "compute": "CPU",
-      "validated_on": "2026-12-20",
-      "demonstration": "Re-scores all 20 deposited replicate-1 CatBoost models on the deposited 1,000,000-row test design and runs the authors' unmodified NMAE/regime diagnostic scripts (Zenodo-only path); replicate 2-5 means and the field/ONNX chains remain out of scope.",
-      "semantic_tags": [
-        "environment:field",
-        "organ:leaf",
-        "organ:root",
-        "organ:whole_plant",
-        "trait:photosynthesis",
-        "trait:temperature",
-        "trait:water_status"
-      ],
-      "preview": {
-        "alt": "Measured NRMSE (%) of the FvCB-augmented surrogate versus training-set size for Anet, gs, Ci and Tleaf on the deposited 1M-row test design (replicate 1; notebook-created plot, paper Figure 2 counterpart).",
-        "caption": "Measured NRMSE (%) of the FvCB-augmented surrogate versus training-set size for Anet, gs, Ci and Tleaf on the deposited 1M-row test design (replicate 1; notebook-created plot, paper Figure 2 counterpart)."
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-3ece9b7f2c5fc79ab10c45cebee6a435/267edbd46da5ca19f2c4824379be75668730d1f996899fc27da552394fcfe88f-f4b4e7abe3f568e1b2aebd65915f52a5a7aed2064d93c53acb90bb4d0dadb895.json",
-        "notebook_sha256": "267edbd46da5ca19f2c4824379be75668730d1f996899fc27da552394fcfe88f",
-        "preview_sha256": "2d5323178cc012100cad474de11a3ff130888c84ec705766ab2262966bc5723e"
-      }
-    },
-    {
       "public_id": "p-bae2d10531f4e7211983c0877eb08260",
       "generation": {
         "harness": "OpenCode",
@@ -30177,6 +30134,51 @@
         "preview_sha256": "efab95128eb8783e64e9dd0102853fb47b894b36d5011ceb992bde8237c446e2",
         "revision_notes": "archive/p-b04d519b5b999923e0fe94321d0e661d/README.md#revision-d52f132db650",
         "initial_notebook_path": "archive/p-b04d519b5b999923e0fe94321d0e661d/initial.ipynb"
+      }
+    },
+    {
+      "public_id": "p-3ece9b7f2c5fc79ab10c45cebee6a435",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "FvCB-augmented machine learning surrogate for coupled C3 leaf gas exchange",
+      "journal": "Frontiers in Plant Science",
+      "authors": [
+        "Jiyong Lee",
+        "Kyungdahm Yun"
+      ],
+      "doi": "10.3389/fpls.2026.1924486",
+      "compute": "CPU",
+      "validated_on": "2026-12-28",
+      "demonstration": "Re-scores all 20 deposited replicate-1 CatBoost models on the deposited 1,000,000-row test design and runs the authors' unmodified NMAE/regime diagnostic scripts (Zenodo-only path); replicate 2-5 means and the field/ONNX chains remain out of scope.",
+      "semantic_tags": [
+        "environment:field",
+        "organ:leaf",
+        "organ:root",
+        "organ:whole_plant",
+        "trait:photosynthesis",
+        "trait:temperature",
+        "trait:water_status"
+      ],
+      "preview": {
+        "alt": "Two notebook-created panels showing replicate-1 NMAE by 0.5 kPa VPD bins for all four targets and by 2.5 degree air temperature bins for A_net and g_s, computed from the deposited test design and author diagnostic script outputs.",
+        "caption": "Two notebook-created panels showing replicate-1 NMAE by 0.5 kPa VPD bins for all four targets and by 2.5 degree air temperature bins for A_net and g_s, computed from the deposited test design and author diagnostic script outputs."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-3ece9b7f2c5fc79ab10c45cebee6a435/d62e6d92a74c68993bcd805a366ca0e6ab2d4b99a5c24fa273a2e3fe452ec84b-79408d499402ea65925c31c3454df3eeaba45ace878a699332a220a35ca4cd89.json",
+        "notebook_sha256": "d62e6d92a74c68993bcd805a366ca0e6ab2d4b99a5c24fa273a2e3fe452ec84b",
+        "preview_sha256": "08ae8babb65c0feaab13019c079f71668e672f1eae673b2b6f9645e70d7e3aae",
+        "revision_notes": "archive/p-3ece9b7f2c5fc79ab10c45cebee6a435/README.md#revision-d62e6d92a74c",
+        "initial_notebook_path": "archive/p-3ece9b7f2c5fc79ab10c45cebee6a435/initial.ipynb"
       }
     }
   ]

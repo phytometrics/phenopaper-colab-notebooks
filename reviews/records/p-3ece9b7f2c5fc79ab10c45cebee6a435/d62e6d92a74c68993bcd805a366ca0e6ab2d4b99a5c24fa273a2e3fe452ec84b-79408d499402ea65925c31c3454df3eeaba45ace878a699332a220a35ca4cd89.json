@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-3ece9b7f2c5fc79ab10c45cebee6a435",
+  "source_commit": "13c11f0f368351ad21275aebcc0e5614560e9d58",
+  "notebook_sha256": "d62e6d92a74c68993bcd805a366ca0e6ab2d4b99a5c24fa273a2e3fe452ec84b",
+  "preview_sha256": "08ae8babb65c0feaab13019c079f71668e672f1eae673b2b6f9645e70d7e3aae",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "267edbd46da5ca19f2c4824379be75668730d1f996899fc27da552394fcfe88f",
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The verified CPU run re-scored all twenty deposited replicate-one models on the million-row final test design and ran both diagnostic scripts. All matched scores met the stated tolerances. The saved outputs distinguish the two temperature peaks and disclose the uncovered VPD tail. The deposited five-replicate values are context, not reproduced paper results.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "pass"
+    },
+    "findings": []
+  }
+}
