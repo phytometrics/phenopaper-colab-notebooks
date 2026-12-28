@@ -472,3 +472,5 @@ it, verify the prior decision and use the same executed bytes for one independen
 review with the new evidence digest. The evidence-review marker prevents repeated
 admission. New edits always require fresh validation. Count normalized saved
 decisions separately from raw provider responses.
+
+Valid review locations spanning more than twelve cells are split into bounded findings. Invalid indexes remain ineligible. No review can pass through locator normalization alone.

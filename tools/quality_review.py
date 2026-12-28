@@ -307,11 +307,16 @@ def reconcile_review(result, cell_count):
         return records.review_result(result, cell_count)
     located = []
     unlocated = set()
-    for finding in result["findings"]:
+    for pos, finding in enumerate(result["findings"]):
         indexes = finding.get("cells")
-        if isinstance(indexes, list) and 1 <= len(indexes) <= 12 and all(
+        if isinstance(indexes, list) and indexes and all(
                 type(index) is int and 0 <= index < cell_count for index in indexes):
-            located.append(finding)
+            unique = list(dict.fromkeys(indexes))
+            groups = [unique[i:i+12] for i in range(0,len(unique),12)]
+            if len(located) + len(groups) + len(result["findings"]) - pos - 1 <= 12:
+                located.extend(dict(finding,cells=group) for group in groups)
+            else:
+                raise ValueError("Review exceeds safe finding capacity after splitting locators")
         else:
             unlocated.add(finding["axis"])
     result["findings"] = located
@@ -384,7 +389,7 @@ but not attached; distinguish this from a missing output. Use insufficient_evide
 cell numbers and cite provided paper section labels. Return only JSON with exactly decision (pass|revise|
 insufficient_evidence), scope (execution_check|partial_reproduction|performance_reproduction|unknown),
 summary, axes (execution, images, visualization, training each pass|revise|insufficient_evidence|not_applicable),
-and findings [{axis, priority (critical|high|normal), cells (list of indexes), evidence, change, acceptance}].
+and findings [{axis, priority (critical|high|normal), cells (one to twelve zero-based indexes per finding), evidence, change, acceptance}].
 Evaluate the declared scientific objective. Do not demand training for an inference demo,
 new data collection, private materials or a full paper replication beyond that objective.
 If claims exceed evidence, allow removal of the unsupported comparison when the core

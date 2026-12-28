@@ -181,6 +181,17 @@ class IndependentQualityTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             records.review_result(value, 2)
 
+    def test_long_locations_preserve_every_valid_target(self):
+        value = result(True)
+        value["findings"][0]["cells"] = list(range(14)) + [2]
+        value["decision"] = "insufficient_evidence"
+        saved = quality.reconcile_review(value,14)
+        self.assertEqual(saved["decision"],"revise")
+        self.assertEqual([f["cells"] for f in saved["findings"]],[list(range(12)),[12,13]])
+        value = result(True)
+        value["findings"][0]["cells"] = list(range(15))
+        self.assertEqual(quality.reconcile_review(value,14)["decision"],"insufficient_evidence")
+
     def test_reconcile_prefers_actionable_findings_over_inconsistent_model_verdict(self):
         value = result(True)
         value["decision"] = "insufficient_evidence"
