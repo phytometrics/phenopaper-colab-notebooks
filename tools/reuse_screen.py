@@ -16,6 +16,20 @@ REJECT = re.compile(r"no redistribution(?! rights are claimed)|do not (?:reuse|r
                     r"data:image|<img|!\[.*?\]\(|\.pdf\b|pdfimages|fitz|pymupdf",re.I)
 
 
+def standard_table(text):
+    # Colab's dataframe control includes an inline SVG icon and a fixed script.
+    # Only the reviewed wrapper, with plain table data and generated ids, qualifies.
+    table=re.search(r'<table border="1" class="dataframe">(.*?)</table>',text,re.S)
+    if not table:
+        return False
+    body=re.sub(r'</?(?:thead|tbody|tr|th|td)>|<tr style="text-align: right;">',"",table[1])
+    if "<" in body or ">" in body:
+        return False
+    wrapper=text[:table.start()]+"TABLE"+text[table.end():]
+    wrapper=re.sub(r"[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}","UUID",wrapper)
+    return quality.records.digest(wrapper.encode())=="0124f5d7f191841b0067b09beea2e1e1978e8f69c1e7507f8fd07ed34a294601"
+
+
 def packet(raw, preview):
     doc = rel.val.notebook(raw)
     cells = [quality.lines(c["source"]) for c in doc["cells"]]
@@ -41,7 +55,7 @@ def packet(raw, preview):
         for out in cell.get("outputs",[]):
             for key,value in out.get("data",{}).items():
                 if key not in ("image/png","text/plain","text/html") or (
-                        key=="text/html" and re.search(r"<(?:img|svg|iframe|script)|data:",quality.lines(value),re.I)):
+                        key=="text/html" and not standard_table(quality.lines(value))):
                     raise ValueError("Unscreened output type")
     matches=[i for n,(i,_) in enumerate(images) if rel.pub.get_preview(doc,n)==preview]
     if len(matches)!=1:

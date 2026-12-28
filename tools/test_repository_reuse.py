@@ -34,3 +34,9 @@ class ReuseScreenTest(unittest.TestCase):
             raw=json.dumps(dict(nbformat=4,cells=[dict(source=source+extra)])).encode()
             with self.assertRaisesRegex(ValueError,"Ambiguous|External|restriction"):
                 screen.packet(raw,b"x")
+
+    def test_table_is_not_a_generic_html_exception(self):
+        import reuse_screen as screen
+        table='<table border="1" class="dataframe"><tr><td>4</td></tr></table>'
+        self.assertFalse(screen.standard_table(table+'<script>anything</script>'))
+        self.assertFalse(screen.standard_table(table.replace("4","<img src=x>")))
