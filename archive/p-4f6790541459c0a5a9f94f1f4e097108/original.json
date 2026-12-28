@@ -1,0 +1,7 @@
+{
+  "source_commit": "c3e27cb27596873a74f2181d336bea602b2ab287",
+  "notebook_sha256": "9244fc7ed72de24f6d0adc08fe2d79fcff79a2fca9c6624f14f4627f1282edd3",
+  "preview_sha256": "f438f86309758576936303b8b383d4bee57a06909142292ce80b623dad5faf04",
+  "validated_on": "2026-12-10",
+  "preview_caption": "Embedded example multispectral plant: our pseudo-RGB composite and full-frame NDVI (author pinned code) vs the authors' reference outputs at the pinned commit."
+}
