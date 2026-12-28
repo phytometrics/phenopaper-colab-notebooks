@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-e2727814ee437b33e6263d6b36f75784",
+  "source_commit": "9cd1f3e9f917dde962bcc0efa10a6bb2ee1ca1d4",
+  "notebook_sha256": "b8aad3ea45f0332b683abe7a25108c61bfe2b743bc2277e91619e707c4e21196",
+  "preview_sha256": "d834afeca55a1a2608168adae640ff0b1f5e07f09d80307bbadb13dcdd81f223",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "0aeedbe50cf036aea812d93021e6752d062be69556d7d66eb23d47d4e02f3ba8",
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The verified T4 run downloads the public artifacts, extracts frozen features, and trains all 52 heads on the disclosed archive split. The input preview covers all six classes, and the thumbnail labels unitless coordinates and ground-truth colors. Test-selected scores are exploratory; no baseline or paper performance comparison is claimed, and no scores from Supplementary Table 8 are quoted.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "pass"
+    },
+    "findings": []
+  }
+}

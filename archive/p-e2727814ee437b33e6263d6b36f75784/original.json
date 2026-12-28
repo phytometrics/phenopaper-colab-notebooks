@@ -1,0 +1,7 @@
+{
+  "source_commit": "9cd1f3e9f917dde962bcc0efa10a6bb2ee1ca1d4",
+  "notebook_sha256": "0aeedbe50cf036aea812d93021e6752d062be69556d7d66eb23d47d4e02f3ba8",
+  "preview_sha256": "c1caf4e0e4a4c8846fa063c68823f67574665b76df5be4ce9754bef85f1da248",
+  "validated_on": "2026-12-27",
+  "preview_caption": "Wheat growth-stage benchmark inputs (WGSP subset) with class-folder labels, as consumed by the frozen FoMo4Wheat linear probe"
+}

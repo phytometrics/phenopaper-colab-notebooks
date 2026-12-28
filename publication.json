@@ -29830,68 +29830,6 @@
       }
     },
     {
-      "public_id": "p-e2727814ee437b33e6263d6b36f75784",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.19.6",
-        "model": "spark-local/GLM-5.3-Flash",
-        "parameters": {
-          "variant": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "A globally curated wheat image dataset enables biologically informative crop-specific vision foundation models",
-      "journal": "Springer Science and Business Media LLC",
-      "authors": [
-        "Shouyang Liu",
-        "Bing Han",
-        "Chen Zhu",
-        "Dong Han",
-        "Rui Yu",
-        "Songliang Cao",
-        "Jianhui Wu",
-        "Scott Chapman",
-        "Zijian Wang",
-        "Bangyou Zheng",
-        "Wei GUO",
-        "Marie Weiss",
-        "Benoit Solan",
-        "Andreas Hund",
-        "Lukas Roth",
-        "Kirchgessner Norbert",
-        "Andrea Visioni",
-        "Yufeng Ge",
-        "Wenjuan Li",
-        "Alexis Comar",
-        "Dong Jiang",
-        "Dejun Han",
-        "Fred Baret",
-        "Yanfeng Ding",
-        "Hao Lu"
-      ],
-      "doi": "10.21203/rs.3.rs-7563096/v1",
-      "compute": "T4 GPU",
-      "validated_on": "2026-12-27",
-      "demonstration": "Linear-probe reproduction of FoMo4Wheat ViT-B/14 on the authors' wheat growth-stage benchmark (6 classes, frozen released checkpoint, full 52-head grid): measured balanced accuracy 92.71 and mAP 96.89 vs the paper's 92.1/96.3; single seeded run on the archive's own 600/2753 split, other benchmarks and pretraining out of scope.",
-      "semantic_tags": [
-        "crop:wheat",
-        "organ:seed",
-        "trait:yield"
-      ],
-      "preview": {
-        "alt": "Wheat growth-stage benchmark inputs (WGSP subset) with class-folder labels, as consumed by the frozen FoMo4Wheat linear probe",
-        "caption": "Wheat growth-stage benchmark inputs (WGSP subset) with class-folder labels, as consumed by the frozen FoMo4Wheat linear probe"
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-e2727814ee437b33e6263d6b36f75784/0aeedbe50cf036aea812d93021e6752d062be69556d7d66eb23d47d4e02f3ba8-ddbb90b8040850261a7e318fc901f1b3ab1fc5baded948aaa445c418cc90c4f0.json",
-        "notebook_sha256": "0aeedbe50cf036aea812d93021e6752d062be69556d7d66eb23d47d4e02f3ba8",
-        "preview_sha256": "c1caf4e0e4a4c8846fa063c68823f67574665b76df5be4ce9754bef85f1da248"
-      }
-    },
-    {
       "public_id": "p-52428e09dbc67a788a02f043998e26bf",
       "generation": {
         "harness": "OpenCode",
@@ -30171,6 +30109,70 @@
         "preview_sha256": "c82592f31cfc1003c3b8d7423a5a936bedb6a6d8707af858785304b4ebe432bc",
         "revision_notes": "archive/p-cdfaf849ff5c1247b0bea93fd852360c/README.md#revision-62e7a2394ba4",
         "initial_notebook_path": "archive/p-cdfaf849ff5c1247b0bea93fd852360c/initial.ipynb"
+      }
+    },
+    {
+      "public_id": "p-e2727814ee437b33e6263d6b36f75784",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "A globally curated wheat image dataset enables biologically informative crop-specific vision foundation models",
+      "journal": "Springer Science and Business Media LLC",
+      "authors": [
+        "Shouyang Liu",
+        "Bing Han",
+        "Chen Zhu",
+        "Dong Han",
+        "Rui Yu",
+        "Songliang Cao",
+        "Jianhui Wu",
+        "Scott Chapman",
+        "Zijian Wang",
+        "Bangyou Zheng",
+        "Wei GUO",
+        "Marie Weiss",
+        "Benoit Solan",
+        "Andreas Hund",
+        "Lukas Roth",
+        "Kirchgessner Norbert",
+        "Andrea Visioni",
+        "Yufeng Ge",
+        "Wenjuan Li",
+        "Alexis Comar",
+        "Dong Jiang",
+        "Dejun Han",
+        "Fred Baret",
+        "Yanfeng Ding",
+        "Hao Lu"
+      ],
+      "doi": "10.21203/rs.3.rs-7563096/v1",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-27",
+      "demonstration": "Partially reproduces FoMo4Wheat's linear probe on the six-class wheat growth-stage benchmark using the released frozen ViT-B/14, with the authors' 52-head grid; test-split head selection makes all scores exploratory.",
+      "semantic_tags": [
+        "crop:wheat",
+        "organ:seed",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Frozen wheat test features projected with t-SNE and colored by growth stage.",
+        "caption": "Frozen wheat test features projected with t-SNE and colored by growth stage."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-e2727814ee437b33e6263d6b36f75784/b8aad3ea45f0332b683abe7a25108c61bfe2b743bc2277e91619e707c4e21196-f1317e6bebcbbe607740504804dbc3e754b20c51eda5af28492c8f370eb57a59.json",
+        "notebook_sha256": "b8aad3ea45f0332b683abe7a25108c61bfe2b743bc2277e91619e707c4e21196",
+        "preview_sha256": "d834afeca55a1a2608168adae640ff0b1f5e07f09d80307bbadb13dcdd81f223",
+        "revision_notes": "archive/p-e2727814ee437b33e6263d6b36f75784/README.md#revision-b8aad3ea45f0",
+        "initial_notebook_path": "archive/p-e2727814ee437b33e6263d6b36f75784/initial.ipynb"
       }
     }
   ]
