@@ -1,0 +1,7 @@
+{
+  "source_commit": "5643e6362238d06179b689d229aad81dda951c9b",
+  "notebook_sha256": "941a2c53332c6c32721f3e57cf848cafbbb66c6628af1c56c67af033d014f83c",
+  "preview_sha256": "fd5c4dfb5fb07340b788a9fbfee25648871d287f09508aa4e9828b85407abf0b",
+  "validated_on": "2026-12-27",
+  "preview_caption": "Held-out Li-2017 test outlines per class: raw input (top) beside its 64x64 radial ECT image (bottom), titled with the true class and the trained model's top-1 prediction and confidence."
+}

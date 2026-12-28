@@ -29893,48 +29893,6 @@
       }
     },
     {
-      "public_id": "p-22d7aba627595c61f324fff90a46fb19",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.19.6",
-        "model": "spark-local/GLM-5.3-Flash",
-        "parameters": {
-          "variant": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "The Euler Characteristic Transform enables classification of complex plant shapes and prediction of leaf venation from blade geometry",
-      "journal": "The New phytologist",
-      "authors": [
-        "Ayub Y, McGuire-Scullen S, Percival S, Weaver WN, Karki N, Yahiaoui W, Astudillo-Pavón K, Barrios A, Check JC, Colchado-López J, Dolgikh BA, Espinosa-Martínez DV, Fu Q, Galvan-Lara KM, García-Chávez JN, Garcia-Rios S, Grabb CN, Guadir-Lara GE, Hawkins JC, Hendrickson CL, Hightower AT, Hurtado-Olvera JJ, Kianian S, Lennon J, Li Z, Li J, Lieb B, Lin J, López-Sánchez P, Luna-Alvarez M, Martínez-Martínez C, Montemayor-Lara A, Moreno NA, Obisesan IA, Pérez-Flores O, Pimentel-Ruiz C, Pineda-Hernández E, Purvis C, Sharpe L, Smail S, Tajik F, Temple JA, Ticoras MA, Trusky JK, Van Wyk JJ, Villarreal-Huerta D, Wang EX, Willey N, Zheng J, Montgomery BL, Romero-Hernandez A, Josephs EB, Migicovsky Z, Diaz-Garcia L, Husbands AY, Smith SA, Laiadi Z, VanBuren R, Rougon-Cardoso A, Munch E, Chitwood DH."
-      ],
-      "doi": "10.1111/nph.71848",
-      "compute": "CPU",
-      "validated_on": "2026-12-27",
-      "demonstration": "Reduced-scale reproduction of the paper's ECT-to-CNN leaf classification: committed-checkpoint forensics (degenerate majority-class weights, documented) plus training the authors' CNN on 4 Li-2017 figshare classes with the authors' pinned code, reaching 0.947 held-out accuracy on 244 outlines (CPU, 4 of 16 classes).",
-      "semantic_tags": [
-        "crop:grapevine",
-        "organ:leaf",
-        "task:classification",
-        "task:morphology",
-        "task:reconstruction",
-        "trait:architecture",
-        "trait:leaf_traits"
-      ],
-      "preview": {
-        "alt": "Held-out Li-2017 test outlines per class: raw input (top) beside its 64x64 radial ECT image (bottom), titled with the true class and the trained model's top-1 prediction and confidence.",
-        "caption": "Held-out Li-2017 test outlines per class: raw input (top) beside its 64x64 radial ECT image (bottom), titled with the true class and the trained model's top-1 prediction and confidence."
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-22d7aba627595c61f324fff90a46fb19/941a2c53332c6c32721f3e57cf848cafbbb66c6628af1c56c67af033d014f83c-3f58404aadaa3ae0ceb49490584467fdc18dc22d84369a607080facf011444af.json",
-        "notebook_sha256": "941a2c53332c6c32721f3e57cf848cafbbb66c6628af1c56c67af033d014f83c",
-        "preview_sha256": "fd5c4dfb5fb07340b788a9fbfee25648871d287f09508aa4e9828b85407abf0b"
-      }
-    },
-    {
       "public_id": "p-92468784a545e76ddba9eed474f1cb57",
       "generation": {
         "harness": "OpenCode",
@@ -30165,6 +30123,50 @@
         "record_path": "reviews/records/p-f99f65398d3792a2975656cf6b37507a/ffb27522d2a81269e31401b615730cd4de97a9c3cdeb57f3fb7710bbd0791cf3-8dd388f62c0cc418f8f552ca395b0f34d8f18552e6dd6137c90a1c9e46c23f95.json",
         "notebook_sha256": "ffb27522d2a81269e31401b615730cd4de97a9c3cdeb57f3fb7710bbd0791cf3",
         "preview_sha256": "5406025a5d60dec8dcbc0937d40a56edc16d6d995a79f87e415859862b2bbfb8"
+      }
+    },
+    {
+      "public_id": "p-22d7aba627595c61f324fff90a46fb19",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "The Euler Characteristic Transform enables classification of complex plant shapes and prediction of leaf venation from blade geometry",
+      "journal": "The New phytologist",
+      "authors": [
+        "Ayub Y, McGuire-Scullen S, Percival S, Weaver WN, Karki N, Yahiaoui W, Astudillo-Pavón K, Barrios A, Check JC, Colchado-López J, Dolgikh BA, Espinosa-Martínez DV, Fu Q, Galvan-Lara KM, García-Chávez JN, Garcia-Rios S, Grabb CN, Guadir-Lara GE, Hawkins JC, Hendrickson CL, Hightower AT, Hurtado-Olvera JJ, Kianian S, Lennon J, Li Z, Li J, Lieb B, Lin J, López-Sánchez P, Luna-Alvarez M, Martínez-Martínez C, Montemayor-Lara A, Moreno NA, Obisesan IA, Pérez-Flores O, Pimentel-Ruiz C, Pineda-Hernández E, Purvis C, Sharpe L, Smail S, Tajik F, Temple JA, Ticoras MA, Trusky JK, Van Wyk JJ, Villarreal-Huerta D, Wang EX, Willey N, Zheng J, Montgomery BL, Romero-Hernandez A, Josephs EB, Migicovsky Z, Diaz-Garcia L, Husbands AY, Smith SA, Laiadi Z, VanBuren R, Rougon-Cardoso A, Munch E, Chitwood DH."
+      ],
+      "doi": "10.1111/nph.71848",
+      "compute": "CPU",
+      "validated_on": "2026-12-27",
+      "demonstration": "Repository-based demonstration of the authors' ECT-to-CNN leaf-shape pipeline on four Li-2017 figshare classes, with committed-checkpoint probing of four preview outlines and reduced-scale training evaluated filename-held-out on CPU.",
+      "semantic_tags": [
+        "crop:grapevine",
+        "organ:leaf",
+        "task:classification",
+        "task:morphology",
+        "task:reconstruction",
+        "trait:architecture",
+        "trait:leaf_traits"
+      ],
+      "preview": {
+        "alt": "Held-out leaf outlines with predicted classes and probabilities.",
+        "caption": "Held-out leaf outlines with predicted classes and probabilities."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-22d7aba627595c61f324fff90a46fb19/419b40b5f79d7b0f31f63ed5ba119b9a79d032461962bcfa4c7d1757c7d00dbd-fa57ea551a67cb5dce60086cb4dfa09c5978a90f31c8c34d56c30566278c095f.json",
+        "notebook_sha256": "419b40b5f79d7b0f31f63ed5ba119b9a79d032461962bcfa4c7d1757c7d00dbd",
+        "preview_sha256": "e3cb2f4671179bfe1be2800d05acd89a7cb52d2b0e697bfc126aee445d244e27",
+        "revision_notes": "archive/p-22d7aba627595c61f324fff90a46fb19/README.md#revision-419b40b5f79d",
+        "initial_notebook_path": "archive/p-22d7aba627595c61f324fff90a46fb19/initial.ipynb"
       }
     }
   ]
