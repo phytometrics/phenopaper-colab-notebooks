@@ -358,7 +358,7 @@ def claim(db, role, now, *, queue_commit=None):
 
 def candidate_path(root, row):
     parent = root/"candidates"/row["pid"]/row["id"]
-    for _ in range(2):
+    for _ in range(3):
         if not (parent/"repair"/"revision.json").is_file():
             break
         parent /= "repair"
@@ -367,6 +367,23 @@ def candidate_path(root, row):
 
 def agent_selected(db, row):
     return db.execute("SELECT 1 FROM meta WHERE key=?", ("agent-revision:"+row["id"],)).fetchone() is not None
+
+
+def actionable_final(issues):
+    """A distinct strategy for an executed draft with a concrete local correction."""
+    if not 1 <= len(issues) <= 2:
+        return False
+    for item in issues:
+        change = item["change"]
+        if item["priority"] == "critical" or not re.search(
+                r"\b(?:align|describe|correct|distinguish|simplify|clarify|label|remove|narrow|limit|"
+                r"state|report|display|parse|summarize|rename|separate|adaptation|translation)\b",
+                change,re.I):
+            return False
+        if (re.search(r"\b(?:attach|supply|provide|obtain|download|retrieve)\b",change,re.I)
+                and not re.search(r"\bor (?:else |consistently )?(?:remove|label|describe|limit|narrow|drop|state)",change,re.I)):
+            return False
+    return True
 
 
 def focused_retry(db, root, now, checked):
@@ -382,35 +399,60 @@ def focused_retry(db, root, now, checked):
     rows=db.execute("""SELECT * FROM versions WHERE active=1 AND review='revise'
         AND revision='rereview_attention' AND defer_until<=? AND record IS NOT NULL
         AND message='Independent review did not pass; retain existing publication'
-        AND NOT EXISTS(SELECT 1 FROM meta WHERE key='focused-retry:'||versions.id)
         ORDER BY seen DESC,revision_rank DESC,pid""",(now,)).fetchall()
     scanned = 0
     for row in rows:
         if scanned >= 5 or STOP.is_set():
             break
-        if row["id"] in checked:
-            continue
         folder=candidate_path(root,row).parent
-        if not repair_available(db,root,row,folder) or (folder/"repair").exists() or (folder/"release").exists():
-            checked.add(row["id"])
+        proof=root/"paper-evidence"/row["pid"]/(row["id"]+".json")
+        token=(row["id"],folder,proof.exists())
+        if token in checked:
+            continue
+        final=folder.name=="repair" and folder.parent.name=="repair"
+        spent=final and folder.parent.parent.name=="repair"
+        marker=("evidence-edit:" if final else "focused-retry:")+row["id"]
+        spent=spent or bool(db.execute("SELECT 1 FROM meta WHERE key=?",(marker,)).fetchone())
+        if ((folder/"repair").exists() or (folder/"release").exists() or (spent and not proof.exists())):
+            checked.add(token)
             continue
         scanned += 1
         try:
             report=release.load(folder/"validation.json")
             if report.get("version")!=row["id"] or report.get("status")!="validation_passed":
-                checked.add(row["id"])
+                checked.add(token)
                 continue
             path=Path(row["record"])
             entry,original,preview=quality.source(release.load(path)["source_commit"],row["pid"])
             before=records.load_record(path,row["pid"],original)
+            paper=publication_evidence(root,row,entry,original)
+            if paper and not db.execute("SELECT 1 FROM meta WHERE key=?",("evidence-review:"+row["id"],)).fetchone():
+                last=prior_candidate_findings(folder,row["pid"],entry,original,preview,before,record_only=True)
+                if isinstance(last,dict) and last.get("evidence_sha256") is None:
+                    with db:
+                        change=db.execute("""UPDATE versions SET revision='validation_passed',message=NULL
+                            WHERE id=? AND active=1 AND revision='rereview_attention' AND review='revise'
+                            AND record=? AND message=? AND defer_until<=?""",
+                            (row["id"],row["record"],row["message"],now))
+                        if change.rowcount:
+                            db.execute("INSERT INTO meta VALUES(?,?)",("evidence-review:"+row["id"],val_digest(paper.encode())))
+                            print("New primary evidence queued",row["pid"],flush=True)
+                            return True
+                    continue
+            if spent:
+                checked.add(token)
+                continue
             issues=prior_candidate_findings(folder,row["pid"],entry,original,preview,before)
             if not 1<=len(issues)<=2 or any(i["priority"]=="critical" for i in issues):
-                checked.add(row["id"])
+                checked.add(token)
                 continue
-            quality.stages.mandatory_input(issues,publication_evidence(root,row,entry,original))
+            if final and not actionable_final(issues):
+                checked.add(token)
+                continue
+            quality.stages.mandatory_input(issues,paper)
         except (ValueError,OSError,KeyError,TypeError,subprocess.SubprocessError) as exc:
             print("Focused retry skipped",row["pid"],type(exc).__name__,flush=True)
-            checked.add(row["id"])
+            checked.add(token)
             continue
         with db:
             changed=db.execute("""UPDATE versions SET revision='repair_queued',message=NULL
@@ -418,8 +460,8 @@ def focused_retry(db, root, now, checked):
                 AND record=? AND message=? AND defer_until<=?""",
                 (row["id"],row["record"],row["message"],now))
             if changed.rowcount:
-                db.execute("INSERT INTO meta VALUES(?,?)",("focused-retry:"+row["id"],str(now)))
-                print("Focused retry queued",row["pid"],len(issues),flush=True)
+                db.execute("INSERT INTO meta VALUES(?,?)",(marker,str(now)))
+                print(marker.split(":")[0],"queued",row["pid"],len(issues),flush=True)
                 return True
     return False
 
@@ -427,7 +469,8 @@ def focused_retry(db, root, now, checked):
 def repair_available(db, root, row, folder):
     base = root/"candidates"/row["pid"]/row["id"]
     attempt = len(folder.relative_to(base).parts)
-    return attempt < 2
+    return attempt < 2 or (attempt == 2 and db is not None and bool(db.execute(
+        "SELECT 1 FROM meta WHERE key=?",("evidence-edit:"+row["id"],)).fetchone()))
 
 
 def defer_disconnected_revision(db, row, reason, now):
@@ -827,7 +870,7 @@ def validation_one(db, root, row, args):
     return state
 
 
-def prior_candidate_findings(folder, pid, entry, original, old_preview, before):
+def prior_candidate_findings(folder, pid, entry, original, old_preview, before, *, record_only=False):
     report = release.load(folder/"validation.json")
     if report.get("preflight_only") and folder.name == "repair":
         return prior_candidate_findings(folder.parent,pid,entry,original,old_preview,before)
@@ -845,9 +888,9 @@ def prior_candidate_findings(folder, pid, entry, original, old_preview, before):
         path = records.record_path(folder/"rereview",identity,cache=True)
     prior = records.load_record(path,pid,output)
     if (prior["source_commit"] != commit or prior["parent_sha256"] != val_digest(original)
-            or prior["model"] != before["model"] or prior["result"]["decision"] != "revise"):
+            or prior["model"] != before["model"] or prior["result"]["decision"] not in ({"revise","insufficient_evidence"} if record_only else {"revise"})):
         raise ValueError("Prior re-review does not match the source of this repair")
-    return prior["result"]["findings"]
+    return prior if record_only else prior["result"]["findings"]
 
 
 def publication_evidence(root, row, entry, original):
@@ -881,7 +924,7 @@ def publication_evidence(root, row, entry, original):
 def rereview_cache(folder, paper, scope=None):
     # A new output-evidence packet needs a distinct cache even when the
     # executed candidate and paper evidence remain the same.
-    inputs = {"paper":paper,"output_evidence":6}
+    inputs = {"paper":paper,"output_evidence":7}
     if scope is not None:
         inputs["scope_proposal"] = scope
     identity = json.dumps(inputs,sort_keys=True)

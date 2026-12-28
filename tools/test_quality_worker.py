@@ -58,6 +58,33 @@ class WorkerQueueTest(unittest.TestCase):
             reset()
             self.assertFalse(retry())
 
+    def test_extra_repair_requires_locally_actionable_change(self):
+        def ok(text):
+            return worker.actionable_final([dict(priority="normal",change=text)])
+        self.assertTrue(ok("Describe the actual translation"))
+        self.assertFalse(ok("Supply the methods and describe the reference"))
+        self.assertFalse(ok("Attach a source excerpt"))
+        self.assertFalse(worker.actionable_final([]))
+
+    def test_late_evidence_reuses_verified_execution_once(self):
+        worker.sync(self.db,self.baseline,"a"*40,self.now)
+        def reset():
+            with self.db:
+                self.db.execute("""UPDATE versions SET review='revise',revision='rereview_attention',
+                    record='test',message='Independent review did not pass; retain existing publication'""")
+        reset()
+        row=self.row(self.old)
+        report=dict(version=row["id"],status="validation_passed",source_commit="a"*40)
+        with patch.object(worker.release,"load",return_value=report), patch.object(
+                worker.quality,"source",return_value=({},b"",b"")), patch.object(
+                worker.records,"load_record",return_value={}), patch.object(
+                worker,"publication_evidence",return_value="primary"), patch.object(
+                worker,"prior_candidate_findings",side_effect=[dict(evidence_sha256=None),[]]):
+            self.assertTrue(worker.focused_retry(self.db,self.root,self.now,set()))
+            self.assertEqual(self.row(self.old)["revision"],"validation_passed")
+            reset()
+            self.assertFalse(worker.focused_retry(self.db,self.root,self.now,set()))
+
     def setUp(self):
         self.temp = TemporaryDirectory()
         self.root = Path(self.temp.name)
@@ -172,6 +199,13 @@ class WorkerQueueTest(unittest.TestCase):
             folder = folder/"repair"
             folder.mkdir(parents=True,exist_ok=True)
             (folder/"revision.json").write_text("{}")
+        self.assertEqual(worker.candidate_path(self.root,claimed).parent,folder)
+        self.assertFalse(worker.repair_available(self.db,self.root,claimed,folder))
+        self.db.execute("INSERT INTO meta VALUES(?,?)",("evidence-edit:"+claimed["id"],"1"))
+        self.assertTrue(worker.repair_available(self.db,self.root,claimed,folder))
+        folder=folder/"repair"
+        folder.mkdir()
+        (folder/"revision.json").write_text("{}")
         self.assertEqual(worker.candidate_path(self.root,claimed).parent,folder)
         self.assertFalse(worker.repair_available(self.db,self.root,claimed,folder))
 
