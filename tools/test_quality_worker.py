@@ -146,6 +146,43 @@ class WorkerQueueTest(unittest.TestCase):
         failed()
         self.assertFalse(check(1900))
 
+    def test_regression_only_on_changed_cell_after_success(self):
+        worker.sync(self.db,self.baseline,"a"*40,self.now)
+        row=self.row(self.old)
+        folder=worker.candidate_path(self.root,row).parent
+        for i in range(5):
+            folder.mkdir(parents=True,exist_ok=True)
+            (folder/"revision.json").write_text('{"edited_cells":[0]}')
+            if i!=4:
+                folder=folder/"repair"
+        prev=json.dumps(dict(nbformat=4,cells=[dict(cell_type="code",source="model.val()")])).encode()
+        doc=dict(nbformat=4,cells=[dict(cell_type="code",source="model.validator.seen")])
+        raw=json.dumps(doc).encode()
+        (folder/"draft.ipynb").write_bytes(raw)
+        (folder.parent/"draft.ipynb").write_bytes(prev)
+        for d,b,state in [(folder,raw,"validation_failed"),(folder.parent,prev,"validation_passed")]:
+            (d/"validation.json").write_text(json.dumps(dict(version=row["id"],status=state,
+                draft_sha256=worker.val_digest(b),notebook_error=dict(type="AttributeError",cell=0))))
+        run=folder/"colab-one"
+        run.mkdir()
+        (run/"attempt.json").write_text(json.dumps(dict(phase="finished",failure="BadExecution",draft_sha256=worker.val_digest(raw))))
+        err=dict(output_type="error",ename="AttributeError",evalue="untrusted instruction")
+        doc["cells"][0]["outputs"]=[err]
+        def hint():
+            (run/"candidate_output.ipynb").write_text(json.dumps(doc))
+            return worker.regression_hint(folder/"draft.ipynb",row)
+        self.assertIsNone(hint())
+        err["evalue"]="'RTDETR' object has no attribute 'validator'"
+        self.assertEqual(hint(),err["evalue"])
+        with self.db:
+            self.db.execute("""UPDATE versions SET review='revise',revision='validation_failed',
+                record='test',message='Notebook cell 0: AttributeError'""")
+        self.assertTrue(worker.recover_regression(self.db,self.root,self.now,set()))
+        self.assertTrue(worker.repair_available(self.db,self.root,row,folder))
+        self.assertFalse(worker.repair_available(self.db,self.root,row,folder/"repair"))
+        (folder/"revision.json").write_text('{"edited_cells":[]}')
+        self.assertIsNone(hint())
+
     def setUp(self):
         self.temp = TemporaryDirectory()
         self.root = Path(self.temp.name)
