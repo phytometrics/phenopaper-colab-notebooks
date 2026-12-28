@@ -485,3 +485,8 @@ An in-flight validation or independent review does not occupy the editor. Allow
 one preparation ahead while those stages run. Any waiting validation or review,
 pending edit, cleanup hold or active stage hold blocks extra backfill. Worker
 counts, shared admission and paid reservation limits are unchanged.
+
+Local presentation corrections include showing already computed quantities.
+When a reviewer explicitly allows removing an unsupported comparison and only
+requires more sources if it is retained, the editor can take the removal route.
+Keep complete findings for feasibility screening, editing and independent review.

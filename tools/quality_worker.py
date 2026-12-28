@@ -375,9 +375,14 @@ def actionable_final(issues):
         return False
     for item in issues:
         change = item["change"]
+        # A conditional request for sources only applies if the corresponding
+        # unsupported claim is kept. Preserve the complete finding for GLM/Sol.
+        local = re.split(r"(?<=[.!?])\s+if (?:retaining|keeping)\b",change,maxsplit=1,flags=re.I)[0]
+        if local != change and re.search(r"\b(?:remove|drop|omit)\b[^.]*\bunsupported\b",local,re.I):
+            change = local
         if item["priority"] == "critical" or not re.search(
                 r"\b(?:align|describe|correct|distinguish|simplify|clarify|label|remove|narrow|limit|"
-                r"state|report|display|parse|summarize|rename|separate|adaptation|translation)\b",
+                r"show (?:each |the )?computed|state|report|display|parse|summarize|rename|separate|adaptation|translation)\b",
                 change,re.I):
             return False
         if (re.search(r"\b(?:attach|supply|provide|obtain|download|retrieve)\b",change,re.I)
