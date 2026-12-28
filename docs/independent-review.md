@@ -467,9 +467,9 @@ objective to pass. Preserve the original claims for comparison, identify local
 adaptations, and correct both the catalog scope and notebook when necessary.
 If that edit passes Colab but independent review identifies locally actionable
 issues entirely outside the preceding findings' cells, one new-issue marker
-allows a fourth and last repair. Overlap, missing review history or an unresolved
+allows a fourth scientific repair. Overlap, missing review history or an unresolved
 external requirement prevents this extension. All workers and the remote handoff
-must use the four-level candidate lookup. New evidence takes priority over edits.
+must use the five-level candidate lookup. New evidence takes priority over edits.
 
 If approved primary evidence arrives for a previously reviewed execution without
 it, verify the prior decision and use the same executed bytes for one independent
@@ -500,3 +500,13 @@ Wait at least 15 minutes after failure and space these recoveries at least
 15 minutes apart. Keep the failed attempt. Honor normal validation admission
 and all release checks. Never use this path for HTTP 403/404, a lost kernel,
 a timeout, uncertain cleanup or a request to the paid review provider.
+
+### Execution regression recovery
+
+Allow at most one additional execution correction per version when a changed
+cell introduces a verified missing name, key, attribute or unexpected keyword
+after a successful Colab run. Both drafts, the failing source and cleanup must
+match the saved records. Supply only constrained symbol diagnostics to the
+editor and retain the prior independent criteria. The regression marker binds
+the allowed parent depth. Never suppress assertions or promote a failed run.
+Require a new Colab execution and a new independent pass.

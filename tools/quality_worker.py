@@ -358,7 +358,7 @@ def claim(db, role, now, *, queue_commit=None):
 
 def candidate_path(root, row):
     parent = root/"candidates"/row["pid"]/row["id"]
-    for _ in range(4):
+    for _ in range(5):
         if not (parent/"repair"/"revision.json").is_file():
             break
         parent /= "repair"
@@ -398,6 +398,84 @@ def new_issue(issues, previous):
     return bool(earlier) and all(f["cells"] and earlier.isdisjoint(f["cells"]) for f in issues)
 
 
+def failure_hint(doc,detail):
+    """Return a constrained symbol diagnostic, never external error text."""
+    for i,cell in enumerate(doc["cells"]):
+        for out in cell.get("outputs",[]):
+            if out.get("output_type")!="error":
+                continue
+            if i!=detail["cell"] or out.get("ename")!=detail["type"]:
+                return None
+            patterns={
+                "AttributeError":r"'(\w{1,60})' object has no attribute '(\w{1,60})'",
+                "NameError":r"name '(\w{1,60})' is not defined",
+                "KeyError":r"'([A-Za-z_][A-Za-z0-9_]{0,50})'",
+                "TypeError":r"([.\w]{1,80})\(\) got an unexpected keyword argument '(\w{1,60})'",
+            }
+            text=str(out.get("evalue",""))
+            if (detail["type"] in patterns and re.fullmatch(patterns[detail["type"]],text,re.ASCII)
+                    and not quality.CREDENTIAL.search(text)):
+                return text
+            return None
+
+
+def regression_hint(path,row):
+    folder=path.parent
+    report=release.load(folder/"validation.json")
+    detail=report["notebook_error"]
+    draft=validation.read(path,quality.MAX_NOTEBOOK)
+    if (report["version"]!=row["id"] or report["status"]!="validation_failed"
+            or report["draft_sha256"]!=val_digest(draft) or folder.name!="repair"
+            or detail["cell"] not in release.load(folder/"revision.json")["edited_cells"]):
+        return None
+    old=release.load(folder.parent/"validation.json")
+    prior=validation.read(folder.parent/"draft.ipynb",quality.MAX_NOTEBOOK)
+    if (old["status"]!="validation_passed" or old["version"]!=row["id"]
+            or old["draft_sha256"]!=val_digest(prior)):
+        return None
+    cells=validation.cells(validation.notebook(draft))
+    if cells[detail["cell"]]==validation.cells(validation.notebook(prior))[detail["cell"]]:
+        return None
+    attempts=sorted(folder.glob("colab-*/attempt.json"),key=lambda p:p.stat().st_mtime)
+    if not attempts:
+        return None
+    last=release.load(attempts[-1])
+    if (last.get("phase")!="finished" or last.get("failure")!="BadExecution"
+            or last.get("draft_sha256")!=report["draft_sha256"]):
+        return None
+    doc=validation.notebook(validation.read(attempts[-1].parent/"candidate_output.ipynb"))
+    return failure_hint(doc,detail) if validation.cells(doc)==cells else None
+
+
+def recover_regression(db,root,now,checked):
+    rows=db.execute("""SELECT * FROM versions WHERE active=1 AND review='revise'
+        AND revision='validation_failed' AND defer_until<=? AND record IS NOT NULL
+        AND NOT EXISTS(SELECT 1 FROM meta WHERE key='regression:'||versions.id)
+        ORDER BY seen DESC,pid""",(now,)).fetchall()
+    for row in rows:
+        path=candidate_path(root,row)
+        if path in checked or not re.fullmatch(r"Notebook cell \d+: (AttributeError|NameError|KeyError|TypeError)",row["message"] or ""):
+            continue
+        checked.add(path)
+        depth=len(path.parent.relative_to(root/"candidates"/row["pid"]/row["id"]).parts)
+        if depth not in (2,3,4) or (path.parent/"repair").exists() or (path.parent/"release").exists():
+            continue
+        try:
+            if not regression_hint(path,row):
+                continue
+        except (KeyError,IndexError,ValueError,OSError,TypeError,validation.RuntimeProblem):
+            continue
+        with db:
+            changed=db.execute("""UPDATE versions SET revision='repair_queued',message=NULL
+                WHERE active=1 AND id=? AND review='revise' AND revision='validation_failed'
+                AND message=? AND defer_until<=?""",(row["id"],row["message"],now))
+            if changed.rowcount:
+                db.execute("INSERT INTO meta VALUES(?,?)",("regression:"+row["id"],str(depth)))
+                print("Regression repair queued",row["pid"],flush=True)
+                return True
+    return False
+
+
 def focused_retry(db, root, now, checked):
     """Use spare capacity for a single bounded, verified repair. Never reset attempts."""
     if db.execute("""SELECT 1 FROM versions WHERE active=1 AND revision IN
@@ -408,6 +486,8 @@ def focused_retry(db, root, now, checked):
             (key IN ('review-hold-until','revision-hold-until','validation-hold-until') AND CAST(value AS INTEGER)>?)
             OR key='validation-cleanup-hold'""",(now,)).fetchone():
         return False
+    if recover_regression(db,root,now,checked):
+        return True
     rows=db.execute("""SELECT * FROM versions WHERE active=1 AND review='revise'
         AND revision='rereview_attention' AND defer_until<=? AND record IS NOT NULL
         AND message='Independent review did not pass; retain existing publication'
@@ -426,7 +506,7 @@ def focused_retry(db, root, now, checked):
             continue
         depth=len(folder.relative_to(root/"candidates"/row["pid"]/row["id"]).parts)
         final=depth>=2
-        spent=depth>=4
+        spent=depth>=4 or bool(db.execute("SELECT 1 FROM meta WHERE key=?",("regression:"+row["id"],)).fetchone())
         marker=("new-issue:" if depth>=3 else "evidence-edit:" if final else "focused-retry:")+row["id"]
         spent=spent or bool(db.execute("SELECT 1 FROM meta WHERE key=?",(marker,)).fetchone())
         if ((folder/"repair").exists() or (folder/"release").exists() or (spent and not proof.exists())):
@@ -492,7 +572,12 @@ def repair_available(db, root, row, folder):
     attempt = len(folder.relative_to(base).parts)
     if attempt < 2:
         return True
-    if db is None or attempt >= 4:
+    if db is None or attempt >= 5:
+        return False
+    mark=db.execute("SELECT value FROM meta WHERE key=?",("regression:"+row["id"],)).fetchone()
+    if mark:
+        return str(attempt)==str(mark[0])
+    if attempt==4:
         return False
     marker = "new-issue:" if attempt == 3 else "evidence-edit:"
     return db.execute("SELECT 1 FROM meta WHERE key=?",(marker+row["id"],)).fetchone() is not None
@@ -1030,7 +1115,10 @@ def rereview_one(db,root,row,args):
     draft,report,hw,runs,output,index,preview,cell = release.gather(folder,row["pid"],entry,original,old_preview,before,commit)
     if report.get("version") != row["id"] or metadata["draft_sha256"] != val_digest(draft):
         raise ValueError("The executed draft is not the current queued version")
-    repair_findings = prior_candidate_findings(folder.parent,row["pid"],entry,original,old_preview,before) if folder.name=="repair" else []
+    prior_folder=folder.parent
+    if db.execute("SELECT 1 FROM meta WHERE key=?",("regression:"+row["id"],)).fetchone():
+        prior_folder=folder.parent.parent
+    repair_findings = prior_candidate_findings(prior_folder,row["pid"],entry,original,old_preview,before) if folder.name=="repair" else []
     paper = publication_evidence(root,row,entry,original)
     scope = metadata.get("scope_proposal")
     if scope is not None:
@@ -1120,6 +1208,13 @@ def repair_one(db,root,row,args):
         file = detail.get("file")
         located = [i for i,(kind,text) in enumerate(cells) if file and kind=="code" and file in text]
         evidence = f"A clean Colab run raised {detail['type']} in cell {cell}"+(f" for {file}." if file else ".")
+        if db.execute("SELECT 1 FROM meta WHERE key=?",("regression:"+row["id"],)).fetchone():
+            hint=regression_hint(target,row)
+            if not hint:
+                raise ValueError("Execution regression no longer matches saved evidence")
+            prior=prior_candidate_findings(target.parent.parent,row["pid"],entry,original,old_preview,before)
+            conditions=" ".join(item["acceptance"] for item in prior if cell in item["cells"])
+            evidence += " " + hint + ". Keep the preceding scientific correction. Use observable public outputs instead of assuming internal library attributes. Never suppress errors or hardcode results. " + conditions
         if detail.get("diagnostic") == validation.R_NOBS_DIAGNOSTIC:
             evidence += " " + validation.R_NOBS_DIAGNOSTIC
         additional = [{"axis":"execution","priority":"critical","cells":sorted(set([cell,*located]))[:12],
