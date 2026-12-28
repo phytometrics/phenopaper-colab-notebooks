@@ -1,0 +1,95 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-aed3b833ea96ef7e087ce2bdfd29de23",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "985ddde133aac17339f1eb849e7bd8aa78f4d403cc11429baa71658112b484d5",
+  "preview_sha256": "69413eb19bedb40a88d3b607c137d7cb1bef0c918a9744185d8e36ec927adda8",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook computes HOG features and five-fold classifier scores on the reported two thousand crops. It does not establish that the settings or scores reproduce the paper's best handcrafted branch. Repeated manifest entries by content can cross folds, and the reported fold standard deviations include the mean row.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "pass",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          1,
+          6,
+          8,
+          10,
+          12,
+          16
+        ],
+        "evidence": "The code downloads pinned data, verifies files, and computes results rather than hardcoding scores. Later cells enumerate the download directory, so leftover files could enter the run without verification. The first two saved fits alone took more than nine minutes, leaving little of the stated ten-minute upper estimate for the rest.",
+        "change": "Use only verified manifest paths for previews and feature extraction. Update the CPU runtime estimate from a completed run or remove the estimate.",
+        "acceptance": "Saved outputs show that all and only the verified manifest files feed feature extraction, and any stated runtime is backed by an end-to-end timing."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "evidence": "The visible thumbnail shows input crops from both classes with dataset labels, not predictions. All examples share the same filename prefix because the code takes the first sorted entries. The supplied cell eight output is figure text only, and the PNG skipped by preflight was not inspected.",
+        "change": "Use a fixed selection spanning several filename prefixes, and attach a safely decodable export of the notebook preview. Explain that the class labels come from the dataset.",
+        "acceptance": "The preview visibly shows both classes across multiple prefixes, with traceable filenames, dimensions in pixels, and labels identified as annotations rather than predictions."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          9,
+          11,
+          12,
+          15,
+          16,
+          17
+        ],
+        "evidence": "No primary excerpts were supplied from Materials and methods, Stomata classification process, or Results, Stomata classification task. The author-setting and best-branch claims are unverified, as are the quoted benchmark values. Neither the adapted folds nor library differences establish that the scores are comparable or explain the gap.",
+        "change": "For any retained paper comparison, supply the relevant public method and results excerpts and the cited author settings. Otherwise remove the best-branch, exact-match, and benchmark claims and report this as a HOG classifier evaluation inspired by the paper.",
+        "acceptance": "Every retained paper claim is supported by a labeled primary excerpt or cited author configuration. Any score comparison uses a comparable protocol or is explicitly qualified, and unsupported gap explanations are removed."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          6,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16
+        ],
+        "evidence": "Distinct manifest paths share matching size and blob identifiers, but stratification is by crop label only, so duplicate content can cross folds. The splitter is seeded but the estimators are not. Fit limits rely on library defaults, and the clipped output does not establish convergence. The ROC chance diagonal is not a fold-matched accuracy baseline.",
+        "change": "Keep duplicate content in the same fold and audit source-image overlap where identifiers are supported. Seed stochastic fits, report effective iteration limits and convergence, and score a majority-class baseline on the same folds.",
+        "acceptance": "Saved fold diagnostics show no duplicate-content overlap and state whether source-image independence was verified. Outputs report estimator seeds, fit limits, convergence status, and fold-matched baseline and model accuracies."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          12,
+          16
+        ],
+        "evidence": "The code appends the mean row before calculating standard deviation, so the reported spread includes the mean as an extra observation. The clipped tables do not expose all fold scores for independent checking.",
+        "change": "Compute the mean and standard deviation from the fold rows only. Save and show the full fold table and identify the standard deviation convention.",
+        "acceptance": "All five fold scores are visible for each model, and the displayed and exported summaries recompute from those scores alone."
+      }
+    ]
+  }
+}

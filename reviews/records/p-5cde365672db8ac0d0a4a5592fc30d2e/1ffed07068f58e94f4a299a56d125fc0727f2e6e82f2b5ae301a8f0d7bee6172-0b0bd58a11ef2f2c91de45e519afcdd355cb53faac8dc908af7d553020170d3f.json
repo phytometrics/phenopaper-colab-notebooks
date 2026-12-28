@@ -1,0 +1,101 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-5cde365672db8ac0d0a4a5592fc30d2e",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "1ffed07068f58e94f4a299a56d125fc0727f2e6e82f2b5ae301a8f0d7bee6172",
+  "preview_sha256": "5f4257afa325d50c8b856a33794b20f3322c07c3bdd1b51713c1848a25566fd6",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved T4 logs and runnable code support a single G7 pipeline run, not paper performance reproduction. The reference checks show high mean mask overlap, but phase and radicle discrepancies are not established as small or caused by framework versions. The input preview is suitable for the declared scope, and training is not required.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          41,
+          44,
+          46,
+          48,
+          57
+        ],
+        "evidence": "The published mask range describes rounded model means, not all frames. The overall mask minimum is about zero point eight six. Fifty-three phase entries differ, and the rerun never reaches the lot seedling threshold that the reference reaches at the last frame. No controlled comparison isolates framework versions as the cause.",
+        "change": "Report model means and minima separately and summarize the phase discrepancies. Describe overlap as agreement with pinned predictions, not accuracy against annotations. Remove the unsupported framework attribution and any claim of downstream equivalence.",
+        "acceptance": "The scope and conclusion distinguish execution from agreement, identify the mask aggregation and phase differences, and make no unsupported causal or performance claim."
+      },
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          32,
+          36,
+          38,
+          45,
+          46
+        ],
+        "evidence": "The final radicle comparison takes each series' last nonmissing value independently, so it can pair different frames. Missing pairs silently drop out of the aggregates. Tracking can skip updates, and the exporter uses a disclosed, hardcoded G7 root exclusion list rather than hardcoded lengths.",
+        "change": "If retaining a final-length comparison, check frame alignment, compare matched observations, report paired coverage and missing cases, and state that exported lengths use the G7 exclusions. Otherwise remove the final-length agreement claim.",
+        "acceptance": "The saved comparison identifies the common frame and paired coverage, or the unsupported comparison is withdrawn. The root output is identified as pipeline-derived with G7-specific manual exclusions."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          32,
+          56,
+          57
+        ],
+        "evidence": "The checkpoint archive is checked by size only, despite the byte-verified weights claim. The dependency install is unpinned, and the saved tracking run warns that pandas chained assignments can stop updating the original table under newer pandas behavior.",
+        "change": "Describe the archive as size-checked unless its bytes are validated against a trusted digest. Pin the relevant tested dependency versions or replace the chained assignments with direct updates. Align the loader description with the actual SavedModel-first code.",
+        "acceptance": "The provenance statement matches the implemented check, the loader documentation matches the code, and the documented runtime preserves the tracking table updates."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          32,
+          38,
+          51,
+          52,
+          53,
+          54
+        ],
+        "evidence": "The preview samples early through late frames, not four consecutive frames. The radicle plot assigns exact five-hour spacing to nominally spaced captures and drops missing values before assigning times. The attached tracking image uses a colored skeleton rather than the captioned white one, and its visible coordinate ticks lack units.",
+        "change": "Use capture timestamps or label time as nominal. Keep measurements at their actual frame indices, disclose missing tracks, and describe the tracking colors and coordinate units as rendered.",
+        "acceptance": "Saved figures and captions identify the sampled frames, state the time convention, avoid shifting observations across gaps, and explain the tracking colors and any visible coordinate ticks."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          20,
+          49,
+          50
+        ],
+        "evidence": "The attached thumbnail usefully contrasts the raw input, pipeline boxes and mask contours, but its phase panel is labeled as YOLO predictions even though the plotted boxes are temporally associated and may be carried forward. The cell fifty PNG was saved but omitted from the attachments, so its rendering was not inspected.",
+        "change": "Label the middle panel as temporally associated pipeline detections, add a readable phase color key, and identify the pinned mask as a reference prediction. Supply a safely decodable copy of the omitted panel if it differs from the thumbnail.",
+        "acceptance": "The thumbnail and saved figure distinguish raw input, tracked phase detections, rerun masks and pinned reference predictions, with readable keys and no suggestion that reference predictions are manual annotations."
+      }
+    ]
+  }
+}
