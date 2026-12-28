@@ -25266,75 +25266,6 @@
       }
     },
     {
-      "public_id": "p-4f6790541459c0a5a9f94f1f4e097108",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.19.6",
-        "model": "spark-local/GLM-5.3-Flash",
-        "parameters": {
-          "variant": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "A data‐driven image extraction and analysis pipeline for plant phenotyping in controlled environments",
-      "journal": "The Plant Phenome Journal",
-      "authors": [
-        "Fahimeh Orvati Nia",
-        "Joshua Peeples",
-        "Seth C. Murray",
-        "Andrew J. McFarland",
-        "Troy Vann",
-        "Shima Salehi",
-        "Robert G. Hardin",
-        "David D. Baltensperger",
-        "Amir M. H. Ibrahim",
-        "J. Alex Thomasson",
-        "Henry Y. Fadamiro",
-        "Nithya K. Subramanian",
-        "Suresh D. Pillai",
-        "Rebecca Roston",
-        "Joslin Ishimwe",
-        "Diptadeep Basak",
-        "Nazar Oladepo",
-        "Uday Santhosh Raju Vysyaraju"
-      ],
-      "doi": "10.1002/ppj2.70116",
-      "compute": "CPU",
-      "validated_on": "2026-12-10",
-      "demonstration": "Partial reproduction: the authors' pinned preprocessor, 48 vegetation indices and spectral/PCA features on the repo's embedded multispectral example, compared with the authors' embedded reference outputs; segmentation-dependent layers are omitted because RMBG-2.0/SAM3 weights are Hugging Face-gated.",
-      "semantic_tags": [
-        "crop:cotton",
-        "crop:maize",
-        "crop:rice",
-        "crop:sorghum",
-        "environment:field",
-        "environment:greenhouse",
-        "environment:growth_chamber",
-        "modality:spectral",
-        "organ:whole_plant",
-        "task:morphology",
-        "task:object_detection",
-        "task:segmentation",
-        "task:time_series",
-        "trait:architecture",
-        "trait:growth_development",
-        "trait:pigment_color",
-        "trait:stress_response"
-      ],
-      "preview": {
-        "alt": "Embedded example multispectral plant: our pseudo-RGB composite and full-frame NDVI (author pinned code) vs the authors' reference outputs at the pinned commit.",
-        "caption": "Embedded example multispectral plant: our pseudo-RGB composite and full-frame NDVI (author pinned code) vs the authors' reference outputs at the pinned commit."
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-4f6790541459c0a5a9f94f1f4e097108/9244fc7ed72de24f6d0adc08fe2d79fcff79a2fca9c6624f14f4627f1282edd3-7d5890057c6afa35ac80aac0237b858a4b27edf9dc60a033991bb997ad4a1f69.json",
-        "notebook_sha256": "9244fc7ed72de24f6d0adc08fe2d79fcff79a2fca9c6624f14f4627f1282edd3",
-        "preview_sha256": "f438f86309758576936303b8b383d4bee57a06909142292ce80b623dad5faf04"
-      }
-    },
-    {
       "public_id": "p-d3ac3c7834dce065ee6538496ed6d368",
       "generation": {
         "harness": "OpenCode",
@@ -30167,6 +30098,77 @@
         "preview_sha256": "e3cb2f4671179bfe1be2800d05acd89a7cb52d2b0e697bfc126aee445d244e27",
         "revision_notes": "archive/p-22d7aba627595c61f324fff90a46fb19/README.md#revision-419b40b5f79d",
         "initial_notebook_path": "archive/p-22d7aba627595c61f324fff90a46fb19/initial.ipynb"
+      }
+    },
+    {
+      "public_id": "p-4f6790541459c0a5a9f94f1f4e097108",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "A data‐driven image extraction and analysis pipeline for plant phenotyping in controlled environments",
+      "journal": "The Plant Phenome Journal",
+      "authors": [
+        "Fahimeh Orvati Nia",
+        "Joshua Peeples",
+        "Seth C. Murray",
+        "Andrew J. McFarland",
+        "Troy Vann",
+        "Shima Salehi",
+        "Robert G. Hardin",
+        "David D. Baltensperger",
+        "Amir M. H. Ibrahim",
+        "J. Alex Thomasson",
+        "Henry Y. Fadamiro",
+        "Nithya K. Subramanian",
+        "Suresh D. Pillai",
+        "Rebecca Roston",
+        "Joslin Ishimwe",
+        "Diptadeep Basak",
+        "Nazar Oladepo",
+        "Uday Santhosh Raju Vysyaraju"
+      ],
+      "doi": "10.1002/ppj2.70116",
+      "compute": "CPU",
+      "validated_on": "2026-12-27",
+      "demonstration": "Partial reproduction: the authors' pinned preprocessor, 48 vegetation indices and spectral/PCA features on the repo's embedded multispectral example, compared with the authors' embedded reference outputs; segmentation-dependent layers are omitted because RMBG-2.0/SAM3 weights are Hugging Face-gated.",
+      "semantic_tags": [
+        "crop:cotton",
+        "crop:maize",
+        "crop:rice",
+        "crop:sorghum",
+        "environment:field",
+        "environment:greenhouse",
+        "environment:growth_chamber",
+        "modality:spectral",
+        "organ:whole_plant",
+        "task:morphology",
+        "task:object_detection",
+        "task:segmentation",
+        "task:time_series",
+        "trait:architecture",
+        "trait:growth_development",
+        "trait:pigment_color",
+        "trait:stress_response"
+      ],
+      "preview": {
+        "alt": "Computed plant composite and vegetation map alongside the author references.",
+        "caption": "Computed plant composite and vegetation map alongside the author references."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-4f6790541459c0a5a9f94f1f4e097108/3102c7f1fa3d917e3da3ac9b36a0e909d5fee62d3f80c8afbfc282b60ad94337-62c116b68dbe03cb92444d8f042eab51d56c90979efdd598995a5c7758adf49b.json",
+        "notebook_sha256": "3102c7f1fa3d917e3da3ac9b36a0e909d5fee62d3f80c8afbfc282b60ad94337",
+        "preview_sha256": "e62a9743103eef8fe176a9c353d9ce932365344d589ab3293bc43b0095015202",
+        "revision_notes": "archive/p-4f6790541459c0a5a9f94f1f4e097108/README.md#revision-3102c7f1fa3d",
+        "initial_notebook_path": "archive/p-4f6790541459c0a5a9f94f1f4e097108/initial.ipynb"
       }
     }
   ]

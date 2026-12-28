@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4f6790541459c0a5a9f94f1f4e097108",
+  "source_commit": "c3e27cb27596873a74f2181d336bea602b2ab287",
+  "notebook_sha256": "3102c7f1fa3d917e3da3ac9b36a0e909d5fee62d3f80c8afbfc282b60ad94337",
+  "preview_sha256": "e62a9743103eef8fe176a9c353d9ce932365344d589ab3293bc43b0095015202",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "9244fc7ed72de24f6d0adc08fe2d79fcff79a2fca9c6624f14f4627f1282edd3",
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The verified fresh CPU run computes forty-eight vegetation indices and reports band statistics and complete three- and four-component PCA summaries for one embedded sample. The saved figures and thumbnail distinguish inputs, computed outputs, and author references. The composite discrepancy is documented, and full-frame versus masked NDVI is compared only qualitatively. This does not establish feature parity or paper-level performance.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": []
+  }
+}
