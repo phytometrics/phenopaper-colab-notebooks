@@ -113,6 +113,39 @@ class WorkerQueueTest(unittest.TestCase):
             reset()
             self.assertFalse(worker.focused_retry(self.db,self.root,self.now,set()))
 
+    def test_server_error_retry_is_bounded_and_source_bound(self):
+        worker.sync(self.db,self.baseline,"a"*40,self.now)
+        row=self.row(self.old)
+        path=worker.candidate_path(self.root,row)
+        attempt=path.parent/"colab-test"
+        attempt.mkdir(parents=True)
+        doc={"nbformat":4,"cells":[{"cell_type":"code","source":"print(1)","outputs":[]}]}
+        raw=json.dumps(doc).encode()
+        path.write_bytes(raw)
+        digest=worker.val_digest(raw)
+        doc["cells"][0]["outputs"]=[dict(output_type="error",ename="HTTPError",evalue="HTTP Error 503: Busy")]
+        for code in [403,404,429,500,503,504]:
+            doc["cells"][0]["outputs"][0]["evalue"]=f"HTTP Error {code}: Busy"
+            self.assertEqual(worker.temporary_http_error(doc,0),code in (503,504))
+            self.assertFalse(worker.temporary_http_error(doc,1))
+        (attempt/"candidate_output.ipynb").write_text(json.dumps(doc))
+        (attempt/"attempt.json").write_text(json.dumps(dict(phase="finished",failure="BadExecution",draft_sha256=digest)))
+        (path.parent/"validation.json").write_text(json.dumps(dict(finished_at="2026-12-08T04:00:00+00:00",
+            status="validation_failed",version=row["id"],draft_sha256=digest,notebook_error=dict(type="HTTPError",cell=0))))
+        def failed():
+            with self.db:
+                self.db.execute("""UPDATE versions SET revision='validation_failed',review='revise',message='Notebook cell 0: HTTPError'""")
+        failed()
+        def check(t):
+            return worker.retry_temporary_http(self.db,self.root,self.now+t,set())
+        self.assertFalse(check(899))
+        path.write_bytes(raw+b" ")
+        self.assertFalse(check(901))
+        path.write_bytes(raw)
+        self.assertTrue(check(901))
+        failed()
+        self.assertFalse(check(1900))
+
     def setUp(self):
         self.temp = TemporaryDirectory()
         self.root = Path(self.temp.name)
