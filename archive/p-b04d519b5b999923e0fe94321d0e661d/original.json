@@ -1,0 +1,7 @@
+{
+  "source_commit": "886000d700462c257e95090ac10ac53a94534d2c",
+  "notebook_sha256": "6249474f9fcbb3cc70980e090e82130931aca5baa540e4bb10e5ef5f35de5e09",
+  "preview_sha256": "264ed68eaa5a71ca9bfcb5b0964259639e912bd74adb12ed146714b5f2ee2c98",
+  "validated_on": "2026-12-27",
+  "preview_caption": "Validation image angular_leafspot14.jpg: original input, authors' reference annotation (polygon labels drawn as minimum boxes), and PMD-DETR prediction at conf 0.2 without NMS"
+}

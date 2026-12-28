@@ -29828,47 +29828,6 @@
       }
     },
     {
-      "public_id": "p-b04d519b5b999923e0fe94321d0e661d",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.19.6",
-        "model": "spark-local/GLM-5.3-Flash",
-        "parameters": {
-          "variant": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "PMD-DETR: a lightweight strawberry disease detection model based on improved RT-DETR",
-      "journal": "Frontiers in Plant Science",
-      "authors": [
-        "Yueling Yan",
-        "Cunli Song",
-        "Jiaqi Wang"
-      ],
-      "doi": "10.3389/fpls.2026.2016483",
-      "compute": "T4 GPU",
-      "validated_on": "2026-12-27",
-      "demonstration": "Loads the released PMD-DETR checkpoint with the authors' own runtime/evaluate code and reproduces the validation protocol on the bundled 307-image strawberry val split (AP50 90.08 vs paper 90.09) plus a single-image prediction; training, test split and FPS benchmark are out of scope, and the pinned fork requires a T4 GPU runtime.",
-      "semantic_tags": [
-        "crop:strawberry",
-        "task:object_detection",
-        "task:stress_disease",
-        "trait:yield"
-      ],
-      "preview": {
-        "alt": "Validation image angular_leafspot14.jpg: original input, authors' reference annotation (polygon labels drawn as minimum boxes), and PMD-DETR prediction at conf 0.2 without NMS",
-        "caption": "Validation image angular_leafspot14.jpg: original input, authors' reference annotation (polygon labels drawn as minimum boxes), and PMD-DETR prediction at conf 0.2 without NMS"
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-b04d519b5b999923e0fe94321d0e661d/6249474f9fcbb3cc70980e090e82130931aca5baa540e4bb10e5ef5f35de5e09-009955e05d14107cf9601bdc428a6aaee14791c29f15a0503239fef87ed1ce3e.json",
-        "notebook_sha256": "6249474f9fcbb3cc70980e090e82130931aca5baa540e4bb10e5ef5f35de5e09",
-        "preview_sha256": "264ed68eaa5a71ca9bfcb5b0964259639e912bd74adb12ed146714b5f2ee2c98"
-      }
-    },
-    {
       "public_id": "p-f99f65398d3792a2975656cf6b37507a",
       "generation": {
         "harness": "OpenCode",
@@ -30175,6 +30134,49 @@
         "preview_sha256": "50315b11e33f7348204f5d686af6aee4c02e419f16415c6996f12610316c5304",
         "revision_notes": "archive/p-dbe8ba0bb7a0dac24ca9bf981de73e62/README.md#revision-0f8b66f8f8ea",
         "initial_notebook_path": "archive/p-dbe8ba0bb7a0dac24ca9bf981de73e62/initial.ipynb"
+      }
+    },
+    {
+      "public_id": "p-b04d519b5b999923e0fe94321d0e661d",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "PMD-DETR: a lightweight strawberry disease detection model based on improved RT-DETR",
+      "journal": "Frontiers in Plant Science",
+      "authors": [
+        "Yueling Yan",
+        "Cunli Song",
+        "Jiaqi Wang"
+      ],
+      "doi": "10.3389/fpls.2026.2016483",
+      "compute": "T4 GPU",
+      "validated_on": "2026-12-28",
+      "demonstration": "Loads the released PMD-DETR strawberry disease checkpoint with the authors' pinned code, detects lesions on a bundled example validation image, and measures validation metrics, reporting notebook-side values only without claiming protocol equivalence.",
+      "semantic_tags": [
+        "crop:strawberry",
+        "task:object_detection",
+        "task:stress_disease",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Three-panel preview showing the bundled validation image, its repository ground-truth boxes, and the numbered PMD-DETR prediction boxes with a class and confidence key below.",
+        "caption": "Three-panel preview showing the bundled validation image, its repository ground-truth boxes, and the numbered PMD-DETR prediction boxes with a class and confidence key below."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "revised",
+        "record_path": "reviews/records/p-b04d519b5b999923e0fe94321d0e661d/d52f132db650a2a8fcf5494f1b907b3ca3cb6d5297ce8e0d06138d8d3450bf88-6ccee8a07be685511d8a0f55186e8a4fc2aedd025f56ee0be48d3f74d1d019a9.json",
+        "notebook_sha256": "d52f132db650a2a8fcf5494f1b907b3ca3cb6d5297ce8e0d06138d8d3450bf88",
+        "preview_sha256": "efab95128eb8783e64e9dd0102853fb47b894b36d5011ceb992bde8237c446e2",
+        "revision_notes": "archive/p-b04d519b5b999923e0fe94321d0e661d/README.md#revision-d52f132db650",
+        "initial_notebook_path": "archive/p-b04d519b5b999923e0fe94321d0e661d/initial.ipynb"
       }
     }
   ]
