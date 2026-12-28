@@ -527,3 +527,4 @@ ambiguous response leaves the bundle pending. Cache the response privately, bind
 the decision to the dossier hashes, and preserve existing approvals. Manually
 inspect other sources including external demos. Publication still requires the
 verified Colab run, Sol pass, unchanged base and Mac verified merge.
+For HTML outputs accept only the reviewed Colab dataframe control digest with plain table cells. Unknown wrappers require separate review.
