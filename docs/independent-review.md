@@ -541,3 +541,9 @@ a section locator and the XML digest. Never use generated prose as evidence.
 The packet cannot overwrite existing evidence. No credentials, sample files,
 figures or executable material are fetched. Recheck unresolved sources weekly.
 The normal review worker controls paid reservations and all decisions.
+
+For numeric Zenodo plots the screen verifies the same record ID in both
+versions, open CC BY 4.0 metadata, attribution, listed filenames and checksums,
+an in-notebook digest assertion and a pinned code repository. Check only
+metadata on DGX. The local reviewer must confirm all figures are computed
+plots. Bind the archive provenance separately from repository reuse.
