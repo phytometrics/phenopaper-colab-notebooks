@@ -471,7 +471,11 @@ def review(args, entry, original, preview):
             "detail of a readable full figure to fit its thumbnail. The preview must still convey the "
             "main result. Raise new blockers only for concrete material defects affecting correctness, "
             "reproducibility, interpretation or evidence. Explain that impact and consolidate related "
-            "symptoms. Retain all scientific, safety and evidence requirements.")
+            "symptoms. For a disclosed adaptation, assess the implemented computation and limits. "
+            "A paper excerpt is essential for claimed numerical parity, not for an explicitly local "
+            "computed observation. If a mismatch can be fixed locally, give a concrete correction with "
+            "all editable cell indices and an acceptance test using available inputs. For genuinely missing "
+            "indispensable evidence, identify the source and locator. Retain all scientific and safety requirements.")
         packet["verified_execution_receipt"] = verified
     prompt = fit_review_prompt(packet)
     record = {"rubric": records.RUBRIC, "public_id": args.public_id, "source_commit": args.commit,
@@ -977,7 +981,7 @@ def revise(args, original):
         # The final reviewer receives the exact proposed wording and all original findings.
         if metadata.get("recovered"):
             metadata["scope_proposal"] = revision_loop.scope_text(progress.data["description"])
-        elif any(re.search(r"catalog|manifest|public description|published scope|demonstration description",
+        elif any(re.search(r"catalog|manifest|public description|public(?:ation|ly|ized)? scope|published scope|demonstration description|adaptation|equivalence|exact.match|translation",
                            f.get("change","")+" "+f.get("acceptance",""),re.I) for f in selected):
             cells = evidence(json.dumps(candidate,ensure_ascii=False).encode())[0]
             metadata["scope_proposal"] = stages.describe(cells,args.published_scope,selected,generate)

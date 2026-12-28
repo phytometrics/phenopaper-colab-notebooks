@@ -200,7 +200,12 @@ Derive values from data and update related bilingual captions. Never insert temp
 language. Describe checks and point to output cells, without predicting success. Work on the highest-priority current issue first.
 Address every current finding in this batch. Preserve prior edits. Cross-check preserve_acceptance
 against your changes without reopening unrelated cells. For crowded figures separate dense labels
-from the image using keyed tables, sparse callouts or enlarged panels. Keep original measurements. Read the first target file directly and make a small exact replacement before exploring other cells. Avoid full-cell rewrites. You have only 16 steps including reads.
+from the image using keyed tables, sparse callouts or enlarged panels. Keep original measurements.
+For partial reproductions, distinguish executed local computations from paper-reported results.
+When the reviewer permits it, replace unsupported equivalence claims in both languages with the
+actual method, input, limitation and check. Retain the scientific objective. For runtime evidence
+print compact computed checks separately from long logs. Do not cite unavailable excerpts or
+declare a test successful in advance. Check linked labels, code and captions before finishing. Read the first target file directly and make a small exact replacement before exploring other cells. Avoid full-cell rewrites. You have only 16 steps including reads.
 Use OpenCode's file editing tools to revise
 the sources so the notebook meets every applicable acceptance condition.
 Start at zero-based finding current_from. Earlier findings refer to an older version. Preserve

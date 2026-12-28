@@ -456,6 +456,19 @@ errors, misleading previews and unsupported claims still block publication.
 When the pipeline is idle, the continuous revision worker checks active versions
 in rereview_attention. It verifies the saved execution and independent revise
 decision and admits one candidate with one or two noncritical findings at a time.
-The existing two-repair limit and evidence checks apply. A focused-retry marker
+The ordinary allowance is two repairs with evidence checks. A focused-retry marker
 prevents repeated admission of the same version. Fresh Colab validation and an
 independent pass are still required before publication.
+
+After those attempts, the idle worker can authorize one final edit per version
+for one or two noncritical, locally actionable corrections on a verified run.
+The evidence-edit marker limits this to one extra repair. Never remove the core
+objective to pass. Preserve the original claims for comparison, identify local
+adaptations, and correct both the catalog scope and notebook when necessary.
+All workers and the remote handoff must use the three-level candidate lookup.
+
+If approved primary evidence arrives for a previously reviewed execution without
+it, verify the prior decision and use the same executed bytes for one independent
+review with the new evidence digest. The evidence-review marker prevents repeated
+admission. New edits always require fresh validation. Count normalized saved
+decisions separately from raw provider responses.
