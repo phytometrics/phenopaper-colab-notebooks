@@ -1,0 +1,23 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b04d519b5b999923e0fe94321d0e661d",
+  "source_commit": "886000d700462c257e95090ac10ac53a94534d2c",
+  "notebook_sha256": "d52f132db650a2a8fcf5494f1b907b3ca3cb6d5297ce8e0d06138d8d3450bf88",
+  "preview_sha256": "efab95128eb8783e64e9dd0102853fb47b894b36d5011ceb992bde8237c446e2",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "6249474f9fcbb3cc70980e090e82130931aca5baa540e4bb10e5ef5f35de5e09",
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "pass",
+    "scope": "partial_reproduction",
+    "summary": "The saved T4 run verifies the checkpoint, generates predictions on the bundled example, and computes metrics on all 307 validation images with no corrupt entries reported. The attached preview clearly separates input, reference annotations, and predictions and has a readable confidence key. The notebook reports local measurements without claiming paper parity. Training is out of scope.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": []
+  }
+}
