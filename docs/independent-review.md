@@ -528,3 +528,16 @@ the decision to the dossier hashes, and preserve existing approvals. Manually
 inspect other sources including external demos. Publication still requires the
 verified Colab run, Sol pass, unchanged base and Mac verified merge.
 For HTML outputs accept only the reviewed Colab dataframe control digest with plain table cells. Unknown wrappers require separate review.
+
+### Local primary evidence supplement
+
+The DGX user timer phenopaper-colab-open-primary runs tools/open_primary.py
+every three hours. It reads the queue without write access, considering at most
+three executed versions with specific source requests. Verify Europe PMC's
+published article DOI, PMCID, author and CC BY 4.0 license in the XML.
+A tool-free GLM call under shared Colab admission selects paragraph indices.
+Only source text, normalized for whitespace, is attached with attribution,
+a section locator and the XML digest. Never use generated prose as evidence.
+The packet cannot overwrite existing evidence. No credentials, sample files,
+figures or executable material are fetched. Recheck unresolved sources weekly.
+The normal review worker controls paid reservations and all decisions.

@@ -1,0 +1,8 @@
+[Unit]
+Description=Supplement reviewed Colab versions with verified CC BY primary passages
+[Service]
+Type=oneshot
+WorkingDirectory=%h/phenopaper-colab-review
+ExecStart=/usr/bin/python3 tools/open_primary.py
+UMask=0077
+TimeoutStartSec=70min
