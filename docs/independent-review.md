@@ -474,3 +474,5 @@ admission. New edits always require fresh validation. Count normalized saved
 decisions separately from raw provider responses.
 
 Valid review locations spanning more than twelve cells are split into bounded findings. Invalid indexes remain ineligible. No review can pass through locator normalization alone.
+
+The OpenCode Console relay limits each TCP address attempt to four seconds before TLS. It retains the full response timeout, validates the original hostname and never retries a sent POST on a timeout. Local GLM connections are unaffected.

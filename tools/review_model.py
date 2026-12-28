@@ -3,6 +3,8 @@ from contextlib import contextmanager
 from collections import Counter
 from decimal import Decimal, ROUND_CEILING
 import fcntl
+import http.client
+import socket
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import os
@@ -144,6 +146,29 @@ def _console_key(path=None):
     return key
 
 
+def console_socket(address, timeout, source_address=None):
+    # Only TCP connection attempts can fall through to the next DNS address.
+    # No TLS bytes, authorization headers or request body have been sent yet.
+    conn = socket.create_connection(address, min(timeout, 4), source_address)
+    try:
+        conn.settimeout(timeout)
+        return conn
+    except OSError:
+        conn.close()
+        raise
+
+
+class ConsoleHTTPSConnection(http.client.HTTPSConnection):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._create_connection = console_socket
+
+
+class ConsoleHTTPSHandler(request.HTTPSHandler):
+    def https_open(self, req):
+        return self.do_open(ConsoleHTTPSConnection, req, context=self._context)
+
+
 def upstream(url, body, key, *, timeout=110):
     msg = request.Request(url, data=json.dumps(body).encode(),
                           headers={"Content-Type": "application/json", "Accept": "application/json",
@@ -151,7 +176,10 @@ def upstream(url, body, key, *, timeout=110):
     class NoRedirect(request.HTTPRedirectHandler):
         def redirect_request(self, *args, **kwargs):
             return None
-    opener = request.build_opener(request.ProxyHandler({}), NoRedirect())
+    handlers = [request.ProxyHandler({}), NoRedirect()]
+    if url == CONSOLE:
+        handlers.append(ConsoleHTTPSHandler())
+    opener = request.build_opener(*handlers)
     try:
         with opener.open(msg, timeout=timeout) as response:
             raw = response.read(MAX_RESPONSE + 1)

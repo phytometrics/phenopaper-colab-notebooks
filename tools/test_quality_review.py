@@ -518,6 +518,19 @@ class IndependentQualityTest(unittest.TestCase):
                 post(token)
             denied.exception.close()
 
+    def test_console_bounds_tcp_without_replaying_post(self):
+        with patch.object(model.socket,"create_connection") as connect:
+            conn=model.ConsoleHTTPSConnection("opencode.ai",timeout=110)
+            addr=("opencode.ai",443)
+            self.assertIs(conn._create_connection(addr,110,None),connect.return_value)
+            connect.assert_called_once_with(addr,4,None)
+            connect.return_value.settimeout.assert_called_once_with(110)
+        with patch.object(model.ConsoleHTTPSHandler,"do_open",side_effect=TimeoutError) as send:
+            with self.assertRaises(TimeoutError):
+                model.upstream(model.CONSOLE,{},"fixture")
+            send.assert_called_once()
+            self.assertEqual(send.call_args.args[1].get_method(),"POST")
+
     def test_console_uses_existing_console_credential_and_native_image_request(self):
         with TemporaryDirectory() as folder:
             auth = Path(folder)/"auth.json"
