@@ -1,0 +1,7 @@
+{
+  "source_commit": "13c11f0f368351ad21275aebcc0e5614560e9d58",
+  "notebook_sha256": "267edbd46da5ca19f2c4824379be75668730d1f996899fc27da552394fcfe88f",
+  "preview_sha256": "2d5323178cc012100cad474de11a3ff130888c84ec705766ab2262966bc5723e",
+  "validated_on": "2026-12-20",
+  "preview_caption": "Measured NRMSE (%) of the FvCB-augmented surrogate versus training-set size for Anet, gs, Ci and Tleaf on the deposited 1M-row test design (replicate 1; notebook-created plot, paper Figure 2 counterpart)."
+}
