@@ -510,3 +510,20 @@ match the saved records. Supply only constrained symbol diagnostics to the
 editor and retain the prior independent criteria. The regression marker binds
 the allowed parent depth. Never suppress assertions or promote a failed run.
 Require a new Colab execution and a new independent pass.
+
+### Owner-enabled repository screening
+
+The Mac handoff can request a local provenance screen during DGX release staging.
+Enable only under the owner's example-reuse policy with an owner-only state file
+named `allow-repository-screen` containing `pinned-repository-examples-v1` plus
+a newline. Remove the flag to disable. No SSH credentials leave the Mac.
+
+Require one matching pinned repository, a regular sample file named in both
+notebooks and in the pinned README, no unrelated download hosts, and exact PNG
+matches for both previews. Check metadata only on DGX, never fetch sample bytes.
+A tool-free local GLM turn via OpenCode uses shared Colab admission to trace all
+saved PNG cells in both notebooks and check for restrictions. An incomplete or
+ambiguous response leaves the bundle pending. Cache the response privately, bind
+the decision to the dossier hashes, and preserve existing approvals. Manually
+inspect other sources including external demos. Publication still requires the
+verified Colab run, Sol pass, unchanged base and Mac verified merge.
