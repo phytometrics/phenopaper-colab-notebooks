@@ -58,6 +58,23 @@ class WorkerQueueTest(unittest.TestCase):
             reset()
             self.assertFalse(retry())
 
+    def test_pipeline_one_ahead_without_backlog(self):
+        worker.sync(self.db,{**self.baseline,self.new:("c"*40,"d"*40,"2026-12-08")},"a"*40,self.now)
+        with self.db:
+            self.db.execute("""UPDATE versions SET review='revise',revision='rereview_attention',
+                record='test',message='Independent review did not pass; retain existing publication' WHERE pid=?""",(self.old,))
+        row=self.row(self.old)
+        report=dict(version=row["id"],status="validation_passed",source_commit="a"*40)
+        with patch.object(worker.release,"load",return_value=report), patch.object(
+                worker.quality,"source",return_value=({},b"",b"")), patch.object(
+                worker.records,"load_record",return_value={}), patch.object(
+                worker,"prior_candidate_findings",return_value=[dict(priority="normal")]):
+            for state in ("validation_passed","awaiting_validation","repair_running","queued","validation_running"):
+                with self.db:
+                    self.db.execute("UPDATE versions SET revision=? WHERE pid=?",(state,self.new))
+                self.assertEqual(worker.focused_retry(self.db,self.root,self.now,set()),state=="validation_running")
+            self.assertFalse(worker.focused_retry(self.db,self.root,self.now,set()))
+
     def test_new_issue_must_be_locally_actionable_and_disjoint(self):
         local = dict(priority="normal",change="Describe the file checks",cells=[6,7,16,17])
         self.assertTrue(worker.new_issue([local],[dict(cells=[14,15])]))

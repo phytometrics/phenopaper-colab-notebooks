@@ -453,7 +453,7 @@ Only the current batch determines editable cells. Re-review checks equivalent fi
 against executed evidence. Styling preferences alone do not block release. Material
 errors, misleading previews and unsupported claims still block publication.
 
-When the pipeline is idle, the continuous revision worker checks active versions
+When editing is idle and neither downstream queue has a waiting draft, the continuous revision worker checks active versions
 in rereview_attention. It verifies the saved execution and independent revise
 decision and admits one candidate with one or two noncritical findings at a time.
 The ordinary allowance is two repairs with evidence checks. A focused-retry marker
@@ -480,3 +480,8 @@ decisions separately from raw provider responses.
 Valid review locations spanning more than twelve cells are split into bounded findings. Invalid indexes remain ineligible. No review can pass through locator normalization alone.
 
 The OpenCode Console relay limits each TCP address attempt to four seconds before TLS. It retains the full response timeout, validates the original hostname and never retries a sent POST on a timeout. Local GLM connections are unaffected.
+
+An in-flight validation or independent review does not occupy the editor. Allow
+one preparation ahead while those stages run. Any waiting validation or review,
+pending edit, cleanup hold or active stage hold blocks extra backfill. Worker
+counts, shared admission and paid reservation limits are unchanged.

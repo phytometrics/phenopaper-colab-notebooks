@@ -397,10 +397,10 @@ def focused_retry(db, root, now, checked):
     """Use spare capacity for a single bounded, verified repair. Never reset attempts."""
     if db.execute("""SELECT 1 FROM versions WHERE active=1 AND revision IN
             ('queued','running','repair_queued','repair_running','awaiting_validation',
-             'validation_running','validation_passed','rereview_running')""").fetchone():
+             'validation_passed')""").fetchone():
         return False
     if db.execute("""SELECT 1 FROM meta WHERE
-            (key IN ('review-hold-until','revision-hold-until') AND CAST(value AS INTEGER)>?)
+            (key IN ('review-hold-until','revision-hold-until','validation-hold-until') AND CAST(value AS INTEGER)>?)
             OR key='validation-cleanup-hold'""",(now,)).fetchone():
         return False
     rows=db.execute("""SELECT * FROM versions WHERE active=1 AND review='revise'
