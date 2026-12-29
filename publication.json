@@ -30307,7 +30307,12 @@
         "caption": "77 K excitation-emission maps of the authors' nine example files (black band = removed 15 nm Rayleigh line)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-ca4e5b2ae609a167511fd968add62ae1/335757c321b286d266111ddd7947911820b79e0c372cee568a827b55dcb7c665-7882c74389cf1f1595ecd4f2ce2538c7db61c8854bbf278f5de1def8d362429b.json",
+        "notebook_sha256": "335757c321b286d266111ddd7947911820b79e0c372cee568a827b55dcb7c665",
+        "preview_sha256": "8f98551a8c404e6fef42581f7bde2d40d39c75fea9480a10b16e8028e6100b83"
+      }
     },
     {
       "public_id": "p-60aad3415ecb92f2fd35f13d178210b5",
@@ -30350,7 +30355,12 @@
         "caption": "TomatoCastle sample stereo pair train[0]: left/right RGB inputs with the authors' color-to-16-class semantic ID map (reference annotation), depth, and instance map"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-60aad3415ecb92f2fd35f13d178210b5/d08dbb003577006205a524caf161f24b0b7f861113d9b6d303f682264590dc39-69ccd1ebfc4943a266d00c8851354cc679bca2813bb79ae1b3425c700995630c.json",
+        "notebook_sha256": "d08dbb003577006205a524caf161f24b0b7f861113d9b6d303f682264590dc39",
+        "preview_sha256": "4cb182f0e4a6711e3cc95d3cd4d1146feddfceafbe98c1218d2445f9bd14b20b"
+      }
     },
     {
       "public_id": "p-e6de6fdef7881437ff9aead016181f03",
@@ -30387,7 +30397,12 @@
         "caption": "Notebook-created visualization of the recomputed Δmacro-F1 per seed with 95% bootstrap intervals (counterpart of the article's Table 3)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-e6de6fdef7881437ff9aead016181f03/8ce16af4fe51e918b619952370caa83fc09a896217d3e6eeafaba483af8c2bcf-2863c3011149d82c022aac2e357bd4b164093f9c042d5ed3c384b237a71f332f.json",
+        "notebook_sha256": "8ce16af4fe51e918b619952370caa83fc09a896217d3e6eeafaba483af8c2bcf",
+        "preview_sha256": "90aba7dcb49af6d58f64e7f5900c5994052432fc9da968872a5b7e51f06e8527"
+      }
     }
   ]
 }

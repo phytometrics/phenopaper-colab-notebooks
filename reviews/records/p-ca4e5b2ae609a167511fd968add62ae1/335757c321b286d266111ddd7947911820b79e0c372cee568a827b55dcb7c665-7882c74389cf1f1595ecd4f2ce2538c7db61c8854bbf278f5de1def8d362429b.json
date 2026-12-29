@@ -1,0 +1,91 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-ca4e5b2ae609a167511fd968add62ae1",
+  "source_commit": "7c6386c1967c35a6e7cbfd05f397df77e064e43e",
+  "notebook_sha256": "335757c321b286d266111ddd7947911820b79e0c372cee568a827b55dcb7c665",
+  "preview_sha256": "8f98551a8c404e6fef42581f7bde2d40d39c75fea9480a10b16e8028e6100b83",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The supplied code and logs support a data-driven run on nine example maps, not a performance reproduction. The paper equations and pinned-source behavior central to the claimed reproduction are not independently verifiable. The saved PBS fraction plot also appears inconsistent with the normalization in the code.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "critical",
+        "cells": [
+          0,
+          9,
+          11,
+          18,
+          19,
+          21,
+          28
+        ],
+        "evidence": "The notebook computes two PC:PE formulas, but no paper passages from Data analysis or Equations 1 through 13, or excerpts from the pinned source, are supplied. The clipped table does not establish per-map numerical agreement. In particular, it cannot verify the claimed Equation 9 discrepancy or the Equation 13 addition.",
+        "change": "Supply locatable paper and pinned-source excerpts for the claimed method, plus a compact saved check using sampled wavelengths and intensities. No upstream execution is needed. If those sources remain unavailable, narrow the claim to execution of the notebook formulas.",
+        "acceptance": "The supplied evidence maps the parser, mask, lookup and formulas to their stated sources and shows a worked example with both Equation 9 values and the Equation 13 value, plus an unclipped per-map results check. Otherwise, the declared scope and notebook make no unverified reproduction claim."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          1,
+          4,
+          5,
+          6,
+          7,
+          13,
+          19,
+          20,
+          27,
+          28
+        ],
+        "evidence": "Setup prose says ten maps, but the run reports nine. The stated workbook size disagrees with the asserted size, and hashes are printed rather than checked. The optional workbook lacks some required emission channels, yet unavailable Ex 560 measurements are replaced by zero in the parameter code.",
+        "change": "Reconcile the inventory and workbook size, describe digest checks accurately, and keep unavailable channels distinct from measured zeros. Limit the optional workbook output to supported parameters if retained.",
+        "acceptance": "Setup and saved logs agree on the nine-map inventory and workbook size. Digest reporting is not described as verification unless expected digests are checked. Missing channels cannot yield a parameter that requires them, and nulls also account for invalid denominators."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "evidence": "The thumbnail shows nine example heatmaps, and the attached spectra show the first file. These are measured inputs and derived slices, not annotations or predictions. Both plots use masked intensities despite as-received or raw labels. First-file selection is documented, but representativeness is not established.",
+        "change": "Label the heatmaps and slices as Rayleigh-masked measurements, identify the first file as illustrative, and remove the Figure 2A and Figure 2B comparisons unless supported by the relevant paper evidence.",
+        "acceptance": "Captions distinguish downloaded measurements from masked maps and derived slices, state the selection rule, and make no unsupported claim about representativeness or equivalence to paper figures."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          14,
+          15,
+          16,
+          17,
+          19,
+          21,
+          22,
+          23,
+          28
+        ],
+        "evidence": "The saved Cell 23 PBS bars, notably for file three, appear to sum to less than one, although Cell 19 divides all three components by their sum. The thumbnail conveys the workflow, but colorbars lack intensity units and the claimed black mask blends with the low end of the scale. Cell 17 plots zeroed points rather than truncating the axes.",
+        "change": "Regenerate the bar plot from the exported table, show a per-file sum check, label heatmap colorbars in arbitrary units, and distinguish the mask from low fluorescence or explicitly describe zeroing. Distinguish intensities and sums from dimensionless ratios in the interpretation.",
+        "acceptance": "Saved bars match the unclipped table and each defined PBS triplet sums to one within rounding. The heatmap units, independent scales and mask treatment are clear, and captions describe the masking actually used in the spectra."
+      }
+    ]
+  }
+}

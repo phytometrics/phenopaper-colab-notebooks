@@ -1,0 +1,84 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-60aad3415ecb92f2fd35f13d178210b5",
+  "source_commit": "83ceea29ca99c30a4c65e93130596b1e892f7aaf",
+  "notebook_sha256": "d08dbb003577006205a524caf161f24b0b7f861113d9b6d303f682264590dc39",
+  "preview_sha256": "4cb182f0e4a6711e3cc95d3cd4d1146feddfceafbe98c1218d2445f9bd14b20b",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 1,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a real first-pair decode and semantic remap, and the supplied thumbnail distinguishes RGB inputs from reference annotations. The claimed verbatim match to the pinned author example is not independently verifiable. The notebook does not claim model training, inference, or paper-level performance.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          6,
+          11,
+          12,
+          14,
+          17
+        ],
+        "evidence": "The saved hash check covers the dataset builder, not the author example. Cell twelve defines and runs notebook-local mapping code, but its attribution and printed message do not establish a verbatim match. No pinned source excerpt or comparison artifact was supplied.",
+        "change": "Supply the relevant pinned source excerpt or an existing comparison artifact for the mapping and its invocation. No upstream execution is needed.",
+        "acceptance": "Supplied evidence lets a reviewer verify the mapping dictionary, voting helper, remap function, and invocation against the pinned author example."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          16,
+          17
+        ],
+        "evidence": "The run decodes only the first streamed training pair and does not apply the corruption list. It does not establish subset-wide integrity. The builder documentation lists two patches while the code applies three. The saved export message is visible, but the class table is clipped.",
+        "change": "Limit integrity claims to the inspected pair, document the third patch, and show a compact check of the exported table rather than relying on clipped rows.",
+        "acceptance": "Text consistently distinguishes one decoded pair from a validated subset and describes all three patches. Saved output confirms the CSV has sixteen class rows and that their counts sum to the mapped image pixel count."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          7,
+          12,
+          13,
+          14,
+          16,
+          17
+        ],
+        "evidence": "The supplied thumbnail shows the six panels, but depth has no numeric scale and values above five hundred are displayed as zero. Cell seven calls the units millimeters while cell seventeen says calibration is unstated. The semantic legend names only one source for the shared healthy leaf class.",
+        "change": "Use a shared labeled depth scale, distinguish excluded pixels from valid zero, and describe depth consistently as rendered units unless calibration is supported. Label the merged healthy leaf class consistently in the figure and table.",
+        "acceptance": "The rendered figure makes left and right depth colors comparable and identifies excluded pixels. The legend and table identify one healthy leaf class shared by both source labels."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          11,
+          12,
+          15
+        ],
+        "evidence": "The prose says raw value two hundred fifty-five is repaired by voting and implies that the default filter removes disease classes. The code maps that raw value directly to healthy leaf and votes on the intermediate unmapped marker. Only ten entries qualify for ranking, including one healthy leaf source, so the default drops none.",
+        "change": "Correct the explanation of the mapping without changing the attributed implementation.",
+        "acceptance": "Documentation distinguishes the raw healthy leaf value from the intermediate unmapped marker and states that the default ranking limit excludes no entries."
+      }
+    ]
+  }
+}
