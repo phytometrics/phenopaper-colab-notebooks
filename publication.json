@@ -30351,6 +30351,43 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-e6de6fdef7881437ff9aead016181f03",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Attention-Enhanced ConvNeXt for Plant Disease Classification on a Large and Diverse Dataset",
+      "journal": "Agris on-line Papers in Economics and Informatics",
+      "authors": [
+        "Avinash Chaudhari",
+        "Kuntesh Jani",
+        "Deven Pandya",
+        "Ravi Sheth"
+      ],
+      "doi": "10.7160/aol.2026.180403",
+      "compute": "CPU",
+      "validated_on": "2026-12-29",
+      "demonstration": "Recomputes the paper's attention-ablation statistics (per-run accuracy/macro P-R-F1, duplicate-removal metrics, McNemar tests, paired bootstrap CIs) from the authors' nine stored per-image prediction CSVs with their own pinned script; recomputation of released results only, no retraining.",
+      "semantic_tags": [
+        "organ:whole_plant",
+        "task:classification",
+        "task:stress_disease",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "Notebook-created visualization of the recomputed Δmacro-F1 per seed with 95% bootstrap intervals (counterpart of the article's Table 3)",
+        "caption": "Notebook-created visualization of the recomputed Δmacro-F1 per seed with 95% bootstrap intervals (counterpart of the article's Table 3)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
