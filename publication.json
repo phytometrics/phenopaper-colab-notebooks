@@ -30308,6 +30308,49 @@
       },
       "notebook_version": 1,
       "review": null
+    },
+    {
+      "public_id": "p-60aad3415ecb92f2fd35f13d178210b5",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Improving generalization in tomato disease and fruit segmentation through large-scale simulation",
+      "journal": "Artificial Intelligence in Agriculture",
+      "authors": [
+        "Xingjian Li",
+        "Weilong He",
+        "Dilip Raj Panthee",
+        "Inga M. Meadows",
+        "Charles Fleming",
+        "Tianlong Chen",
+        "Lirong Xiang"
+      ],
+      "doi": "10.1016/j.aiia.2026.11.013",
+      "compute": "CPU",
+      "validated_on": "2026-12-30",
+      "demonstration": "Streams the authors' public TomatoCastle 'sample' stereo RGBD subset through their pinned builder (minimal NumPy-2/streaming compatibility patches), remaps rendered color labels to the 16 semantic classes with the authors' verbatim example_load.py mapping, and visualizes/exports one pair's reference annotations; no model training or inference is reproduced.",
+      "semantic_tags": [
+        "crop:tomato",
+        "environment:field",
+        "modality:stereo",
+        "organ:fruit",
+        "organ:whole_plant",
+        "task:segmentation",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "TomatoCastle sample stereo pair train[0]: left/right RGB inputs with the authors' color-to-16-class semantic ID map (reference annotation), depth, and instance map",
+        "caption": "TomatoCastle sample stereo pair train[0]: left/right RGB inputs with the authors' color-to-16-class semantic ID map (reference annotation), depth, and instance map"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }

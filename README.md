@@ -1,7 +1,7 @@
 # PhenoPaper Colab notebooks
 
 <!-- publication-summary:start -->
-<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 695 AI-verified notebooks" /></a></p>
+<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 696 AI-verified notebooks" /></a></p>
 <!-- publication-summary:end -->
 
 AI-verified Google Colab demonstrations for selected plant phenotyping papers. Each notebook runs a small, documented part of a paper’s workflow; it does not establish paper-wide performance or reproduce every experiment.
@@ -35,11 +35,11 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 
 ### Review status
 
-**レビュー結果公開済み / Published reviews**　694 / 695 (99.9%)　·　**合格合計 / Passed**　28
+**レビュー結果公開済み / Published reviews**　694 / 696 (99.7%)　·　**合格合計 / Passed**　28
 
 | Current notebook status / 公開版のレビュー状態 | Count / 件数 |
 | --- | ---: |
-| レビュー記録未公開 / No published review | 1 |
+| レビュー記録未公開 / No published review | 2 |
 | 初回合格 / Passed on first review | 0 |
 | 改訂後に再レビュー合格 / Passed after revision | 28 |
 | 要改訂 / Revision requested | 666 |
@@ -51,7 +51,7 @@ Each notebook counts once. Pending reviews and unpublished results appear under 
 
 ### Notebook index
 
-Browse all 695 AI-verified notebooks in the alphabetical catalog pages below.
+Browse all 696 AI-verified notebooks in the alphabetical catalog pages below.
 
 #### Detailed catalog with previews
 
@@ -68,7 +68,7 @@ Browse all 695 AI-verified notebooks in the alphabetical catalog pages below.
 - [Page 11: notebooks 501–550](catalog/page-011.md)
 - [Page 12: notebooks 551–600](catalog/page-012.md)
 - [Page 13: notebooks 601–650](catalog/page-013.md)
-- [Page 14: notebooks 651–695](catalog/page-014.md)
+- [Page 14: notebooks 651–696](catalog/page-014.md)
 
 <!-- notebook-index:end -->
 
@@ -84,12 +84,12 @@ Browse all 695 AI-verified notebooks in the alphabetical catalog pages below.
 
 <!-- publication-table:start -->
 
-Showing the 2 most recently published notebooks of 695.
+Showing the 2 most recently published notebooks of 696.
 
 | Paper and run details | Preview |
 | --- | --- |
+| **Improving generalization in tomato disease and fruit segmentation through large-scale simulation**<br><sub><b>Journal:</b> Artificial Intelligence in Agriculture<br><b>Authors:</b> Xingjian Li · Weilong He · Dilip Raj Panthee · Inga M. Meadows · Charles Fleming · Tianlong Chen · Lirong Xiang</sub><br><sub>public_id: <code>p-60aad3415ecb92f2fd35f13d178210b5</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-60aad3415ecb92f2fd35f13d178210b5) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1016/j.aiia.2026.11.013) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-60aad3415ecb92f2fd35f13d178210b5.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-60aad3415ecb92f2fd35f13d178210b5.ipynb) ![Validated 2026-12-30](https://img.shields.io/badge/validated-2026--12--30-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Streams the authors&#x27; public TomatoCastle &#x27;sample&#x27; stereo RGBD subset through their pinned builder (minimal NumPy-2/streaming compatibility patches), remaps rendered color labels to the 16 semantic classes with the authors&#x27; verbatim example_load.py mapping, and visualizes/exports one pair&#x27;s reference annotations; no model training or inference is reproduced.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> crop:tomato, environment:field, modality:stereo, organ:fruit, organ:whole_plant, task:segmentation, trait:disease_symptoms</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-60aad3415ecb92f2fd35f13d178210b5.ipynb"><img src="assets/previews/p-60aad3415ecb92f2fd35f13d178210b5.png" width="400" alt="TomatoCastle sample stereo pair train[0]: left/right RGB inputs with the authors&#x27; color-to-16-class semantic ID map (reference annotation), depth, and instance map" /></a><br><sub>TomatoCastle sample stereo pair train[0]: left/right RGB inputs with the authors&#x27; color-to-16-class semantic ID map (reference annotation), depth, and instance map</sub> |
 | **Semi-quantitative Assessment of Phycobilisome Coupling to Photosystems I and II in Cyanobacteria by Low-Temperature (77 K) Fluorescence Excitation-Emission Spectroscopy.**<br><sub><b>Journal:</b> Bio-protocol<br><b>Authors:</b> Zavřel T, Segečová A, Kis M, Kotabová E, Prášil O, Červený J, Bernát G.</sub><br><sub>public_id: <code>p-ca4e5b2ae609a167511fd968add62ae1</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-ca4e5b2ae609a167511fd968add62ae1) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.21769/bioprotoc.5937) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-ca4e5b2ae609a167511fd968add62ae1.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-ca4e5b2ae609a167511fd968add62ae1.ipynb) ![Validated 2026-12-29](https://img.shields.io/badge/validated-2026--12--29-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Headless run of the CyanoTools v2.0.2 (commit a8fc4fc) 77 K EEM pipeline on the authors&#x27; 9 example maps: Jasco parsing, 15 nm Rayleigh removal, and fixed-wavelength parameters of paper Equations 1-13, with the Eq 9 paper-vs-code discrepancy reported side by side; single-example scope, no strain labels, no deconvolution/PARAFAC.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> environment:laboratory, modality:fluorescence, task:physiology, trait:photosynthesis, trait:pigment_color</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-ca4e5b2ae609a167511fd968add62ae1.ipynb"><img src="assets/previews/p-ca4e5b2ae609a167511fd968add62ae1.png" width="400" alt="77 K excitation-emission maps of the authors&#x27; nine example files (black band = removed 15 nm Rayleigh line)" /></a><br><sub>77 K excitation-emission maps of the authors&#x27; nine example files (black band = removed 15 nm Rayleigh line)</sub> |
-| **Weakly-supervised boundary-aware keypoint network for maize seedling phenotyping.**<br><sub><b>Journal:</b> Plant phenomics (Washington, D.C.)<br><b>Authors:</b> Zhuge X, Zhu C, Guo X, Zhang J, Yu Q, Lin Z, Yang S, Li P, Hao X.</sub><br><sub>public_id: <code>p-b78eaea922ec539340d9f99245506acb</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-b78eaea922ec539340d9f99245506acb) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1016/j.plaphe.2026.100308) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-b78eaea922ec539340d9f99245506acb.ipynb) [![Compute: CPU + T4 GPU](https://img.shields.io/badge/compute-CPU%20%2B%20T4%20GPU-purple?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-b78eaea922ec539340d9f99245506acb.ipynb) ![Validated 2026-12-29](https://img.shields.io/badge/validated-2026--12--29-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Single-image pretrained MaizeBKN inference: 6 seedling keypoints with confidence scores and boundary-enhancement maps on one MaizeSeedling-Calib sample; training, dataset-level AP and mm-length computation are out of scope.</sub><br><sub><b>Review:</b> [要改訂 / Revision requested](reviews/records/p-b78eaea922ec539340d9f99245506acb/0d09fdeae4237101d9f2ffd4df70f3d651b99991ff3c39483210c91c1e42b834-317897ab338a682132f03e18ef62fb5968ea55b3788a81dfc7a7a4eb17b6f016.json)</sub><br><br><sub><b>Semantic tags:</b> crop:maize, organ:whole_plant, task:morphology, task:pose, trait:architecture, trait:stress_response</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-b78eaea922ec539340d9f99245506acb.ipynb"><img src="assets/previews/p-b78eaea922ec539340d9f99245506acb.png" width="400" alt="MaizeBKN predicted six seedling keypoints (P1-P6) with confidence scores overlaid on the sample image" /></a><br><sub>MaizeBKN predicted six seedling keypoints (P1-P6) with confidence scores overlaid on the sample image</sub> |
 
 <!-- publication-table:end -->
 
