@@ -30226,7 +30226,12 @@
         "caption": "Real sample photos per stage label from the Mendeley tomato dataset v1 (multiclass batch) audited in this reproduction."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-afedd62eddfa7cf2e2160ea92f0e649d/62cc0dc47cc5c5017943e40da802d21c2dabcc309d1b0fcf76cdb02336097251-1a90e656094f77cb1a04a133bba98700c89e2152d7ee34cf63a00de29e99191e.json",
+        "notebook_sha256": "62cc0dc47cc5c5017943e40da802d21c2dabcc309d1b0fcf76cdb02336097251",
+        "preview_sha256": "afeee07f09c0c6f0281eb7f0e29ab79609c046c6e52c0c7a843a9d7997ec2d39"
+      }
     }
   ]
 }
