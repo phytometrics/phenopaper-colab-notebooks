@@ -1,0 +1,93 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-afedd62eddfa7cf2e2160ea92f0e649d",
+  "source_commit": "6b2fc1b68adad6da096358ed92e2277c75f84ff3",
+  "notebook_sha256": "62cc0dc47cc5c5017943e40da802d21c2dabcc309d1b0fcf76cdb02336097251",
+  "preview_sha256": "afeee07f09c0c6f0281eb7f0e29ab79609c046c6e52c0c7a843a9d7997ec2d39",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a local exact-copy audit: 195 of 480 held-out files matched training files. The copies-removed SVM run indexes the wrong feature rows, so its reported accuracy and paper gap are invalid. The visible thumbnail shows dataset inputs, and the visible chart shows results, but the cited paper comparisons are unverified.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          11,
+          12,
+          14
+        ],
+        "evidence": "The saved run reports a matching script checksum, but the notebook only prints the check. It can still execute the downloaded script after a mismatch, despite promising verified execution of the pinned file.",
+        "change": "Require the pinned checksum to match before invoking the audit script.",
+        "acceptance": "The notebook stops before invoking the script if the checksum differs, and saved outputs show a verified run producing one audit record per held-out file."
+      },
+      {
+        "axis": "training",
+        "priority": "critical",
+        "cells": [
+          16,
+          18,
+          20,
+          22,
+          24,
+          25
+        ],
+        "evidence": "Feature rows follow the full dataset order, but the copies-removed branch looks up features using positions in the compacted dataset. After duplicate removal shifts positions, those positions can pair a file's label with another file's features. The reported copies-removed accuracy and paper gap are therefore invalid.",
+        "change": "Use a stable file-to-feature mapping built in extraction order for both protocols. Rerun the affected fits and regenerate the tables, chart, export, and interpretation.",
+        "acceptance": "Saved checks establish that train, validation, and held-out feature rows match their file identities for each seed. Corrected outputs report per-seed accuracy, aggregate spread, and zero train-to-held-out exact copies in the deduplicated branch."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          15,
+          17,
+          18,
+          19,
+          20,
+          25
+        ],
+        "evidence": "No independent excerpts from Contribution iv, run 8 summary section 7 tomato row, or run 8 cell 18 are supplied. Notebook quotations and constants do not establish reference values or exact protocol equivalence. There is also no evidence that decoding or library differences explain the discrepancy.",
+        "change": "Supply the cited public excerpts for any retained reference values and exact-method claims, or remove those claims and present the corrected results as a local tomato leakage audit. Remove unsupported explanations for discrepancies.",
+        "acceptance": "Each retained comparison is traceable to supplied text specifying the metric and protocol, and any retained exact-method claim is supported by the cited recipe excerpt. Otherwise the notebook limits its claims to its own computed results."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          1,
+          17,
+          18,
+          25
+        ],
+        "evidence": "The backbone is frozen, but the notebook fits and tunes SVMs. No exact training copy does not mean an unseen fruit, and the two protocols use different datasets and splits, so their accuracy difference does not isolate a causal copy effect.",
+        "change": "Describe the SVM fitting, call the subgroup files without a byte-identical training match, and describe the accuracy difference as a protocol comparison.",
+        "acceptance": "The interpretation distinguishes frozen feature extraction from SVM fitting and does not claim independent fruits or a causal accuracy loss from this comparison."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          18,
+          20,
+          21,
+          22
+        ],
+        "evidence": "The visible chart labels held-out accuracy in percent and distinguishes seeds, but its copies-removed bars use invalid results. Both unverified reference lines span both protocol groups, making each reference appear applicable to both.",
+        "change": "Regenerate the chart from corrected results. Remove unsupported references, or place each verified reference within its own protocol group with a readable label.",
+        "acceptance": "The saved chart agrees with the corrected per-seed table, labels percent and both protocols, and displays only supported, protocol-specific references."
+      }
+    ]
+  }
+}
