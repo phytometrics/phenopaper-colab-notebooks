@@ -30232,6 +30232,42 @@
         "notebook_sha256": "62cc0dc47cc5c5017943e40da802d21c2dabcc309d1b0fcf76cdb02336097251",
         "preview_sha256": "afeee07f09c0c6f0281eb7f0e29ab79609c046c6e52c0c7a843a9d7997ec2d39"
       }
+    },
+    {
+      "public_id": "p-b78eaea922ec539340d9f99245506acb",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Weakly-supervised boundary-aware keypoint network for maize seedling phenotyping.",
+      "journal": "Plant phenomics (Washington, D.C.)",
+      "authors": [
+        "Zhuge X, Zhu C, Guo X, Zhang J, Yu Q, Lin Z, Yang S, Li P, Hao X."
+      ],
+      "doi": "10.1016/j.plaphe.2026.100308",
+      "compute": "CPU + T4 GPU",
+      "validated_on": "2026-12-29",
+      "demonstration": "Single-image pretrained MaizeBKN inference: 6 seedling keypoints with confidence scores and boundary-enhancement maps on one MaizeSeedling-Calib sample; training, dataset-level AP and mm-length computation are out of scope.",
+      "semantic_tags": [
+        "crop:maize",
+        "organ:whole_plant",
+        "task:morphology",
+        "task:pose",
+        "trait:architecture",
+        "trait:stress_response"
+      ],
+      "preview": {
+        "alt": "MaizeBKN predicted six seedling keypoints (P1-P6) with confidence scores overlaid on the sample image",
+        "caption": "MaizeBKN predicted six seedling keypoints (P1-P6) with confidence scores overlaid on the sample image"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
