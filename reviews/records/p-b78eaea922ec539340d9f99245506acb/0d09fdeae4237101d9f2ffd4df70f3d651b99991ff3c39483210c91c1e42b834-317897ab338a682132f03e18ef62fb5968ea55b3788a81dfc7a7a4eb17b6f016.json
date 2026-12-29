@@ -1,0 +1,92 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-b78eaea922ec539340d9f99245506acb",
+  "source_commit": "0b765038ccaa87a280f4707ee87e20d074e6d56b",
+  "notebook_sha256": "0d09fdeae4237101d9f2ffd4df70f3d651b99991ff3c39483210c91c1e42b834",
+  "preview_sha256": "0be54f0bfdc9caaded0c7e319d3385c202ccdcba7e83527eed73f9eaa07070eb",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved outputs support a Colab run that loaded the pinned checkpoint and computed six scored keypoints and four boundary maps. The sample is traceable to the pinned repository, but its membership in MaizeSeedling-Calib is not established. The thumbnail also shows overlapping labels. This is not a training or paper performance reproduction.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          12,
+          13
+        ],
+        "evidence": "The saved run loaded the checkpoint with weights-only deserialization and reported no missing or unexpected keys. The code nevertheless retries with unrestricted deserialization if that load fails and continues if checkpoint keys do not match.",
+        "change": "Keep the weights-only path used in the saved run. Stop with a clear error if deserialization fails or checkpoint keys do not match.",
+        "acceptance": "The default path never retries with unrestricted deserialization, and inference proceeds only after all checkpoint keys match."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          1,
+          11,
+          32
+        ],
+        "evidence": "The runtime description and interpretation say about two and a half million parameters, but the model output reports about seven hundred thousand. Checkpoint size does not establish parameter count or agreement with the paper's lightweight claim.",
+        "change": "Use the measured parameter count throughout and remove the unsupported comparison with the paper.",
+        "acceptance": "The narrative agrees with the printed parameter count and does not infer model complexity from checkpoint size."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          18,
+          19,
+          20,
+          24,
+          28,
+          32
+        ],
+        "evidence": "The notebook supplies an attributed preprocessing adaptation, but the authors' transform module is absent and no paper passages are supplied. The saved run shows what this notebook did, not that it exactly matches the authors' pipeline or reproduces the quoted paper metrics.",
+        "change": "Describe the implemented preprocessing and diagnostics as an adaptation. Remove unsupported exact-equivalence wording and omit unverified paper metric values.",
+        "acceptance": "The notebook distinguishes the observed inference run from unverified method equivalence and makes no unsupported comparison with paper metrics."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          0,
+          14,
+          15,
+          17,
+          26,
+          32,
+          33
+        ],
+        "evidence": "The path, commit and blob check identify the repository image, and the attached preview shows the input separately from the prediction thumbnail. No supplied dataset manifest or paper passage links this file to MaizeSeedling-Calib or supports calling it unseen.",
+        "change": "Use existing public documentation to establish dataset membership for this exact file. Remove the unseen claim unless its split status is documented. Present the image as a single example, not a representative sample.",
+        "acceptance": "An existing public record ties the pinned file to MaizeSeedling-Calib. The notebook makes no unsupported claim about split status or representativeness and keeps inputs, predictions and reference annotations distinct."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          25,
+          27,
+          29,
+          31
+        ],
+        "evidence": "The attached thumbnail shows overlapping point labels and a clipped title. The pixel-coordinate table remains readable. No separate cell 27 PNG was available for inspection. The attached boundary panels have names but no color scale, and independent normalization hides differences in raw magnitude.",
+        "change": "Use a zoomed inset or offset labels with leader lines and shorten the title. Label point scores as heatmap peaks. Add a relative intensity scale and state that each boundary panel is normalized independently.",
+        "acceptance": "All six predictions can be matched to their labels in the displayed overlay, the thumbnail is readable at its published size, and the map legend makes clear that colors do not compare raw scores across panels."
+      }
+    ]
+  }
+}

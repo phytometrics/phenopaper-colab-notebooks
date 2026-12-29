@@ -30267,7 +30267,12 @@
         "caption": "MaizeBKN predicted six seedling keypoints (P1-P6) with confidence scores overlaid on the sample image"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-b78eaea922ec539340d9f99245506acb/0d09fdeae4237101d9f2ffd4df70f3d651b99991ff3c39483210c91c1e42b834-317897ab338a682132f03e18ef62fb5968ea55b3788a81dfc7a7a4eb17b6f016.json",
+        "notebook_sha256": "0d09fdeae4237101d9f2ffd4df70f3d651b99991ff3c39483210c91c1e42b834",
+        "preview_sha256": "0be54f0bfdc9caaded0c7e319d3385c202ccdcba7e83527eed73f9eaa07070eb"
+      }
     }
   ]
 }
