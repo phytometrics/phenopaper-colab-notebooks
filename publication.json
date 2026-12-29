@@ -30273,6 +30273,41 @@
         "notebook_sha256": "0d09fdeae4237101d9f2ffd4df70f3d651b99991ff3c39483210c91c1e42b834",
         "preview_sha256": "0be54f0bfdc9caaded0c7e319d3385c202ccdcba7e83527eed73f9eaa07070eb"
       }
+    },
+    {
+      "public_id": "p-ca4e5b2ae609a167511fd968add62ae1",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Semi-quantitative Assessment of Phycobilisome Coupling to Photosystems I and II in Cyanobacteria by Low-Temperature (77 K) Fluorescence Excitation-Emission Spectroscopy.",
+      "journal": "Bio-protocol",
+      "authors": [
+        "Zavřel T, Segečová A, Kis M, Kotabová E, Prášil O, Červený J, Bernát G."
+      ],
+      "doi": "10.21769/bioprotoc.5937",
+      "compute": "CPU",
+      "validated_on": "2026-12-29",
+      "demonstration": "Headless run of the CyanoTools v2.0.2 (commit a8fc4fc) 77 K EEM pipeline on the authors' 9 example maps: Jasco parsing, 15 nm Rayleigh removal, and fixed-wavelength parameters of paper Equations 1-13, with the Eq 9 paper-vs-code discrepancy reported side by side; single-example scope, no strain labels, no deconvolution/PARAFAC.",
+      "semantic_tags": [
+        "environment:laboratory",
+        "modality:fluorescence",
+        "task:physiology",
+        "trait:photosynthesis",
+        "trait:pigment_color"
+      ],
+      "preview": {
+        "alt": "77 K excitation-emission maps of the authors' nine example files (black band = removed 15 nm Rayleigh line)",
+        "caption": "77 K excitation-emission maps of the authors' nine example files (black band = removed 15 nm Rayleigh line)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
