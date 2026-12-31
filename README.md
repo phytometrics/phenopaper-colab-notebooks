@@ -41,6 +41,7 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 | --- | ---: |
 | レビュー記録未公開 / No published review | 0 |
 | 初回合格 / Passed on first review | 0 |
+| 改訂済み・一部課題あり / Revised with known limitations | 0 |
 | 改訂後に再レビュー合格 / Passed after revision | 28 |
 | 要改訂 / Revision requested | 669 |
 | 根拠不足 / Insufficient evidence | 0 |

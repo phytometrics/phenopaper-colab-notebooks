@@ -70,6 +70,48 @@ def review_result(value, cells):
     return value
 
 
+def minor_only(result):
+    return (result["decision"] == "revise"
+            and result["scope"] in ("partial_reproduction", "execution_check")
+            and result["axes"]["execution"] == "pass"
+            and result["axes"]["images"] == "pass"
+            and result["axes"]["training"] in ("pass", "not_applicable")
+            and result["axes"]["visualization"] == "revise"
+            and bool(result["findings"])
+            and all(f["axis"] == "visualization" and f["priority"] == "normal"
+                    for f in result["findings"]))
+
+
+def improved(before, after):
+    old, new = before["result"], after["result"]
+    return (minor_only(new) and old["decision"] == "revise"
+            and old["axes"]["visualization"] == "revise"
+            and any(state == "revise" and new["axes"][axis] == "pass"
+                    for axis, state in old["axes"].items())
+            and (any(f["priority"] in ("critical", "high") for f in old["findings"])
+                 or len(new["findings"]) < len(old["findings"])))
+
+
+def warning(result):
+    lines = ["## ⚠️ 改訂済み・一部課題あり / Revised with known limitations",
+             "Colabで実行確認済み。独立レビュー未合格。図の解釈には以下の制約があります。",
+             "Executed in Colab. Independent review still requests changes. "
+             "Review cell numbers exclude this notice.", "", note(result["summary"]), ""]
+    lines.extend("- " + note(f["evidence"]) for f in result["findings"])
+    cell = dict(cell_type="markdown", id="review-limitations", metadata={}, source="\n\n".join(lines))
+    return json.dumps(cell, ensure_ascii=False).encode() + b","
+
+
+def annotate(output, result):
+    # Insert exactly one removable markdown cell. Preserve every executed byte.
+    pos = re.search(rb'"cells"\s*:\s*\[', output).end()
+    data = output[:pos] + warning(result) + output[pos:]
+    doc = json.loads(data)
+    if doc["cells"].pop(0) != json.loads(warning(result)[:-1]) or doc != json.loads(output):
+        raise ValueError("Ambiguous notebook cell sequence")
+    return data
+
+
 def load_record(path, public_id, notebook):
     if not path.is_file() or path.stat().st_size > 60_000:
         raise ValueError("Missing or oversized review record")
@@ -80,7 +122,17 @@ def load_record(path, public_id, notebook):
             or not SHA.fullmatch(str(value.get("source_commit")))
             or (value.get("preview_sha256") is not None and not DIGEST.fullmatch(str(value["preview_sha256"])))):
         raise ValueError("Review identity does not match notebook")
-    if set(value) != {"rubric", "public_id", "source_commit", "notebook_sha256", "preview_sha256",
+    extra = set()
+    if "executed_sha256" in value:
+        extra = {"executed_sha256", "prior_review_sha256"}
+        result = review_result(value["result"], len(json.loads(notebook)["cells"]) - 1)
+        if (not minor_only(result) or not value.get("parent_sha256")
+                or not DIGEST.fullmatch(str(value.get("prior_review_sha256")))):
+            raise ValueError("Invalid limitation receipt")
+        raw = notebook.replace(warning(result), b"", 1)
+        if digest(raw) != value["executed_sha256"] or annotate(raw, result) != notebook:
+            raise ValueError("Warning or executed bytes changed")
+    if set(value) - extra != {"rubric", "public_id", "source_commit", "notebook_sha256", "preview_sha256",
                       "model", "parent_sha256", "images_inspected", "evidence_sha256", "result"}:
         raise ValueError("Unexpected review fields")
     if (value["parent_sha256"] is not None and not DIGEST.fullmatch(str(value["parent_sha256"]))) or (
@@ -142,7 +194,7 @@ def current_publication_reviews(repo, public_ids) -> dict[str, PublicationReview
             candidates.setdefault(pid, []).append((path, record))
 
     statuses = {}
-    priority = {"revise": 0, "insufficient_evidence": 1, "revised": 2, "pass": 3}
+    priority = {"limited": 0, "revise": 0, "insufficient_evidence": 1, "revised": 2, "pass": 3}
     for pid, reviews in candidates.items():
         notebook_sha = digest((repo / "notebooks" / f"{pid}.ipynb").read_bytes())
         preview = repo / "assets" / "previews" / f"{pid}.png"
@@ -161,13 +213,16 @@ def current_publication_reviews(repo, public_ids) -> dict[str, PublicationReview
                 heading = f"## Revision `{notebook_sha[:12]}`"
                 history = archive_path.read_text(encoding="utf-8") if archive_path.is_file() else ""
                 revision = history.partition(f"\n{heading}\n")[2].split("\n## ", 1)[0]
-                if decision != "pass" or f"](../../{detail})" not in revision:
+                limited = decision == "revise" and "executed_sha256" in record
+                if limited:
+                    load_record(path, pid, (repo / "notebooks" / f"{pid}.ipynb").read_bytes())
+                if (decision != "pass" and not limited) or f"](../../{detail})" not in revision:
                     continue
                 order = re.findall(r"(?m)^## Revision `([a-f0-9]{12})`$", history)
                 if order.count(notebook_sha[:12]) != 1:
                     raise ValueError("Ambiguous public revision history")
                 version = order.index(notebook_sha[:12]) + 2
-                decision, detail = "revised", f"{archive}#revision-{notebook_sha[:12]}"
+                decision, detail = ("limited" if limited else "revised"), f"{archive}#revision-{notebook_sha[:12]}"
             matches.append(PublicationReview(decision, detail, record_link, version, notebook_sha, preview_sha))
         if matches:
             # A recorded release establishes the artifact's version. A duplicate
@@ -201,7 +256,8 @@ def archive_revision(repo, old_entry, old, old_preview, new, before, after, old_
             or digest(old) != before["notebook_sha256"] or preview_sha != before["preview_sha256"]
             or digest(new) != after["notebook_sha256"] or after["parent_sha256"] != digest(old)
             or before["source_commit"] != after["source_commit"]
-            or before["result"]["decision"] != "revise" or after["result"]["decision"] != "pass"
+            or before["result"]["decision"] != "revise" or (after["result"]["decision"] != "pass" and not (
+                "executed_sha256" in after and improved(before, after)))
             or before["model"] != after["model"] or digest(old) == digest(new)):
         raise ValueError("Revision requires a pinned actionable review and an independent pass on the changed notebook")
     plain(revision_summary, 1000)
@@ -241,9 +297,10 @@ def archive_revision(repo, old_entry, old, old_preview, new, before, after, old_
                    + note(metadata["preview_caption"] or "Initial preview")) if preview.exists() else "No initial preview was published."
     before_path = "../../" + record_path(repo, before).relative_to(repo).as_posix()
     after_path = "../../" + record_path(repo, after).relative_to(repo).as_posix()
+    label = "Known limitations · review requested changes" if "executed_sha256" in after else "Passed re-review"
     readme.write_text(
         f"{header}\n\n## Revision `{digest(new)[:12]}`\n\n"
-        f"[Reason and findings]({before_path}) · [Passed re-review]({after_path})\n\n"
+        f"[Reason and findings]({before_path}) · [{label}]({after_path})\n\n"
         f"{note(revision_summary)}\n\nValidation: {note(after['result']['summary'])}\n", encoding="utf-8")
     archive = repo / "archive"
     entries = [p.name for p in sorted(archive.iterdir()) if ID.fullmatch(p.name) and (p / "README.md").is_file()]

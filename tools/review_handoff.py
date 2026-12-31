@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare checked Colab publication PRs on the Mac with read-only GitHub access on DGX."""
+"""Prepare checked Colab publication PRs locally on DGX or via the Mac."""
 from __future__ import annotations
 
 import argparse
@@ -154,7 +154,7 @@ def stage_release(base, branch, state):
                     reuse_screen.screen(folder)
                     screening=False
                 except dossier_errors as exc:
-                    print("Repository screen held",pid,type(exc).__name__,file=sys.stderr)
+                    print("Repository screen held",pid,type(exc).__name__,str(exc)[:100] if isinstance(exc,ValueError) else "",file=sys.stderr)
             if not (folder/"clearance.json").is_file():
                 result["awaiting_clearance"].append(pid)
                 continue
@@ -241,7 +241,7 @@ def verify_release(base, commit, pid):
         raise ValueError("Reviewed release changed paper metadata or compute requirements")
     review = current["review"]
     sha = records.digest(notebook)
-    if (current["notebook_version"] != previous["notebook_version"] + 1 or review["status"] != "revised"
+    if (current["notebook_version"] != previous["notebook_version"] + 1 or review["status"] not in {"revised","limited"}
             or preview is None or review["notebook_sha256"] != sha or review["preview_sha256"] != records.digest(preview)
             or current["generation"] != previous["generation"] or current["compute"] != previous["compute"]
             or review["initial_notebook_path"] != archive+"initial.ipynb"
@@ -254,8 +254,15 @@ def verify_release(base, commit, pid):
         target = Path(scratch)/"review.json"
         target.write_bytes(quality.blob(commit,path))
         checked = records.load_record(target,pid,notebook)
+    limited = review["status"] == "limited"
+    if limited:
+        before = json.loads(quality.blob(base,previous["review"]["record_path"]))
+        if (not checked.get("executed_sha256") or checked["executed_sha256"] != review.get("executed_sha256")
+                or before["notebook_sha256"] != records.digest(old)
+                or not records.improved(before,checked)):
+            raise ValueError("Missing demonstrated improvement or execution receipt")
     if (path != records.record_path(quality.REPO,checked).relative_to(quality.REPO).as_posix()
-            or checked["result"]["decision"] != "pass" or checked["parent_sha256"] != records.digest(old)
+            or checked["result"]["decision"] != ("revise" if limited else "pass") or checked["parent_sha256"] != records.digest(old)
             or checked["preview_sha256"] != review["preview_sha256"] or checked["images_inspected"] < 1):
         raise ValueError("Current notebook and preview do not match an independent re-review pass")
     _, pinned, pinned_preview = quality.source(checked["source_commit"],pid)
@@ -280,12 +287,12 @@ def receipt_ref(branch):
 
 
 def merge_verified(branch, expected):
-    """Only resume a verified Mac export, never trust a GitHub branch name alone."""
+    """Only resume a verified local export, never trust a GitHub branch name alone."""
     ref = receipt_ref(branch)
     if not records.SHA.fullmatch(expected) or git("for-each-ref", "--format=%(refname) %(objectname)", ref) != f"{ref} {expected}":
         print("No matching local verification for", branch)
         return
-    fields = ("state,number,baseRefName,baseRefOid,headRefName,headRefOid,isDraft,"
+    fields = ("state,number,baseRefName,headRefName,headRefOid,isDraft,"
               "isCrossRepository,mergeStateStatus,reviewDecision")
     for delay in (0, 2, 5):
         if delay:
@@ -300,6 +307,13 @@ def merge_verified(branch, expected):
         return
     git(*FETCH_MAIN, timeout=120)
     base = git("rev-parse", "origin/main")
+    # Ubuntu gh 2.45 does not expose baseRefOid in pr view.
+    if "baseRefOid" not in pr:
+        current = json.loads(run("gh","api",f"repos/{REPO}/pulls/{int(pr['number'])}"))
+        if (current["head"]["sha"] != expected or current["base"]["ref"] != "main"
+                or current["state"] != "open" or current["draft"]):
+            return
+        pr["baseRefOid"] = current["base"]["sha"]
     if pr["baseRefOid"] != base:
         print("GitHub base changed while checking", branch)
         return
@@ -355,7 +369,12 @@ def handoff(args):
     git(*FETCH_MAIN, timeout=120)
     base = git("rev-parse", "origin/main")
     branch = (RELEASE_PREFIX if reviewed else BRANCH_PREFIX) + uuid4().hex[:16]
+    local = getattr(args, "on_dgx", False)
+    if local and Path(args.dgx_checkout).resolve() != quality.REPO.resolve():
+        raise ValueError("Local staging must use the running checkout")
     def remote(*command, timeout=90):
+        if local:
+            return run(*command, timeout=timeout)
         return run("ssh", "-oBatchMode=yes", "-oConnectTimeout=15", args.host, shlex.join(command), timeout=timeout)
     script = str(Path(args.dgx_checkout)/"tools/review_handoff.py")
     command = "stage-release" if reviewed else "stage"
@@ -369,19 +388,21 @@ def handoff(args):
     if not records.SHA.fullmatch(commit):
         raise ValueError("Invalid export commit")
     ref = "refs/heads/" + branch
-    git("fetch", "--no-tags", f"{args.host}:{args.dgx_checkout}", f"{ref}:{ref}", timeout=260)
+    if not local:
+        git("fetch", "--no-tags", f"{args.host}:{args.dgx_checkout}", f"{ref}:{ref}", timeout=260)
     if git("rev-parse", ref) != commit:
         raise ValueError("Export branch changed before Mac verification")
     if reviewed:
         pid = result["public_id"]
         verify_release(base,commit,pid)
         title = f"Publish independently reviewed Colab revision {pid}"
-        body = "The exact notebook and thumbnail passed fresh execution and independent review. The release includes versioned metadata and the initial archive."
+        body = "Colab execution verified. See the independent decision and remaining limitations in the revision notes. The release includes versioned metadata and the initial archive."
     else:
         verify(base,commit,result["staged_reviews"])
         title = f"Publish {result['staged_reviews']} checked Colab first reviews"
         body = "Each exported review matches the current notebook and thumbnail at the pinned base. The generated catalog and publication manifest are updated together."
-    remote(args.dgx_python, script, "drop", "--branch", branch, "--base", commit)
+    if not local:
+        remote(args.dgx_python, script, "drop", "--branch", branch, "--base", commit)
     if args.prepare_only:
         print("Verified only", branch)
         return True
@@ -390,7 +411,7 @@ def handoff(args):
         raise ValueError("GitHub main moved. Retry from the new publication tip.")
     git("push", "origin", f"{ref}:{ref}", timeout=180)
     if args.merge_verified:
-        # Written only after both hosts validated the same immutable commit.
+        # Written only after staging and verification validated the same immutable commit.
         git("update-ref", receipt_ref(branch), commit, "0"*40)
     print(run("gh", "pr", "create", "--repo", REPO, "--base", "main", "--head", branch,
               "--title", title, "--body", body))
@@ -410,6 +431,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     local = commands.add_parser("handoff")
+    local.add_argument("--on-dgx", action="store_true")
     local.add_argument("--host", default="dgx_spark")
     local.add_argument("--dgx-checkout", required=True)
     local.add_argument("--dgx-state", required=True)

@@ -95,7 +95,7 @@ class RevisionRelease(unittest.TestCase):
             root=Path(tmp)
             val.durable_json(root/"release.json", {})
             entry={"title":"Example study","compute":"CPU","demonstration":"Previous description"}
-            result={"result":{"summary":"Independent pass"}}
+            result={"result":{"decision":"pass","summary":"Independent pass"}}
             verified=(PID,entry,{"finished_at":"2026-12-09T00:00:00+00:00"},root,b"exact reviewed bytes",2,result)
             for override, expected in ((None, "Previous description"), ("Fixed-scope revision", "Fixed-scope revision")):
                 run=root/("old" if override is None else "new")

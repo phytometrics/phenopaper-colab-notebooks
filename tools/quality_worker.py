@@ -141,10 +141,15 @@ def import_reviews(db, root, commit, paths):
                 if source_blob != row["notebook_blob"]:
                     # A released replacement's record is pinned to the old
                     # version. Confirm its parent and the tracked revision archive.
-                    if (record["result"]["decision"] != "pass" or not record.get("parent_sha256")
+                    if ((record["result"]["decision"] != "pass" and "executed_sha256" not in record) or not record.get("parent_sha256")
                             or records.digest(quality.blob(source,f"notebooks/{pid}.ipynb")) != record["parent_sha256"]
                             or not quality.blob(commit,f"archive/{pid}/README.md",optional=True)):
                         continue
+                if "executed_sha256" in record:
+                    with db:
+                        db.execute("""UPDATE versions SET review='revise',revision='published',record=?,
+                            message='Published with limitations' WHERE id=?""",(str(record_path),row["id"]))
+                    break
                 finish_review(db,row,record_path,record)
                 if record.get("parent_sha256") and record["result"]["decision"]=="pass":
                     validation_terminal(db,row["id"],"published","Published notebook matches the independently reviewed revision")
@@ -206,10 +211,25 @@ def utc_periods(now):
     return int(day.timestamp()), int(month.timestamp())
 
 
-def reserve(db, row, amount, cap, month_cap, backfill_cap, now, *, audit_key=None):
+MAX_REREVIEWS = 2
+
+
+def paid_rereviews(db, row):
+    # Existing initial reviews recorded locally consumed one reservation.
+    # Imported reviews consumed none. Count uncertain charges conservatively.
+    count = db.execute("""SELECT count(*) FROM reservations WHERE version=?
+        AND id NOT IN (SELECT CAST(value AS INTEGER) FROM meta WHERE key LIKE 'draft-audit:%')""",
+        (row["id"],)).fetchone()[0]
+    local = "review-runs" in Path(row["record"] or "").parts
+    return max(0, count - int(local))
+
+
+def reserve(db, row, amount, cap, month_cap, backfill_cap, now, *, audit_key=None, rereview=False):
     day, month = utc_periods(now)
     with db:
         db.execute("BEGIN IMMEDIATE")
+        if rereview and paid_rereviews(db,row) >= MAX_REREVIEWS:
+            raise ValueError("Paid re-review limit reached")
         total, daily, backfill = db.execute(
             """SELECT COALESCE(SUM(micros),0), COALESCE(SUM(CASE WHEN at>=? THEN micros END),0),
                       COALESCE(SUM(CASE WHEN at>=? AND backfill=1 THEN micros END),0)
@@ -453,6 +473,8 @@ def recover_regression(db,root,now,checked):
         AND NOT EXISTS(SELECT 1 FROM meta WHERE key='regression:'||versions.id)
         ORDER BY seen DESC,pid""",(now,)).fetchall()
     for row in rows:
+        if paid_rereviews(db,row) >= MAX_REREVIEWS:
+            continue
         path=candidate_path(root,row)
         if path in checked or not re.fullmatch(r"Notebook cell \d+: (AttributeError|NameError|KeyError|TypeError)",row["message"] or ""):
             continue
@@ -499,6 +521,8 @@ def focused_retry(db, root, now, checked):
     for row in rows:
         if scanned >= 5 or STOP.is_set():
             break
+        if paid_rereviews(db,row) >= MAX_REREVIEWS:
+            continue
         folder=candidate_path(root,row).parent
         proof=root/"paper-evidence"/row["pid"]/(row["id"]+".json")
         token=(row["id"],folder,proof.exists())
@@ -1104,6 +1128,17 @@ def rereview_cache(folder, paper, scope=None):
     return folder/("rereview-v2-" + records.digest(identity.encode()))
 
 
+def prior_rejection(root,row,after):
+    base = root/"candidates"/row["pid"]/row["id"]
+    for path in sorted(base.glob("**/rereview*/reviews/records/*/*.json")):
+        prior = release.load(path)
+        if (prior["result"]["decision"] == "revise"
+                and prior["notebook_sha256"] != after["notebook_sha256"]
+                and all(prior[k] == after[k] for k in ("model","source_commit","public_id","parent_sha256","rubric"))):
+            return path
+    return None
+
+
 def rereview_one(db,root,row,args):
     target = candidate_path(root,row)
     folder = target.parent
@@ -1133,7 +1168,7 @@ def rereview_one(db,root,row,args):
     def take_budget(amount):
         other = connect(root)
         try:
-            return reserve(other,{**row,"fresh":1},amount,args.day,args.month,args.backfill,int(time.time()))
+            return reserve(other,{**row,"fresh":1},amount,args.day,args.month,args.backfill,int(time.time()),rereview=True)
         finally:
             other.close()
     receipt = {"claim":("Fresh owned Colab runtimes ran the notebook from the beginning. Exact code cells, ordered "
@@ -1149,10 +1184,14 @@ def rereview_one(db,root,row,args):
     path = records.record_path(cache,{"public_id":row["pid"],"notebook_sha256":val_digest(output)},cache=True)
     after = records.load_record(path,row["pid"],output)
     validation.durable_json(folder/"rereview-cache.json",{"directory":cache.name})
-    if after["result"]["decision"]=="pass":
+    capped = paid_rereviews(db,row) >= MAX_REREVIEWS
+    prior = prior_rejection(root,row,after) if capped and records.improved(before,after) else None
+    if prior or after["result"]["decision"]=="pass":
         release.bundle(folder/"release",pid=row["pid"],entry=entry,draft=draft,report=report,hardware=hw,
-            runs=runs,output=output,index=index,preview=preview,cell=cell,before_path=before_path,after_path=path,reviewed_scope=scope)
-        validation_terminal(db,row["id"],"release_ready","Independent review passed; GitHub replacement evidence ready")
+            runs=runs,output=output,index=index,preview=preview,cell=cell,before_path=before_path,after_path=path,reviewed_scope=scope,prior=prior)
+        validation_terminal(db,row["id"],"release_ready","Limited release awaiting clearance" if prior else "Independent review passed; GitHub replacement evidence ready")
+    elif capped:
+        validation_terminal(db,row["id"],"rereview_attention","Paid re-review limit reached")
     elif after["result"]["decision"]=="revise" and repair_available(db,root,row,folder):
         validation_terminal(db,row["id"],"repair_queued","Independent re-review requests changes; repair queued")
     else:

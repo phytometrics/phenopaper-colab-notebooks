@@ -1,0 +1,9 @@
+[Unit]
+Description=Check for Colab publications every five minutes
+
+[Timer]
+OnActiveSec=30s
+OnUnitInactiveSec=5min
+
+[Install]
+WantedBy=timers.target

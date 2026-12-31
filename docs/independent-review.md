@@ -284,22 +284,24 @@ review records stay separate from the live publication checkout, under
 `~/.local/state/phenopaper-colab-quality/review-runs/`; publish only sanitized
 records via `stage-reviews`. Neither daemon pushes public changes.
 
-On the Mac publication workstation, `tools/review_handoff.py handoff` can run
-periodically with the `dgx_spark` SSH alias, an absolute `--dgx-checkout` containing
-the checked-in tool, and the owner-only `--dgx-state` directory. Use a Python with
-the publisher requirements on both hosts. `--prepare-only` verifies the staged
-branch without sending it to GitHub. Each run stages a bounded batch in a separate
-DGX worktree, fetches only its checked commit to the Mac, and opens at most one
-publication PR. By default a person verifies and merges the PR. The scheduled
-Mac job uses `--merge-verified` for first reviews and cleared revisions. It writes
-a local Git ref under `refs/phenopaper/verified/` after verification on both
-hosts. A later run can resume only that same head. It requires a non-draft
+### Publication on DGX
+
+Enable only one publisher. The DGX user timer `phenopaper-colab-publish.timer`
+runs the matching oneshot every five minutes after completion. Pin both
+WorkingDirectory and --dgx-checkout to the reviewed worktree. Use the existing
+DGX gh account for this notebook repository only. Disable the old Mac handoff
+before enabling the timer. Inspect with `journalctl --user -u phenopaper-colab-publish`.
+For a dry run replace --merge-verified with --prepare-only.
+Staging and verification share the local repository. The job uses
+`--on-dgx --include-reviewed-releases --merge-verified`. It writes
+a local Git ref under `refs/phenopaper/verified/` after validating the commit.
+A later run can resume only that same head. It requires a non-draft
 same-repository PR on main, clean GitHub merge status, no outstanding review
 requirement and the exact original parent. The merge is pinned to the verified
 head. A changed main retires the stale verified export for rebuilding on the
 next cycle. Missing receipts, changed heads and multiple pending exports need
 inspection. Never mint a receipt from a PR name. Code changes stay manual.
-To revert to manual publication, remove the flag from the LaunchAgent and reload it. If GitHub main moves during export, the next run stages from the
+To revert to manual publication, disable the publication timer. If GitHub main moves during export, the next run stages from the
 new tip. If an open PR conflicts with a newer publication, inspect and close the
 conflicting export so the next run can rebuild it. Use the release dossier steps
 below for publishing revised notebooks and previews.
@@ -320,7 +322,7 @@ use `--validated-candidate PRIVATE_CANDIDATE --archive-cleared --caption "..."
 notebook and preview. The approval applies only if those same bytes then pass
 independent re-review. `handoff --include-reviewed-releases` offers a cleared replacement
 before exporting first reviews. `handoff --reviewed-releases` runs the replacement
-check separately. The Mac validates the commit, exact notebook and preview hashes,
+check separately. The publisher validates the commit, exact notebook and preview hashes,
 incremented manifest version, and links before opening a PR. The signed-off dossier
 and local clearance remain on DGX. Merge the PR after reviewing the public changes.
 
@@ -330,12 +332,24 @@ verification. It can pass over those candidates to offer another verified
 release. When none can be offered, the scheduled handoff can still export
 completed first reviews.
 
-The Mac LaunchAgent `com.phenopaper.colab-review-handoff` runs the export every
-5 minutes in the login session with a maximum of 200 first reviews per batch.
-Counts in the README cover public records only. Each current notebook appears once.
-The pass total combines first-review passes and published revisions that passed re-review. Inspect its last exit code with
-`launchctl print "gui/$(id -u)/com.phenopaper.colab-review-handoff"`.
-Its output and error logs live in `~/.local/share/phenopaper-colab-review-handoff/`.
+### Cost and limited replacements
+
+Reserve at most two paid independent re-reviews per source notebook and
+preview version. The first review and local edits are separate. Existing
+reservations count even if a response was lost. A new month does not reset this
+limit. During a drain, run `python3 tools/limited_backfill.py` to inspect stored
+rejections, then use --apply to build eligible dossiers without a model call.
+
+A limited replacement requires two distinct rejected candidates for that
+source, fresh verification of all required Colab execution evidence, and
+redistribution clearance. At least one previously failing axis must pass.
+Only normal-priority visualization findings may remain. Require execution
+and images to pass and training to pass or be inapplicable. Exclude performance
+claims and insufficient evidence. Retain the revise decision. A deterministic
+markdown notice precedes the original cells. Removing it restores the exact
+executed SHA-256. The manifest's notebook hash covers the warning as published.
+The limited status counts separately from passes and prevents re-queueing
+the replacement as a new notebook.
 
 Keep the `release/` dossier and raw Colab logs on DGX. From a clean, full
 publication worktree on a separate `codex/` branch at current origin/main, run
@@ -346,10 +360,8 @@ previews for redistribution, run it again with `--run-dir EMPTY_PRIVATE_DIR
 authoring provenance, the first notebook/preview and the review records in one
 local commit. If the old catalog description no longer matches the reviewed
 notebook, set `--demonstration` to a concise description of the executed scope.
-This does not change the required runtimes or the independently reviewed bytes. Fetch only that branch to the Mac over SSH, inspect its diff, and
-publish through a GitHub PR from the Mac. Do not transfer the dossier or use a
-DGX credential to push these revisions. Check the PR head and current source before
-merging.
+This does not change the required runtimes or the independently reviewed bytes. Use the DGX handoff to verify and publish the commit.
+Keep private dossiers on the host.
 
 Read current counts, budget reservations and pending items from the review unit's
 current worktree on DGX.
@@ -458,7 +470,7 @@ in rereview_attention. It verifies the saved execution and independent revise
 decision and admits one candidate with one or two noncritical findings at a time.
 The ordinary allowance is two repairs with evidence checks. A focused-retry marker
 prevents repeated admission of the same version. Fresh Colab validation and an
-independent pass are still required before publication.
+eligible independent decision are still required before publication.
 
 After those attempts, the idle worker can authorize one additional edit per version
 for one or two noncritical, locally actionable corrections on a verified run.
@@ -513,7 +525,7 @@ Require a new Colab execution and a new independent pass.
 
 ### Owner-enabled repository screening
 
-The Mac handoff can request a local provenance screen during DGX release staging.
+The DGX handoff can request a local provenance screen during DGX release staging.
 Enable only under the owner's example-reuse policy with an owner-only state file
 named `allow-repository-screen` containing `pinned-repository-examples-v1` plus
 a newline. Remove the flag to disable. No SSH credentials leave the Mac.
@@ -526,7 +538,7 @@ saved PNG cells in both notebooks and check for restrictions. An incomplete or
 ambiguous response leaves the bundle pending. Cache the response privately, bind
 the decision to the dossier hashes, and preserve existing approvals. Manually
 inspect other sources including external demos. Publication still requires the
-verified Colab run, Sol pass, unchanged base and Mac verified merge.
+verified Colab run, eligible independent decision, unchanged base and verified DGX merge.
 For HTML outputs accept only the reviewed Colab dataframe control digest with plain table cells. Unknown wrappers require separate review.
 
 ### Local primary evidence supplement
