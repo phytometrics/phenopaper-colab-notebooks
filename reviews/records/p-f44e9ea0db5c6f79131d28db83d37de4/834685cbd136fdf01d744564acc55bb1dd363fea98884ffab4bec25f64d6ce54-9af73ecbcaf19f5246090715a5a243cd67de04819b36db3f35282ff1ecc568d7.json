@@ -1,0 +1,38 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f44e9ea0db5c6f79131d28db83d37de4",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "834685cbd136fdf01d744564acc55bb1dd363fea98884ffab4bec25f64d6ce54",
+  "preview_sha256": "7f624640e6e304199f665f3dab04d631f6798673a3268e616f180767bd9082ab",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "62fdd41c7305fd90e01c6d6ef4d22518518edc24d09e5b239b540f73b787119d",
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The fresh run verifies the pinned files, uses the authors' loader on all eight files, and exports computed statistics. The paired thumbnail clearly distinguishes annotations from model output. In the four-plant overview, two distinct instance labels share a color. No segmentation or performance is reproduced.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11,
+          14,
+          15
+        ],
+        "evidence": "In the corn_1120 and corn_1244 panels, continuous normalization into tab20 maps instance IDs twenty and twenty-one to the same color. The overview asks readers to use color to distinguish annotated instances within each plant.",
+        "change": "Assign colors categorically to the observed instance IDs within each panel, and explain that colors distinguish IDs within a plant but do not match IDs across plants.",
+        "acceptance": "The refreshed overview shows all four plants, and a check using the loaded labels confirms that every distinct instance ID within each panel has a distinct color."
+      }
+    ]
+  },
+  "executed_sha256": "e3d240fa6de9c7c4b43a9e72dc5586a145d6390fd102b93b7d655c110aa8f423",
+  "prior_review_sha256": "68bb70a379b4ceced5c498a29a17c3edc2b4c53ef54d321a51078f77ccd8e0ef"
+}

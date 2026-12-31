@@ -1,0 +1,7 @@
+{
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "62fdd41c7305fd90e01c6d6ef4d22518518edc24d09e5b239b540f73b787119d",
+  "preview_sha256": "b8313e87a90594dd448aabb72a4ab9f08ce06c50212c99de738a1c79b1ce13e8",
+  "validated_on": "2026-12-07",
+  "preview_caption": "Paired OctPlantNet released sample corn_0303: pre-VFPS annotated cloud colored by author instance labels (left) and its 4096-point model input colored by author stem/leaf semantic labels (right); renderings created by this notebook from the authors' annotations."
+}

@@ -24013,50 +24013,6 @@
       }
     },
     {
-      "public_id": "p-f44e9ea0db5c6f79131d28db83d37de4",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.19.6",
-        "model": "spark-local/GLM-5.3-Flash",
-        "parameters": {
-          "variant": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "OctPlantNet: An efficient and robust octree-based framework for synchronized semantic-instance segmentation of maize vegetative organs from terrestrial LiDAR point clouds",
-      "journal": "Artificial Intelligence in Agriculture",
-      "authors": [
-        "Xianda Huang",
-        "Wei Su",
-        "Xin Su",
-        "Zhi Li",
-        "Juepeng Zheng"
-      ],
-      "doi": "10.1016/j.aiia.2026.11.009",
-      "compute": "CPU",
-      "validated_on": "2026-12-07",
-      "demonstration": "Loads and SHA256-verifies the authors' four released maize point-cloud samples plus paired 4096-point model inputs at pinned commit b4776cd and renders their instance/semantic annotations with the authors' loader; the OctPlantNet network and weights are unreleased, so no segmentation is reproduced.",
-      "semantic_tags": [
-        "crop:maize",
-        "modality:point_cloud",
-        "organ:leaf",
-        "organ:stem",
-        "task:segmentation"
-      ],
-      "preview": {
-        "alt": "Paired OctPlantNet released sample corn_0303: pre-VFPS annotated cloud colored by author instance labels (left) and its 4096-point model input colored by author stem/leaf semantic labels (right); renderings created by this notebook from the authors' annotations.",
-        "caption": "Paired OctPlantNet released sample corn_0303: pre-VFPS annotated cloud colored by author instance labels (left) and its 4096-point model input colored by author stem/leaf semantic labels (right); renderings created by this notebook from the authors' annotations."
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-f44e9ea0db5c6f79131d28db83d37de4/62fdd41c7305fd90e01c6d6ef4d22518518edc24d09e5b239b540f73b787119d-2c1f040d2171c56ea66e1834fbfacc3791eeea1b6bf26a2e335580cdd4363a64.json",
-        "notebook_sha256": "62fdd41c7305fd90e01c6d6ef4d22518518edc24d09e5b239b540f73b787119d",
-        "preview_sha256": "b8313e87a90594dd448aabb72a4ab9f08ce06c50212c99de738a1c79b1ce13e8"
-      }
-    },
-    {
       "public_id": "p-674fbd879680a82f26c2c6d09fac6ce1",
       "generation": {
         "harness": "OpenCode",
@@ -30405,6 +30361,53 @@
         "executed_sha256": "07454b0b1b93cb0c65fd28857dc6aea2027096b420d5c640f3a94b637127c9d0",
         "revision_notes": "archive/p-97b435094d9e8c6452c9ce7a70e21501/README.md#revision-ffd5f3cb3797",
         "initial_notebook_path": "archive/p-97b435094d9e8c6452c9ce7a70e21501/initial.ipynb"
+      }
+    },
+    {
+      "public_id": "p-f44e9ea0db5c6f79131d28db83d37de4",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "OctPlantNet: An efficient and robust octree-based framework for synchronized semantic-instance segmentation of maize vegetative organs from terrestrial LiDAR point clouds",
+      "journal": "Artificial Intelligence in Agriculture",
+      "authors": [
+        "Xianda Huang",
+        "Wei Su",
+        "Xin Su",
+        "Zhi Li",
+        "Juepeng Zheng"
+      ],
+      "doi": "10.1016/j.aiia.2026.11.009",
+      "compute": "CPU",
+      "validated_on": "2026-12-28",
+      "demonstration": "Downloads SHA256-verified, pinned maize point-cloud samples and paired 4096-point model inputs from the authors' repository, loads them with the authors' loader, visualizes instance/semantic annotations, and exports summary statistics; the unreleased network means no segmentation is reproduced.",
+      "semantic_tags": [
+        "crop:maize",
+        "modality:point_cloud",
+        "organ:leaf",
+        "organ:stem",
+        "task:segmentation"
+      ],
+      "preview": {
+        "alt": "Author annotations for a maize plant and its paired 4096-point input. These are sample data, not model predictions.",
+        "caption": "Author annotations for a maize plant and its paired 4096-point input. These are sample data, not model predictions."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "limited",
+        "record_path": "reviews/records/p-f44e9ea0db5c6f79131d28db83d37de4/834685cbd136fdf01d744564acc55bb1dd363fea98884ffab4bec25f64d6ce54-9af73ecbcaf19f5246090715a5a243cd67de04819b36db3f35282ff1ecc568d7.json",
+        "notebook_sha256": "834685cbd136fdf01d744564acc55bb1dd363fea98884ffab4bec25f64d6ce54",
+        "preview_sha256": "7f624640e6e304199f665f3dab04d631f6798673a3268e616f180767bd9082ab",
+        "executed_sha256": "e3d240fa6de9c7c4b43a9e72dc5586a145d6390fd102b93b7d655c110aa8f423",
+        "revision_notes": "archive/p-f44e9ea0db5c6f79131d28db83d37de4/README.md#revision-834685cbd136",
+        "initial_notebook_path": "archive/p-f44e9ea0db5c6f79131d28db83d37de4/initial.ipynb"
       }
     }
   ]
