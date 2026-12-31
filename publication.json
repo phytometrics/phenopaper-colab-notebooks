@@ -15431,52 +15431,6 @@
       }
     },
     {
-      "public_id": "p-97b435094d9e8c6452c9ce7a70e21501",
-      "generation": {
-        "harness": "OpenCode",
-        "harness_version": "1.18.34",
-        "model": "spark-local/GLM-5.3-Flash-EXL3",
-        "parameters": {
-          "variant": "high",
-          "reasoning_effort": "high"
-        },
-        "source": "host_process",
-        "run_id": null
-      },
-      "title": "Automated Physical Feature Extraction of Namdokmai Sithong Mangoes Using YOLOv8 and Image Processing Techniques",
-      "journal": "AgriEngineering",
-      "authors": [
-        "Sujitra Arwatchananukul",
-        "Suphapol Wongsawat",
-        "Saowapa Chaiwong",
-        "Min Chen",
-        "Rattapon Saengrayap"
-      ],
-      "doi": "10.3390/agriengineering7090312",
-      "compute": "CPU",
-      "validated_on": "2026-10-26",
-      "demonstration": "Headless CPU reproduction of the authors' YOLOv8 fruit/peduncle detection and HSV axis measurement on the single bundled sample image; the paper's 30-image evaluation and the GUI are out of scope, and cm outputs use an explicitly assumed calibration.",
-      "semantic_tags": [
-        "crop:mango",
-        "modality:rgb",
-        "organ:fruit",
-        "task:morphology",
-        "task:object_detection",
-        "trait:reproductive_traits"
-      ],
-      "preview": {
-        "alt": "Authors' pipeline on the bundled input.jpg: YOLOv8 fruit+peduncle boxes with the HSV-mask major axis and two perpendicular minor-axis measurements overlaid.",
-        "caption": "Authors' pipeline on the bundled input.jpg: YOLOv8 fruit+peduncle boxes with the HSV-mask major axis and two perpendicular minor-axis measurements overlaid."
-      },
-      "notebook_version": 1,
-      "review": {
-        "status": "revise",
-        "record_path": "reviews/records/p-97b435094d9e8c6452c9ce7a70e21501/a4db7a79bcf83b56142a644f0f79e42d085b622c71169c33f835708545710c4c-cc7aa3d5184b76dac0799f0121ed46546dc83ac101b5dc5e835cabbfa44cd02b.json",
-        "notebook_sha256": "a4db7a79bcf83b56142a644f0f79e42d085b622c71169c33f835708545710c4c",
-        "preview_sha256": "f7a606543cba3c0ec1ab9b3ff6477aef90547e013a5298c22d5de7086eef6ac9"
-      }
-    },
-    {
       "public_id": "p-528250de5d2f69d9638404a6f1883026",
       "generation": {
         "harness": "OpenCode",
@@ -30402,6 +30356,55 @@
         "record_path": "reviews/records/p-e6de6fdef7881437ff9aead016181f03/8ce16af4fe51e918b619952370caa83fc09a896217d3e6eeafaba483af8c2bcf-2863c3011149d82c022aac2e357bd4b164093f9c042d5ed3c384b237a71f332f.json",
         "notebook_sha256": "8ce16af4fe51e918b619952370caa83fc09a896217d3e6eeafaba483af8c2bcf",
         "preview_sha256": "90aba7dcb49af6d58f64e7f5900c5994052432fc9da968872a5b7e51f06e8527"
+      }
+    },
+    {
+      "public_id": "p-97b435094d9e8c6452c9ce7a70e21501",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.18.34",
+        "model": "spark-local/GLM-5.3-Flash-EXL3",
+        "parameters": {
+          "variant": "high",
+          "reasoning_effort": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Automated Physical Feature Extraction of Namdokmai Sithong Mangoes Using YOLOv8 and Image Processing Techniques",
+      "journal": "AgriEngineering",
+      "authors": [
+        "Sujitra Arwatchananukul",
+        "Suphapol Wongsawat",
+        "Saowapa Chaiwong",
+        "Min Chen",
+        "Rattapon Saengrayap"
+      ],
+      "doi": "10.3390/agriengineering7090312",
+      "compute": "CPU",
+      "validated_on": "2026-12-22",
+      "demonstration": "Headless CPU port of the authors' YOLOv8 fruit and peduncle detection plus HSV axis measurement on one bundled sample image; the 30-image evaluation and GUI are excluded, and centimeter outputs depend on an explicitly assumed calibration.",
+      "semantic_tags": [
+        "crop:mango",
+        "modality:rgb",
+        "organ:fruit",
+        "task:morphology",
+        "task:object_detection",
+        "trait:reproductive_traits"
+      ],
+      "preview": {
+        "alt": "Mango and peduncle detections with HSV-based axis estimates on the bundled sample. Labels are small at thumbnail size.",
+        "caption": "Mango and peduncle detections with HSV-based axis estimates on the bundled sample. Labels are small at thumbnail size."
+      },
+      "notebook_version": 2,
+      "review": {
+        "status": "limited",
+        "record_path": "reviews/records/p-97b435094d9e8c6452c9ce7a70e21501/ffd5f3cb37971cfc133218c441bd16a50b385f116322fdee429490688b1b272e-441ddfff618c51f8f2d2e5aaa74b1fd114b8feb1a622578776a9c83c13647060.json",
+        "notebook_sha256": "ffd5f3cb37971cfc133218c441bd16a50b385f116322fdee429490688b1b272e",
+        "preview_sha256": "0bc5b5e5cc1e03120ca7a15ab1a78ca922965ed3f1371091a46a830dee078e88",
+        "executed_sha256": "07454b0b1b93cb0c65fd28857dc6aea2027096b420d5c640f3a94b637127c9d0",
+        "revision_notes": "archive/p-97b435094d9e8c6452c9ce7a70e21501/README.md#revision-ffd5f3cb3797",
+        "initial_notebook_path": "archive/p-97b435094d9e8c6452c9ce7a70e21501/initial.ipynb"
       }
     }
   ]

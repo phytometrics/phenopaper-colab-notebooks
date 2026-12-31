@@ -1,0 +1,37 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-97b435094d9e8c6452c9ce7a70e21501",
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "ffd5f3cb37971cfc133218c441bd16a50b385f116322fdee429490688b1b272e",
+  "preview_sha256": "0bc5b5e5cc1e03120ca7a15ab1a78ca922965ed3f1371091a46a830dee078e88",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": "a4db7a79bcf83b56142a644f0f79e42d085b622c71169c33f835708545710c4c",
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The verified CPU run computes fruit and peduncle detections and HSV axis measurements on one bundled sample. The attached final figure distinguishes predictions and computed geometry from ground truth, but its measurement labels remain hard to read at thumbnail size. This is not a reproduction of paper performance.",
+    "axes": {
+      "execution": "pass",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          16,
+          17
+        ],
+        "evidence": "The attached thumbnail matches the saved figure from cell 17. The axis lines are visible, but the small outlined labels make the axis names, values, units, and assumed calibration notes hard to read. The table caption explains the units and identifies perimeter as a Canny edge pixel count.",
+        "change": "Move the measurements to a compact, high contrast legend sized for the published thumbnail and match each entry to its axis. Keep the assumed calibration notice and the table and CSV metric definitions.",
+        "acceptance": "At the published thumbnail size, each axis name, value, and unit is readable without zooming. The exported PNG marks centimeter values as assumed, and the figure, table, and CSV documentation retain the metric definitions without implying a ground truth comparison."
+      }
+    ]
+  },
+  "executed_sha256": "07454b0b1b93cb0c65fd28857dc6aea2027096b420d5c640f3a94b637127c9d0",
+  "prior_review_sha256": "7fa953292e2e75abf0251f825498b82dfc841e8a8a8801656e779f8c14e64eae"
+}
