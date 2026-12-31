@@ -1,0 +1,7 @@
+{
+  "source_commit": "05dcdbf19515e71583818a9dfbcc06aea8db4512",
+  "notebook_sha256": "a4db7a79bcf83b56142a644f0f79e42d085b622c71169c33f835708545710c4c",
+  "preview_sha256": "f7a606543cba3c0ec1ab9b3ff6477aef90547e013a5298c22d5de7086eef6ac9",
+  "validated_on": "2026-10-26",
+  "preview_caption": "Authors' pipeline on the bundled input.jpg: YOLOv8 fruit+peduncle boxes with the HSV-mask major axis and two perpendicular minor-axis measurements overlaid."
+}
