@@ -1,0 +1,11 @@
+[Unit]
+Description=Verify and publish Colab reviews and cleared replacements on DGX
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/phenopaper-colab-review
+ExecStart=/usr/bin/python3 tools/review_handoff.py handoff --on-dgx --dgx-checkout %h/phenopaper-colab-review --dgx-state %h/.local/state/phenopaper-colab-quality --include-reviewed-releases --merge-verified --limit 200
+UMask=0077
+TimeoutStartSec=35min
+NoNewPrivileges=true

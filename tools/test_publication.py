@@ -70,11 +70,11 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(sum(label in row for label in publication.REVIEW_LABELS.values()), 1)
 
     def test_progress_separates_first_and_revised_passes(self):
-        rows = publication.load_manifest()["notebooks"][:5]
+        rows = publication.load_manifest()["notebooks"][:6]
         reviews = {row["public_id"]: (status, "record") for row, status in
-                   zip(rows, ("pass", "revised", "revise", "insufficient_evidence"))}
+                   zip(rows, ("limited", "pass", "revised", "revise", "insufficient_evidence"))}
         text = publication.render_notebook_index({"notebooks": rows}, reviews, inline=False)
-        self.assertIn("4 / 5 (80.0%)", text)
+        self.assertIn("5 / 6 (83.3%)", text)
         self.assertIn("Passed**　2", text)
         for label in publication.REVIEW_LABELS.values():
             self.assertIn(f"| {label} | 1 |", text)

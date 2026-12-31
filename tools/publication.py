@@ -130,6 +130,8 @@ def refresh_manifest_reviews(data: dict) -> None:
             "notebook_sha256": review.notebook_sha256,
             "preview_sha256": review.preview_sha256,
         }
+        if review.status == "limited":
+            entry["review"]["executed_sha256"] = json.loads((REPO / review.record_path).read_bytes())["executed_sha256"]
         if review.notebook_version > 1:
             entry["review"]["revision_notes"] = review.detail
             entry["review"]["initial_notebook_path"] = f"archive/{entry['public_id']}/initial.ipynb"
@@ -414,7 +416,7 @@ def catalog_row(entry: dict) -> str:
     if review:
         status = review["status"]
         pid = entry["public_id"]
-        if status == "revised":
+        if status in ("revised", "limited"):
             path = f"archive/{pid}/README.md#revision-{review['notebook_sha256'][:12]}"
         else:
             path = review["record_path"]
@@ -465,6 +467,7 @@ def sync_catalog(data: dict, check: bool = False) -> None:
 REVIEW_LABELS = {
     "unreviewed": "レビュー記録未公開 / No published review",
     "pass": "初回合格 / Passed on first review",
+    "limited": "改訂済み・一部課題あり / Revised with known limitations",
     "revised": "改訂後に再レビュー合格 / Passed after revision",
     "revise": "要改訂 / Revision requested",
     "insufficient_evidence": "根拠不足 / Insufficient evidence",
@@ -749,6 +752,10 @@ def publish(args: argparse.Namespace) -> None:
         if not git("branch", "--show-current").startswith("codex/"):
             fail("Prepare a reviewed replacement on a dedicated codex/ branch, not the live publication checkout")
         revision = review_records.load_record(args.after_review, args.public_id, notebook_path.read_bytes())
+        if "executed_sha256" in revision and (
+                revision["executed_sha256"] != review_records.digest(args.executed_output.read_bytes())
+                or not getattr(args, "verified_limited", False)):
+            fail("Limited release requires a checked execution dossier")
         if revision["preview_sha256"] != review_records.digest(image) or revision["images_inspected"] < 1:
             fail("The saved publication preview must match the preview independently reviewed")
     elif args.before_review or args.after_review or args.revision_summary or args.archive_cleared:

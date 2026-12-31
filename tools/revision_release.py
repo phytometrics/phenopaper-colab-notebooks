@@ -121,18 +121,22 @@ def gather(folder,pid,entry,original,old_preview,before,commit):
     return draft,report,hardware,runs,output,index,preview,cell
 
 
-def bundle(out, *, pid, entry, draft, report, hardware, runs, output, index, preview, cell, before_path, after_path, reviewed_scope=None):
+def bundle(out, *, pid, entry, draft, report, hardware, runs, output, index, preview, cell, before_path, after_path, reviewed_scope=None, prior=None):
     before=val.read(before_path,60_000); after=val.read(after_path,60_000)
     payload={"public_id":pid,"source_commit":report["source_commit"],"compute":entry["compute"],
              "draft_sha256":val.sha(draft),"output_sha256":val.sha(output),"preview_sha256":val.sha(preview),
              "preview_index":index,"preview_cell":cell,"primary_runtime":hardware,
              "runtimes":{hw:path.name for hw,(path,_) in runs.items()}}
+    if prior is not None:
+        payload["prior_review_sha256"] = val.sha(val.read(prior,60_000))
     if reviewed_scope is not None:
         payload["reviewed_scope"] = quality.revision_loop.scope_text(reviewed_scope)
         payload["scope_binding"] = val.sha(reviewed_scope.encode() + after)
     out.mkdir(mode=0o700,parents=True,exist_ok=True)
     for path,data in {"draft.ipynb":draft,"before.json":before,"after.json":after,"preview.png":preview}.items():
         (out/path).write_bytes(data)
+    if prior is not None:
+        shutil.copyfile(prior,out/"prior.json")
     val.durable_json(out/"validation.json",report)
     for path,_ in runs.values():
         dest=out/path.name
@@ -151,7 +155,16 @@ def checked_bundle(folder):
     before=records.load_record(folder/"before.json",pid,original)
     draft,report,hardware,runs,output,index,preview,_=gather(folder,pid,entry,original,old_preview,before,commit)
     after=records.load_record(folder/"after.json",pid,output)
-    if (before["result"]["decision"]!="revise" or after["result"]["decision"]!="pass"
+    limited = after["result"]["decision"] == "revise" and records.improved(before,after)
+    if limited:
+        prior = load(folder/"prior.json")
+        if (manifest.get("prior_review_sha256") != val.sha(val.read(folder/"prior.json",60_000))
+                or any(prior[k] != after[k] for k in ("model","source_commit","public_id","parent_sha256","rubric"))
+                or prior["result"]["decision"] != "revise"
+                or prior["notebook_sha256"] in (after["notebook_sha256"],before["notebook_sha256"])
+                or after["images_inspected"] < 1):
+            raise ValueError("Missing distinct prior re-review")
+    if (before["result"]["decision"]!="revise" or (not limited and after["result"]["decision"]!="pass")
             or before["source_commit"]!=commit or before["model"]!=after["model"]
             or after["source_commit"]!=commit or after["parent_sha256"]!=val.sha(original)
             or after["preview_sha256"]!=val.sha(preview) or val.read(folder/"preview.png")!=preview
@@ -243,6 +256,13 @@ def prepare(folder,run_dir,caption,summary,clearance,*,demonstration=None):
         raise ValueError("Release evidence must remain outside the Git checkout")
     for dirname in ("deliverables","sources"):
         (run_dir/dirname).mkdir()
+    after_path = folder/"after.json"
+    limited = after["result"]["decision"] == "revise"
+    if limited:
+        output = records.annotate(output,after["result"])
+        after_path = run_dir/"sources"/"annotated-review.json"
+        val.durable_json(after_path,{**after,"executed_sha256":after["notebook_sha256"],
+            "notebook_sha256":val.sha(output),"prior_review_sha256":load(folder/"release.json")["prior_review_sha256"]})
     (run_dir/"deliverables"/f"{pid}.ipynb").write_bytes(output)
     val.durable_json(run_dir/"sources"/"paper_api.json",{"data":{
         "public_id":pid,"title":entry["title"],"journal":entry.get("journal"),"doi":entry.get("doi"),
@@ -252,7 +272,7 @@ def prepare(folder,run_dir,caption,summary,clearance,*,demonstration=None):
     pub.publish(SimpleNamespace(public_id=pid,run_dir=run_dir,executed_output=output_path,cli_log=primary/"exec.log",
         compute=entry["compute"],validated_on=datetime.fromisoformat(report["finished_at"]).date().isoformat(),
         demonstration=scope,preview_index=index,preview_caption=caption,replace=True,
-        before_review=folder/"before.json",after_review=folder/"after.json",archive_cleared=True,revision_summary=summary))
+        before_review=folder/"before.json",after_review=after_path,verified_limited=limited,archive_cleared=True,revision_summary=summary))
 
 
 def main():
@@ -309,7 +329,7 @@ def main():
         pub.git("push","--set-upstream","origin",branch)
         subprocess.run(["gh","pr","create","--repo","phytometrics/phenopaper-colab-notebooks",
             "--base","main","--head",branch,"--title",f"Publish independently reviewed Colab revision {pid}",
-            "--body","The exact notebook and preview passed independent re-review after fresh execution of every originally supported runtime. The initial files and review history are archived."],
+            "--body","See the independent decision and any remaining limitations in the revision notes. The initial files and review history are archived."],
             cwd=pub.REPO,check=True)
 
 

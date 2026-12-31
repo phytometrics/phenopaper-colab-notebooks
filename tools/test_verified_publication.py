@@ -23,10 +23,12 @@ class VerifiedPublicationTest(unittest.TestCase):
                 return self.base
             if args[0] == "rev-list":
                 return self.head + " " + (parent or self.base)
+        base = pr.pop("baseRefOid")
+        rest = dict(head=dict(sha=pr["headRefOid"]),base=dict(ref="main",sha=base),state="open",draft=False)
         with patch.object(h, "git", side_effect=git), patch.object(h, "run", side_effect=[
-                json.dumps(pr), "", json.dumps(dict(state="MERGED", headRefOid=self.head))]) as run:
+                json.dumps(pr),json.dumps(rest), "", json.dumps(dict(state="MERGED", headRefOid=self.head))]) as run:
             h.merge_verified(self.branch, self.head)
-        return [c.args for c in run.call_args_list if c.args[2] != "view"]
+        return [c.args for c in run.call_args_list if c.args[1] != "api" and c.args[2] != "view"]
 
     def test_only_pinned_first_review_and_release(self):
         for prefix in (h.BRANCH_PREFIX, h.RELEASE_PREFIX):
