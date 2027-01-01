@@ -1,0 +1,57 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-8ffeabe63d8b8e6ebeab92fa2c21deee",
+  "source_commit": "8f4875d14c530ce127596c51b8bebb637f9d8693",
+  "notebook_sha256": "fb1368121cc667f9ddebec7691a63eea921fb20d0f04876fea6bb5fc31752f5d",
+  "preview_sha256": "64abb72a7dcbd2fbb24dda49c8c888463980fb6d8b54337b9600605373a3c9ee",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs show five flower detections and zero ripeness detections at a confidence threshold of zero point two five. Both downloaded checkpoints passed hash checks, but the outputs do not establish that the backend loaded those exact bytes. The images support a single-sample demonstration, not dataset-level performance.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "pass",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          7,
+          8,
+          10,
+          11,
+          12,
+          14,
+          18,
+          21
+        ],
+        "evidence": "Cell 8 checks repository heads and hashes the downloaded checkpoints, but the download calls do not specify revisions. The verified paths are not passed to the backend, and no saved output identifies the files it actually loaded. Cache reuse is asserted rather than demonstrated.",
+        "change": "Download at the declared revisions and make the existing model loads use the verified files or record the paths and hashes of the files they actually load.",
+        "acceptance": "Saved output ties both model loads to the expected checkpoint hashes and reports the detection counts computed from inference."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          7,
+          11,
+          12,
+          13,
+          14,
+          21
+        ],
+        "evidence": "The supplied material does not include the integration test or paper passages needed to verify the claimed test parity, paper checkpoint attribution, or reported validation metrics. The lower-threshold diagnostic also has no saved output.",
+        "change": "Remove the unsupported comparisons and diagnostic, or support them with relevant excerpts and saved output. Keep the demonstrated inference and its single-image limitations.",
+        "acceptance": "Any retained test-parity, paper, or diagnostic claim has direct supporting evidence. The notebook distinguishes its own observations from external results."
+      }
+    ]
+  }
+}
