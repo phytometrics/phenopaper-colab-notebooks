@@ -30623,7 +30623,12 @@
         "caption": "Author sample test_image.jpg (left) beside this run's flower-stage model predictions with confidence labels (right); predictions are model outputs, not author annotations."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-8ffeabe63d8b8e6ebeab92fa2c21deee/fb1368121cc667f9ddebec7691a63eea921fb20d0f04876fea6bb5fc31752f5d-9ed4ff714b07e0dfeb1f7ff81e45991b04b6a3d8b11b90bcff122fb52333126c.json",
+        "notebook_sha256": "fb1368121cc667f9ddebec7691a63eea921fb20d0f04876fea6bb5fc31752f5d",
+        "preview_sha256": "64abb72a7dcbd2fbb24dda49c8c888463980fb6d8b54337b9600605373a3c9ee"
+      }
     }
   ]
 }
