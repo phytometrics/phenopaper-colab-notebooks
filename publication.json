@@ -30352,8 +30352,16 @@
         "alt": "Mango and peduncle detections with HSV-based axis estimates on the bundled sample. Labels are small at thumbnail size.",
         "caption": "Mango and peduncle detections with HSV-based axis estimates on the bundled sample. Labels are small at thumbnail size."
       },
-      "notebook_version": 1,
-      "review": null
+      "notebook_version": 2,
+      "review": {
+        "status": "limited",
+        "record_path": "reviews/records/p-97b435094d9e8c6452c9ce7a70e21501/ffd5f3cb37971cfc133218c441bd16a50b385f116322fdee429490688b1b272e-441ddfff618c51f8f2d2e5aaa74b1fd114b8feb1a622578776a9c83c13647060.json",
+        "notebook_sha256": "ffd5f3cb37971cfc133218c441bd16a50b385f116322fdee429490688b1b272e",
+        "preview_sha256": "0bc5b5e5cc1e03120ca7a15ab1a78ca922965ed3f1371091a46a830dee078e88",
+        "executed_sha256": "07454b0b1b93cb0c65fd28857dc6aea2027096b420d5c640f3a94b637127c9d0",
+        "revision_notes": "archive/p-97b435094d9e8c6452c9ce7a70e21501/README.md#revision-ffd5f3cb3797",
+        "initial_notebook_path": "archive/p-97b435094d9e8c6452c9ce7a70e21501/initial.ipynb"
+      }
     },
     {
       "public_id": "p-f44e9ea0db5c6f79131d28db83d37de4",
@@ -30391,8 +30399,16 @@
         "alt": "Author annotations for a maize plant and its paired 4096-point input. These are sample data, not model predictions.",
         "caption": "Author annotations for a maize plant and its paired 4096-point input. These are sample data, not model predictions."
       },
-      "notebook_version": 1,
-      "review": null
+      "notebook_version": 2,
+      "review": {
+        "status": "limited",
+        "record_path": "reviews/records/p-f44e9ea0db5c6f79131d28db83d37de4/834685cbd136fdf01d744564acc55bb1dd363fea98884ffab4bec25f64d6ce54-9af73ecbcaf19f5246090715a5a243cd67de04819b36db3f35282ff1ecc568d7.json",
+        "notebook_sha256": "834685cbd136fdf01d744564acc55bb1dd363fea98884ffab4bec25f64d6ce54",
+        "preview_sha256": "7f624640e6e304199f665f3dab04d631f6798673a3268e616f180767bd9082ab",
+        "executed_sha256": "e3d240fa6de9c7c4b43a9e72dc5586a145d6390fd102b93b7d655c110aa8f423",
+        "revision_notes": "archive/p-f44e9ea0db5c6f79131d28db83d37de4/README.md#revision-834685cbd136",
+        "initial_notebook_path": "archive/p-f44e9ea0db5c6f79131d28db83d37de4/initial.ipynb"
+      }
     },
     {
       "public_id": "p-e8e5158d66154899b1ee84a3a35d1608",
