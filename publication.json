@@ -30486,7 +30486,12 @@
         "caption": "Input fruiting Acer saccharum photo with measured per-phenophase photo-field similarities (PhenoMap-L, Colab CPU)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-30f06678c392d9596d6ac204ee8e5926/d0da7652e9f41d8c899356d15a095a049f9cfdf77e63d0852dba71dd675f82f7-b75cef1e6794b3479de6b6f2afe3bff05a22a40967889d6fe496dee192ddd175.json",
+        "notebook_sha256": "d0da7652e9f41d8c899356d15a095a049f9cfdf77e63d0852dba71dd675f82f7",
+        "preview_sha256": "d02a4e00c06196cad2c12437bda33e298891130b661a19570bd1517ed9edbdcd"
+      }
     }
   ]
 }
