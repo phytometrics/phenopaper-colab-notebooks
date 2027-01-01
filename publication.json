@@ -30448,6 +30448,45 @@
         "notebook_sha256": "68d69ce4c7a904f5f86b093a81691d7a1daf8333b18f96a54511907f8f34509d",
         "preview_sha256": "772130c988b9509142cd45f47064325fcd28c50835d95ae321401b0dca836154"
       }
+    },
+    {
+      "public_id": "p-30f06678c392d9596d6ac204ee8e5926",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "PhenoMap: Phenological Neural Fields for Ecological Mapping",
+      "journal": "arXiv",
+      "authors": [
+        "Daniel Cher",
+        "Brian Wei",
+        "Srikumar Sastry",
+        "Eric Poe Xing",
+        "Phoenix Jarosz",
+        "Rowan Sandvig",
+        "Nathan Jacobs"
+      ],
+      "doi": "10.48550/arxiv.2612.42360",
+      "compute": "CPU",
+      "validated_on": "2027-01-02",
+      "demonstration": "Runs the released PhenoMap-L inference on the authors' shipped fruiting Acer saccharum example: photo and four per-phenophase field contexts are encoded and the README's combined similarity correctly retrieves the fruiting context; single-example scope only, no benchmark reproduction.",
+      "semantic_tags": [
+        "organ:whole_plant",
+        "task:classification",
+        "trait:growth_development"
+      ],
+      "preview": {
+        "alt": "Input fruiting Acer saccharum photo with measured per-phenophase photo-field similarities (PhenoMap-L, Colab CPU)",
+        "caption": "Input fruiting Acer saccharum photo with measured per-phenophase photo-field similarities (PhenoMap-L, Colab CPU)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
