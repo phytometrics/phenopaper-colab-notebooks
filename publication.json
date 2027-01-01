@@ -30492,6 +30492,46 @@
         "notebook_sha256": "d0da7652e9f41d8c899356d15a095a049f9cfdf77e63d0852dba71dd675f82f7",
         "preview_sha256": "d02a4e00c06196cad2c12437bda33e298891130b661a19570bd1517ed9edbdcd"
       }
+    },
+    {
+      "public_id": "p-6253f4f2c9597061d289f05602d9bce8",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "LeafContourEFD: A reproducible workflow for elliptic Fourier analysis with orientation normalization",
+      "journal": "Applications in Plant Sciences",
+      "authors": [
+        "Kaede Konrai",
+        "Ryosuke K. Ito",
+        "Seiya Sunayama",
+        "Kurita Omura",
+        "Yuji Isagi",
+        "Kaoru Kitajima",
+        "Yusuke Onoda"
+      ],
+      "doi": "10.1002/aps3.70098",
+      "compute": "CPU",
+      "validated_on": "2027-01-01",
+      "demonstration": "Headless reproduction of LeafContourEFD's default Otsu path (base-tip orientation, contour extraction, oriented true EFDs, 35 harmonics) on one bundled Quercus serrata example leaf, with an image-rotation invariance check; GUI-only manual landmark clicking is replaced by a labeled automatic heuristic.",
+      "semantic_tags": [
+        "organ:leaf",
+        "task:morphology",
+        "task:segmentation",
+        "trait:leaf_traits"
+      ],
+      "preview": {
+        "alt": "Oriented Quercus serrata example leaf with the extracted contour (blue) and its tip start point (magenta)",
+        "caption": "Oriented Quercus serrata example leaf with the extracted contour (blue) and its tip start point (magenta)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
