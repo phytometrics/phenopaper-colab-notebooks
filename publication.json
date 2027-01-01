@@ -30531,7 +30531,12 @@
         "caption": "Oriented Quercus serrata example leaf with the extracted contour (blue) and its tip start point (magenta)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-6253f4f2c9597061d289f05602d9bce8/fa71ac7376f790330039bcfcf0ad16d5b910a88595743ef7cd03ba274768824c-72e89c79fd257f595f2a702a5ddd64e31aff589ce6170e005dab4cefc014c44d.json",
+        "notebook_sha256": "fa71ac7376f790330039bcfcf0ad16d5b910a88595743ef7cd03ba274768824c",
+        "preview_sha256": "a68d5b41dd5496a2c1f2b86b0869b51d54bb0b921378dee75b1a6d36c4ece458"
+      }
     }
   ]
 }
