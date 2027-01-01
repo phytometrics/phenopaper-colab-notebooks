@@ -1,0 +1,61 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-3512ae79e98757d8b3e1142a2a9d53d7",
+  "source_commit": "65e8ffec9d7387c66f114b540070ff4b59108628",
+  "notebook_sha256": "8b60dd44c22538f9e4b583955c89d1f5327b4b9418ebdaf4d7e3b557010087ca",
+  "preview_sha256": "ed636e22cb219e15312e780ea46ea8a0e99b7e4e7b4b4e6895751366d2420d60",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "The saved outputs support a pinned software smoke test: pytest reports eleven passes, and the two-seed CPU demo reports held-out synthetic-fixture metrics. They do not establish paper equivalence or dataset performance. Narrow the paper and fixture provenance claims and fix the overlapping thumbnail text.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "pass"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          8,
+          9,
+          12,
+          13,
+          18
+        ],
+        "evidence": "Cell 9 checks configuration values against notebook literals. The clipped pytest log retains eleven passes and exit code zero, but does not establish coverage of Eqs. 3–15. No paper passages were supplied to verify the protocol match, the attribution to a paper verification subsection, or the Table 5 comparison.",
+        "change": "Report the observed suite result and configuration checks separately from paper comparisons. Remove claims of paper equivalence and the Table 5 comparison unless supported by the relevant passages.",
+        "acceptance": "The notebook presents a pinned author-suite smoke test. Any retained equation, protocol, or Table 5 comparison is supported by cited paper text and the corresponding test or configuration evidence."
+      },
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          10,
+          11,
+          14
+        ],
+        "evidence": "Cell 11 generates synthetic RGB inputs and annotation masks, and the supplied thumbnail shows positive and healthy examples, not predictions. The supplied record does not establish that the copied generator exactly matches the cited upstream lines. Cell 11 reports a saved preview PNG, but its output bytes were not attached.",
+        "change": "Describe these as notebook-generated synthetic fixtures unless exact upstream identity is supported. Preserve the distinction between RGB input, annotation overlay, and model prediction.",
+        "acceptance": "The preview identifies the fixtures as synthetic and the overlay as an annotation. Any claim of exact identity with the upstream fixture is backed by the cited source excerpt."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          11
+        ],
+        "evidence": "In the supplied GitHub thumbnail, the figure heading overlaps the panel titles, making the sample labels and annotation explanation hard to read. The attached cell 17 chart has a labeled fraction scale, a seed legend, and a clear smoke-test title.",
+        "change": "Reserve space for the heading or shorten the titles so the fixture preview remains readable at thumbnail size.",
+        "acceptance": "The rendered thumbnail shows the two examples with legible, nonoverlapping labels and makes clear that the overlay is a synthetic annotation."
+      }
+    ]
+  }
+}
