@@ -1,0 +1,83 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6253f4f2c9597061d289f05602d9bce8",
+  "source_commit": "a7c225f1a668dc1b1b5f5ecd004f49cd6c9978c9",
+  "notebook_sha256": "fa71ac7376f790330039bcfcf0ad16d5b910a88595743ef7cd03ba274768824c",
+  "preview_sha256": "a68d5b41dd5496a2c1f2b86b0869b51d54bb0b921378dee75b1a6d36c4ece458",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The notebook shows a pinned image download, computed descriptors, and exports for one leaf selected from a four-leaf scan. The rotation test has no readable numerical results, and the code does not verify that each rotation selects the same leaf. The supplied evidence does not establish exact agreement with the paper or the GUI defaults.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          26,
+          27,
+          30
+        ],
+        "evidence": "The saved rotation output contains a Styler reference but no coefficient differences. The unaligned reference is computed and then overwritten by the aligned reference, so the control mixes the effect of rotation with a difference in starting orientation.",
+        "change": "Save a plain-text table of coefficient differences for every angle, using a separate unrotated reference for each mode. State an approximate agreement tolerance and limit the conclusion to the tested angles.",
+        "acceptance": "Saved output shows every angle, both modes, the differences from their respective references, and whether the aligned results meet the stated tolerance. The conclusion follows from those values."
+      },
+      {
+        "axis": "execution",
+        "priority": "normal",
+        "cells": [
+          0,
+          8,
+          10,
+          12,
+          16,
+          20,
+          22,
+          26,
+          30
+        ],
+        "evidence": "The notebook gives source locators, but the upstream excerpts and paper passages are not supplied. Its claims of verbatim code, exact GUI defaults, and agreement with Fig. 1D and Figs. 2 and 3 cannot be independently checked from the record.",
+        "change": "Supply the pinned source excerpts for the operations and settings claimed to match, and paper passages for retained comparisons. Otherwise describe the visible headless implementation and remove unsupported exactness and paper-result claims.",
+        "acceptance": "Each retained equivalence claim is supported by a supplied excerpt, or the notebook limits its claims to the demonstrated workflow and one-specimen check."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          13,
+          15,
+          17,
+          21,
+          27
+        ],
+        "evidence": "The input preview shows four leaves. The landmark overlay marks the lower-right specimen, and the thumbnail is consistent with that specimen being selected after alignment. These are computed overlays, not reference annotations. The rotation test reselects the largest contour without checking specimen identity.",
+        "change": "Describe the input as a four-leaf scan and identify the selected specimen. For each tested rotation and mode, verify that the contour belongs to that same specimen, for example by mapping it back to the original scan.",
+        "acceptance": "Saved evidence identifies the same specimen in the reference and every tested run. Captions distinguish the input from computed landmarks and contours, and claims remain limited to the selected specimen."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          15,
+          19,
+          21,
+          25
+        ],
+        "evidence": "The thumbnail meaningfully shows the extracted contour and start point. Cell 15 labels a green boundary as a mask. Cell 25 negates image y and then inverts the axis, contradicting its downward-y label. Later PNG bytes are not attached for inspection; that does not establish that the outputs were missing.",
+        "change": "Label the green trace as the selected contour boundary. Plot original pixel y and invert the axis once, and provide a decodable reconstruction preview. Label the RMS as a one-way distance from reconstruction samples to the extracted contour.",
+        "acceptance": "The saved preview shows the extracted and reconstructed outlines with equal aspect and pixel axes, with image y increasing downward. The caption and RMS label accurately describe what is plotted and measured."
+      }
+    ]
+  }
+}
