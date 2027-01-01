@@ -30537,6 +30537,45 @@
         "notebook_sha256": "fa71ac7376f790330039bcfcf0ad16d5b910a88595743ef7cd03ba274768824c",
         "preview_sha256": "a68d5b41dd5496a2c1f2b86b0869b51d54bb0b921378dee75b1a6d36c4ece458"
       }
+    },
+    {
+      "public_id": "p-3512ae79e98757d8b3e1142a2a9d53d7",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "NPF-Net",
+      "journal": "International Journal of Data Warehousing and Mining",
+      "authors": [
+        "Ruqing Zhang",
+        "Cong Zhang",
+        "Bensong Dong",
+        "Xiaoling Li",
+        "Feng Xue"
+      ],
+      "doi": "10.4018/ijdwm.431819",
+      "compute": "CPU",
+      "validated_on": "2027-01-01",
+      "demonstration": "Executes the authors' pinned NPF-Net verification suite (11 pytest checks of Eqs. 3-15, model/data integration, and a compact two-seed CPU training CLI run on deterministic fixtures) plus a fixture preview; dataset-level NBCD/CPDD results are out of scope because no data or checkpoints are publicly available.",
+      "semantic_tags": [
+        "environment:field",
+        "task:classification",
+        "task:segmentation",
+        "task:stress_disease",
+        "trait:disease_symptoms"
+      ],
+      "preview": {
+        "alt": "Deterministic repository test fixtures (from test_npf.py): lesion-positive sample x1 with its annotation mask overlay and healthy sample x0 - synthetic inputs, not real NBCD/CPDD imagery",
+        "caption": "Deterministic repository test fixtures (from test_npf.py): lesion-positive sample x1 with its annotation mask overlay and healthy sample x0 - synthetic inputs, not real NBCD/CPDD imagery"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }

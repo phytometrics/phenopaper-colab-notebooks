@@ -1,7 +1,7 @@
 # PhenoPaper Colab notebooks
 
 <!-- publication-summary:start -->
-<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 700 AI-verified notebooks" /></a></p>
+<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 701 AI-verified notebooks" /></a></p>
 <!-- publication-summary:end -->
 
 AI-verified Google Colab demonstrations for selected plant phenotyping papers. Each notebook runs a small, documented part of a paper’s workflow; it does not establish paper-wide performance or reproduce every experiment.
@@ -35,11 +35,11 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 
 ### Review status
 
-**レビュー結果公開済み / Published reviews**　700 / 700 (100.0%)　·　**合格合計 / Passed**　28
+**レビュー結果公開済み / Published reviews**　700 / 701 (99.9%)　·　**合格合計 / Passed**　28
 
 | Current notebook status / 公開版のレビュー状態 | Count / 件数 |
 | --- | ---: |
-| レビュー記録未公開 / No published review | 0 |
+| レビュー記録未公開 / No published review | 1 |
 | 初回合格 / Passed on first review | 0 |
 | 改訂済み・一部課題あり / Revised with known limitations | 2 |
 | 改訂後に再レビュー合格 / Passed after revision | 28 |
@@ -52,7 +52,7 @@ Each notebook counts once. Pending reviews and unpublished results appear under 
 
 ### Notebook index
 
-Browse all 700 AI-verified notebooks in the alphabetical catalog pages below.
+Browse all 701 AI-verified notebooks in the alphabetical catalog pages below.
 
 #### Detailed catalog with previews
 
@@ -70,6 +70,7 @@ Browse all 700 AI-verified notebooks in the alphabetical catalog pages below.
 - [Page 12: notebooks 551–600](catalog/page-012.md)
 - [Page 13: notebooks 601–650](catalog/page-013.md)
 - [Page 14: notebooks 651–700](catalog/page-014.md)
+- [Page 15: notebooks 701–701](catalog/page-015.md)
 
 <!-- notebook-index:end -->
 
@@ -85,12 +86,12 @@ Browse all 700 AI-verified notebooks in the alphabetical catalog pages below.
 
 <!-- publication-table:start -->
 
-Showing the 2 most recently published notebooks of 700.
+Showing the 2 most recently published notebooks of 701.
 
 | Paper and run details | Preview |
 | --- | --- |
+| **NPF-Net**<br><sub><b>Journal:</b> International Journal of Data Warehousing and Mining<br><b>Authors:</b> Ruqing Zhang · Cong Zhang · Bensong Dong · Xiaoling Li · Feng Xue</sub><br><sub>public_id: <code>p-3512ae79e98757d8b3e1142a2a9d53d7</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-3512ae79e98757d8b3e1142a2a9d53d7) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.4018/ijdwm.431819) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-3512ae79e98757d8b3e1142a2a9d53d7.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-3512ae79e98757d8b3e1142a2a9d53d7.ipynb) ![Validated 2027-01-01](https://img.shields.io/badge/validated-2027--01--01-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Executes the authors&#x27; pinned NPF-Net verification suite (11 pytest checks of Eqs. 3-15, model/data integration, and a compact two-seed CPU training CLI run on deterministic fixtures) plus a fixture preview; dataset-level NBCD/CPDD results are out of scope because no data or checkpoints are publicly available.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> environment:field, task:classification, task:segmentation, task:stress_disease, trait:disease_symptoms</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-3512ae79e98757d8b3e1142a2a9d53d7.ipynb"><img src="assets/previews/p-3512ae79e98757d8b3e1142a2a9d53d7.png" width="400" alt="Deterministic repository test fixtures (from test_npf.py): lesion-positive sample x1 with its annotation mask overlay and healthy sample x0 - synthetic inputs, not real NBCD/CPDD imagery" /></a><br><sub>Deterministic repository test fixtures (from test_npf.py): lesion-positive sample x1 with its annotation mask overlay and healthy sample x0 - synthetic inputs, not real NBCD/CPDD imagery</sub> |
 | **LeafContourEFD: A reproducible workflow for elliptic Fourier analysis with orientation normalization**<br><sub><b>Journal:</b> Applications in Plant Sciences<br><b>Authors:</b> Kaede Konrai · Ryosuke K. Ito · Seiya Sunayama · Kurita Omura · Yuji Isagi · Kaoru Kitajima · Yusuke Onoda</sub><br><sub>public_id: <code>p-6253f4f2c9597061d289f05602d9bce8</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-6253f4f2c9597061d289f05602d9bce8) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1002/aps3.70098) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-6253f4f2c9597061d289f05602d9bce8.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-6253f4f2c9597061d289f05602d9bce8.ipynb) ![Validated 2027-01-01](https://img.shields.io/badge/validated-2027--01--01-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Headless reproduction of LeafContourEFD&#x27;s default Otsu path (base-tip orientation, contour extraction, oriented true EFDs, 35 harmonics) on one bundled Quercus serrata example leaf, with an image-rotation invariance check; GUI-only manual landmark clicking is replaced by a labeled automatic heuristic.</sub><br><sub><b>Review:</b> [要改訂 / Revision requested](reviews/records/p-6253f4f2c9597061d289f05602d9bce8/fa71ac7376f790330039bcfcf0ad16d5b910a88595743ef7cd03ba274768824c-72e89c79fd257f595f2a702a5ddd64e31aff589ce6170e005dab4cefc014c44d.json)</sub><br><br><sub><b>Semantic tags:</b> organ:leaf, task:morphology, task:segmentation, trait:leaf_traits</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-6253f4f2c9597061d289f05602d9bce8.ipynb"><img src="assets/previews/p-6253f4f2c9597061d289f05602d9bce8.png" width="400" alt="Oriented Quercus serrata example leaf with the extracted contour (blue) and its tip start point (magenta)" /></a><br><sub>Oriented Quercus serrata example leaf with the extracted contour (blue) and its tip start point (magenta)</sub> |
-| **PhenoMap: Phenological Neural Fields for Ecological Mapping**<br><sub><b>Journal:</b> arXiv<br><b>Authors:</b> Daniel Cher · Brian Wei · Srikumar Sastry · Eric Poe Xing · Phoenix Jarosz · Rowan Sandvig · Nathan Jacobs</sub><br><sub>public_id: <code>p-30f06678c392d9596d6ac204ee8e5926</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-30f06678c392d9596d6ac204ee8e5926) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.48550/arxiv.2612.42360) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-30f06678c392d9596d6ac204ee8e5926.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-30f06678c392d9596d6ac204ee8e5926.ipynb) ![Validated 2027-01-02](https://img.shields.io/badge/validated-2027--01--02-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Runs the released PhenoMap-L inference on the authors&#x27; shipped fruiting Acer saccharum example: photo and four per-phenophase field contexts are encoded and the README&#x27;s combined similarity correctly retrieves the fruiting context; single-example scope only, no benchmark reproduction.</sub><br><sub><b>Review:</b> [要改訂 / Revision requested](reviews/records/p-30f06678c392d9596d6ac204ee8e5926/d0da7652e9f41d8c899356d15a095a049f9cfdf77e63d0852dba71dd675f82f7-b75cef1e6794b3479de6b6f2afe3bff05a22a40967889d6fe496dee192ddd175.json)</sub><br><br><sub><b>Semantic tags:</b> organ:whole_plant, task:classification, trait:growth_development</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-30f06678c392d9596d6ac204ee8e5926.ipynb"><img src="assets/previews/p-30f06678c392d9596d6ac204ee8e5926.png" width="400" alt="Input fruiting Acer saccharum photo with measured per-phenophase photo-field similarities (PhenoMap-L, Colab CPU)" /></a><br><sub>Input fruiting Acer saccharum photo with measured per-phenophase photo-field similarities (PhenoMap-L, Colab CPU)</sub> |
 
 <!-- publication-table:end -->
 

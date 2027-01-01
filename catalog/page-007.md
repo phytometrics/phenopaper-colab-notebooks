@@ -1,8 +1,8 @@
-# Notebook catalog — page 7 of 14
+# Notebook catalog — page 7 of 15
 
 [README / notebook index](../README.md#notebooks) · [Previous](page-006.md) · [Next](page-008.md)
 
-Alphabetical entries 301–350 of 700. Generated from publication.json; includes generation conditions and execution previews.
+Alphabetical entries 301–350 of 701. Generated from publication.json; includes generation conditions and execution previews.
 
 | Paper and run details | Preview |
 | --- | --- |
