@@ -1,0 +1,54 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-30f06678c392d9596d6ac204ee8e5926",
+  "source_commit": "2476cb512d95762b9e725e988bfd25bcbba69692",
+  "notebook_sha256": "d0da7652e9f41d8c899356d15a095a049f9cfdf77e63d0852dba71dd675f82f7",
+  "preview_sha256": "d02a4e00c06196cad2c12437bda33e298891130b661a19570bd1517ed9edbdcd",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved CPU run shows computed embeddings and a fruiting retrieval, not a hardcoded result or a benchmark reproduction. The supplied evidence does not establish that the scoring rule matches the released README. The attached photo and thumbnail support the single-example demo, but the interpretation overstates what the scores show.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          7,
+          9,
+          13,
+          15,
+          17,
+          18,
+          19
+        ],
+        "evidence": "Saved outputs report downloads, input integrity checks, checkpoint loading, and both encoder calls. Cell 19 computes the scores and derives the winner. No excerpt from the pinned README is supplied to verify the claimed weighting and intended photo-to-field use.",
+        "change": "Include the relevant excerpt from the pinned README. No additional upstream code execution is needed.",
+        "acceptance": "The excerpt confirms the two cosine terms, their weights, and their use for photo-to-field scoring, and cell 19 implements that rule."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          18,
+          19,
+          21,
+          22
+        ],
+        "evidence": "Species cosines agree at displayed precision; a shared species label does not prove exact equality. No standard-model baseline is shown, and the Section 5.1 passage is unavailable. The attached thumbnail is interpretable. Cell 21 records saving the figure PNG, but that PNG was not attached for inspection.",
+        "change": "Qualify the species-score tie as agreement at displayed precision and remove the unsupported Section 5.1 comparison. Describe the component-score rankings only for this example.",
+        "acceptance": "The interpretation distinguishes the combined and component rankings, does not claim exact equality from rounded scores, and makes no unsupported comparison with standard species-aligned models."
+      }
+    ]
+  }
+}
