@@ -30575,7 +30575,12 @@
         "caption": "Deterministic repository test fixtures (from test_npf.py): lesion-positive sample x1 with its annotation mask overlay and healthy sample x0 - synthetic inputs, not real NBCD/CPDD imagery"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-3512ae79e98757d8b3e1142a2a9d53d7/8b60dd44c22538f9e4b583955c89d1f5327b4b9418ebdaf4d7e3b557010087ca-d7682e03e644cad6585ce943157b35882cabc742c93a9d1d682d3f36788ee7b6.json",
+        "notebook_sha256": "8b60dd44c22538f9e4b583955c89d1f5327b4b9418ebdaf4d7e3b557010087ca",
+        "preview_sha256": "ed636e22cb219e15312e780ea46ea8a0e99b7e4e7b4b4e6895751366d2420d60"
+      }
     }
   ]
 }
