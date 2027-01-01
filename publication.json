@@ -30581,6 +30581,49 @@
         "notebook_sha256": "8b60dd44c22538f9e4b583955c89d1f5327b4b9418ebdaf4d7e3b557010087ca",
         "preview_sha256": "ed636e22cb219e15312e780ea46ea8a0e99b7e4e7b4b4e6895751366d2420d60"
       }
+    },
+    {
+      "public_id": "p-8ffeabe63d8b8e6ebeab92fa2c21deee",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "VineVision: Mobile Multi-Camera Crop Monitoring for Mid-Size Greenhouse Tomato Production",
+      "journal": "arXiv",
+      "authors": [
+        "Ayush Shah",
+        "Kayen Mehta",
+        "Deen Parak",
+        "Shushawn Saha",
+        "Yousuf Zia"
+      ],
+      "doi": "10.48550/arxiv.2612.44081",
+      "compute": "CPU",
+      "validated_on": "2027-01-02",
+      "demonstration": "Author-backend pretrained inference on the bundled sample: 5 flower pollination-stage detections at confidence 0.25 or higher with verified pinned weights; ripeness model observed 0 detections on this flower-test sample; single-image demo, not dataset-level validation.",
+      "semantic_tags": [
+        "crop:tomato",
+        "environment:greenhouse",
+        "modality:rgb",
+        "modality:rgbd",
+        "organ:flower",
+        "organ:fruit",
+        "task:morphology",
+        "task:object_detection",
+        "trait:reproductive_traits"
+      ],
+      "preview": {
+        "alt": "Author sample test_image.jpg (left) beside this run's flower-stage model predictions with confidence labels (right); predictions are model outputs, not author annotations.",
+        "caption": "Author sample test_image.jpg (left) beside this run's flower-stage model predictions with confidence labels (right); predictions are model outputs, not author annotations."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
