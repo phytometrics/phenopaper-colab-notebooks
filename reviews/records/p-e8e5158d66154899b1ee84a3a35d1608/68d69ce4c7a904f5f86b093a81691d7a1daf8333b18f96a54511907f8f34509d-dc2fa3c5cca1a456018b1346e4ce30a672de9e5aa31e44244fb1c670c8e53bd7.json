@@ -1,0 +1,67 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-e8e5158d66154899b1ee84a3a35d1608",
+  "source_commit": "860af3be2ff72bfd04ab9fd85cb355ddc7b00d53",
+  "notebook_sha256": "68d69ce4c7a904f5f86b093a81691d7a1daf8333b18f96a54511907f8f34509d",
+  "preview_sha256": "772130c988b9509142cd45f47064325fcd28c50835d95ae321401b0dca836154",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 3,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "execution_check",
+    "summary": "Saved outputs support a tutorial run that trained on three embedded images and measured detections on two held-out images. They do not establish that the current notebook runs from a fresh session. The chapter protocol and published accuracy are outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          3,
+          5,
+          7
+        ],
+        "evidence": "Cell 5 calls os.makedirs without importing os in its scope. The helper's local import does not supply it, and the notebook imports os globally only in cell 7. The saved verification log does not resolve this top-to-bottom dependency.",
+        "change": "Import os before its first use and save a fresh CPU Colab Run all.",
+        "acceptance": "A fresh-session run verifies all ten sample files, fits and reloads the model, and exports measurements for both test images without relying on prior kernel state."
+      },
+      {
+        "axis": "visualization",
+        "priority": "normal",
+        "cells": [
+          24,
+          25,
+          29,
+          30,
+          31
+        ],
+        "evidence": "The attached histogram plots adjusted length in pixels, but the batch table labels its unadjusted length summaries simply as mean and median length in pixels. The two outputs can be mistaken for summaries of the same quantity.",
+        "change": "Use the same length column in both displays or explicitly label the table as unadjusted and the histogram as adjusted.",
+        "acceptance": "The table and histogram identify the length definition and pixel units, so readers can tell whether they summarize the same measurements."
+      },
+      {
+        "axis": "training",
+        "priority": "normal",
+        "cells": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          23,
+          32
+        ],
+        "evidence": "The prose reports about seventy-two feature channels, but the saved training and prediction outputs report forty-eight. The prose mentions a seed for dataset assembly, while the Random Forest fit leaves random_state unset.",
+        "change": "Correct the feature count and distinguish the dataset assembly seed from the forest seed. Either document that the forest is unseeded and outputs may vary or set and disclose a forest seed as a tutorial adaptation.",
+        "acceptance": "The feature count matches the saved arrays, and the notebook makes clear whether detection counts and lengths are expected to repeat across runs."
+      }
+    ]
+  }
+}

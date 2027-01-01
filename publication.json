@@ -30442,7 +30442,12 @@
         "caption": "Embedded sample img1.jpg with the authors' reference root hair tracings (left) and the derived training label image (right)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-e8e5158d66154899b1ee84a3a35d1608/68d69ce4c7a904f5f86b093a81691d7a1daf8333b18f96a54511907f8f34509d-dc2fa3c5cca1a456018b1346e4ce30a672de9e5aa31e44244fb1c670c8e53bd7.json",
+        "notebook_sha256": "68d69ce4c7a904f5f86b093a81691d7a1daf8333b18f96a54511907f8f34509d",
+        "preview_sha256": "772130c988b9509142cd45f47064325fcd28c50835d95ae321401b0dca836154"
+      }
     }
   ]
 }
