@@ -1,0 +1,68 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-4fad58b35c5bc5344689f9974ac612d9",
+  "source_commit": "8e5709188bf7e20167ab644520b6bb7563c1819e",
+  "notebook_sha256": "dc6c9e337b0a587e8912f210792dd1d8278b30803bae8337fc533d70eeb88ac8",
+  "preview_sha256": "d0f127d958ee8582926697bb519441527a6114438cdb288a18d62a938d5fe437",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "Saved CPU outputs support execution of a single-figure evaluation using released CNN snapshots and refitted baselines. They do not establish fidelity to published Figure 4 or confirm that the evaluation folds match the snapshots. This is a partial reproduction, not a verification of paper-wide performance.",
+    "axes": {
+      "execution": "pass",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "revise"
+    },
+    "findings": [
+      {
+        "axis": "images",
+        "priority": "normal",
+        "cells": [
+          18,
+          19
+        ],
+        "evidence": "The preview distinguishes measured VNIR inputs from ground-truth yield. But the code ranks all rows, including two missing yields. NumPy sorts those last, so the final spectrum is not the promised high-yield example.",
+        "change": "Select low, middle, and high yield examples from finite yield rows while preserving their original spectra row indices.",
+        "acceptance": "The saved preview labels three spectra with finite measured yields and identifies them as selected examples rather than a representative sample."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          21,
+          23,
+          25,
+          26,
+          27,
+          28
+        ],
+        "evidence": "The thumbnail is a meaningful four-model RMSE comparison in t/ha, and both attached scatters distinguish predictions from measurements. Cell 21 has a figure output, but its PNG is not separately attached for inspection. Published Figure 4 and its caption are unavailable. The Abstract and Sections 3.2 and 3.3 checks do not prove panel agreement.",
+        "change": "Supply the inspectable cell 21 panel and the published Figure 4 panels and caption. Define the error bars and explain 2206 in the scatter legends. Remove the unsupported Abstract and Sections 3.2 and 3.3 consistency claims rather than using them as validation.",
+        "acceptance": "The notebook and reference panels can be checked for dates, model series, RMSE values and spread, and scatter fold and metrics. Labels explain units, uncertainty, and train versus test."
+      },
+      {
+        "axis": "training",
+        "priority": "high",
+        "cells": [
+          0,
+          1,
+          16,
+          17,
+          20,
+          21,
+          23,
+          24,
+          25
+        ],
+        "evidence": "Snapshot names encode seed thirteen and fold indices. The notebook relies on loader defaults, so the saved evidence does not establish that held-out plots match those used for the snapshots or that subplots from the same plot stay together. The table shows baseline metrics, but not how fold scores were aggregated.",
+        "change": "Provide the effective split and seed evidence from the existing run and its correspondence to the release. Report fold-level RMSE and the aggregation rule. Clarify that the CNN is not retrained but the regression baselines are fit within folds.",
+        "acceptance": "Saved evidence establishes plot-disjoint folds, confirms their correspondence to each date and CNN snapshot, and shows how fold scores produce the reported means and spread. No CNN retraining is required."
+      }
+    ]
+  }
+}

@@ -30718,7 +30718,12 @@
         "caption": "Reproduced paper Fig. 4a: mean test RMSE (t/ha) of grain-yield prediction vs flight date across the 2022 season for NDVI, 16-index, ridge and pretrained 1D-CNN models (5-fold CV, split-plot sampling)"
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-4fad58b35c5bc5344689f9974ac612d9/dc6c9e337b0a587e8912f210792dd1d8278b30803bae8337fc533d70eeb88ac8-53957cfab686867710c6bb622b6979171babde52245d4033c709805ca9ee2e03.json",
+        "notebook_sha256": "dc6c9e337b0a587e8912f210792dd1d8278b30803bae8337fc533d70eeb88ac8",
+        "preview_sha256": "d0f127d958ee8582926697bb519441527a6114438cdb288a18d62a938d5fe437"
+      }
     }
   ]
 }
