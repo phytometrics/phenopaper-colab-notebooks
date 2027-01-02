@@ -30758,7 +30758,12 @@
         "caption": "Reproduced Fig2: DePhysGE architecture and the four validation settings, recomputed by the authors' replay code from the bundled result summaries (Colab CPU)."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-6b1a3141d83b2511c3c082373a1555a3/a6d5742ff46c76896a18da69dc10fdbb249b6351068b81545e99476f03bf4199-8f7466a1c97602f078276bb4e35b30f5a8707fb2442368585eec2db3318c1002.json",
+        "notebook_sha256": "a6d5742ff46c76896a18da69dc10fdbb249b6351068b81545e99476f03bf4199",
+        "preview_sha256": "442eeabe36b5dba9495a8ae78f975868de4289847b4d7ab772b16e5e124a692a"
+      }
     }
   ]
 }

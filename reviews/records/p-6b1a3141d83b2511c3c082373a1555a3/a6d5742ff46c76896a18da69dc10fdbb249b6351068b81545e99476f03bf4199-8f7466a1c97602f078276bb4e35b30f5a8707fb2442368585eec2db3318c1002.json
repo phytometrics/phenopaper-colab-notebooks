@@ -1,0 +1,63 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-6b1a3141d83b2511c3c082373a1555a3",
+  "source_commit": "54206714437929df56d824b222245576608f8ac4",
+  "notebook_sha256": "a6d5742ff46c76896a18da69dc10fdbb249b6351068b81545e99476f03bf4199",
+  "preview_sha256": "442eeabe36b5dba9495a8ae78f975868de4289847b4d7ab772b16e5e124a692a",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 4,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved CPU run supports a repository replay from bundled summaries, not a reproduction of model performance. It reports fourteen passing tests and eight figure artifacts. The supplied evidence does not establish exact agreement with the preprint or allow visual review of all eight figures.",
+    "axes": {
+      "execution": "revise",
+      "images": "revise",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          0,
+          11,
+          12,
+          13,
+          22
+        ],
+        "evidence": "The replay reads a generated leaderboard and compares it with hardcoded expected values, not hardcoded results. The saved assertion supports agreement with the transcribed README values. No preprint Table 1 or figure references are supplied to support exact paper agreement.",
+        "change": "Describe these as repository replay outputs and remove the claims of exact paper agreement and no expected differences. If retaining the README comparison, supply the relevant pinned README excerpt.",
+        "acceptance": "Distinguish successful execution and agreement with the transcribed reference values from any comparison with the preprint. Any retained source comparison is supported by the corresponding source excerpt."
+      },
+      {
+        "axis": "images",
+        "priority": "high",
+        "cells": [
+          16,
+          17,
+          21
+        ],
+        "evidence": "Cell 17 links the rendered figures to replay TIFFs and reports eight renders. The supplied architecture thumbnail is a schematic, and the three attached cell renders show dataset summaries or aggregate evaluation. A saved PNG omitted from review is not a missing notebook output, but its content cannot be assessed.",
+        "change": "Provide safely decodable attachments for the unreviewable saved renders and map each reviewed image to its replay artifact. Identify which panels describe inputs or validation design and which display prediction summaries.",
+        "acceptance": "All eight saved renders are inspectable and linked to their replay artifacts. The thumbnail represents the notebook scope, and schematics and summary figures are not presented as raw inputs, annotations, or individual predictions."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          8,
+          14,
+          15,
+          17
+        ],
+        "evidence": "The attached plots show labeled comparisons, but the other panels cannot be checked from file names and dimensions. Cell 15 shows a Styler representation rather than interval values, so the claim that most baseline intervals exclude zero is not established by that output. Calibration units are stated in prose.",
+        "change": "Save a readable interval table with the metric, period, and baseline labels, or remove the unsupported statement about excluding zero. Keep calibration units with the displayed values and supply legible versions of the unreviewable figures.",
+        "acceptance": "The retained baseline interpretation is supported by visible interval values or omitted. Every figure can be checked for readable labels, appropriate units, and clearly identified comparison groups."
+      }
+    ]
+  }
+}
