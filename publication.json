@@ -30670,7 +30670,12 @@
         "caption": "Notebook-generated check of the paper's released posterior (mean with 90% interval) against the posterior replayed from recorded image-derived numbers only, for plant C-M-0006-L_p02 (2024); max difference over all records and columns: 2.84e-14 cm."
       },
       "notebook_version": 1,
-      "review": null
+      "review": {
+        "status": "revise",
+        "record_path": "reviews/records/p-f95f7275c8070f991ae6b203b7a8a9b4/d8f4914112cc4995edff20d742e4b86fcb4bce34b771e967592aad8c06efbb4f-bfc284b61dc8e0812be9a26ae6cc38e71c48f2585c26e72a1011a8a4b5e51afb.json",
+        "notebook_sha256": "d8f4914112cc4995edff20d742e4b86fcb4bce34b771e967592aad8c06efbb4f",
+        "preview_sha256": "8888af62a6960254fc7045afdd3b2f744b33b0c12190944e5b6f4b417bc801fc"
+      }
     }
   ]
 }

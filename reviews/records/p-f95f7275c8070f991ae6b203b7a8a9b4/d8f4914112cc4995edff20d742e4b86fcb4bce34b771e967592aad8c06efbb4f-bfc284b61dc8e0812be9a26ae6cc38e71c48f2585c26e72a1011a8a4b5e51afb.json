@@ -1,0 +1,48 @@
+{
+  "rubric": "colab-quality-v1",
+  "public_id": "p-f95f7275c8070f991ae6b203b7a8a9b4",
+  "source_commit": "198950a54c176c7d7edd9e1bbc9165ef25281a75",
+  "notebook_sha256": "d8f4914112cc4995edff20d742e4b86fcb4bce34b771e967592aad8c06efbb4f",
+  "preview_sha256": "8888af62a6960254fc7045afdd3b2f744b33b0c12190944e5b6f4b417bc801fc",
+  "model": "opencode/gpt-6.2-sol",
+  "parent_sha256": null,
+  "images_inspected": 2,
+  "evidence_sha256": null,
+  "result": {
+    "decision": "revise",
+    "scope": "partial_reproduction",
+    "summary": "The saved outputs show a pinned CPU run of the authors' verifier, not just hardcoded results. The verifier reports success, but clipped outputs leave the exact replay residual and article-number count unverified. The thumbnail is relevant, but its all-record comparison is not justified by the plotting code. Photo processing and training are outside scope.",
+    "axes": {
+      "execution": "revise",
+      "images": "pass",
+      "visualization": "revise",
+      "training": "not_applicable"
+    },
+    "findings": [
+      {
+        "axis": "execution",
+        "priority": "high",
+        "cells": [
+          5,
+          11,
+          13,
+          20
+        ],
+        "evidence": "The checkout reports the pinned commit and the verifier exits successfully. Clipping hides the full two-year replay results and the article-number count. The summary reports Tables 1 through 3 as identical and lists three PDFs, but no paper passages were supplied to confirm agreement with printed values.",
+        "change": "Provide the existing run's unclipped per-year record counts and residuals, plus the article-number tally and skips. If retaining a direct paper-agreement claim, provide the relevant paper passages or a traceable comparison; otherwise attribute agreement to the released verifier.",
+        "acceptance": "Saved evidence substantiates replay of two hundred thirty-two and sixty-one records, the claimed residual, and one hundred thirteen of one hundred seventeen article numbers with four photo-dependent skips. Any direct paper-agreement claim is supported or narrowed to what the verifier reports."
+      },
+      {
+        "axis": "visualization",
+        "priority": "high",
+        "cells": [
+          16,
+          17
+        ],
+        "evidence": "The thumbnail usefully distinguishes the released posterior mean and interval from the replayed mean. Its global zero residual comes from an inner join that can omit unmatched records, skips missing columns and values, and labels a pooled residual in centimeters even though it includes growth rate.",
+        "change": "Validate key uniqueness, complete matching, expected columns, and missing-value handling for both years before reporting residuals in the appropriate units. Alternatively, keep the illustrative overlay and remove the unsupported global residual from its title and caption.",
+        "acceptance": "The plot and thumbnail retain clear units and distinguish released from replayed values. Any all-record statistic is backed by complete matching and unit-correct residuals; otherwise the caption limits the comparison to the displayed series."
+      }
+    ]
+  }
+}
