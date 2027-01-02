@@ -30676,6 +30676,49 @@
         "notebook_sha256": "d8f4914112cc4995edff20d742e4b86fcb4bce34b771e967592aad8c06efbb4f",
         "preview_sha256": "8888af62a6960254fc7045afdd3b2f744b33b0c12190944e5b6f4b417bc801fc"
       }
+    },
+    {
+      "public_id": "p-4fad58b35c5bc5344689f9974ac612d9",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Predicting Wheat Grain Yield Across Multiple Seasons Using UAV-Acquired Hyperspectral Field Data",
+      "journal": "Remote Sensing",
+      "authors": [
+        "Nathan Mellor",
+        "Andrew B. Riche",
+        "March Castle",
+        "David Steele",
+        "Parul Sehrawat",
+        "Malcolm J. Hawkesford",
+        "Michael P. Pound"
+      ],
+      "doi": "10.3390/rs18244291",
+      "compute": "CPU",
+      "validated_on": "2027-01-02",
+      "demonstration": "Regenerates the paper's Fig. 4 (2022 season: RMSE by flight date for NDVI, multi-index, ridge and pretrained 1D-CNN models with 5-fold CV, plus the 21/06/2022 prediction scatters) from the authors' pinned code, Zenodo data and released snapshots on a Colab CPU runtime; single-figure scope - no training and no dataset-level or cross-season claims are verified.",
+      "semantic_tags": [
+        "crop:wheat",
+        "environment:aerial",
+        "environment:field",
+        "modality:spectral",
+        "organ:whole_plant",
+        "task:yield_biomass",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Reproduced paper Fig. 4a: mean test RMSE (t/ha) of grain-yield prediction vs flight date across the 2022 season for NDVI, 16-index, ridge and pretrained 1D-CNN models (5-fold CV, split-plot sampling)",
+        "caption": "Reproduced paper Fig. 4a: mean test RMSE (t/ha) of grain-yield prediction vs flight date across the 2022 season for NDVI, 16-index, ridge and pretrained 1D-CNN models (5-fold CV, split-plot sampling)"
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
