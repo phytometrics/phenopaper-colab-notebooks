@@ -30724,6 +30724,41 @@
         "notebook_sha256": "dc6c9e337b0a587e8912f210792dd1d8278b30803bae8337fc533d70eeb88ac8",
         "preview_sha256": "d0f127d958ee8582926697bb519441527a6114438cdb288a18d62a938d5fe437"
       }
+    },
+    {
+      "public_id": "p-6b1a3141d83b2511c3c082373a1555a3",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "DePhysGE: Combining Genetic Effects and Decoupled Crop-Physiology Constraints for Maize Genotype-by-Environment Yield Prediction",
+      "journal": "MDPI AG",
+      "authors": [
+        "Fu R."
+      ],
+      "doi": "10.20944/preprints202612.2510.v1",
+      "compute": "CPU",
+      "validated_on": "2027-01-02",
+      "demonstration": "Runs the authors' documented replay (run.py replay --run paper --figures plus run.py test) at pinned commit 9d768e5 on Colab CPU, recomputing Table 1, 72 paired-bootstrap contrasts, the calibration table and all eight figures from the bundled result summaries; no training, and the preprint full text remains unverified.",
+      "semantic_tags": [
+        "crop:maize",
+        "environment:field",
+        "organ:whole_plant",
+        "task:yield_biomass",
+        "trait:yield"
+      ],
+      "preview": {
+        "alt": "Reproduced Fig2: DePhysGE architecture and the four validation settings, recomputed by the authors' replay code from the bundled result summaries (Colab CPU).",
+        "caption": "Reproduced Fig2: DePhysGE architecture and the four validation settings, recomputed by the authors' replay code from the bundled result summaries (Colab CPU)."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }

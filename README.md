@@ -1,7 +1,7 @@
 # PhenoPaper Colab notebooks
 
 <!-- publication-summary:start -->
-<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 704 AI-verified notebooks" /></a></p>
+<p align="center"><a href="#notebooks"><img src="assets/notebook-montage.png" width="100%" alt="PhenoPaper × Google Colab — 705 AI-verified notebooks" /></a></p>
 <!-- publication-summary:end -->
 
 AI-verified Google Colab demonstrations for selected plant phenotyping papers. Each notebook runs a small, documented part of a paper’s workflow; it does not establish paper-wide performance or reproduce every experiment.
@@ -35,11 +35,11 @@ This repository is part of [PhenoPaper](https://phenopaper.smartbreed-plant-phen
 
 ### Review status
 
-**レビュー結果公開済み / Published reviews**　704 / 704 (100.0%)　·　**合格合計 / Passed**　28
+**レビュー結果公開済み / Published reviews**　704 / 705 (99.9%)　·　**合格合計 / Passed**　28
 
 | Current notebook status / 公開版のレビュー状態 | Count / 件数 |
 | --- | ---: |
-| レビュー記録未公開 / No published review | 0 |
+| レビュー記録未公開 / No published review | 1 |
 | 初回合格 / Passed on first review | 0 |
 | 改訂済み・一部課題あり / Revised with known limitations | 2 |
 | 改訂後に再レビュー合格 / Passed after revision | 28 |
@@ -52,7 +52,7 @@ Each notebook counts once. Pending reviews and unpublished results appear under 
 
 ### Notebook index
 
-Browse all 704 AI-verified notebooks in the alphabetical catalog pages below.
+Browse all 705 AI-verified notebooks in the alphabetical catalog pages below.
 
 #### Detailed catalog with previews
 
@@ -70,7 +70,7 @@ Browse all 704 AI-verified notebooks in the alphabetical catalog pages below.
 - [Page 12: notebooks 551–600](catalog/page-012.md)
 - [Page 13: notebooks 601–650](catalog/page-013.md)
 - [Page 14: notebooks 651–700](catalog/page-014.md)
-- [Page 15: notebooks 701–704](catalog/page-015.md)
+- [Page 15: notebooks 701–705](catalog/page-015.md)
 
 <!-- notebook-index:end -->
 
@@ -86,12 +86,12 @@ Browse all 704 AI-verified notebooks in the alphabetical catalog pages below.
 
 <!-- publication-table:start -->
 
-Showing the 2 most recently published notebooks of 704.
+Showing the 2 most recently published notebooks of 705.
 
 | Paper and run details | Preview |
 | --- | --- |
+| **DePhysGE: Combining Genetic Effects and Decoupled Crop-Physiology Constraints for Maize Genotype-by-Environment Yield Prediction**<br><sub><b>Journal:</b> MDPI AG<br><b>Authors:</b> Fu R.</sub><br><sub>public_id: <code>p-6b1a3141d83b2511c3c082373a1555a3</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-6b1a3141d83b2511c3c082373a1555a3) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.20944/preprints202612.2510.v1) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-6b1a3141d83b2511c3c082373a1555a3.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-6b1a3141d83b2511c3c082373a1555a3.ipynb) ![Validated 2027-01-02](https://img.shields.io/badge/validated-2027--01--02-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Runs the authors&#x27; documented replay (run.py replay --run paper --figures plus run.py test) at pinned commit 9d768e5 on Colab CPU, recomputing Table 1, 72 paired-bootstrap contrasts, the calibration table and all eight figures from the bundled result summaries; no training, and the preprint full text remains unverified.</sub><br><sub><b>Review:</b> レビュー記録未公開 / No published review</sub><br><br><sub><b>Semantic tags:</b> crop:maize, environment:field, organ:whole_plant, task:yield_biomass, trait:yield</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-6b1a3141d83b2511c3c082373a1555a3.ipynb"><img src="assets/previews/p-6b1a3141d83b2511c3c082373a1555a3.png" width="400" alt="Reproduced Fig2: DePhysGE architecture and the four validation settings, recomputed by the authors&#x27; replay code from the bundled result summaries (Colab CPU)." /></a><br><sub>Reproduced Fig2: DePhysGE architecture and the four validation settings, recomputed by the authors&#x27; replay code from the bundled result summaries (Colab CPU).</sub> |
 | **Predicting Wheat Grain Yield Across Multiple Seasons Using UAV-Acquired Hyperspectral Field Data**<br><sub><b>Journal:</b> Remote Sensing<br><b>Authors:</b> Nathan Mellor · Andrew B. Riche · March Castle · David Steele · Parul Sehrawat · Malcolm J. Hawkesford · Michael P. Pound</sub><br><sub>public_id: <code>p-4fad58b35c5bc5344689f9974ac612d9</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-4fad58b35c5bc5344689f9974ac612d9) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.3390/rs18244291) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-4fad58b35c5bc5344689f9974ac612d9.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-4fad58b35c5bc5344689f9974ac612d9.ipynb) ![Validated 2027-01-02](https://img.shields.io/badge/validated-2027--01--02-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Regenerates the paper&#x27;s Fig. 4 (2022 season: RMSE by flight date for NDVI, multi-index, ridge and pretrained 1D-CNN models with 5-fold CV, plus the 21/06/2022 prediction scatters) from the authors&#x27; pinned code, Zenodo data and released snapshots on a Colab CPU runtime; single-figure scope - no training and no dataset-level or cross-season claims are verified.</sub><br><sub><b>Review:</b> [要改訂 / Revision requested](reviews/records/p-4fad58b35c5bc5344689f9974ac612d9/dc6c9e337b0a587e8912f210792dd1d8278b30803bae8337fc533d70eeb88ac8-53957cfab686867710c6bb622b6979171babde52245d4033c709805ca9ee2e03.json)</sub><br><br><sub><b>Semantic tags:</b> crop:wheat, environment:aerial, environment:field, modality:spectral, organ:whole_plant, task:yield_biomass, trait:yield</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-4fad58b35c5bc5344689f9974ac612d9.ipynb"><img src="assets/previews/p-4fad58b35c5bc5344689f9974ac612d9.png" width="400" alt="Reproduced paper Fig. 4a: mean test RMSE (t/ha) of grain-yield prediction vs flight date across the 2022 season for NDVI, 16-index, ridge and pretrained 1D-CNN models (5-fold CV, split-plot sampling)" /></a><br><sub>Reproduced paper Fig. 4a: mean test RMSE (t/ha) of grain-yield prediction vs flight date across the 2022 season for NDVI, 16-index, ridge and pretrained 1D-CNN models (5-fold CV, split-plot sampling)</sub> |
-| **Model-informed AI image analysis: a Bayesian framework for longitudinal maize phenotyping**<br><sub><b>Journal:</b> Plant Phenomics<br><b>Authors:</b> Haoming Wang · Chong Wang · Yawei Li · Cheng‐Ting Yeh · Patrick S. Schnable · Peng Liu</sub><br><sub>public_id: <code>p-f95f7275c8070f991ae6b203b7a8a9b4</code></sub><br><br>[![Open in PhenoPaper](https://img.shields.io/badge/Open_in-PhenoPaper-356859?style=flat-square)](https://phenopaper.smartbreed-plant-phenotyping-platform.com/papers/p-f95f7275c8070f991ae6b203b7a8a9b4) [![DOI paper](https://img.shields.io/badge/DOI-paper-326CE5?style=flat-square)](https://doi.org/10.1016/j.plaphe.2026.100336) [![Open in Colab](https://img.shields.io/badge/Open_in-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-f95f7275c8070f991ae6b203b7a8a9b4.ipynb) [![Compute: CPU](https://img.shields.io/badge/compute-CPU-lightgrey?style=flat-square)](https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-f95f7275c8070f991ae6b203b7a8a9b4.ipynb) ![Validated 2027-01-02](https://img.shields.io/badge/validated-2027--01--02-6c757d?style=flat-square) <br><sub><b>Generated with:</b> OpenCode 1.19.6 · spark-local/GLM-5.3-Flash · variant: high</sub><br><sub><b>Demonstration:</b> Runs the authors&#x27; complete photo-free verification (verify.py at pinned commit 041dfc8) on Colab CPU: replays all 232+61 posterior records to 2.84e-14 cm, rebuilds Tables 1-3 and 113/117 article numbers, redraws Figures 2-4; photograph-dependent image processing is out of scope.</sub><br><sub><b>Review:</b> [要改訂 / Revision requested](reviews/records/p-f95f7275c8070f991ae6b203b7a8a9b4/d8f4914112cc4995edff20d742e4b86fcb4bce34b771e967592aad8c06efbb4f-bfc284b61dc8e0812be9a26ae6cc38e71c48f2585c26e72a1011a8a4b5e51afb.json)</sub><br><br><sub><b>Semantic tags:</b> crop:maize, environment:field, organ:whole_plant, task:morphology, task:time_series, task:tracking, trait:plant_height</sub> | <a href="https://colab.research.google.com/github/phytometrics/phenopaper-colab-notebooks/blob/main/notebooks/p-f95f7275c8070f991ae6b203b7a8a9b4.ipynb"><img src="assets/previews/p-f95f7275c8070f991ae6b203b7a8a9b4.png" width="400" alt="Notebook-generated check of the paper&#x27;s released posterior (mean with 90% interval) against the posterior replayed from recorded image-derived numbers only, for plant C-M-0006-L_p02 (2024); max difference over all records and columns: 2.84e-14 cm." /></a><br><sub>Notebook-generated check of the paper&#x27;s released posterior (mean with 90% interval) against the posterior replayed from recorded image-derived numbers only, for plant C-M-0006-L_p02 (2024); max difference over all records and columns: 2.84e-14 cm.</sub> |
 
 <!-- publication-table:end -->
 
