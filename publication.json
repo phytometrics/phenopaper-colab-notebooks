@@ -30629,6 +30629,48 @@
         "notebook_sha256": "fb1368121cc667f9ddebec7691a63eea921fb20d0f04876fea6bb5fc31752f5d",
         "preview_sha256": "64abb72a7dcbd2fbb24dda49c8c888463980fb6d8b54337b9600605373a3c9ee"
       }
+    },
+    {
+      "public_id": "p-f95f7275c8070f991ae6b203b7a8a9b4",
+      "generation": {
+        "harness": "OpenCode",
+        "harness_version": "1.19.6",
+        "model": "spark-local/GLM-5.3-Flash",
+        "parameters": {
+          "variant": "high"
+        },
+        "source": "host_process",
+        "run_id": null
+      },
+      "title": "Model-informed AI image analysis: a Bayesian framework for longitudinal maize phenotyping",
+      "journal": "Plant Phenomics",
+      "authors": [
+        "Haoming Wang",
+        "Chong Wang",
+        "Yawei Li",
+        "Cheng‐Ting Yeh",
+        "Patrick S. Schnable",
+        "Peng Liu"
+      ],
+      "doi": "10.1016/j.plaphe.2026.100336",
+      "compute": "CPU",
+      "validated_on": "2027-01-02",
+      "demonstration": "Runs the authors' complete photo-free verification (verify.py at pinned commit 041dfc8) on Colab CPU: replays all 232+61 posterior records to 2.84e-14 cm, rebuilds Tables 1-3 and 113/117 article numbers, redraws Figures 2-4; photograph-dependent image processing is out of scope.",
+      "semantic_tags": [
+        "crop:maize",
+        "environment:field",
+        "organ:whole_plant",
+        "task:morphology",
+        "task:time_series",
+        "task:tracking",
+        "trait:plant_height"
+      ],
+      "preview": {
+        "alt": "Notebook-generated check of the paper's released posterior (mean with 90% interval) against the posterior replayed from recorded image-derived numbers only, for plant C-M-0006-L_p02 (2024); max difference over all records and columns: 2.84e-14 cm.",
+        "caption": "Notebook-generated check of the paper's released posterior (mean with 90% interval) against the posterior replayed from recorded image-derived numbers only, for plant C-M-0006-L_p02 (2024); max difference over all records and columns: 2.84e-14 cm."
+      },
+      "notebook_version": 1,
+      "review": null
     }
   ]
 }
